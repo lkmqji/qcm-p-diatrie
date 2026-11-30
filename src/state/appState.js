@@ -39,6 +39,7 @@ export const appState = {
   aiExplanationsCache: {},
   arenaChatHistory: [],
   questionChatHistories: {},
+  chatContextQuestionOverride: null,
   firebaseSyncService: null,
   switchViewHandler: null,
   switchModuleHandler: null
@@ -102,6 +103,10 @@ export function getEffectiveArenaQuestion() {
     return appState.answeredHistory[appState.historyCursor].question;
   }
   return appState.currentQuestion;
+}
+
+export function getActiveChatQuestion() {
+  return appState.chatContextQuestionOverride || getEffectiveArenaQuestion();
 }
 
 export function getDomViews() {

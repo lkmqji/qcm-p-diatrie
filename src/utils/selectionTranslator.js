@@ -10,7 +10,7 @@ import {
   translateWithGoogle
 } from '../services/translateService.js';
 import { geminiService } from '../services/gemini.js';
-import { getEffectiveArenaQuestion } from '../state/appState.js';
+import { appState, getEffectiveArenaQuestion, getActiveChatQuestion } from '../state/appState.js';
 import { escapeHtml, parseMarkdownInline } from './formatters.js';
 import { refreshLucide, showAppToast } from './uiDialogs.js';
 
@@ -57,7 +57,8 @@ const translatorState = {
   aiText: '',
   aiModelUsed: '',
   aiErrorMessage: '',
-  anchorRect: null
+  anchorRect: null,
+  sourceElement: null
 };
 
 /**
@@ -88,6 +89,7 @@ export function closeSelectionTranslatePopover() {
   translatorState.aiText = '';
   translatorState.aiErrorMessage = '';
   translatorState.anchorRect = null;
+  translatorState.sourceElement = null;
 
   if (popoverEl) {
     popoverEl.style.display = 'none';
@@ -283,8 +285,6 @@ function renderPopover() {
     `;
   }
 
-  const copyDisabled = translatorState.status !== 'success' || !translatorState.translatedText ? 'disabled' : '';
-
   el.innerHTML = `
     <div class="translate-popover-header">
       <div class="translate-popover-title">
@@ -305,9 +305,9 @@ function renderPopover() {
         <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
         <span>Sens médical (IA)</span>
       </button>
-      <button type="button" class="btn-translate-footer" data-translate-action="copy" ${copyDisabled}>
-        <i data-lucide="copy" style="width:13px;height:13px;"></i>
-        <span>Copier</span>
+      <button type="button" class="btn-translate-footer is-chat" data-translate-action="mention-chat" title="Mentionner ce passage dans le chat avec l'IA">
+        <i data-lucide="message-square-plus" style="width:13px;height:13px;"></i>
+        <span>Mentionner</span>
       </button>
     </div>
   `;
@@ -410,25 +410,100 @@ async function runGeminiMedicalExplanation() {
   }
 }
 
-async function copyTranslatedText() {
-  const textToCopy = translatorState.translatedText;
-  if (!textToCopy) return;
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      await navigator.clipboard.writeText(textToCopy);
-    } else if (typeof document !== 'undefined') {
-      const ta = document.createElement('textarea');
-      ta.value = textToCopy;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+function resolveQuestionByUidLocal(uid) {
+  if (!uid) return null;
+  if (appState && appState.questionsMap && appState.questionsMap.has(uid)) {
+    return appState.questionsMap.get(uid);
+  }
+  if (typeof window !== 'undefined') {
+    if (Array.isArray(window.PEDIA_QUESTIONS)) {
+      const found = window.PEDIA_QUESTIONS.find(q => q && q.uid === uid);
+      if (found) return found;
     }
-    showAppToast('📋 Traduction copiée !', { type: 'success', durationMs: 2000 });
-  } catch {
-    showAppToast('Impossible de copier dans le presse-papiers.', { type: 'warning', durationMs: 2500 });
+    if (Array.isArray(window.PSY_QUESTIONS)) {
+      const found = window.PSY_QUESTIONS.find(q => q && q.uid === uid);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+function resolveQuestionContextForSelection(sourceEl, selectedText) {
+  const notebookCard = sourceEl && sourceEl.closest
+    ? sourceEl.closest('.grouped-question-card[data-question-uid]')
+    : null;
+
+  if (notebookCard) {
+    const uid = notebookCard.getAttribute('data-question-uid') || '';
+    const fullQ = resolveQuestionByUidLocal(uid);
+    if (fullQ) {
+      return { question: fullQ, isOverride: true };
+    }
+    const chapterTitle = notebookCard.querySelector('.note-chapter')?.textContent?.trim() || "Carnet d'erreurs";
+    const questionText = notebookCard.querySelector('.question-collapsed-text')?.textContent?.trim() || selectedText;
+    return {
+      question: {
+        uid: uid || `notebook_ctx_${Date.now()}`,
+        chapterTitle,
+        question: questionText
+      },
+      isOverride: true
+    };
+  }
+
+  const activeQ = typeof getActiveChatQuestion === 'function'
+    ? getActiveChatQuestion()
+    : (typeof getEffectiveArenaQuestion === 'function' ? getEffectiveArenaQuestion() : null);
+  if (activeQ) {
+    return {
+      question: activeQ,
+      isOverride: Boolean(appState && appState.chatContextQuestionOverride)
+    };
+  }
+
+  return {
+    question: {
+      uid: `selection_ctx_${Date.now()}`,
+      chapterTitle: 'Question médicale',
+      question: selectedText
+    },
+    isOverride: true
+  };
+}
+
+function mentionSelectionInAiChat() {
+  const text = translatorState.selectedText;
+  if (!text) return;
+
+  const { question, isOverride } = resolveQuestionContextForSelection(translatorState.sourceElement, text);
+  if (appState) {
+    appState.chatContextQuestionOverride = isOverride ? question : null;
+  }
+
+  if (selectionDebounceTimer) {
+    clearTimeout(selectionDebounceTimer);
+    selectionDebounceTimer = null;
+  }
+  closeSelectionTranslatePopover();
+  if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
+    try { window.getSelection().removeAllRanges(); } catch {}
+  }
+  if (typeof window !== 'undefined' && typeof window.toggleArenaChat === 'function') {
+    window.toggleArenaChat(true);
+  }
+
+  const inputEl = typeof document !== 'undefined' ? document.getElementById('chatbox-text-input') : null;
+  if (inputEl) {
+    const existing = String(inputEl.value || '').trim();
+    const mention = `« ${text} »`;
+    inputEl.value = existing ? `${existing} ${mention} — ` : `${mention} — `;
+    setTimeout(() => {
+      inputEl.focus();
+      const len = inputEl.value.length;
+      if (typeof inputEl.setSelectionRange === 'function') {
+        inputEl.setSelectionRange(len, len);
+      }
+    }, 160);
   }
 }
 
@@ -456,8 +531,8 @@ function handlePopoverClick(e) {
     runGeminiTranslationFallback();
   } else if (action === 'explain-ai') {
     runGeminiMedicalExplanation();
-  } else if (action === 'copy') {
-    copyTranslatedText();
+  } else if (action === 'mention-chat') {
+    mentionSelectionInAiChat();
   } else if (action === 'open-settings') {
     closeSelectionTranslatePopover();
     if (typeof window !== 'undefined' && typeof window.openSettingsFromAi === 'function') {
@@ -486,8 +561,13 @@ function processCurrentSelection() {
   const rect = getSelectionBoundingRect(selection);
   if (!rect) return;
 
+  const sourceElement = selection.rangeCount > 0
+    ? getElementFromNode(selection.getRangeAt(0).commonAncestorContainer)
+    : null;
+
   if (translatorState.isOpen && translatorState.selectedText === selectedText) {
     translatorState.anchorRect = rect;
+    translatorState.sourceElement = sourceElement;
     positionPopoverNearRect(rect);
     return;
   }
@@ -499,6 +579,7 @@ function processCurrentSelection() {
   translatorState.aiText = '';
   translatorState.aiErrorMessage = '';
   translatorState.anchorRect = rect;
+  translatorState.sourceElement = sourceElement;
 
   runGoogleTranslationForCurrentSelection();
 }
@@ -507,7 +588,8 @@ export function initSelectionTranslator() {
   if (isTranslatorInitialized || typeof document === 'undefined') return;
   isTranslatorInitialized = true;
 
-  const onPointerRelease = () => {
+  const onPointerRelease = (e) => {
+    if (e && e.target && popoverEl && popoverEl.contains(e.target)) return;
     lastPointerUpAt = Date.now();
     setTimeout(processCurrentSelection, 20);
   };

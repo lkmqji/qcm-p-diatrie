@@ -24,6 +24,14 @@ export class StudyTracker {
     this.lastPauseTimestamp = null;
     this.activeSessionStarted = false;
     this.lastActionTimestamp = Date.now();
+    this.dailyGoalProvider = null;
+  }
+
+  /**
+   * Register a callback returning the current daily QCM goal (e.g. dailyIterationsRequired)
+   */
+  setDailyGoalProvider(providerFn) {
+    this.dailyGoalProvider = typeof providerFn === 'function' ? providerFn : null;
   }
 
   reloadForModule() {
@@ -234,6 +242,18 @@ export class StudyTracker {
 
     const todayStr = this.getTodayDateStr();
     const day = this.getOrCreateDayRecord(todayStr);
+
+    // Freeze initial daily goal on the first QCM answered today
+    if ((typeof day.dailyGoal !== 'number' || day.dailyGoal <= 0) && typeof this.dailyGoalProvider === 'function') {
+      try {
+        const goal = Number(this.dailyGoalProvider());
+        if (Number.isFinite(goal) && goal > 0) {
+          day.dailyGoal = Math.round(goal);
+        }
+      } catch (e) {
+        console.warn("Failed to resolve daily goal:", e);
+      }
+    }
 
     day.totalQuestions += 1;
     day.totalTimeSeconds += durationSeconds;
@@ -594,6 +614,10 @@ export class StudyTracker {
         lDay.firstPassQuestions = Math.max(lDay.firstPassQuestions || 0, rDay.firstPassQuestions || 0);
         lDay.firstPassCorrect = Math.max(lDay.firstPassCorrect || 0, rDay.firstPassCorrect || 0);
         lDay.firstPassWrong = Math.max(lDay.firstPassWrong || 0, rDay.firstPassWrong || 0);
+
+        if ((typeof lDay.dailyGoal !== 'number' || lDay.dailyGoal <= 0) && typeof rDay.dailyGoal === 'number' && rDay.dailyGoal > 0) {
+          lDay.dailyGoal = rDay.dailyGoal;
+        }
 
         // Merge chapter stats
         if (rDay.chaptersStats) {

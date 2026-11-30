@@ -168,9 +168,10 @@ export function updateClinicalUncleanedBadge(qOrSubQuestions) {
     const uncleanedCount = subQuestions.filter(sq => !(queueEngine?.stats?.[sq.uid]?.done)).length;
     badgeText.textContent = `${uncleanedCount}/${totalCount} à nettoyer`;
     badge.classList.toggle('is-all-cleaned', uncleanedCount === 0);
+    badge.disabled = uncleanedCount === 0;
     badge.title = uncleanedCount === 0
       ? `Toutes les questions de ce cas clinique sont nettoyées (0/${totalCount} restante)`
-      : `${uncleanedCount} question(s) pas encore nettoyée(s) sur ${totalCount} au total dans ce cas clinique`;
+      : `Lancer uniquement les ${uncleanedCount} question(s) à nettoyer sur ${totalCount} (les déjà nettoyées apparaîtront avec leur réponse)`;
     badge.style.display = 'inline-flex';
   } else {
     badge.style.display = 'none';
@@ -330,6 +331,24 @@ window.toggleClinicalQuestionsAccordion = function() {
   }
 };
 
+/**
+ * Return canonical official answer string for a sub-question.
+ */
+function getOfficialCorrectText(sq) {
+  if (!sq) return '';
+  if (sq.is_croq) return sq.croq_answer || '';
+  return (sq.options || []).filter(o => o.is_correct).map(o => o.letter).join(', ');
+}
+
+/**
+ * Check whether a sub-question has a user-entered answer.
+ */
+function isSubQuestionAnswered(sq, ans) {
+  if (!ans || !sq) return false;
+  if (sq.is_croq) return Boolean(ans.croqText);
+  return Boolean(ans.selectedLetters && ans.selectedLetters.length > 0);
+}
+
 export function updateClinicalRunBarUI() {
   const bar = document.getElementById('arena-clinical-run-bar');
   const track = document.getElementById('arena-clinical-progress-track');
@@ -357,8 +376,14 @@ export function updateClinicalRunBarUI() {
 
   const runState = appState.clinicalRunState;
   const total = runState.subQuestions.length;
+  const targetCount = runState.onlyUncleaned && Array.isArray(runState.targetUids)
+    ? runState.targetUids.length
+    : total;
+
   if (titleText) {
-    titleText.textContent = `Cas Clinique ${runState.casePrefix} (${total} Q)`;
+    titleText.textContent = runState.onlyUncleaned
+      ? `Cas Clinique ${runState.casePrefix} • ${targetCount} Q à nettoyer / ${total}`
+      : `Cas Clinique ${runState.casePrefix} (${total} Q)`;
   }
 
   if (btnSeq && btnScroll) {
@@ -368,8 +393,22 @@ export function updateClinicalRunBarUI() {
 
   if (runState.mode === 'sequential') {
     const cur = runState.currentIndex + 1;
-    if (counterText) counterText.textContent = `Question ${cur} / ${total}`;
+    const curSubQ = runState.subQuestions[runState.currentIndex];
+    const isPreCleaned = !!(curSubQ && runState.cardEvaluations?.[curSubQ.uid]?.isPreCleaned);
+    if (counterText) {
+      counterText.textContent = isPreCleaned
+        ? `Question ${cur} / ${total} • Déjà nettoyée`
+        : `Question ${cur} / ${total}`;
+    }
     const pct = Math.round((cur / total) * 100);
+    if (fill) fill.style.width = `${pct}%`;
+  } else if (runState.onlyUncleaned) {
+    const targetSet = new Set(runState.targetUids || []);
+    const answeredTargetCount = runState.subQuestions.filter(
+      sq => targetSet.has(sq.uid) && isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])
+    ).length;
+    if (counterText) counterText.textContent = `${answeredTargetCount} / ${targetCount} à nettoyer répondue(s)`;
+    const pct = targetCount > 0 ? Math.round((answeredTargetCount / targetCount) * 100) : 100;
     if (fill) fill.style.width = `${pct}%`;
   } else {
     const answeredCount = Object.keys(runState.userAnswers).length;
@@ -381,12 +420,51 @@ export function updateClinicalRunBarUI() {
   refreshLucide(bar);
 }
 
-window.startClinicalCaseRun = function() {
+/**
+ * Shared launcher for full clinical case runs and filtered uncleaned-only runs.
+ */
+function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
   const currentQ = getEffectiveArenaQuestion();
   if (!currentQ || !currentQ.clinical_case) return;
 
   const subQuestions = getClinicalCaseSubQuestions(currentQ);
   if (!subQuestions || subQuestions.length === 0) return;
+
+  let targetUids = subQuestions.map(sq => sq.uid);
+  let cleanedUids = [];
+  let startIndex = 0;
+  const cardEvaluations = {};
+
+  if (onlyUncleaned) {
+    targetUids = subQuestions
+      .filter(sq => !(queueEngine?.stats?.[sq.uid]?.done))
+      .map(sq => sq.uid);
+
+    if (targetUids.length === 0) {
+      showAppToast('Toutes les questions de ce cas clinique sont déjà nettoyées !', { type: 'info' });
+      return;
+    }
+
+    const targetSet = new Set(targetUids);
+    cleanedUids = subQuestions.filter(sq => !targetSet.has(sq.uid)).map(sq => sq.uid);
+    const firstUncleanedIdx = subQuestions.findIndex(sq => targetSet.has(sq.uid));
+    startIndex = firstUncleanedIdx >= 0 ? firstUncleanedIdx : 0;
+
+    subQuestions.forEach(sq => {
+      if (!targetSet.has(sq.uid)) {
+        const correctText = getOfficialCorrectText(sq);
+        cardEvaluations[sq.uid] = {
+          isEvaluated: true,
+          isCorrect: true,
+          isPreCleaned: true,
+          score: null,
+          feedback: '',
+          userText: correctText,
+          correctText
+        };
+      }
+    });
+  }
 
   const idParts = String(currentQ.id || '').split('.');
   const casePrefix = idParts.length > 1 ? idParts[0] : (currentQ.id || '1');
@@ -406,14 +484,18 @@ window.startClinicalCaseRun = function() {
     chapterId: currentQ.chapterId || null,
     chapterTitle: currentQ.chapterTitle || modCtx.defaultChapter,
     subQuestions,
-    currentIndex: 0,
+    currentIndex: startIndex,
     mode: preferredMode,
+    onlyUncleaned,
+    targetUids,
+    cleanedUids,
     userAnswers: {},
-    cardEvaluations: {},
+    cardEvaluations,
     startTime: Date.now()
   };
 
-  if (appState.selectedOptionIds.size > 0 && appState.currentQuestion) {
+  const targetUidSet = new Set(targetUids);
+  if (appState.selectedOptionIds.size > 0 && appState.currentQuestion && (!onlyUncleaned || targetUidSet.has(appState.currentQuestion.uid))) {
     const letters = [];
     document.querySelectorAll('.option-item.selected').forEach(el => {
       letters.push(el.dataset.letter);
@@ -437,6 +519,14 @@ window.startClinicalCaseRun = function() {
 
   const arenaEl = document.getElementById('view-arena');
   if (arenaEl) arenaEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+}
+
+window.startClinicalCaseRun = function() {
+  launchClinicalCaseRun({ onlyUncleaned: false });
+};
+
+window.startClinicalUncleanedRun = function() {
+  launchClinicalCaseRun({ onlyUncleaned: true });
 };
 
 window.switchClinicalRunMode = function(newMode) {
@@ -463,6 +553,7 @@ export function saveSequentialCurrentQuestionState() {
   if (!runState) return;
   const subQ = runState.subQuestions[runState.currentIndex];
   if (!subQ) return;
+  if (runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
 
   if (subQ.is_croq) {
     const val = document.getElementById('arena-croq-input')?.value?.trim() || '';
@@ -605,16 +696,29 @@ function renderClinicalExplanationArea(subQ, isCorrect, correctLettersStr = '') 
   const expText = document.getElementById('arena-explanation-text');
   if (!expBox || !expText) return;
 
-  const correctStr = correctLettersStr || (subQ.is_croq ? subQ.croq_answer : (subQ.options || []).filter(o => o.is_correct).map(o => o.letter).join(', '));
-  const statusHeader = isCorrect
-    ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#22c55e;font-weight:800;font-family:var(--font-heading);font-size:0.95rem;">
-         <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
-         <span>Bonne réponse !</span>
-       </div>`
-    : `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#ef4444;font-weight:800;font-family:var(--font-heading);font-size:0.95rem;">
-         <i data-lucide="x-circle" style="width:18px;height:18px;"></i>
-         <span>Réponse incorrecte (Bonne(s) réponse(s) : <strong>${escapeHtml(correctStr)}</strong>)</span>
+  const evalData = appState.clinicalRunState?.cardEvaluations ? appState.clinicalRunState.cardEvaluations[subQ.uid] : null;
+  const isPreCleaned = !!evalData?.isPreCleaned;
+  const correctStr = correctLettersStr || getOfficialCorrectText(subQ);
+  let statusHeader;
+  if (isPreCleaned) {
+    const label = subQ.is_croq
+      ? 'Question déjà nettoyée — Réponse attendue'
+      : `Question déjà nettoyée — Réponse officielle (${escapeHtml(correctStr)})`;
+    statusHeader = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#6ee7b7;font-weight:800;font-family:var(--font-heading);font-size:0.95rem;">
+         <i data-lucide="check-circle-2" style="width:18px;height:18px;"></i>
+         <span>${label}</span>
        </div>`;
+  } else {
+    statusHeader = isCorrect
+      ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#22c55e;font-weight:800;font-family:var(--font-heading);font-size:0.95rem;">
+           <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
+           <span>Bonne réponse !</span>
+         </div>`
+      : `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#ef4444;font-weight:800;font-family:var(--font-heading);font-size:0.95rem;">
+           <i data-lucide="x-circle" style="width:18px;height:18px;"></i>
+           <span>Réponse incorrecte (Bonne(s) réponse(s) : <strong>${escapeHtml(correctStr)}</strong>)</span>
+         </div>`;
+  }
 
   const hasOfficial = subQ.explanation && subQ.explanation.trim().length > 0;
   let expContent = '';
@@ -989,6 +1093,7 @@ export function renderClinicalSequentialView() {
   const savedAns = runState.userAnswers[subQ.uid];
   const evalData = runState.cardEvaluations ? runState.cardEvaluations[subQ.uid] : null;
   const isAlreadyEvaluated = !!evalData;
+  const isPreCleaned = !!evalData?.isPreCleaned;
 
   appState.selectedOptionIds.clear();
 
@@ -1001,7 +1106,9 @@ export function renderClinicalSequentialView() {
     if (croqContainer) croqContainer.style.display = 'flex';
     const croqInput = document.getElementById('arena-croq-input');
     if (croqInput) {
-      croqInput.value = isAlreadyEvaluated ? (evalData.userText || '') : (savedAns ? savedAns.croqText : '');
+      croqInput.value = isPreCleaned
+        ? (subQ.croq_answer || 'Question déjà nettoyée')
+        : (isAlreadyEvaluated ? (evalData.userText || '') : (savedAns ? savedAns.croqText : ''));
       croqInput.disabled = isAlreadyEvaluated;
       croqInput.oninput = () => {
         const hasText = croqInput.value.trim().length > 0;
@@ -1012,7 +1119,9 @@ export function renderClinicalSequentialView() {
     }
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'none';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'flex';
-    if (shortcutHint) shortcutHint.textContent = `Mode Cas Clinique Séquentiel • CROQ (${curNum}/${total})`;
+    if (shortcutHint) shortcutHint.textContent = isPreCleaned
+      ? `Mode Cas Clinique Séquentiel • CROQ déjà nettoyée (${curNum}/${total})`
+      : `Mode Cas Clinique Séquentiel • CROQ (${curNum}/${total})`;
 
     if (isAlreadyEvaluated) {
       renderClinicalExplanationArea(subQ, evalData.isCorrect);
@@ -1025,14 +1134,16 @@ export function renderClinicalSequentialView() {
     }
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'flex';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = `Mode Cas Clinique Séquentiel • Question ${curNum}/${total}`;
+    if (shortcutHint) shortcutHint.textContent = isPreCleaned
+      ? `Mode Cas Clinique Séquentiel • Question ${curNum}/${total} (déjà nettoyée)`
+      : `Mode Cas Clinique Séquentiel • Question ${curNum}/${total}`;
 
     renderOptionsList(subQ.options || []);
 
     if (isAlreadyEvaluated) {
       const correctOptions = (subQ.options || []).filter(o => o.is_correct);
       const correctLetters = correctOptions.map(o => o.letter).sort();
-      const userLetters = (savedAns?.selectedLetters || []).slice();
+      const userLetters = isPreCleaned ? [] : (savedAns?.selectedLetters || []).slice();
 
       document.querySelectorAll('.option-item').forEach(el => {
         const letter = el.dataset.letter;
@@ -1094,11 +1205,15 @@ export function renderClinicalScrollView() {
     const qNum = idx + 1;
     const savedAns = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
     const evalData = runState.cardEvaluations[sq.uid] || null;
+    const isPreCleaned = !!evalData?.isPreCleaned;
 
     let statusBadgeClass = 'unanswered';
     let statusBadgeText = 'Non répondue';
 
-    if (evalData) {
+    if (isPreCleaned) {
+      statusBadgeClass = 'pre-cleaned';
+      statusBadgeText = '✅ Déjà nettoyée';
+    } else if (evalData) {
       if (evalData.isCorrect) {
         statusBadgeClass = 'correct';
         statusBadgeText = '✅ Validée Juste';
@@ -1106,13 +1221,15 @@ export function renderClinicalScrollView() {
         statusBadgeClass = 'wrong';
         statusBadgeText = '❌ Validée Fausse';
       }
-    } else if (savedAns && ((savedAns.selectedLetters && savedAns.selectedLetters.length > 0) || savedAns.croqText)) {
+    } else if (isSubQuestionAnswered(sq, savedAns)) {
       statusBadgeClass = 'answered';
       statusBadgeText = '✏️ Répondue';
     }
 
     let cardExtraClass = '';
-    if (evalData) {
+    if (isPreCleaned) {
+      cardExtraClass = 'is-pre-cleaned';
+    } else if (evalData) {
       cardExtraClass = evalData.isCorrect ? 'is-validated-correct' : 'is-validated-wrong';
     }
 
@@ -1123,9 +1240,10 @@ export function renderClinicalScrollView() {
 
     let bodyHtml = '';
     if (sq.is_croq) {
+      const croqDisplayText = isPreCleaned ? (sq.croq_answer || 'Question déjà nettoyée') : (savedAns.croqText || '');
       bodyHtml = `
         <div class="croq-container" style="display:flex;">
-          <textarea class="croq-textarea" id="clinical-scroll-croq-${idx}" placeholder="Saisissez votre réponse pour cette question..." oninput="window.onClinicalScrollCroqInput(${idx}, this.value)">${escapeHtml(savedAns.croqText || '')}</textarea>
+          <textarea class="croq-textarea" id="clinical-scroll-croq-${idx}" placeholder="Saisissez votre réponse pour cette question..." ${isPreCleaned ? 'disabled' : `oninput="window.onClinicalScrollCroqInput(${idx}, this.value)"`}>${escapeHtml(croqDisplayText)}</textarea>
         </div>
       `;
     } else {
@@ -1134,7 +1252,7 @@ export function renderClinicalScrollView() {
         <div class="clinical-card-options">
           ${opts.map((opt, oIdx) => {
             const letter = opt.letter || String.fromCharCode(65 + oIdx);
-            const isSelected = savedAns.selectedLetters && savedAns.selectedLetters.includes(letter);
+            const isSelected = !isPreCleaned && savedAns.selectedLetters && savedAns.selectedLetters.includes(letter);
             let optClass = 'clinical-card-opt-item';
             if (isSelected) optClass += ' selected';
             if (evalData) {
@@ -1142,8 +1260,9 @@ export function renderClinicalScrollView() {
               else if (isSelected && !opt.is_correct) optClass += ' wrong-revealed';
             }
 
+            const clickAttr = isPreCleaned ? '' : ` onclick="window.toggleClinicalScrollOption(${idx}, '${escapeHtml(letter)}')"`;
             return `
-              <div class="${optClass}" onclick="window.toggleClinicalScrollOption(${idx}, '${escapeHtml(letter)}')">
+              <div class="${optClass}"${clickAttr}>
                 <span class="clinical-card-opt-letter">${escapeHtml(letter)}</span>
                 <span class="clinical-card-opt-text">${parseMarkdownInline(opt.text || '')}</span>
               </div>
@@ -1201,11 +1320,15 @@ export function renderClinicalScrollView() {
         `;
       }
 
+      const feedbackTitle = isPreCleaned
+        ? (sq.is_croq ? 'Question déjà nettoyée — Réponse attendue' : `Question déjà nettoyée — Réponse officielle (${escapeHtml(evalData.correctText || getOfficialCorrectText(sq))})`)
+        : (evalData.isCorrect ? 'Bonne réponse !' : 'Réponse incorrecte !');
+
       feedbackHtml = `
         <div class="clinical-card-feedback ${fbClass}">
           <div style="display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px;">
             <i data-lucide="${fbIcon}" style="width:14px;height:14px;"></i>
-            <span>${evalData.isCorrect ? 'Bonne réponse !' : 'Réponse incorrecte !'}</span>
+            <span>${feedbackTitle}</span>
           </div>
           ${expText ? `<div style="font-size:0.88rem;line-height:1.45;margin-bottom:4px;">${expText}</div>` : ''}
           ${croqDetailsHtml}
@@ -1213,6 +1336,14 @@ export function renderClinicalScrollView() {
         </div>
       `;
     }
+
+    const cardActionsHtml = isPreCleaned ? '' : `
+        <div class="clinical-card-actions">
+          <button type="button" class="btn-clinical-card-validate" onclick="window.validateClinicalCardSubQuestion(${idx})">
+            <i data-lucide="check" style="width:13px;height:13px;"></i>
+            <span>Vérifier cette question</span>
+          </button>
+        </div>`;
 
     cardsHtml += `
       <div class="clinical-card ${cardExtraClass}" id="clinical-card-${idx}">
@@ -1230,27 +1361,38 @@ export function renderClinicalScrollView() {
         </div>
         ${mediaHtml}
         ${bodyHtml}
-        <div class="clinical-card-actions">
-          <button type="button" class="btn-clinical-card-validate" onclick="window.validateClinicalCardSubQuestion(${idx})">
-            <i data-lucide="check" style="width:13px;height:13px;"></i>
-            <span>Vérifier cette question</span>
-          </button>
-        </div>
+        ${cardActionsHtml}
         ${feedbackHtml}
       </div>
     `;
   });
 
-  const answeredCount = Object.keys(runState.userAnswers).length;
+  let masterInfoHtml;
+  let masterBtnText;
+  if (runState.onlyUncleaned) {
+    const targetSet = new Set(runState.targetUids || []);
+    const targetCount = targetSet.size;
+    const cleanedCount = Math.max(0, total - targetCount);
+    const answeredTargetCount = runState.subQuestions.filter(
+      sq => targetSet.has(sq.uid) && isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])
+    ).length;
+    masterInfoHtml = `<strong>${answeredTargetCount}/${targetCount}</strong> question(s) à nettoyer renseignée(s) <span style="opacity:0.75;">(${cleanedCount} déjà nettoyée(s))</span>`;
+    masterBtnText = `Valider les ${targetCount} question(s) à nettoyer & Voir le Bilan`;
+  } else {
+    const answeredCount = Object.keys(runState.userAnswers).length;
+    masterInfoHtml = `<strong>${answeredCount}/${total}</strong> question(s) renseignée(s)`;
+    masterBtnText = 'Valider tout le cas clinique & Voir le Bilan';
+  }
+
   cardsHtml += `
     <div class="clinical-scroll-master-actions">
       <div class="clinical-scroll-master-info">
         <i data-lucide="target" style="width:16px;height:16px;color:var(--cyan);"></i>
-        <span><strong>${answeredCount}/${total}</strong> question(s) renseignée(s)</span>
+        <span>${masterInfoHtml}</span>
       </div>
       <button type="button" class="btn-master-validate-case" id="btn-master-validate-case" onclick="window.validateAllClinicalSubQuestions()">
         <i data-lucide="check-check" style="width:18px;height:18px;"></i>
-        <span>Valider tout le cas clinique & Voir le Bilan</span>
+        <span>${masterBtnText}</span>
       </button>
     </div>
   `;
@@ -1265,7 +1407,7 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
-  if (!subQ) return;
+  if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: false, croqText: '' };
@@ -1288,7 +1430,7 @@ window.onClinicalScrollCroqInput = function(qIdx, text) {
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
-  if (!subQ) return;
+  if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: true, croqText: '' };
@@ -1302,7 +1444,7 @@ window.validateClinicalCardSubQuestion = async function(qIdx) {
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
-  if (!subQ) return;
+  if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
 
   const ans = runState.userAnswers[subQ.uid];
   if (!ans || (!ans.isCroq && ans.selectedLetters.length === 0) || (ans.isCroq && !ans.croqText)) {
@@ -1359,21 +1501,21 @@ window.validateAllClinicalSubQuestions = async function() {
     saveSequentialCurrentQuestionState();
   }
 
-  const subQuestions = runState.subQuestions;
-  const total = subQuestions.length;
+  const isOnlyUncleaned = !!(runState.onlyUncleaned && Array.isArray(runState.targetUids));
+  const targetUidSet = isOnlyUncleaned ? new Set(runState.targetUids) : null;
+  const targetEntries = runState.subQuestions
+    .map((sq, idx) => ({ sq, displayNum: idx + 1 }))
+    .filter(entry => !isOnlyUncleaned || targetUidSet.has(entry.sq.uid));
+  const total = targetEntries.length;
 
-  const unansweredCount = subQuestions.filter(sq => {
-    const ans = runState.userAnswers[sq.uid];
-    if (!ans) return true;
-    if (sq.is_croq) return !ans.croqText;
-    return !ans.selectedLetters || ans.selectedLetters.length === 0;
-  }).length;
+  const unansweredCount = targetEntries.filter(({ sq }) => !isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])).length;
 
   if (unansweredCount > 0) {
+    const scopeLabel = isOnlyUncleaned ? 'parmi les questions à nettoyer' : 'dans ce cas clinique';
     const proceed = await showConfirmModal({
       title: 'Valider le cas clinique ?',
-      message: `Il reste ${unansweredCount} question(s) sans réponse dans ce cas clinique. Les questions non répondues seront considérées comme fausses.\n\nSouhaitez-vous valider le cas maintenant ?`,
-      confirmLabel: 'Valider le cas',
+      message: `Il reste ${unansweredCount} question(s) sans réponse ${scopeLabel}. Les questions non répondues seront considérées comme fausses.\n\nSouhaitez-vous valider maintenant ?`,
+      confirmLabel: isOnlyUncleaned ? 'Valider ces questions' : 'Valider le cas',
       isDanger: true
     });
     if (!proceed) return;
@@ -1388,10 +1530,11 @@ window.validateAllClinicalSubQuestions = async function() {
 
   const results = [];
   const failedUids = [];
-  const allCaseUids = subQuestions.map(sq => sq.uid);
+  const targetCaseUids = targetEntries.map(entry => entry.sq.uid);
+  const preCleanedCount = isOnlyUncleaned ? (runState.cleanedUids?.length || 0) : 0;
 
   for (let i = 0; i < total; i++) {
-    const sq = subQuestions[i];
+    const { sq, displayNum } = targetEntries[i];
     const ans = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
     let evalData = runState.cardEvaluations[sq.uid];
 
@@ -1435,13 +1578,14 @@ window.validateAllClinicalSubQuestions = async function() {
         score,
         feedback,
         userText: sq.is_croq ? (ans.croqText || 'Aucune réponse') : (ans.selectedLetters.join(', ') || 'Aucune'),
-        correctText: sq.is_croq ? sq.croq_answer : (sq.options || []).filter(o => o.is_correct).map(o => o.letter).join(', ')
+        correctText: getOfficialCorrectText(sq)
       };
       runState.cardEvaluations[sq.uid] = evalData;
     }
 
     results.push({
       question: sq,
+      displayNum,
       isCorrect: evalData.isCorrect,
       score: evalData.score,
       userAnswer: evalData.userText,
@@ -1460,7 +1604,7 @@ window.validateAllClinicalSubQuestions = async function() {
   let alreadyMasteredCount = 0;
   const alreadyCleanedUids = [];
 
-  allCaseUids.forEach(uid => {
+  targetCaseUids.forEach(uid => {
     const st = queueEngine.getQuestionStats(uid);
     if (st && st.done) {
       alreadyCleanedUids.push(uid);
@@ -1468,7 +1612,7 @@ window.validateAllClinicalSubQuestions = async function() {
   });
 
   if (isAllCorrect) {
-    const successResult = queueEngine.handleClinicalCaseSuccess(allCaseUids);
+    const successResult = queueEngine.handleClinicalCaseSuccess(targetCaseUids);
     activeCreditedCount = successResult.activeCreditedCount || 0;
     alreadyMasteredCount = successResult.alreadyMasteredCount || 0;
 
@@ -1476,13 +1620,13 @@ window.validateAllClinicalSubQuestions = async function() {
       queueEngine.incrementTodayCount(activeCreditedCount);
     }
 
-    allCaseUids.forEach(uid => {
+    targetCaseUids.forEach(uid => {
       studyTracker.recordAnswer(true, runState.chapterId, uid);
     });
 
     triggerMasteryConfetti();
   } else {
-    queueEngine.handleClinicalCaseFailure(allCaseUids, failedUids);
+    queueEngine.handleClinicalCaseFailure(targetCaseUids, failedUids);
 
     failedUids.forEach(uid => {
       studyTracker.recordAnswer(false, runState.chapterId, uid);
@@ -1498,14 +1642,16 @@ window.validateAllClinicalSubQuestions = async function() {
     totalCount: total,
     correctCount,
     failedUids,
-    subQuestions,
+    subQuestions: targetEntries.map(e => e.sq),
     results,
     casePrefix: runState.casePrefix,
     caseStatement: runState.caseStatement,
     chapterTitle: runState.chapterTitle,
     activeCreditedCount,
     alreadyMasteredCount,
-    alreadyCleanedUids
+    alreadyCleanedUids,
+    onlyUncleaned: isOnlyUncleaned,
+    preCleanedCount
   });
 };
 
@@ -1536,21 +1682,35 @@ async function showClinicalCaseSummaryModal(summaryData) {
     subQuestions,
     activeCreditedCount = 0,
     alreadyMasteredCount = 0,
-    alreadyCleanedUids = []
+    alreadyCleanedUids = [],
+    onlyUncleaned = false,
+    preCleanedCount = 0
   } = summaryData;
 
   if (isAllCorrect) {
     if (verdictBanner) verdictBanner.className = 'clinical-verdict-banner is-success';
     if (verdictIcon) verdictIcon.textContent = '🎉';
-    if (verdictTitle) verdictTitle.textContent = `Cas Clinique 100% Validé ! (${totalCount}/${totalCount})`;
-    if (verdictDesc) verdictDesc.textContent = `Félicitations ! Toutes les ${totalCount} sous-questions ont été répondues sans aucune faute.`;
+    if (verdictTitle) {
+      verdictTitle.textContent = onlyUncleaned
+        ? `Questions à nettoyer 100% Validées ! (${totalCount}/${totalCount})`
+        : `Cas Clinique 100% Validé ! (${totalCount}/${totalCount})`;
+    }
+    if (verdictDesc) {
+      verdictDesc.textContent = onlyUncleaned
+        ? `Félicitations ! Les ${totalCount} question(s) à nettoyer ont été réussies sans faute (${preCleanedCount} déjà nettoyée(s) conservée(s) intactes).`
+        : `Félicitations ! Toutes les ${totalCount} sous-questions ont été répondues sans aucune faute.`;
+    }
 
     if (alreadyMasteredCount > 0) {
       if (srsTitle) srsTitle.textContent = `Progression : +${activeCreditedCount} question(s) ajoutée(s) au compteur du jour !`;
       if (srsDesc) srsDesc.textContent = `${activeCreditedCount} question(s) active(s) ont avancé dans leur répétition espacée (${alreadyMasteredCount} sous-question(s) étaient déjà définitivement nettoyées et ne sont pas recomptées).`;
     } else {
       if (srsTitle) srsTitle.textContent = `Progression Complète : +${totalCount} succès enregistrés !`;
-      if (srsDesc) srsDesc.textContent = `Toutes les questions du cas ont avancé (+1 palier de répétition espacée) et ont été ajoutées à votre quota journalier.`;
+      if (srsDesc) {
+        srsDesc.textContent = onlyUncleaned
+          ? `Les ${totalCount} question(s) à nettoyer ont avancé (+1 palier de répétition espacée) et ont été ajoutées à votre quota journalier.`
+          : `Toutes les questions du cas ont avancé (+1 palier de répétition espacée) et ont été ajoutées à votre quota journalier.`;
+      }
     }
 
     if (scoreBadge) {
@@ -1563,11 +1723,23 @@ async function showClinicalCaseSummaryModal(summaryData) {
   } else {
     if (verdictBanner) verdictBanner.className = 'clinical-verdict-banner is-failure';
     if (verdictIcon) verdictIcon.textContent = '⚠️';
-    if (verdictTitle) verdictTitle.textContent = `Cas Clinique Échoué (${correctCount}/${totalCount} justes — 0 créditée)`;
-    if (verdictDesc) verdictDesc.textContent = "Règle stricte du Cas Clinique : une seule erreur invalide l'ensemble du cas. Aucune question n'est créditée.";
+    if (verdictTitle) {
+      verdictTitle.textContent = onlyUncleaned
+        ? `Session à nettoyer Échouée (${correctCount}/${totalCount} justes — 0 créditée)`
+        : `Cas Clinique Échoué (${correctCount}/${totalCount} justes — 0 créditée)`;
+    }
+    if (verdictDesc) {
+      verdictDesc.textContent = onlyUncleaned
+        ? `Règle stricte sur les ${totalCount} question(s) à nettoyer : une erreur invalide ce sous-groupe (${preCleanedCount} déjà nettoyée(s) restent intactes).`
+        : "Règle stricte du Cas Clinique : une seule erreur invalide l'ensemble du cas. Aucune question n'est créditée.";
+    }
 
     if (srsTitle) srsTitle.textContent = 'Pénalité SRS : Réapparition groupée dans 5 à 7 cartes';
-    if (srsDesc) srsDesc.textContent = "Les questions ratées ont été pénalisées. L'intégralité du cas clinique réapparaîtra groupée pour ancrer le raisonnement.";
+    if (srsDesc) {
+      srsDesc.textContent = onlyUncleaned
+        ? "Les questions ratées ont été pénalisées. Seules les questions à nettoyer réapparaîtront groupées pour ancrer le raisonnement."
+        : "Les questions ratées ont été pénalisées. L'intégralité du cas clinique réapparaîtra groupée pour ancrer le raisonnement.";
+    }
 
     if (scoreBadge) {
       scoreBadge.textContent = `${correctCount}/${totalCount} (${totalCount - correctCount} faute(s))`;
@@ -1631,7 +1803,7 @@ async function showClinicalCaseSummaryModal(summaryData) {
         <div class="clinical-summary-item-left">
           <i data-lucide="${statusIcon}" style="width:16px;height:16px;color:${statusColor};flex-shrink:0;"></i>
           <span class="clinical-summary-item-title">
-            <strong>Q${idx + 1} :</strong> ${escapeHtml(r.question.question || r.question.statement || '')}
+            <strong>Q${r.displayNum || (idx + 1)} :</strong> ${escapeHtml(r.question.question || r.question.statement || '')}
           </span>
         </div>
         <div style="font-size:0.75rem;font-weight:700;color:${statusColor};white-space:nowrap;display:flex;align-items:center;">

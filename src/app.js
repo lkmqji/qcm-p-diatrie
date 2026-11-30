@@ -39,6 +39,7 @@ import {
   updateGoogleAccountUI,
   setupFirebaseService,
   updateArenaDailyBadge,
+  getExamCountdownMetrics,
   updateSettingsCountdownPreview,
   updateGeminiKeyCounterBadge,
   switchActiveModule,
@@ -215,6 +216,10 @@ export function initApp() {
   queueEngine.setQuestions(appState.allQuestions, appState.allChapters);
   appState.aiExplanationsCache = loadAiExplanationsCache();
   scrubCorruptedAiExplanations();
+  studyTracker.setDailyGoalProvider(() => {
+    const metrics = queueEngine.getDashboardMetrics();
+    return getExamCountdownMetrics(metrics.totalIterationsRequired).dailyIterationsRequired;
+  });
   studyTracker.seedFirstPassFromExistingStats(queueEngine.stats, queueEngine.getRawReasoningNotes());
   updateDashboardUI();
   setupEventListeners();

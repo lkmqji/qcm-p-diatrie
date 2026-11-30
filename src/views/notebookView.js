@@ -209,7 +209,7 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
   const questionPreview = q.questionText ? escapeHtml(q.questionText) : 'Question médicale';
 
   return `
-    <div class="note-card grouped-question-card" id="${qDomId}">
+    <div class="note-card grouped-question-card" id="${qDomId}" data-question-uid="${escapeHtml(q.questionUid || '')}">
       <div class="note-card-header clickable-question-header" onclick="window.toggleQuestionCard('${qDomId}', event)" title="Cliquer pour replier ou déplier cette question">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <i data-lucide="chevron-down" class="question-chevron"></i>

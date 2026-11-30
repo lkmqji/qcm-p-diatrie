@@ -7858,12 +7858,27 @@ body {
   padding: 5px 11px;
   font-size: 0.74rem;
   font-weight: 700;
+  font-family: inherit;
   border-radius: 20px;
   background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.45);
   color: #fcd34d;
   white-space: nowrap;
   user-select: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clinical-uncleaned-badge:not(.is-all-cleaned):not(:disabled):hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.78);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+  transform: translateY(-1px);
+}
+
+.clinical-uncleaned-badge.is-all-cleaned,
+.clinical-uncleaned-badge:disabled {
+  cursor: default;
 }
 
 .clinical-uncleaned-badge.is-all-cleaned {
@@ -8013,6 +8028,16 @@ body {
   background: rgba(239, 68, 68, 0.05);
 }
 
+.clinical-card.is-pre-cleaned {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.clinical-card.is-pre-cleaned .clinical-card-opt-item {
+  pointer-events: none;
+  cursor: default;
+}
+
 .clinical-card-header {
   display: flex;
   align-items: center;
@@ -8058,6 +8083,12 @@ body {
   background: rgba(239, 68, 68, 0.18);
   color: var(--rose);
   border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.clinical-card-status-badge.pre-cleaned {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
 .clinical-card-statement {
@@ -8907,6 +8938,18 @@ body {
 .btn-translate-footer.is-ai:hover:not(:disabled) {
   background: rgba(139, 92, 246, 0.28);
   border-color: var(--purple);
+  color: #ffffff;
+}
+
+.btn-translate-footer.is-chat {
+  background: rgba(0, 212, 255, 0.14);
+  border-color: rgba(0, 212, 255, 0.42);
+  color: #cffafe;
+}
+
+.btn-translate-footer.is-chat:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.26);
+  border-color: var(--cyan);
   color: #ffffff;
 }
 

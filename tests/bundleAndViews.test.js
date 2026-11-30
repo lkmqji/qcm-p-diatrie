@@ -569,3 +569,148 @@ test('Notebook separates notes & mistakes strictly per module and renders module
   assert.equal(summaryEl.innerHTML.includes('Psychiatrie'), true);
   assert.equal(summaryEl.innerHTML.includes('3</strong> faute'), true, 'Only psychiatrie mistakes (3) should appear');
 });
+
+test('Clicking clinical-uncleaned-badge launches run on uncleaned questions while showing cleaned ones read-only', async () => {
+  const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
+  assert.equal(
+    templateHtml.includes('<button type="button" class="clinical-uncleaned-badge" id="clinical-uncleaned-badge" onclick="window.startClinicalUncleanedRun()"'),
+    true,
+    'template.html must expose clickable #clinical-uncleaned-badge button'
+  );
+
+  const bundleCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app.bundle.js'), 'utf8');
+  const { sandbox, elementsById } = buildMockBrowserContext();
+
+  const caseQuestions = [
+    {
+      uid: 'unc_q1',
+      id: '20.1',
+      chapterId: 'neonat',
+      chapterTitle: 'Néonatologie',
+      clinical_case: 'Enfant présentant une fièvre prolongée.',
+      question: 'Question 1 déjà nettoyée ?',
+      explanation: 'Explication Q1',
+      options: [
+        { id: 'u1a', letter: 'A', text: 'Juste 1', is_correct: true },
+        { id: 'u1b', letter: 'B', text: 'Faux 1', is_correct: false }
+      ]
+    },
+    {
+      uid: 'unc_q2',
+      id: '20.2',
+      chapterId: 'neonat',
+      chapterTitle: 'Néonatologie',
+      clinical_case: 'Enfant présentant une fièvre prolongée.',
+      question: 'Question 2 à nettoyer ?',
+      explanation: 'Explication Q2',
+      options: [
+        { id: 'u2a', letter: 'A', text: 'Juste 2', is_correct: true },
+        { id: 'u2b', letter: 'B', text: 'Faux 2', is_correct: false }
+      ]
+    },
+    {
+      uid: 'unc_q3',
+      id: '20.3',
+      chapterId: 'neonat',
+      chapterTitle: 'Néonatologie',
+      clinical_case: 'Enfant présentant une fièvre prolongée.',
+      question: 'Question 3 déjà nettoyée (CROQ) ?',
+      is_croq: true,
+      croq_answer: 'Paracétamol',
+      explanation: 'Explication Q3'
+    },
+    {
+      uid: 'unc_q4',
+      id: '20.4',
+      chapterId: 'neonat',
+      chapterTitle: 'Néonatologie',
+      clinical_case: 'Enfant présentant une fièvre prolongée.',
+      question: 'Question 4 à nettoyer ?',
+      explanation: 'Explication Q4',
+      options: [
+        { id: 'u4a', letter: 'A', text: 'Juste 4', is_correct: true },
+        { id: 'u4b', letter: 'B', text: 'Faux 4', is_correct: false }
+      ]
+    }
+  ];
+
+  sandbox.PEDIA_QUESTIONS = caseQuestions;
+  sandbox.window.PEDIA_QUESTIONS = caseQuestions;
+  sandbox.PEDIA_CHAPTERS = [{ id: 'neonat', title: 'Néonatologie' }];
+  sandbox.window.PEDIA_CHAPTERS = sandbox.PEDIA_CHAPTERS;
+
+  sandbox.localStorage.setItem('pedia_clinical_mode_pref', 'sequential');
+  sandbox.localStorage.setItem('pedia_drill_state_v1', JSON.stringify({
+    stats: {
+      unc_q1: { target: 3, current: 3, mistakes: 0, done: true },
+      unc_q2: { target: 3, current: 1, mistakes: 0, done: false },
+      unc_q3: { target: 3, current: 3, mistakes: 0, done: true },
+      unc_q4: { target: 3, current: 0, mistakes: 0, done: false }
+    },
+    queue: ['unc_q2', 'unc_q4'],
+    cursor: 0,
+    selectedChapterIds: [],
+    totalMistakesCount: 0
+  }));
+
+  vm.createContext(sandbox);
+  vm.runInContext(bundleCode, sandbox, { filename: 'app.bundle.js' });
+
+  // Launch arena on Q2 (1st uncleaned question)
+  elementsById.get('btn-start-random').onclick();
+  assert.equal(elementsById.get('clinical-uncleaned-text').textContent, '2/4 à nettoyer');
+
+  // Trigger run on uncleaned questions only
+  sandbox.window.startClinicalUncleanedRun();
+
+  assert.equal(elementsById.get('arena-clinical-run-bar').style.display, 'flex');
+  assert.equal(elementsById.get('clinical-run-title-text').textContent.includes('2 Q à nettoyer / 4'), true);
+  assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 2 / 4');
+
+  // Navigate back 1 step to Q1 (already cleaned) -> locked & explanation shown
+  sandbox.window.navClinicalSequentialStep(-1);
+  assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 1 / 4 • Déjà nettoyée');
+  assert.equal(elementsById.get('arena-options-container').style.pointerEvents, 'none');
+  assert.equal(elementsById.get('arena-explanation-text').innerHTML.includes('déjà nettoyée'), true);
+
+  // Switch to scroll mode -> all 4 cards shown, cleaned cards read-only, toggle blocked on cleaned card
+  sandbox.window.switchClinicalRunMode('scroll');
+  const scrollHtml = elementsById.get('arena-clinical-scroll-container').innerHTML;
+  assert.equal(scrollHtml.includes('is-pre-cleaned'), true);
+  assert.equal(scrollHtml.includes('Déjà nettoyée'), true);
+  assert.equal(scrollHtml.includes('Paracétamol'), true);
+  assert.equal(scrollHtml.includes('Valider les 2 question(s) à nettoyer'), true);
+
+  // Trying to toggle option on pre-cleaned unc_q1 must be ignored
+  sandbox.window.toggleClinicalScrollOption(0, 'B');
+  assert.equal(elementsById.get('clinical-run-step-counter').textContent, '0 / 2 à nettoyer répondue(s)');
+
+  // Answer unc_q2 correctly and unc_q4 incorrectly -> failure only affects unc_q2 & unc_q4
+  sandbox.window.toggleClinicalScrollOption(1, 'A');
+  sandbox.window.toggleClinicalScrollOption(3, 'B');
+  await sandbox.window.validateAllClinicalSubQuestions();
+
+  const savedAfterFail = JSON.parse(sandbox.localStorage.getItem('pedia_drill_state_v1'));
+  assert.equal(savedAfterFail.stats.unc_q1.done, true);
+  assert.equal(savedAfterFail.stats.unc_q3.done, true);
+  assert.equal(savedAfterFail.queue.includes('unc_q1'), false);
+  assert.equal(savedAfterFail.queue.includes('unc_q3'), false);
+  assert.equal(savedAfterFail.stats.unc_q4.mistakes, 1);
+  assert.equal(savedAfterFail.stats.unc_q2.current, 1, 'Strict rule: unc_q2 is not credited when unc_q4 fails');
+  assert.equal(elementsById.get('clinical-verdict-title').textContent.includes('1/2'), true);
+
+  // Close summary modal and re-run uncleaned questions with 100% success
+  sandbox.window.closeClinicalCaseSummaryModal();
+  sandbox.window.startClinicalUncleanedRun();
+  sandbox.window.toggleClinicalScrollOption(1, 'A');
+  sandbox.window.toggleClinicalScrollOption(3, 'A');
+  await sandbox.window.validateAllClinicalSubQuestions();
+
+  const savedAfterSuccess = JSON.parse(sandbox.localStorage.getItem('pedia_drill_state_v1'));
+  assert.equal(savedAfterSuccess.stats.unc_q2.current, 2);
+  assert.equal(savedAfterSuccess.stats.unc_q4.current, 1);
+  assert.equal(savedAfterSuccess.stats.unc_q1.current, 3);
+  assert.equal(savedAfterSuccess.stats.unc_q3.current, 3);
+  assert.equal(elementsById.get('clinical-verdict-title').textContent.includes('Questions à nettoyer 100% Validées ! (2/2)'), true);
+  assert.equal(elementsById.get('clinical-verdict-desc').textContent.includes('2 déjà nettoyée(s)'), true);
+});

@@ -479,15 +479,36 @@ function renderStatsHeatmap(history) {
 
       let color = '#121d33';
       let stroke = 'rgba(255,255,255,0.06)';
-      if (total >= 80) { color = '#00d4ff'; stroke = 'none'; }
-      else if (total >= 40) { color = '#10b981'; stroke = 'none'; }
-      else if (total >= 15) { color = '#047857'; stroke = 'none'; }
-      else if (total >= 1) { color = '#064e3b'; stroke = 'none'; }
-
       const dateLabel = cellDate.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-      const tooltipText = total > 0
-        ? `${dateLabel} : ${total} QCM (${correct} justes, ${wrong} fautes, ${formatDuration(timeSec)})`
-        : `${dateLabel} : Aucun entraînement`;
+      let tooltipText;
+
+      const hasDailyGoal = dayData && typeof dayData.dailyGoal === 'number' && dayData.dailyGoal > 0;
+      if (hasDailyGoal) {
+        const pct = Math.round((total / dayData.dailyGoal) * 100);
+        if (total === 0) {
+          // level-0: 0%
+        } else if (pct >= 100) {
+          color = '#00d4ff'; stroke = 'none';
+        } else if (pct >= 50) {
+          color = '#10b981'; stroke = 'none';
+        } else if (pct >= 25) {
+          color = '#047857'; stroke = 'none';
+        } else {
+          color = '#064e3b'; stroke = 'none';
+        }
+        tooltipText = total > 0
+          ? `${dateLabel} : ${pct}% de l'objectif • ${total}/${dayData.dailyGoal} QCM (${correct} justes, ${wrong} fautes, ${formatDuration(timeSec)})`
+          : `${dateLabel} : Aucun entraînement`;
+      } else {
+        // Legacy past days without recorded dailyGoal: preserve fixed-count thresholds untouched
+        if (total >= 80) { color = '#00d4ff'; stroke = 'none'; }
+        else if (total >= 40) { color = '#10b981'; stroke = 'none'; }
+        else if (total >= 15) { color = '#047857'; stroke = 'none'; }
+        else if (total >= 1) { color = '#064e3b'; stroke = 'none'; }
+        tooltipText = total > 0
+          ? `${dateLabel} : ${total} QCM (${correct} justes, ${wrong} fautes, ${formatDuration(timeSec)})`
+          : `${dateLabel} : Aucun entraînement`;
+      }
 
       svgContent += `
         <rect class="heatmap-day-cell" x="${x}" y="${y}" width="${cellWidth}" height="${cellHeight}" rx="3" ry="3"

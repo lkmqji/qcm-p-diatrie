@@ -7884,12 +7884,27 @@ body {
   padding: 5px 11px;
   font-size: 0.74rem;
   font-weight: 700;
+  font-family: inherit;
   border-radius: 20px;
   background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.45);
   color: #fcd34d;
   white-space: nowrap;
   user-select: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clinical-uncleaned-badge:not(.is-all-cleaned):not(:disabled):hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.78);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+  transform: translateY(-1px);
+}
+
+.clinical-uncleaned-badge.is-all-cleaned,
+.clinical-uncleaned-badge:disabled {
+  cursor: default;
 }
 
 .clinical-uncleaned-badge.is-all-cleaned {
@@ -8039,6 +8054,16 @@ body {
   background: rgba(239, 68, 68, 0.05);
 }
 
+.clinical-card.is-pre-cleaned {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.clinical-card.is-pre-cleaned .clinical-card-opt-item {
+  pointer-events: none;
+  cursor: default;
+}
+
 .clinical-card-header {
   display: flex;
   align-items: center;
@@ -8084,6 +8109,12 @@ body {
   background: rgba(239, 68, 68, 0.18);
   color: var(--rose);
   border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.clinical-card-status-badge.pre-cleaned {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
 .clinical-card-statement {
@@ -8936,6 +8967,18 @@ body {
   color: #ffffff;
 }
 
+.btn-translate-footer.is-chat {
+  background: rgba(0, 212, 255, 0.14);
+  border-color: rgba(0, 212, 255, 0.42);
+  color: #cffafe;
+}
+
+.btn-translate-footer.is-chat:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.26);
+  border-color: var(--cyan);
+  color: #ffffff;
+}
+
 .btn-translate-footer:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -9193,10 +9236,10 @@ body {
                   <i data-lucide="target" style="width:13px;height:13px;"></i>
                   <span id="btn-start-clinical-text">Résoudre le cas complet</span>
                 </button>
-                <span class="clinical-uncleaned-badge" id="clinical-uncleaned-badge" title="Questions pas encore nettoyées sur le total du cas clinique" style="display:none;">
+                <button type="button" class="clinical-uncleaned-badge" id="clinical-uncleaned-badge" onclick="window.startClinicalUncleanedRun()" title="Lancer uniquement les questions pas encore nettoyées" style="display:none;">
                   <i data-lucide="layers" style="width:12px;height:12px;"></i>
                   <span id="clinical-uncleaned-text">0/0 à nettoyer</span>
-                </span>
+                </button>
                 <button type="button" class="btn-toggle-clinical-accordion" id="btn-toggle-clinical-questions" onclick="window.toggleClinicalQuestionsAccordion()" title="Afficher/masquer toutes les questions du cas clinique" style="display:none;">
                   <i data-lucide="list-ordered" style="width:13px;height:13px;"></i>
                   <span id="btn-toggle-clinical-text">Voir les questions du cas</span>
@@ -9626,11 +9669,11 @@ body {
             </div>
             <div class="heatmap-legend">
               <span class="legend-label">Moins</span>
-              <span class="legend-cell level-0" title="0 QCM"></span>
-              <span class="legend-cell level-1" title="1-15 QCM"></span>
-              <span class="legend-cell level-2" title="16-40 QCM"></span>
-              <span class="legend-cell level-3" title="41-80 QCM"></span>
-              <span class="legend-cell level-4" title="80+ QCM"></span>
+              <span class="legend-cell level-0" title="0% (0 QCM)"></span>
+              <span class="legend-cell level-1" title="1-24% de l'objectif"></span>
+              <span class="legend-cell level-2" title="25-49% de l'objectif"></span>
+              <span class="legend-cell level-3" title="50-99% de l'objectif"></span>
+              <span class="legend-cell level-4" title="≥ 100% (Objectif atteint)"></span>
               <span class="legend-label">Plus</span>
             </div>
           </div>
@@ -10562,9 +10605,9 @@ body {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.6.8</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.6.9</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.6.8</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.6.9</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>

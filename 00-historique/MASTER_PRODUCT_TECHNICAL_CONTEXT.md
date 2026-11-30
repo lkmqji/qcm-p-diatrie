@@ -1,5 +1,5 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-11-28 19:15:00 CET*
+*Dernière mise à jour : 2026-11-30 18:52:00 CET*
 *Source unique de vérité technique et fonctionnelle du projet PédiaDrill.*
 
 ---
@@ -34,7 +34,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                              # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                  # Configuration de compilation Android (versionCode 35, versionName 1.6.8)
+│   │   ├── build.gradle                  # Configuration de compilation Android (versionCode 36, versionName 1.6.9)
 │   │   ├── debug.keystore                # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json          # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -238,9 +238,14 @@ Lorsqu'une réponse est incorrecte (dans la modale d'erreur ou dans le carnet) :
   - **En-tête enrichi** : La boîte du cas clinique intègre un en-tête flex (`.clinical-case-header`) avec titre stéthoscope et un bouton interactif `#btn-toggle-clinical-questions` affichant dynamiquement le nombre de sous-questions (ex: *« Voir les 10 questions du cas »*).
   - **Consultation sans quitter le drill** : Le clic sur le bouton déplie un volet accordéon animé sous le texte du cas sans recharger la page ni altérer la position dans la file SRS.
   - **Rendu en lecture seule** : Chaque sous-question est présentée avec son numéro, son énoncé médical formaté (`formatMedicalContent`), ses propositions de réponse (A à E) ou sa pastille CROQ, et un badge distinctif `Question en cours` sur la question active.
-- **Moteur de Résolution Complète du Cas Clinique (`startClinicalCaseRun`, `ClinicalCaseRunController`)** :
+- **Moteur de Résolution Complète du Cas Clinique (`startClinicalCaseRun`, `startClinicalUncleanedRun`, `launchClinicalCaseRun`)** :
   - **Déclenchement direct** : Bouton néon violet/cyan `#btn-start-clinical-case` (*« 🎯 Résoudre le cas complet (X Q) »*) positionné dans l'en-tête du cas à côté de l'accordéon.
-  - **Indicateur de questions à nettoyer (`#clinical-uncleaned-badge` / `updateClinicalUncleanedBadge`)** : Pastille placée directement à côté du bouton `#btn-start-clinical-case` affichant en temps réel le ratio `X/Y à nettoyer` (nombre de sous-questions pas encore maîtrisées `!st.done` sur le nombre total de questions du cas), avec passage automatique en style émeraude (`.is-all-cleaned`) à `0/Y à nettoyer`, mise à jour immédiate lorsqu'une question est éliminée en mode drill, et masquage pendant un run actif.
+  - **Bouton / Indicateur de questions à nettoyer (`#clinical-uncleaned-badge` / `updateClinicalUncleanedBadge` / `window.startClinicalUncleanedRun`)** : Bouton pilule compact placé directement à côté de `#btn-start-clinical-case` affichant en temps réel le ratio `X/Y à nettoyer` (nombre de sous-questions pas encore maîtrisées `!st.done` sur le total du cas), avec curseur `pointer` et léger effet hover, passage en style émeraude désactivé (`.is-all-cleaned`) à `0/Y à nettoyer`, mise à jour immédiate lorsqu'une question est éliminée en mode drill, et masquage pendant un run actif.
+  - **Mode « À nettoyer seulement » (`onlyUncleaned: true`)** :
+    - Au clic sur `#clinical-uncleaned-badge`, `launchClinicalCaseRun({ onlyUncleaned: true })` démarre directement sur l'index de la **1ère question pas encore nettoyée**, tout en conservant toutes les sous-questions du cas à leur position chronologique (`Q1..QN`).
+    - Les sous-questions déjà nettoyées (`st.done === true`) sont marquées `isPreCleaned: true` dans `cardEvaluations` : elles s'affichent en lecture seule (options QCM/CROQ verrouillées, bonne réponse officielle mise en vert ou réponse CROQ attendue affichée, badge `✅ Déjà nettoyée`, explication officielle et explication IA en cache si disponible) sans pouvoir être modifiées ni pénalisées.
+    - La barre active affiche `Cas Clinique {X} • {Target} Q à nettoyer / {Total}`, le mode Séquentiel parcourt strictement de `1` à `N` en démarrant sur la 1ère question à nettoyer, et le mode Déroulant affiche toutes les cartes avec compteur dédié aux `targetUids`.
+    - La validation (`validateAllClinicalSubQuestions`) et la règle stricte SRS (`handleClinicalCaseSuccess` / `handleClinicalCaseFailure`) ne portent que sur les `targetUids` à nettoyer : en cas d'échec, seules ces questions à nettoyer sont réinsérées groupées dans 5 à 7 cartes ; les questions déjà nettoyées restent intactes (`done: true`). Le Bilan Final affiche le score sur les `X` questions à nettoyer évaluées tout en mentionnant les `Y` déjà nettoyées conservées intactes.
   - **Deux modes d'affichage complémentaires et commutables en direct** :
     1. **Mode Séquentiel (Étape par étape, 1 par 1)** :
        - Résolution question par question avec bandeau du cas fixé en haut et barre de progression animée (`#arena-clinical-progress-track`).
@@ -340,7 +345,9 @@ La vue dédiée `view-stats` offre un tableau de bord analytique complet :
 - **Heatmap d'Activité Style GitHub (Calibration Calendaire Exacte)** :
   - **Alignement strict calendrier GitHub** : Grille SVG de 9 colonnes (semaines) x 7 lignes (jours de la semaine). La date de départ est strictement calée sur le lundi de la 9ème semaine passée (`startMonday = now - 8*7 + todayDayOfWeek`), et la dernière colonne (colonne 8) s'achève sur le jour d'aujourd'hui (`row = (now.getDay() + 6) % 7`).
   - **Correspondance stricte des libellés de jours** : La ligne 0 correspond strictement au Lundi (« Lun »), la ligne 2 au Mercredi (« Mer »), la ligne 4 au Vendredi (« Ven ») et la ligne 6 au Dimanche (« Dim »), éliminant tout décalage entre les étiquettes et les cellules.
-  - **Paliers d'intensité de couleur** : 5 niveaux visuels (`#121d33` neutre, `#064e3b` 1-14 QCM, `#047857` 15-39 QCM, `#10b981` 40-79 QCM, `#00d4ff` 80+ QCM) avec infobulles détaillées au survol.
+  - **Paliers d'intensité de couleur (Pourcentage d'objectif quotidien & Rétrocompatibilité)** :
+    - **À partir des journées avec `dailyGoal` enregistré** : `studyTracker.setDailyGoalProvider(...)` (enregistré dans `src/app.js` via `getExamCountdownMetrics(queueEngine.getDashboardMetrics().totalIterationsRequired).dailyIterationsRequired`) fige l'objectif initial du jour (`day.dailyGoal`) dans `studyTracker.history[dateStr]` dès le 1er QCM répondu de la journée (préservé lors des fusions Firebase `mergeHistory`). `renderStatsHeatmap()` calcule `pct = Math.round((total / dayData.dailyGoal) * 100)` et applique : `#121d33` (`0%` / `0 QCM`), `#064e3b` (`1-24%`), `#047857` (`25-49%`), `#10b981` (`50-99%`), `#00d4ff` (`≥ 100%`, objectif atteint), avec infobulle enrichie (`${pct}% de l'objectif • ${total}/${dayData.dailyGoal} QCM`). La légende `.heatmap-legend` de `#stats-subpage-qcm` dans `template.html` reflète ces paliers en pourcentage.
+    - **Jours passés sans `dailyGoal`** : Les journées déjà enregistrées sans `dailyGoal` conservent strictement l'ancienne échelle fixe (`#064e3b` 1-14 QCM, `#047857` 15-39 QCM, `#10b981` 40-79 QCM, `#00d4ff` 80+ QCM) sans recalcul rétroactif.
 - **Graphique Combiné SVG Interactif (Bilan Journalier & Tendance Hebdomadaire)** :
   - **Affichage de 7 jours par défaut** : Par défaut (quand le sélecteur est sur « Aujourd'hui »), le graphique présente automatiquement les 7 derniers jours d'activité (`studyTracker.getDaysByRange('7')` ou 7 jours glissants selon l'offset), tandis que les cartes KPI, la projection et la timeline restent centrées sur la journée active.
   - **Synchronisation dynamique multi-périodes** : Si l'utilisateur sélectionne une période en haut (14j, 21j, 28j, 30j, Tout, Personnalisé), l'intégralité de la vue (KPIs, chapitres, timeline et graphique) bascule sur cette période.
@@ -415,7 +422,7 @@ La vue dédiée `view-stats` offre un tableau de bord analytique complet :
 
 ### 3.9. Système de Mises à Jour Automatiques & GitHub Releases (`src/services/updateService.js` & CI/CD)
 - **Service d'Orchestration des Mises à Jour (`UpdateService`)** :
-  - Version déclarée : `CURRENT_APP_VERSION = '1.6.8'` synchronisée avec `package.json` et `build.gradle` (`versionCode 35`).
+  - Version déclarée : `CURRENT_APP_VERSION = '1.6.9'` synchronisée avec `package.json` et `build.gradle` (`versionCode 36`).
   - Comparaison sémantique universelle (`compareVersions`) ignorant les préfixes `v`.
   - Interrogation de l'API GitHub Releases (`https://api.github.com/repos/lkmqji/qcm-p-diatrie/releases/latest`) avec cooldown de 4 heures (`pedia_last_update_check_ts`).
   - Extraction de l'asset `.apk` direct (`PediaDrill.apk`). En environnement natif Android Capacitor, l'URL est ouverte via `_system` pour lancer le gestionnaire de téléchargement Android natif.
@@ -667,7 +674,7 @@ La vue dédiée `view-stats` offre un tableau de bord analytique complet :
 ### 6.1. Configuration Capacitor (`capacitor.config.json`) & Android
 - **Package Id** : `com.pediadrill.app`
 - **Nom de l'application** : `PédiaDrill`
-- **Version native** : `versionName 1.6.8` (`versionCode 35`)
+- **Version native** : `versionName 1.6.9` (`versionCode 36`)
 - **Empreinte SHA-1 (Debug Keystore Gradle & GitHub Actions)** : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
 - **Empreinte SHA-256 (Debug Keystore Gradle & GitHub Actions)** : `98:3A:55:73:39:BC:3B:5F:0C:BC:6C:3F:33:60:DF:E6:06:59:96:0C:74:BC:A0:BC:CB:50:D0:41:80:EF:C9:6E`
 - **Keystore unifié** : `android/app/debug.keystore` (Alias : `AndroidDebugKey`, mot de passe `android`, garantissant une empreinte cryptographique identique entre les compilations locales et la CI/CD GitHub Actions).
@@ -772,4 +779,4 @@ Dans le respect absolu de l'intégrité de l'application (zéro modification vis
 - **4 Langues cibles** : Arabe (`ar`, défaut avec `dir="rtl"`), Anglais (`en`), Français (`fr`), Allemand (`de`), commutables en direct dans la bulle flottante `#selection-translate-popover` ou via les Paramètres.
 - **Résilience hors-ligne & Enrichissement Gemini IA** : En cas d'erreur réseau ou d'absence de connexion (`OFFLINE_ERROR`), la bulle affiche un message d'erreur explicite avec un bouton manuel **« Traduire avec Gemini IA »** (`geminiService.translateWithGemini`). Un bouton permanent **« 💡 Sens médical (IA) »** (`geminiService.explainMedicalTerm`) complète la traduction par une explication clinique contextualisée au module actif.
 - **Activation / Désactivation & Sync Cloud** : Le panneau Paramètres (`#modal-settings`) intègre le bouton `#btn-toggle-translate-enabled` (permettant d'activer ou désactiver la traduction au surlignage en 1 clic) et le sélecteur `#settings-translate-lang`, tous deux persistés en local (`pedia_translate_enabled`, `pedia_translate_lang`) et synchronisés via Firestore (`remoteProfile.settings.highlightTranslateEnabled`, `highlightTranslateLang`) selon `settingsUpdatedAt`.
-- **Ergonomie & Fermeture** : Bulle flottante positionnée près de la sélection sur Desktop et Mobile (bornée au viewport), zone de résultat scrollable (`max-height: 235px`), bouton Copier, et fermeture automatique au clic extérieur, touche `Échap`, bouton Retour matériel Android, changement de vue ou passage à la question suivante.
+- **Ergonomie, Mention Chat IA & Fermeture** : Bulle flottante positionnée près de la sélection sur Desktop et Mobile (bornée au viewport), zone de résultat scrollable (`max-height: 235px`), bouton **« Mentionner »** (`.btn-translate-footer.is-chat`, remplaçant l'ancien bouton Copier) qui ferme la bulle, résout le contexte de la question d'origine (`appState.chatContextQuestionOverride` via `data-question-uid` dans le Carnet d'erreurs ou `getEffectiveArenaQuestion()` dans l'Arène et les modales), ouvre `#arena-ai-chatbox` et pré-remplit `#chatbox-text-input` avec `« texte » — ` + focus. Fermeture automatique au clic extérieur, touche `Échap`, bouton Retour matériel Android, changement de vue ou passage à la question suivante.

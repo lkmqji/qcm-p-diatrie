@@ -6,6 +6,7 @@ import {
   queueEngine,
   isArenaChapterRevealed,
   getEffectiveArenaQuestion,
+  getActiveChatQuestion,
   navigateToView,
   getDomViews,
   getDomModals
@@ -1648,6 +1649,7 @@ window.toggleArenaChat = function(forceOpen = null) {
   if (isOpen) {
     chatbox.style.display = 'none';
     if (btn) btn.classList.remove('is-active');
+    appState.chatContextQuestionOverride = null;
   } else {
     chatbox.style.display = 'flex';
     if (btn) btn.classList.add('is-active');
@@ -1664,7 +1666,7 @@ window.toggleArenaChat = function(forceOpen = null) {
 };
 
 window.clearArenaChat = function() {
-  const effQ = getEffectiveArenaQuestion();
+  const effQ = getActiveChatQuestion();
   appState.arenaChatHistory = [];
   if (effQ && effQ.uid) {
     delete appState.questionChatHistories[effQ.uid];
@@ -1694,7 +1696,7 @@ window.handleChatSubmit = function(event) {
 export function updateArenaChatContext() {
   const qTextEl = document.getElementById('chatbox-q-statement');
   const ctxEl = document.getElementById('chatbox-current-context');
-  const effQ = getEffectiveArenaQuestion();
+  const effQ = getActiveChatQuestion();
   const modCtx = resolveAiModuleContext(effQ);
 
   const chatTutorTitle = document.getElementById('chatbox-tutor-title');
@@ -1729,8 +1731,8 @@ export function updateArenaChatContext() {
         const prefixStr = clinicalCtx.casePrefix ? `Cas Clinique ${clinicalCtx.casePrefix}` : 'Cas Clinique';
         ctxEl.innerHTML = `<span style="color:var(--cyan);font-weight:700;">${escapeHtml(prefixStr)}</span> • Question ${clinicalCtx.currentNum}/${clinicalCtx.totalCount} <span style="font-size:0.68rem;background:rgba(0,212,255,0.15);padding:1px 6px;border-radius:4px;color:var(--cyan);margin-left:4px;">Contexte Q1-${clinicalCtx.currentNum} actif</span>`;
       } else {
-        const isHistory = appState.historyCursor >= 0;
-        const isRevealed = isArenaChapterRevealed();
+        const isHistory = !appState.chatContextQuestionOverride && appState.historyCursor >= 0;
+        const isRevealed = Boolean(appState.chatContextQuestionOverride) || isArenaChapterRevealed();
         const blurClass = isRevealed ? 'is-revealed' : 'is-blurred';
         const blurTitle = isRevealed
           ? 'Cours visible (Cliquer pour masquer)'
@@ -1746,11 +1748,11 @@ export function updateArenaChatContext() {
 export function renderChatWelcome() {
   const listEl = document.getElementById('chatbox-messages-list');
   if (!listEl) return;
-  const effQ = getEffectiveArenaQuestion();
+  const effQ = getActiveChatQuestion();
   const modCtx = resolveAiModuleContext(effQ);
   const chapTitle = effQ ? (effQ.chapterTitle || modCtx.defaultChapter) : modCtx.defaultChapter;
-  const isHistory = appState.historyCursor >= 0;
-  const isRevealed = isArenaChapterRevealed();
+  const isHistory = !appState.chatContextQuestionOverride && appState.historyCursor >= 0;
+  const isRevealed = Boolean(appState.chatContextQuestionOverride) || isArenaChapterRevealed();
   const blurClass = isRevealed ? 'is-revealed' : 'is-blurred';
   const blurTitle = isRevealed
     ? 'Cours visible (Cliquer pour masquer)'
@@ -1783,7 +1785,7 @@ export function renderChatWelcome() {
 }
 
 async function executeSendMessage(userText) {
-  const effQ = getEffectiveArenaQuestion();
+  const effQ = getActiveChatQuestion();
   if (!effQ) return;
   const targetUid = effQ.uid;
   const listEl = document.getElementById('chatbox-messages-list');
@@ -1825,7 +1827,7 @@ async function executeSendMessage(userText) {
       appState.questionChatHistories[targetUid].push({ role: 'ai', text: response.text, modelUsed: response.modelUsed, timestamp: Date.now() });
     }
 
-    const currentEffQ = getEffectiveArenaQuestion();
+    const currentEffQ = getActiveChatQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
       const existingLoader = document.getElementById('chatbox-loading-indicator');
       if (existingLoader) existingLoader.remove();
@@ -1843,7 +1845,7 @@ async function executeSendMessage(userText) {
     }
   } catch (err) {
     console.error('Chat error:', err);
-    const currentEffQ = getEffectiveArenaQuestion();
+    const currentEffQ = getActiveChatQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
       const existingLoader = document.getElementById('chatbox-loading-indicator');
       if (existingLoader) existingLoader.remove();

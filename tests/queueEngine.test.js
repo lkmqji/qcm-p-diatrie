@@ -151,6 +151,26 @@ describe('QueueEngine SRS & Clinical Cases', () => {
     assert.ok(i1 !== -1 && i2 === i1 + 1);
   });
 
+  it('keeps already-cleaned case questions out of queue when handleClinicalCaseFailure targets only uncleaned uids', () => {
+    const engine = new QueueEngine(SAMPLE_QUESTIONS, SAMPLE_CHAPTERS);
+    engine.initSession([]);
+    engine.stats['chap_a_1'] = { target: 3, current: 3, mistakes: 0, done: true };
+    engine.stats['chap_a_2'] = { target: 3, current: 1, mistakes: 0, done: false };
+    engine.stats['chap_a_3'] = { target: 3, current: 1, mistakes: 0, done: false };
+    // Ensure chap_a_1 is not in queue initially
+    engine.queue = engine.queue.filter(uid => uid !== 'chap_a_1');
+
+    const res = engine.handleClinicalCaseFailure(['chap_a_2', 'chap_a_3'], ['chap_a_2']);
+    assert.equal(res.success, false);
+    assert.equal(engine.getQuestionStats('chap_a_1').done, true);
+    assert.equal(engine.getQuestionStats('chap_a_1').mistakes, 0);
+    assert.equal(engine.queue.includes('chap_a_1'), false);
+
+    const i2 = engine.queue.indexOf('chap_a_2');
+    const i3 = engine.queue.indexOf('chap_a_3');
+    assert.ok(i2 !== -1 && i3 === i2 + 1);
+  });
+
   it('snoozes a question for today and expires snooze on the next day', () => {
     const day1 = new Date(2026, 10, 24, 15, 0, 0);
     mock.timers.enable({ apis: ['Date'], now: day1 });
