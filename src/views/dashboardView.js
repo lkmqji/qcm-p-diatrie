@@ -6,7 +6,16 @@ import {
   getDatasetForModule,
   queueEngine,
   getClinicalModePreference,
-  getDomModals
+  setClinicalModePreference,
+  getDomModals,
+  navigateToView,
+  resetArenaSessionState,
+  getReadingPrefs,
+  setReadingPrefs,
+  getCustomDailyGoal,
+  setCustomDailyGoal,
+  getSyncGeminiKeysPreference,
+  setSyncGeminiKeysPreference
 } from '../state/appState.js';
 import {
   getActiveModuleId,
@@ -20,7 +29,13 @@ import { geminiService } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
 import { lessonTracker } from '../services/lessonTracker.js';
 import { formatNumber, escapeHtml } from '../utils/formatters.js';
-import { refreshLucide, showAppToast } from '../utils/uiDialogs.js';
+import {
+  refreshLucide,
+  showAppToast,
+  showConfirmModal,
+  openModal,
+  closeModal
+} from '../utils/uiDialogs.js';
 import {
   isHighlightTranslateEnabled,
   setHighlightTranslateEnabled,
@@ -28,9 +43,45 @@ import {
   setHighlightTranslateLang
 } from '../services/translateService.js';
 import { loadNextArenaQuestion, loadAiExplanationsCache } from './arenaView.js';
-import { renderNotebookUI, resetNotebookViewFilters } from './notebookView.js';
+import {
+  renderNotebookUI,
+  resetNotebookViewFilters,
+  setNotebookStatusFilter
+} from './notebookView.js';
 import { renderStatsUI } from './statsView.js';
 import { resetLessonViewFilters } from './lessonView.js';
+
+const DASH_ONBOARDING_DISMISSED_KEY = 'pedia_onboarding_dismissed';
+const DASH_THEME_MODE_KEY = 'pedia_theme_mode';
+
+let dashListenersBound = false;
+
+export function resolveSelectedTheme(rawMode) {
+  if (rawMode === 'light' || rawMode === 'dark') {
+    try { localStorage.setItem(DASH_THEME_MODE_KEY, rawMode); } catch {}
+    return rawMode;
+  }
+  if (rawMode === 'system') {
+    try { localStorage.setItem(DASH_THEME_MODE_KEY, 'system'); } catch {}
+    const prefersLight = typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: light)').matches;
+    return prefersLight ? 'light' : 'dark';
+  }
+  return getReadingPrefs().theme || 'dark';
+}
+
+export function syncThemeToggleButton() {
+  if (typeof document === 'undefined') return;
+  const btn = document.getElementById('btn-toggle-theme');
+  if (!btn) return;
+  const currentTheme = getReadingPrefs().theme || 'dark';
+  const isLight = currentTheme === 'light';
+  btn.innerHTML = `<i data-lucide="${isLight ? 'moon' : 'sun'}"></i>`;
+  btn.setAttribute('aria-label', isLight ? 'Passer au thème sombre clinique' : 'Passer au thème clair médical');
+  btn.title = isLight ? 'Passer en thème sombre' : 'Passer en thème clair';
+  refreshLucide(btn);
+}
 
 export function updateModalLocalSummary() {
   const summaryEl = document.getElementById('sync-local-summary');
@@ -84,7 +135,12 @@ export function updateGoogleAccountUI(status, detail, user, lastSyncText) {
   }
 
   updateModalLocalSummary();
-  refreshLucide();
+  updateDashboardOnboardingCard();
+
+  const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+  if (headerEl) refreshLucide(headerEl);
+  const syncModalEl = typeof document !== 'undefined' ? document.getElementById('modal-sync') : null;
+  if (syncModalEl) refreshLucide(syncModalEl);
 }
 
 export function setupFirebaseService() {
@@ -119,7 +175,10 @@ export function getExamCountdownMetrics(totalIterationsRequired) {
     }
   }
 
-  const dailyIterationsRequired = Math.ceil(Math.max(0, totalIterationsRequired) / daysLeft);
+  const autoDailyIterations = Math.ceil(Math.max(0, totalIterationsRequired) / daysLeft);
+  const customGoal = typeof getCustomDailyGoal === 'function' ? getCustomDailyGoal() : null;
+  const isCustomGoal = Boolean(customGoal && customGoal > 0);
+  const dailyIterationsRequired = isCustomGoal ? customGoal : autoDailyIterations;
 
   return {
     examDateStr,
@@ -128,6 +187,9 @@ export function getExamCountdownMetrics(totalIterationsRequired) {
     daysLeft: cd.hasDate ? (cd.isToday ? 0 : cd.daysRemaining) : null,
     effectiveDaysLeft: daysLeft,
     dailyIterationsRequired,
+    autoDailyIterations,
+    customDailyGoal: isCustomGoal ? customGoal : null,
+    isCustomGoal,
     isToday: cd.isToday,
     isExpired: cd.isExpired,
     hasDate: cd.hasDate,
@@ -141,7 +203,9 @@ export function updateArenaDailyBadge() {
   const metrics = queueEngine.getDashboardMetrics();
   const countdown = getExamCountdownMetrics(metrics.totalIterationsRequired);
   const todayTracker = queueEngine.getTodayTracker();
-  const jText = countdown.hasDate ? (countdown.isToday ? 'Jour J' : `J-${countdown.daysLeft}`) : 'Obj.';
+  const jText = countdown.hasDate
+    ? (countdown.isToday ? 'Jour J' : `J-${countdown.daysLeft}`)
+    : (countdown.isCustomGoal ? 'Fixe' : 'Obj.');
   dailyBadge.innerHTML = `<i data-lucide="target" style="width:12px;height:12px;display:inline;"></i> <span>${todayTracker.count}/${countdown.dailyIterationsRequired} auj. (${jText})</span>`;
   refreshLucide(dailyBadge);
 }
@@ -159,20 +223,17 @@ export function updateSettingsCountdownPreview(dateStr) {
   const previewText = document.getElementById('settings-countdown-preview-text');
   if (!previewBadge || !previewText) return;
 
-  if (!dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
     previewBadge.className = 'exam-countdown-preview-badge';
     previewText.textContent = 'Date non définie';
     return;
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const parts = dateStr.split('-');
-  const exam = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  exam.setHours(0, 0, 0, 0);
-
-  const diffTime = exam.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const [yr, mo, dy] = dateStr.split('-').map(n => parseInt(n, 10));
+  const examUtc = Date.UTC(yr, mo - 1, dy);
+  const diffDays = Math.round((examUtc - todayUtc) / 86400000);
 
   if (diffDays === 0) {
     previewBadge.className = 'exam-countdown-preview-badge today';
@@ -204,6 +265,14 @@ export function updateGeminiKeyCounterBadge(rawText = null) {
 export function switchActiveModule(moduleId, fromRemote = false) {
   const mod = setActiveModuleId(moduleId);
   const nextDataset = getDatasetForModule(mod.id);
+
+  // Module switch hygiene: reset active Arena/clinical/chat session state cleanly
+  resetArenaSessionState();
+  const arenaChatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+  const arenaAiBtn = typeof document !== 'undefined' ? document.getElementById('btn-arena-ai-chat') : null;
+  if (arenaChatbox) arenaChatbox.style.display = 'none';
+  if (arenaAiBtn) arenaAiBtn.classList.remove('is-active');
+
   appState.activeDataset = nextDataset;
   appState.allQuestions = nextDataset.questions;
   appState.allChapters = nextDataset.chapters;
@@ -234,7 +303,7 @@ export function switchActiveModule(moduleId, fromRemote = false) {
     appState.aiExplanationsCache = loadAiExplanationsCache();
   }
 
-  const headerSubtitle = document.querySelector('.brand-subtitle');
+  const headerSubtitle = typeof document !== 'undefined' ? document.querySelector?.('.brand-subtitle') : null;
   if (headerSubtitle) {
     headerSubtitle.textContent = `${mod.title} • Répétition Espacée & Raisonnement IA`;
   }
@@ -283,7 +352,7 @@ export function renderModuleSelectorUI() {
 
     html += `
       <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${y.id}">
-        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}">
+        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
           <div class="year-trigger-left">
             <div class="year-number-badge">${y.year}</div>
             <div>
@@ -307,7 +376,7 @@ export function renderModuleSelectorUI() {
 
       if (isAvailable) {
         html += `
-          <div class="module-card available ${isActive ? 'active' : ''}" data-module-select="${m.id}" title="Module actif et disponible">
+          <div class="module-card available ${isActive ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${isActive ? 'true' : 'false'}" data-module-select="${escapeHtml(m.id)}" title="Module actif et disponible">
             <div class="module-card-header">
               <span class="module-card-badge available ${isActive ? 'active-badge' : ''}">
                 ${isActive ? '✓ Actif' : 'Disponible'}
@@ -324,7 +393,7 @@ export function renderModuleSelectorUI() {
         `;
       } else {
         html += `
-          <div class="module-card skeleton-disabled" data-module-locked="${m.id}" data-module-title="${escapeHtml(m.title)}" title="Module en cours de numérisation (QCM à venir)">
+          <div class="module-card skeleton-disabled" role="button" tabindex="0" aria-disabled="true" data-module-locked="${escapeHtml(m.id)}" data-module-title="${escapeHtml(m.title)}" title="Module en cours de numérisation (QCM à venir)">
             <div class="module-card-header">
               <span class="module-card-badge soon">Bientôt</span>
               <i data-lucide="lock" style="width:12px;height:12px;color:var(--text-dim);"></i>
@@ -353,13 +422,16 @@ export function renderModuleSelectorUI() {
     trigger.onclick = (e) => {
       e.preventDefault();
       const item = trigger.closest('.year-accordion-item');
-      if (item) item.classList.toggle('open');
-      refreshLucide(item);
+      if (item) {
+        const nowOpen = item.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+        refreshLucide(item);
+      }
     };
   });
 
   container.querySelectorAll('[data-module-select]').forEach(card => {
-    card.onclick = (e) => {
+    const activateModule = (e) => {
       e.preventDefault();
       const modId = card.getAttribute('data-module-select');
       try {
@@ -368,10 +440,16 @@ export function renderModuleSelectorUI() {
         showAppToast(err.message, { type: 'error' });
       }
     };
+    card.onclick = activateModule;
+    card.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        activateModule(e);
+      }
+    };
   });
 
   container.querySelectorAll('[data-module-locked]').forEach(card => {
-    card.onclick = (e) => {
+    const notifyLocked = (e) => {
       e.preventDefault();
       const modTitle = card.getAttribute('data-module-title') || 'Ce module';
       card.classList.remove('module-shake');
@@ -379,6 +457,12 @@ export function renderModuleSelectorUI() {
       card.classList.add('module-shake');
       const availText = availableModuleNames.length > 0 ? availableModuleNames.join(', ') : 'Pédiatrie';
       showAppToast(`🔒 ${modTitle} : questions en cours de numérisation. Disponibles : ${availText}.`);
+    };
+    card.onclick = notifyLocked;
+    card.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        notifyLocked(e);
+      }
     };
   });
 
@@ -390,56 +474,361 @@ export function renderDashboardExamBanner(countdown, _metrics) {
   if (!container) return;
 
   const activeMod = getActiveModule();
+  const activeModId = getActiveModuleId();
   const modTitle = activeMod ? activeMod.title : 'Pédiatrie';
   const yearTitle = activeMod ? `${activeMod.yearNumber || 5}ème Année` : '5ème Année';
+
+  const availableModules = getAllYearsWithModules()
+    .flatMap(y => y.modules)
+    .filter(m => m.available);
 
   let dateText = '';
   if (countdown.hasDate) {
     const daysInfo = countdown.isToday ? '• Jour J !' : (countdown.isExpired ? '• Passé' : `• J-${countdown.daysLeft}`);
     dateText = `Date d'examen : <strong>${escapeHtml(countdown.fullFormattedDate)}</strong> <span class="header-date-badge">${daysInfo}</span>`;
+  } else if (countdown.isCustomGoal) {
+    dateText = `Objectif fixe : <strong>${formatNumber(countdown.customDailyGoal)} QCM/j</strong> • <em>Définir la date d'examen</em>`;
   } else {
     dateText = `Aucune date d'examen définie • <em>Cliquer pour fixer la date</em>`;
   }
 
+  const pillsHtml = availableModules.map(m => {
+    const isActive = m.id === activeModId;
+    return `
+      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" title="Activer le module ${escapeHtml(m.title)}">
+        <span>${escapeHtml(m.title)}</span>
+      </button>
+    `;
+  }).join('');
+
   container.innerHTML = `
-    <div class="dashboard-module-header" id="btn-banner-open-settings" role="button" tabindex="0" title="Cliquer pour changer de module ou modifier la date d'examen">
+    <div class="dashboard-module-header is-non-nested">
       <div class="module-header-left">
         <div class="module-header-title-row">
           <i data-lucide="book-open" class="module-header-icon"></i>
           <h2 class="module-header-name">${escapeHtml(modTitle)}</h2>
           <span class="module-header-year-pill">${escapeHtml(yearTitle)}</span>
         </div>
-        <div class="module-header-date-sub">
+        <button type="button" class="module-header-date-sub" id="btn-banner-open-settings" style="background:none;border:none;padding:2px 0;text-align:left;cursor:pointer;font:inherit;color:inherit;" title="Modifier la date d'examen ou l'objectif quotidien">
           <i data-lucide="calendar" style="width:13px;height:13px;color:var(--text-dim);flex-shrink:0;"></i>
           <span class="module-header-date-text">${dateText}</span>
-        </div>
+        </button>
       </div>
       <div class="module-header-right">
-        <button type="button" class="btn-change-module-pill">
+        <div class="dashboard-module-pills" id="dashboard-module-pills" role="group" aria-label="Changer de module actif">
+          ${pillsHtml}
+        </div>
+        <button type="button" class="btn-change-module-pill" id="btn-open-module-catalog" title="Ouvrir le cursus complet (1ère à 6ème année) et les paramètres">
           <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
-          <span>Changer</span>
+          <span>Cursus</span>
         </button>
       </div>
     </div>
   `;
 
-  const headerBtn = document.getElementById('btn-banner-open-settings');
-  if (headerBtn) {
-    headerBtn.onclick = () => {
+  const dateBtn = document.getElementById('btn-banner-open-settings');
+  if (dateBtn) {
+    dateBtn.onclick = () => {
+      openSettingsModal({ focusSelector: '#settings-exam-date' });
+    };
+  }
+
+  const catalogBtn = document.getElementById('btn-open-module-catalog');
+  if (catalogBtn) {
+    catalogBtn.onclick = () => {
       openSettingsModal();
     };
-    headerBtn.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSettingsModal();
-      }
-    };
+  }
+
+  const pillsWrap = document.getElementById('dashboard-module-pills');
+  if (pillsWrap && typeof pillsWrap.querySelectorAll === 'function') {
+    pillsWrap.querySelectorAll('[data-dash-module]').forEach(btn => {
+      btn.onclick = () => {
+        const targetId = btn.getAttribute('data-dash-module');
+        if (!targetId || targetId === getActiveModuleId()) return;
+        try {
+          switchActiveModule(targetId);
+        } catch (err) {
+          showAppToast(err.message || 'Impossible de changer de module.', { type: 'error' });
+        }
+      };
+    });
   }
 
   refreshLucide(container);
 }
 
-export function openSettingsModal() {
+export function updateDashboardOnboardingCard() {
+  const card = document.getElementById('dashboard-onboarding-card');
+  if (!card) return;
+
+  let dismissed = false;
+  try {
+    dismissed = typeof localStorage !== 'undefined' && localStorage.getItem(DASH_ONBOARDING_DISMISSED_KEY) === '1';
+  } catch {}
+
+  const hasExamDate = Boolean(getExamDate());
+  const hasGeminiKey = Boolean(geminiService && typeof geminiService.getKeyCount === 'function' && geminiService.getKeyCount() > 0);
+  const isGoogleSignedIn = Boolean(appState.firebaseSyncService && appState.firebaseSyncService.user);
+
+  const allComplete = hasExamDate && hasGeminiKey && isGoogleSignedIn;
+  if (dismissed || allComplete) {
+    card.style.display = 'none';
+    return;
+  }
+
+  card.style.display = 'flex';
+
+  const applyStepState = (id, done, doneLabel, todoLabel) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('is-done', done);
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    const span = btn.querySelector?.('span');
+    if (span) {
+      span.textContent = done ? `✓ ${doneLabel}` : todoLabel;
+    }
+  };
+
+  applyStepState('btn-onboard-exam-date', hasExamDate, "Date d'examen configurée", "Fixer la date d'examen");
+  applyStepState('btn-onboard-gemini-key', hasGeminiKey, 'Clé Gemini IA active', 'Ajouter une clé Gemini IA');
+  applyStepState('btn-onboard-sync', isGoogleSignedIn, 'Google Cloud connecté', 'Synchroniser Google Cloud');
+}
+
+export function updateDashboardDrillModes(metrics = null) {
+  const container = document.getElementById('dashboard-drill-modes');
+  const counts = typeof queueEngine.getDrillModeCounts === 'function'
+    ? queueEngine.getDrillModeCounts()
+    : { all: metrics?.queueLength || 0, mistakes: 0, flagged: 0, clinical: 0, croq: 0, unseen: 0 };
+  const activeMode = queueEngine.activeDrillMode || 'all';
+
+  if (container && typeof container.querySelectorAll === 'function') {
+    const pills = container.querySelectorAll('.drill-mode-pill[data-mode]');
+    pills.forEach(pill => {
+      const mode = pill.getAttribute('data-mode');
+      const count = counts[mode] || 0;
+      const isActive = mode === activeMode;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      pill.classList.toggle('is-empty', mode !== 'all' && count === 0);
+
+      const countEl = pill.querySelector?.(`[data-mode-count="${mode}"]`) || pill.querySelector?.('.drill-mode-count');
+      if (countEl) {
+        countEl.textContent = formatNumber(count);
+      }
+    });
+  }
+
+  return counts;
+}
+
+export function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
+  const ctaBtn = document.getElementById('btn-start-random') || document.getElementById('btn-launch-arena');
+  if (!ctaBtn) return;
+  const labelSpan = ctaBtn.querySelector?.('span');
+  if (!labelSpan) return;
+
+  const m = metrics || queueEngine.getDashboardMetrics();
+  const activeMode = queueEngine.activeDrillMode || 'all';
+  const totalChaps = Array.isArray(appState.allChapters) ? appState.allChapters.length : 0;
+  const isFilteredChaps = m.selectedChaptersCount > 0 && m.selectedChaptersCount < totalChaps;
+  const qCount = Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0);
+  const formattedCount = formatNumber(qCount);
+
+  if (qCount === 0) {
+    if (activeMode !== 'all') {
+      const fallbackTotal = modeCounts ? (modeCounts.all || 0) : m.remainingDistinctQuestions;
+      labelSpan.textContent = fallbackTotal > 0
+        ? `Aucune question dans ce filtre (0 Q)`
+        : `Programme maîtrisé ! (0 Q)`;
+    } else {
+      labelSpan.textContent = `Programme maîtrisé ! (0 Q)`;
+    }
+    return;
+  }
+
+  switch (activeMode) {
+    case 'mistakes':
+      labelSpan.textContent = `Driller mes fautes (${formattedCount} Q)`;
+      break;
+    case 'flagged':
+      labelSpan.textContent = `Réviser mes favoris (${formattedCount} Q)`;
+      break;
+    case 'clinical':
+      labelSpan.textContent = `Cas Cliniques (${formattedCount} Q)`;
+      break;
+    case 'croq':
+      labelSpan.textContent = `Entraînement CROQ (${formattedCount} Q)`;
+      break;
+    case 'unseen':
+      labelSpan.textContent = `Questions inédites (${formattedCount} Q)`;
+      break;
+    case 'custom':
+      labelSpan.textContent = `Driller ma sélection (${formattedCount} Q)`;
+      break;
+    default:
+      labelSpan.textContent = isFilteredChaps
+        ? `Driller ${m.selectedChaptersCount} cours sélectionnés (${formattedCount} Q)`
+        : `Lancer le Grand Mix (${formattedCount} Q)`;
+      break;
+  }
+}
+
+export function setupDashboardEventListeners() {
+  if (dashListenersBound || typeof document === 'undefined') return;
+  dashListenersBound = true;
+
+  // 1. Targeted drill mode pills
+  const drillModesEl = document.getElementById('dashboard-drill-modes');
+  if (drillModesEl) {
+    drillModesEl.onclick = (e) => {
+      const pill = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('.drill-mode-pill[data-mode]')
+        : null;
+      if (!pill) return;
+      const mode = pill.getAttribute('data-mode');
+      if (!mode) return;
+
+      const counts = typeof queueEngine.getDrillModeCounts === 'function'
+        ? queueEngine.getDrillModeCounts()
+        : null;
+      if (mode !== 'all' && counts && (counts[mode] || 0) === 0) {
+        const emptyMessages = {
+          mistakes: 'Aucune question en erreur active dans les cours sélectionnés.',
+          flagged: 'Aucune question épinglée (À revoir) dans les cours sélectionnés.',
+          clinical: 'Aucun cas clinique restant dans les cours sélectionnés.',
+          croq: 'Aucune question CROQ restante dans les cours sélectionnés.',
+          unseen: 'Toutes les questions de votre sélection ont déjà été vues !'
+        };
+        showAppToast(emptyMessages[mode] || 'Aucune question disponible pour ce mode.', { type: 'info' });
+        return;
+      }
+
+      queueEngine.initSession(queueEngine.selectedChapterIds, { mode, preserveTimestamp: true });
+      updateDashboardUI();
+      appState.firebaseSyncService?.triggerAutoPush?.();
+    };
+  }
+
+  // 2. Onboarding checklist actions
+  const btnOnboardExam = document.getElementById('btn-onboard-exam-date');
+  if (btnOnboardExam) {
+    btnOnboardExam.onclick = () => openSettingsModal({ focusSelector: '#settings-exam-date' });
+  }
+  const btnOnboardGemini = document.getElementById('btn-onboard-gemini-key');
+  if (btnOnboardGemini) {
+    btnOnboardGemini.onclick = () => openSettingsModal({ focusSelector: '#settings-gemini-key' });
+  }
+  const btnOnboardSync = document.getElementById('btn-onboard-sync');
+  if (btnOnboardSync) {
+    btnOnboardSync.onclick = () => {
+      if (typeof window !== 'undefined' && typeof window.openSyncModal === 'function') {
+        window.openSyncModal();
+      } else {
+        const modals = getDomModals();
+        if (modals.sync) openModal(modals.sync);
+      }
+    };
+  }
+  const btnDismissOnboarding = document.getElementById('btn-dismiss-onboarding');
+  if (btnDismissOnboarding) {
+    btnDismissOnboarding.onclick = () => {
+      try { localStorage.setItem(DASH_ONBOARDING_DISMISSED_KEY, '1'); } catch {}
+      const card = document.getElementById('dashboard-onboarding-card');
+      if (card) card.style.display = 'none';
+    };
+  }
+
+  // 3. Clickable Dashboard Sub-Stats deep links
+  const btnStatMistakes = document.getElementById('btn-dash-stat-mistakes');
+  if (btnStatMistakes) {
+    btnStatMistakes.onclick = () => {
+      if (typeof setNotebookStatusFilter === 'function') {
+        setNotebookStatusFilter('unmastered');
+      }
+      navigateToView('notebook');
+    };
+  }
+  const btnStatMastered = document.getElementById('btn-dash-stat-mastered');
+  if (btnStatMastered) {
+    btnStatMastered.onclick = () => navigateToView('stats');
+  }
+  const btnStatAssimilation = document.getElementById('btn-dash-stat-assimilation');
+  if (btnStatAssimilation) {
+    btnStatAssimilation.onclick = () => navigateToView('stats');
+  }
+
+  // 4. Settings live controls (theme, font-size, daily goal mode, Gemini sync opt-in, reset progress)
+  const themeSelect = document.getElementById('settings-theme-select');
+  if (themeSelect) {
+    themeSelect.onchange = (e) => {
+      const resolved = resolveSelectedTheme(e.target.value);
+      setReadingPrefs({ theme: resolved });
+      syncThemeToggleButton();
+    };
+  }
+
+  const fontSizeSelect = document.getElementById('settings-font-size-select');
+  if (fontSizeSelect) {
+    fontSizeSelect.onchange = (e) => {
+      setReadingPrefs({ fontSize: e.target.value });
+    };
+  }
+
+  const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+  const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+  if (dailyGoalModeSelect) {
+    dailyGoalModeSelect.onchange = (e) => {
+      const isCustom = e.target.value === 'custom';
+      if (dailyGoalValueInput) {
+        dailyGoalValueInput.style.display = isCustom ? 'inline-block' : 'none';
+        if (isCustom && (!dailyGoalValueInput.value || Number(dailyGoalValueInput.value) < 10)) {
+          dailyGoalValueInput.value = String(getCustomDailyGoal() || 60);
+        }
+      }
+    };
+  }
+
+  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+  if (syncGeminiChk) {
+    syncGeminiChk.onchange = (e) => {
+      setSyncGeminiKeysPreference(Boolean(e.target.checked));
+    };
+  }
+
+  const btnResetProgress = document.getElementById('btn-settings-reset-progress');
+  if (btnResetProgress) {
+    btnResetProgress.onclick = async () => {
+      const activeMod = getActiveModule();
+      const modTitle = activeMod ? activeMod.title : 'ce module';
+      const confirmed = await showConfirmModal({
+        title: `Réinitialiser ${modTitle} (2ème tour) ?`,
+        message: `Toutes les progressions de maîtrise, fautes actives et reports du module ${modTitle} seront remis à zéro pour démarrer un 2ème tour complet. Votre Carnet de Raisonnement IA et votre historique d'étude sont conservés.`,
+        confirmLabel: 'Réinitialiser le module',
+        cancelLabel: 'Annuler',
+        isDanger: true
+      });
+      if (!confirmed) return;
+
+      queueEngine.resetSessionProgress();
+      resetArenaSessionState();
+      appState.firebaseSyncService?.triggerAutoPush?.(true);
+      updateDashboardUI();
+      updateArenaDailyBadge();
+      updateModalLocalSummary();
+      if (appState.currentView === 'arena') {
+        loadNextArenaQuestion();
+      } else if (appState.currentView === 'stats') {
+        renderStatsUI();
+      }
+      const modals = getDomModals();
+      if (modals.settings) closeModal(modals.settings);
+      showAppToast(`🔄 Progression de ${modTitle} réinitialisée — bon 2ème tour !`, { type: 'success' });
+    };
+  }
+}
+
+export function openSettingsModal(options = {}) {
   const keyField = document.getElementById('settings-gemini-key');
   if (keyField) {
     const savedKeys = geminiService.getApiKey();
@@ -468,15 +857,58 @@ export function openSettingsModal() {
     if (badgeEl) badgeEl.textContent = curMode === 'scroll' ? 'Déroulant' : 'Séquentiel';
   }
 
+  const prefs = getReadingPrefs();
+  const themeSelect = document.getElementById('settings-theme-select');
+  if (themeSelect) {
+    let savedMode = prefs.theme || 'dark';
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem(DASH_THEME_MODE_KEY) === 'system') {
+        savedMode = 'system';
+      }
+    } catch {}
+    themeSelect.value = savedMode;
+  }
+
+  const fontSizeSelect = document.getElementById('settings-font-size-select');
+  if (fontSizeSelect) {
+    fontSizeSelect.value = prefs.fontSize || 'md';
+  }
+
+  const customGoal = getCustomDailyGoal();
+  const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+  const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+  if (dailyGoalModeSelect) {
+    dailyGoalModeSelect.value = customGoal ? 'custom' : 'auto';
+  }
+  if (dailyGoalValueInput) {
+    dailyGoalValueInput.value = String(customGoal || 60);
+    dailyGoalValueInput.style.display = customGoal ? 'inline-block' : 'none';
+  }
+
+  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+  if (syncGeminiChk) {
+    syncGeminiChk.checked = getSyncGeminiKeysPreference();
+  }
+
   setHighlightTranslateEnabled(isHighlightTranslateEnabled());
   setHighlightTranslateLang(getHighlightTranslateLang());
 
   updateActiveModuleBadge();
   renderModuleSelectorUI();
+
   const modals = getDomModals();
   if (modals.settings) {
-    modals.settings.style.display = 'flex';
+    const focusSelector = options && typeof options.focusSelector === 'string' ? options.focusSelector : null;
+    openModal(modals.settings, { initialFocusSelector: focusSelector });
     refreshLucide(modals.settings);
+    if (focusSelector && typeof modals.settings.querySelector === 'function') {
+      const targetEl = modals.settings.querySelector(focusSelector);
+      if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+        try {
+          targetEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+        } catch {}
+      }
+    }
   }
 }
 
@@ -506,12 +938,15 @@ export function updateDashboardUI() {
       } else {
         badgeCountdown.textContent = `⏳ J-${countdown.daysLeft} • Examen ${countdown.examDateStr}`;
       }
+    } else if (countdown.isCustomGoal) {
+      badgeCountdown.textContent = `🎯 Objectif fixe : ${formatNumber(countdown.customDailyGoal)}/j`;
     } else {
-      badgeCountdown.textContent = '⏳ Date examen à fixer';
+      badgeCountdown.textContent = '⏳ Estimation par défaut (28 j)';
     }
   }
 
   renderDashboardExamBanner(countdown, metrics);
+  updateDashboardOnboardingCard();
 
   const dailyTargetEl = document.getElementById('stat-daily-target');
   if (dailyTargetEl) {
@@ -548,18 +983,30 @@ export function updateDashboardUI() {
 
   const iterationsDescEl = document.getElementById('stat-iterations-desc');
   if (iterationsDescEl) {
-    if (countdown.hasDate) {
+    if (countdown.isCustomGoal) {
+      iterationsDescEl.textContent = countdown.hasDate
+        ? `Objectif quotidien personnalisé (${formatNumber(countdown.customDailyGoal)} QCM/j) • Examen prévu le ${countdown.examDateStr}.`
+        : `Objectif quotidien personnalisé (${formatNumber(countdown.customDailyGoal)} QCM/j).`;
+    } else if (countdown.hasDate) {
       iterationsDescEl.textContent = `Réponses justes cumulées pour tout nettoyer (programme complet) avant le ${countdown.examDateStr}.`;
     } else {
-      iterationsDescEl.textContent = `Réponses justes cumulées pour tout nettoyer (programme complet).`;
+      iterationsDescEl.textContent = `Estimation par défaut (28 j) — définissez votre date d'examen dans les paramètres pour une cadence exacte.`;
     }
   }
 
   const cadenceWrapEl = document.getElementById('metric-sub-target-cadence');
   if (cadenceWrapEl) {
-    cadenceWrapEl.title = countdown.hasDate
-      ? `Cadence calculée automatiquement pour éliminer tous les QCM avant le ${countdown.examDateStr}`
-      : `Cadence calculée automatiquement pour éliminer tous les QCM avant l'échéance`;
+    const subLabel = cadenceWrapEl.querySelector?.('.sub-target-label');
+    if (subLabel) {
+      subLabel.textContent = countdown.isCustomGoal ? 'OBJECTIF FIXE / JOUR' : 'À FAIRE PAR JOUR';
+    }
+    if (countdown.isCustomGoal) {
+      cadenceWrapEl.title = `Objectif quotidien fixe défini dans les paramètres (${countdown.customDailyGoal} QCM/jour)`;
+    } else if (countdown.hasDate) {
+      cadenceWrapEl.title = `Cadence calculée automatiquement pour éliminer tous les QCM avant le ${countdown.examDateStr}`;
+    } else {
+      cadenceWrapEl.title = `Estimation par défaut sur 28 jours — définissez votre date d'examen dans les paramètres`;
+    }
   }
 
   const chaptersBtnLabel = document.getElementById('btn-chapters-label');
@@ -570,6 +1017,9 @@ export function updateDashboardUI() {
       chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionnés (${metrics.queueLength} QCM en file)`;
     }
   }
+
+  const modeCounts = updateDashboardDrillModes(metrics);
+  updateDashboardPrimaryCta(metrics, modeCounts);
 
   const snoozedCount = queueEngine.getSnoozedCountToday();
   const snoozedAlert = document.getElementById('dashboard-snoozed-alert');

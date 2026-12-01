@@ -4852,64 +4852,6 @@
       "explanation_html": "<p><br></p>"
     },
     {
-      "id": "46.6",
-      "case_id": 46,
-      "is_croq": false,
-      "options": [
-        {
-          "id": 232326,
-          "text": "1+2+5",
-          "letter": "A",
-          "is_correct": false
-        },
-        {
-          "id": 232327,
-          "text": "1+4+5",
-          "letter": "B",
-          "is_correct": false
-        },
-        {
-          "id": 232328,
-          "text": "2+3+5",
-          "letter": "C",
-          "is_correct": false
-        },
-        {
-          "id": 232329,
-          "text": "2+4+5",
-          "letter": "D",
-          "is_correct": false
-        },
-        {
-          "id": 232330,
-          "text": "3+4+5",
-          "letter": "E",
-          "is_correct": true
-        }
-      ],
-      "metadata": {
-        "tags": [
-          "P1 2023"
-        ],
-        "type": "Cas clinique (QCM)",
-        "module": "Psychiatrie - Troubles bipolaires et troubles dépressifs",
-        "series": "Mystidia Exams"
-      },
-      "question": "Quelle sera votre conduite à tenir devant le nouveau tableau clinique ? (Cochez l'association juste) \n1 Retour à domicile en raison de l'amélioration thymique \n2 Augmentation du traitement antidépresseur \n3 Traitement médicamenteux thymorégulateur \n4 Arrêt du traitement antidépresseur \n5 Mise sous antipsychotique sédatif",
-      "has_media": false,
-      "statement": "Quelle sera votre conduite à tenir devant le nouveau tableau clinique ? (Cochez l'association juste) \n1 Retour à domicile en raison de l'amélioration thymique \n2 Augmentation du traitement antidépresseur \n3 Traitement médicamenteux thymorégulateur \n4 Arrêt du traitement antidépresseur \n5 Mise sous antipsychotique sédatif",
-      "sub_index": 6,
-      "media_urls": [],
-      "croq_answer": null,
-      "explanation": "",
-      "original_id": 47107,
-      "clinical_case": "Madame B., 75 ans, consulte son médecin traitant pour malaise général. Elle ne rapporte aucun antécédent particulier. Elle explique être triste depuis le décès brutal de son marie, il y a 10 mois. Depuis, elle pense perpétuellement à lui, refuse son départ, ne dort plus dans la chambre qu'elle partageait avec lui car elle « a l'impression qu'il est encore là » et a souvent le désir « d’avoir une crise cardiaque pour pouvoir le rejoindre ». Depuis quatre semaines, son état s’est détérioré, elle n'a plus goût à rien, ne sort plus de chez elle qu'une fois par semaine, pour faire ses courses. Elle se sent profondément triste et coupable, a eu des idées de mort sans scénario suicidaire ni velléité de passage à l’acte et dit clairement : « Je ne me ferai jamais de mal ». Le soir, elle a besoin de deux heures pour s'endormir. Elle a perdu l'appétit.",
-      "display_title": "Question 46 - Question 6",
-      "is_cas_clinique": true,
-      "croq_answer_html": "",
-      "explanation_html": "<p><br></p>"
-    },
-    {
       "id": 47,
       "case_id": null,
       "is_croq": false,

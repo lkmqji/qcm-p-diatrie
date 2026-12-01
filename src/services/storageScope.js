@@ -4,9 +4,22 @@
 // ============================================================
 
 import {
+  MEDICAL_YEARS,
+  normalizeModuleId,
   getActiveModuleId,
-  doesQuestionBelongToModule
+  doesQuestionBelongToModule,
+  resolveModuleIdForQuestionUid
 } from './moduleCatalog.js';
+
+export const SCOPED_BACKUP_BASE_KEYS = [
+  'drill_state',
+  'today_tracker',
+  'first_pass_records',
+  'lesson_sessions',
+  'reasoning_notes',
+  'study_history',
+  'ai_cache'
+];
 
 const LEGACY_PEDIA_KEY_MAP = {
   drill_state: 'pedia_drill_state_v1',
@@ -25,11 +38,61 @@ const LEGACY_PEDIA_KEY_MAP = {
 };
 
 export function resolveStorageKey(baseKey, moduleId) {
-  const modId = moduleId || getActiveModuleId();
+  const modId = normalizeModuleId(moduleId || getActiveModuleId());
   if (modId === 'pediatrie' && LEGACY_PEDIA_KEY_MAP[baseKey]) {
     return LEGACY_PEDIA_KEY_MAP[baseKey];
   }
   return `mod_${modId}_${baseKey}`;
+}
+
+export function enumerateModuleStorageKeys(moduleId = null) {
+  const modId = normalizeModuleId(moduleId || getActiveModuleId());
+  const keys = {};
+  for (const baseKey of SCOPED_BACKUP_BASE_KEYS) {
+    keys[baseKey] = resolveStorageKey(baseKey, modId);
+  }
+  return keys;
+}
+
+export function getBackupModuleIds() {
+  const moduleIds = new Set(['pediatrie', getActiveModuleId()]);
+
+  if (Array.isArray(MEDICAL_YEARS)) {
+    for (const year of MEDICAL_YEARS) {
+      for (const mod of (year.modules || [])) {
+        if (!mod || !mod.id) continue;
+        if (mod.available) {
+          moduleIds.add(mod.id);
+        } else if (typeof localStorage !== 'undefined') {
+          const hasAnyData = SCOPED_BACKUP_BASE_KEYS.some(baseKey => {
+            try {
+              return localStorage.getItem(resolveStorageKey(baseKey, mod.id)) !== null;
+            } catch {
+              return false;
+            }
+          });
+          if (hasAnyData) moduleIds.add(mod.id);
+        }
+      }
+    }
+  }
+
+  if (typeof localStorage !== 'undefined') {
+    try {
+      const len = localStorage.length || 0;
+      const re = /^mod_([a-z0-9_]+?)_(drill_state|reasoning_notes|study_history|lesson_sessions|first_pass_records|today_tracker|ai_cache)$/i;
+      for (let i = 0; i < len; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        const m = key.match(re);
+        if (m && m[1]) {
+          moduleIds.add(normalizeModuleId(m[1]));
+        }
+      }
+    } catch {}
+  }
+
+  return Array.from(moduleIds);
 }
 
 export function getScopedItem(baseKey, moduleId) {
@@ -243,7 +306,10 @@ if (typeof localStorage !== 'undefined') {
 
 if (typeof window !== 'undefined') {
   window.StorageScope = {
+    SCOPED_BACKUP_BASE_KEYS,
     resolveStorageKey,
+    enumerateModuleStorageKeys,
+    getBackupModuleIds,
     getScopedItem,
     setScopedItem,
     removeScopedItem,

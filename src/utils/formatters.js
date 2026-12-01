@@ -28,6 +28,66 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|avif);base64,[A-Za-z0-9+/=\s]+$/i;
+const CAMEL_MEDICAL_WHITELIST_RE = /^(?:P[ée]diaDrill|DiGeorge|MacConkey|McBurney|McCune|DeQuervain|DeToni|VonWillebrand|UpToDate|PubMed|MedScape|BioM[ée]rieux|GlaxoSmithKline|JavaScript|TypeScript|GitHub|YouTube|WhatsApp|iPhone|iPad|iKb|Ig[AGMED]|sIgA|HbA1c|NaCl|CaCl2|KCl|MgSO4|NaHCO3|SpO2|PaO2|PaCO2|FiO2|pH|mEq|mOsm|kCal|mRNA|tRNA|cAMP|eGFR|hCG|tPA|vWF)$/i;
+const CAMEL_MEDICAL_PREFIX_RE = /^(?:mc|mac|von|van|anti|auto|post|n[ée]o|neo|hypo|hyper|mono|poly|micro|macro|milli|kilo|nano|pico|immuno|neuro|cardio|h[ée]pato|n[ée]phro|pneumo|gastro|endo|h[ée]mo|h[ée]mato|onco|ortho|rhumato|gyn[ée]co|dermato|ophtalmo|psycho|pharmaco|physio|patho|staphylo|strepto|myco|ent[ée]ro|entero|c[ée]pha|fluoro|hydro|pseudo|intra|extra|sous|trans|inter|p[ée]ri|peri|para|sub|super|ultra|r[ée]tro|retro|m[ée]ta|meta|iso|allo|x[ée]no|p[ée]dia|bio|pub|med|git|you|whats|java|type|upTo)$/i;
+
+export function sanitizeUrl(url, { allowRelative = true, allowDataImage = false, allowedHosts = null } = {}) {
+  if (typeof url !== 'string') return '';
+  const cleaned = url.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (!cleaned) return '';
+
+  const lowerCompact = cleaned.replace(/\s+/g, '').toLowerCase();
+
+  // Reject dangerous schemes explicitly
+  if (/^(?:javascript|vbscript|file|blob):/.test(lowerCompact)) {
+    return '';
+  }
+
+  // Handle data: URIs strictly (opt-in raster base64 images only; never SVG/HTML)
+  if (/^data:/i.test(lowerCompact)) {
+    if (allowDataImage && SAFE_DATA_IMAGE_RE.test(cleaned)) {
+      return cleaned;
+    }
+    return '';
+  }
+
+  // Reject protocol-relative URLs (//evil.com)
+  if (cleaned.startsWith('//')) {
+    return '';
+  }
+
+  // Handle relative paths (./, ../, / single-slash)
+  if (cleaned.startsWith('./') || cleaned.startsWith('../') || cleaned.startsWith('/')) {
+    if (!allowRelative) return '';
+    return cleaned;
+  }
+
+  // Absolute HTTP(S) URLs
+  if (/^https?:\/\//i.test(cleaned)) {
+    try {
+      const parsed = new URL(cleaned);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return '';
+      }
+      if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
+        if (parsed.protocol !== 'https:') return '';
+        const host = parsed.hostname.toLowerCase();
+        const isAllowed = allowedHosts.some(h => {
+          const norm = String(h || '').trim().toLowerCase().replace(/^\.+/, '');
+          return norm && (host === norm || host.endsWith('.' + norm));
+        });
+        if (!isAllowed) return '';
+      }
+      return cleaned;
+    } catch {
+      return '';
+    }
+  }
+
+  return '';
+}
+
 export function parseMarkdownInline(text) {
   if (!text) return '';
   const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(String(text)) : String(text))
@@ -50,10 +110,17 @@ export function formatMedicalContent(raw) {
   if (!raw || typeof raw !== 'string') return '';
 
   let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(raw) : raw.trim();
-  text = text.replace(/[\u200B-\u200D\uFEFF]/g, '');
+  text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '');
   text = text.replace(/([^\n\r])\s*([➢⁃•►▶✔✓])\s*/g, '$1\n$2 ');
   text = text.replace(/[\u00a0\s]{3,}([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ0-9<])/g, '\n- $1');
-  text = text.replace(/([a-zàâäéèêëîïôöùûüç]{3,})([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]{2,})/g, '$1.\n\n$2');
+  text = text.replace(/(https?:\/\/\S+)|([A-Za-zÀ-ÖØ-öø-ÿ0-9'-]*[a-zàâäéèêëîïôöùûüç]{3,})([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]{2,})/g, (match, urlPart, leftWord, rightWord) => {
+    if (urlPart) return urlPart;
+    const fullToken = `${leftWord}${rightWord}`;
+    if (CAMEL_MEDICAL_WHITELIST_RE.test(fullToken) || CAMEL_MEDICAL_PREFIX_RE.test(leftWord)) {
+      return match;
+    }
+    return `${leftWord}.\n\n${rightWord}`;
+  });
   text = text.replace(/([a-z0-9\)])\s*\.\s*([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ])/g, '$1. $2');
   text = text.replace(/([a-z0-9\)])\s*\.\s*(Amyotrophie|H[ée]patom[ée]galie|Distension|L[ée]sions|Biologie|An[ée]mie|Troubles?|Signes?|Phase|Aspect|Examens?|Culture|Ponction|Traitement|Diagnostic|Pronostic|Surveillance|Lutte|Am[ée]lioration|Inconv[ée]nient|Lorsque|Elle|Il|Les|La|Le|Des|En|Pour|Dans)\b/g, '$1.\n\n$2');
   text = text.replace(/(^|[^\n\r])\s*([a-eA-E])\s*[-–/:]\s*(?:-?\s*)?(Vrai|Faux|VRAI|FAUX|Fausse|Juste|Perplexe)\b/gi, '$1\n- **$2) $3** : ');
@@ -184,6 +251,7 @@ export function formatMedicalContent(raw) {
 if (typeof window !== 'undefined') {
   window.cleanLatexMath = cleanLatexMath;
   window.formatMedicalContent = formatMedicalContent;
+  window.sanitizeUrl = sanitizeUrl;
 }
 
 export function formatReasoningNote(noteText) {

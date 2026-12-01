@@ -1,13 +1,155 @@
 // Study Progress & Analytics Tracking Service for PédiaDrill
 // Manages daily study history, intelligent sessions, precise question timers, streaks, first-pass discovery tracking, and analytics.
 import { resolveStorageKey } from './storageScope.js';
+import { getActiveModuleId } from './moduleCatalog.js';
 
-function getStudyHistoryKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('study_history') : 'pedia_study_history_v1';
+function getStudyHistoryKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('study_history', moduleId) : 'pedia_study_history_v1';
 }
 
-function getFirstPassKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('first_pass_records') : 'pedia_first_pass_records_v2';
+function getFirstPassKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('first_pass_records', moduleId) : 'pedia_first_pass_records_v2';
+}
+
+function readCustomDailyGoalOverride() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+    return (Number.isFinite(raw) && raw > 0) ? Math.round(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatCalendarDateStr(year, monthIndex, day) {
+  const d = new Date(year, monthIndex, day);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+
+function parseCalendarDateStr(dateStr) {
+  const parts = String(dateStr || '').split('-').map(Number);
+  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
+  return { year: parts[0], month: parts[1], day: parts[2] };
+}
+
+function dateStrToUtcDayNumber(dateStr) {
+  const p = parseCalendarDateStr(dateStr);
+  if (!p) return null;
+  return Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86400000);
+}
+
+function addCalendarDaysToStr(dateStr, deltaDays) {
+  const p = parseCalendarDateStr(dateStr);
+  if (!p) return dateStr;
+  return formatCalendarDateStr(p.year, p.month - 1, p.day + deltaDays);
+}
+
+function createEmptyDayRecord(dateStr) {
+  return {
+    dateStr,
+    totalQuestions: 0,
+    correctAnswers: 0,
+    wrongAnswers: 0,
+    totalTimeSeconds: 0,
+    sessionsCount: 0,
+    avgTimePerQuestion: 0,
+    totalTimeCorrect: 0,
+    totalTimeWrong: 0,
+    avgTimeCorrect: 0,
+    avgTimeWrong: 0,
+    firstPassQuestions: 0,
+    firstPassCorrect: 0,
+    firstPassWrong: 0,
+    chaptersStats: {},
+    lastActivityTimestamp: 0
+  };
+}
+
+function mergeHistoryObjects(targetHistory, remoteHistory) {
+  if (!remoteHistory || typeof remoteHistory !== 'object') return false;
+  const target = (targetHistory && typeof targetHistory === 'object') ? targetHistory : {};
+
+  for (const [dateStr, rDay] of Object.entries(remoteHistory)) {
+    if (!rDay || typeof rDay !== 'object') continue;
+    const lDay = target[dateStr];
+
+    if (!lDay) {
+      const copy = { ...createEmptyDayRecord(dateStr), ...rDay, dateStr };
+      const cor = Math.max(0, Number(copy.correctAnswers) || 0);
+      const wr = Math.max(0, Number(copy.wrongAnswers) || 0);
+      copy.correctAnswers = cor;
+      copy.wrongAnswers = wr;
+      copy.totalQuestions = cor + wr;
+      target[dateStr] = copy;
+    } else {
+      const maxCorrect = Math.max(lDay.correctAnswers || 0, rDay.correctAnswers || 0);
+      const maxWrong = Math.max(lDay.wrongAnswers || 0, rDay.wrongAnswers || 0);
+      const totalQuestions = maxCorrect + maxWrong;
+
+      const lTimeCor = (typeof lDay.totalTimeCorrect === 'number' && lDay.totalTimeCorrect > 0)
+        ? lDay.totalTimeCorrect
+        : Math.round((lDay.avgTimeCorrect || 0) * (lDay.correctAnswers || 0));
+      const rTimeCor = (typeof rDay.totalTimeCorrect === 'number' && rDay.totalTimeCorrect > 0)
+        ? rDay.totalTimeCorrect
+        : Math.round((rDay.avgTimeCorrect || 0) * (rDay.correctAnswers || 0));
+      const maxTimeCorrect = Math.max(lTimeCor, rTimeCor);
+
+      const lTimeWr = (typeof lDay.totalTimeWrong === 'number' && lDay.totalTimeWrong > 0)
+        ? lDay.totalTimeWrong
+        : Math.round((lDay.avgTimeWrong || 0) * (lDay.wrongAnswers || 0));
+      const rTimeWr = (typeof rDay.totalTimeWrong === 'number' && rDay.totalTimeWrong > 0)
+        ? rDay.totalTimeWrong
+        : Math.round((rDay.avgTimeWrong || 0) * (rDay.wrongAnswers || 0));
+      const maxTimeWrong = Math.max(lTimeWr, rTimeWr);
+
+      const maxTime = Math.max(
+        lDay.totalTimeSeconds || 0,
+        rDay.totalTimeSeconds || 0,
+        maxTimeCorrect + maxTimeWrong
+      );
+      const maxSessions = Math.max(lDay.sessionsCount || 0, rDay.sessionsCount || 0);
+
+      lDay.correctAnswers = maxCorrect;
+      lDay.wrongAnswers = maxWrong;
+      lDay.totalQuestions = totalQuestions;
+      lDay.totalTimeCorrect = maxTimeCorrect;
+      lDay.totalTimeWrong = maxTimeWrong;
+      lDay.totalTimeSeconds = maxTime;
+      lDay.sessionsCount = maxSessions;
+      lDay.avgTimePerQuestion = totalQuestions > 0 ? Math.round((maxTime / totalQuestions) * 10) / 10 : 0;
+      lDay.avgTimeCorrect = maxCorrect > 0 ? Math.round((maxTimeCorrect / maxCorrect) * 10) / 10 : 0;
+      lDay.avgTimeWrong = maxWrong > 0 ? Math.round((maxTimeWrong / maxWrong) * 10) / 10 : 0;
+      lDay.lastActivityTimestamp = Math.max(lDay.lastActivityTimestamp || 0, rDay.lastActivityTimestamp || 0);
+
+      lDay.firstPassCorrect = Math.max(lDay.firstPassCorrect || 0, rDay.firstPassCorrect || 0);
+      lDay.firstPassWrong = Math.max(lDay.firstPassWrong || 0, rDay.firstPassWrong || 0);
+      lDay.firstPassQuestions = Math.max(
+        lDay.firstPassQuestions || 0,
+        rDay.firstPassQuestions || 0,
+        lDay.firstPassCorrect + lDay.firstPassWrong
+      );
+
+      if ((typeof lDay.dailyGoal !== 'number' || lDay.dailyGoal <= 0) && typeof rDay.dailyGoal === 'number' && rDay.dailyGoal > 0) {
+        lDay.dailyGoal = rDay.dailyGoal;
+      }
+
+      if (rDay.chaptersStats && typeof rDay.chaptersStats === 'object') {
+        if (!lDay.chaptersStats) lDay.chaptersStats = {};
+        for (const [chId, rCh] of Object.entries(rDay.chaptersStats)) {
+          if (!rCh || typeof rCh !== 'object') continue;
+          const lCh = lDay.chaptersStats[chId] || { correct: 0, wrong: 0, timeSeconds: 0 };
+          lCh.correct = Math.max(lCh.correct || 0, rCh.correct || 0);
+          lCh.wrong = Math.max(lCh.wrong || 0, rCh.wrong || 0);
+          lCh.timeSeconds = Math.max(lCh.timeSeconds || 0, rCh.timeSeconds || 0);
+          lDay.chaptersStats[chId] = lCh;
+        }
+      }
+    }
+  }
+  return true;
 }
 
 export const INACTIVITY_THRESHOLD_MS = 2 * 60 * 1000; // 2 minutes: pause timer
@@ -34,6 +176,27 @@ export class StudyTracker {
     this.dailyGoalProvider = typeof providerFn === 'function' ? providerFn : null;
   }
 
+  /**
+   * Resolve effective daily goal, honoring customDailyGoal override when configured
+   */
+  resolveEffectiveDailyGoal() {
+    const customOverride = readCustomDailyGoalOverride();
+    if (customOverride && customOverride > 0) {
+      return customOverride;
+    }
+    if (typeof this.dailyGoalProvider === 'function') {
+      try {
+        const goal = Number(this.dailyGoalProvider());
+        if (Number.isFinite(goal) && goal > 0) {
+          return Math.round(goal);
+        }
+      } catch (e) {
+        console.warn("Failed to resolve daily goal:", e);
+      }
+    }
+    return null;
+  }
+
   reloadForModule() {
     this.history = this.loadHistory();
     this.firstPassRecords = this.loadFirstPassRecords();
@@ -45,10 +208,10 @@ export class StudyTracker {
     this.lastActionTimestamp = Date.now();
   }
 
-  loadHistory() {
+  loadHistory(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return {};
-      const raw = localStorage.getItem(getStudyHistoryKey());
+      const raw = localStorage.getItem(getStudyHistoryKey(moduleId));
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return (parsed && typeof parsed === 'object') ? parsed : {};
@@ -58,23 +221,25 @@ export class StudyTracker {
     }
   }
 
-  saveHistory() {
+  saveHistory(moduleId = null, historyObj = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getStudyHistoryKey(), JSON.stringify(this.history));
+      const payload = historyObj || this.history;
+      localStorage.setItem(getStudyHistoryKey(moduleId), JSON.stringify(payload));
     } catch (e) {
       console.warn("Failed to save study history:", e);
     }
   }
 
-  loadFirstPassRecords() {
+  loadFirstPassRecords(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return {};
+      const key = getFirstPassKey(moduleId);
       // Purge legacy biased v1 store if migrating to v2
-      if (localStorage.getItem('pedia_first_pass_records_v1') && !localStorage.getItem(getFirstPassKey())) {
+      if (!moduleId && localStorage.getItem('pedia_first_pass_records_v1') && !localStorage.getItem(key)) {
         localStorage.removeItem('pedia_first_pass_records_v1');
       }
-      const raw = localStorage.getItem(getFirstPassKey());
+      const raw = localStorage.getItem(key);
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return (parsed && typeof parsed === 'object') ? parsed : {};
@@ -84,10 +249,11 @@ export class StudyTracker {
     }
   }
 
-  saveFirstPassRecords() {
+  saveFirstPassRecords(moduleId = null, recordsObj = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getFirstPassKey(), JSON.stringify(this.firstPassRecords));
+      const payload = recordsObj || this.firstPassRecords;
+      localStorage.setItem(getFirstPassKey(moduleId), JSON.stringify(payload));
     } catch (e) {
       console.warn("Failed to save first-pass records:", e);
     }
@@ -95,16 +261,10 @@ export class StudyTracker {
 
   /**
    * Seed first-pass records from pre-existing queueEngine.stats and reasoning notes
-   * Option B: Reconstructs realistic discovery history:
-   * - Any question with registered mistakes (st.mistakes > 0 or in reasoningNotes notebook)
-   *   is identified as failed upon 1st discovery encounter.
-   * - Any question cleared without mistakes (st.current > 0 && st.mistakes === 0)
-   *   is identified as succeeded on 1st discovery encounter.
    */
   seedFirstPassFromExistingStats(queueStats, rawReasoningNotes = []) {
     if (!queueStats || typeof queueStats !== 'object') return;
 
-    // Collect mistake question UIDs from AI reasoning notebook
     const notebookMistakeUids = new Set();
     if (Array.isArray(rawReasoningNotes)) {
       rawReasoningNotes.forEach(note => {
@@ -121,14 +281,12 @@ export class StudyTracker {
       const hasMistakes = (st.mistakes > 0) || notebookMistakeUids.has(uid);
       const hasAttempts = (st.current > 0) || (st.mistakes > 0);
 
-      if (!hasAttempts) continue; // Unanswered question
+      if (!hasAttempts) continue;
 
       if (hasMistakes) {
-        // Option B reconstruction: In SRS, any question with an error was failed on discovery pass
         this.firstPassRecords[uid] = false;
         modified = true;
       } else if (st.current > 0 && st.mistakes === 0) {
-        // Cleared flawlessly with 0 mistakes
         this.firstPassRecords[uid] = true;
         modified = true;
       }
@@ -141,33 +299,26 @@ export class StudyTracker {
 
   getTodayDateStr() {
     const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    return formatCalendarDateStr(now.getFullYear(), now.getMonth(), now.getDate());
   }
 
   /**
-   * Get or initialize daily study record
+   * Read-only day record lookup: NEVER mutates this.history for missing dates
+   */
+  getDayRecord(dateStr = this.getTodayDateStr()) {
+    if (this.history && this.history[dateStr]) {
+      return this.history[dateStr];
+    }
+    return createEmptyDayRecord(dateStr);
+  }
+
+  /**
+   * Get or initialize daily study record (write path)
    */
   getOrCreateDayRecord(dateStr = this.getTodayDateStr()) {
     if (!this.history[dateStr]) {
       this.history[dateStr] = {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        totalTimeCorrect: 0,
-        totalTimeWrong: 0,
-        avgTimeCorrect: 0,
-        avgTimeWrong: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}, // chapterId -> { correct: 0, wrong: 0, timeSeconds: 0 }
+        ...createEmptyDayRecord(dateStr),
         lastActivityTimestamp: Date.now()
       };
     }
@@ -181,7 +332,6 @@ export class StudyTracker {
     const now = Date.now();
     const dayRecord = this.getOrCreateDayRecord();
 
-    // Check if we need to increment session count
     const timeSinceLastAction = now - (dayRecord.lastActivityTimestamp || 0);
     if (!this.activeSessionStarted || timeSinceLastAction > SESSION_GAP_THRESHOLD_MS) {
       dayRecord.sessionsCount = (dayRecord.sessionsCount || 0) + 1;
@@ -223,35 +373,36 @@ export class StudyTracker {
 
   /**
    * Called when a question is answered (right or wrong)
-   * Returns elapsed time in seconds for this question
+   * Optional explicitDurationSeconds allows clinical cases to distribute elapsed time evenly
    */
-  recordAnswer(isCorrect, chapterId = 'general', questionUid = null) {
+  recordAnswer(isCorrect, chapterId = 'general', questionUid = null, explicitDurationSeconds = null) {
     const now = Date.now();
-    let durationMs = this.accumulatedQuestionTimeMs;
+    let durationSeconds;
 
-    if (this.currentQuestionStartTime && !this.isTimerPaused) {
-      durationMs += (now - this.currentQuestionStartTime);
-    }
-
-    // Default to at least 1 second if answered very quickly, and cap at max to avoid idle inflation
-    let durationSeconds = Math.round(durationMs / 1000);
-    if (durationSeconds < 1) durationSeconds = 1;
-    if (durationSeconds > MAX_QUESTION_TIME_CAP_SEC) {
-      durationSeconds = MAX_QUESTION_TIME_CAP_SEC;
+    if (typeof explicitDurationSeconds === 'number' && Number.isFinite(explicitDurationSeconds) && explicitDurationSeconds > 0) {
+      durationSeconds = Math.min(MAX_QUESTION_TIME_CAP_SEC, Math.max(1, Math.round(explicitDurationSeconds)));
+    } else {
+      let durationMs = this.accumulatedQuestionTimeMs;
+      if (this.currentQuestionStartTime && !this.isTimerPaused) {
+        const elapsed = now - this.currentQuestionStartTime;
+        // Enforce INACTIVITY_THRESHOLD_MS cap on single unbroken segment
+        durationMs += Math.min(elapsed, INACTIVITY_THRESHOLD_MS);
+      }
+      durationSeconds = Math.round(durationMs / 1000);
+      if (durationSeconds < 1) durationSeconds = 1;
+      if (durationSeconds > MAX_QUESTION_TIME_CAP_SEC) {
+        durationSeconds = MAX_QUESTION_TIME_CAP_SEC;
+      }
     }
 
     const todayStr = this.getTodayDateStr();
     const day = this.getOrCreateDayRecord(todayStr);
 
-    // Freeze initial daily goal on the first QCM answered today
-    if ((typeof day.dailyGoal !== 'number' || day.dailyGoal <= 0) && typeof this.dailyGoalProvider === 'function') {
-      try {
-        const goal = Number(this.dailyGoalProvider());
-        if (Number.isFinite(goal) && goal > 0) {
-          day.dailyGoal = Math.round(goal);
-        }
-      } catch (e) {
-        console.warn("Failed to resolve daily goal:", e);
+    // Freeze initial daily goal on the first QCM answered today (honoring customDailyGoal override)
+    if (typeof day.dailyGoal !== 'number' || day.dailyGoal <= 0) {
+      const effectiveGoal = this.resolveEffectiveDailyGoal();
+      if (effectiveGoal && effectiveGoal > 0) {
+        day.dailyGoal = effectiveGoal;
       }
     }
 
@@ -279,9 +430,8 @@ export class StudyTracker {
       }
     }
 
-    // Averages
-    day.avgTimePerQuestion = day.totalQuestions > 0 
-      ? Math.round((day.totalTimeSeconds / day.totalQuestions) * 10) / 10 
+    day.avgTimePerQuestion = day.totalQuestions > 0
+      ? Math.round((day.totalTimeSeconds / day.totalQuestions) * 10) / 10
       : 0;
 
     day.avgTimeCorrect = day.correctAnswers > 0
@@ -292,7 +442,6 @@ export class StudyTracker {
       ? Math.round((day.totalTimeWrong / day.wrongAnswers) * 10) / 10
       : 0;
 
-    // Chapter breakdown
     if (chapterId) {
       if (!day.chaptersStats) day.chaptersStats = {};
       if (!day.chaptersStats[chapterId]) {
@@ -307,7 +456,6 @@ export class StudyTracker {
     day.lastActivityTimestamp = now;
     this.lastActionTimestamp = now;
 
-    // Reset current question timers
     this.currentQuestionStartTime = null;
     this.accumulatedQuestionTimeMs = 0;
     this.isTimerPaused = false;
@@ -325,12 +473,7 @@ export class StudyTracker {
     const correct = records.filter(r => r === true).length;
     const wrong = total - correct;
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-    return {
-      total,
-      correct,
-      wrong,
-      pct
-    };
+    return { total, correct, wrong, pct };
   }
 
   /**
@@ -341,6 +484,7 @@ export class StudyTracker {
     let correct = 0;
     let wrong = 0;
     for (const d of days) {
+      if (!d) continue;
       total += (d.firstPassQuestions || 0);
       correct += (d.firstPassCorrect || 0);
       wrong += (d.firstPassWrong || 0);
@@ -350,11 +494,11 @@ export class StudyTracker {
   }
 
   /**
-   * Calculate consecutive days study streak
+   * Calculate consecutive days study streak using DST-safe calendar arithmetic
    */
   getStreakMetrics() {
     const dates = Object.keys(this.history)
-      .filter(d => this.history[d].totalQuestions > 0)
+      .filter(d => this.history[d] && (this.history[d].totalQuestions || 0) > 0 && dateStrToUtcDayNumber(d) !== null)
       .sort();
 
     if (dates.length === 0) {
@@ -362,26 +506,18 @@ export class StudyTracker {
     }
 
     const todayStr = this.getTodayDateStr();
-    const isStudiedToday = (this.history[todayStr] && this.history[todayStr].totalQuestions > 0);
+    const isStudiedToday = Boolean(this.history[todayStr] && (this.history[todayStr].totalQuestions || 0) > 0);
 
-    // Date math
-    const oneDayMs = 24 * 60 * 60 * 1000;
-    let currentStreak = 0;
+    // DST-safe integer UTC day numbers for max streak calculation
+    const dayNumbers = dates.map(d => dateStrToUtcDayNumber(d)).sort((a, b) => a - b);
+
     let maxStreak = 0;
     let tempStreak = 0;
-
-    // Parse all active dates as midnight timestamps
-    const activeTimestamps = dates.map(d => {
-      const parts = d.split('-').map(Number);
-      return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
-    }).sort((a, b) => a - b);
-
-    // Calculate max streak across all time
-    for (let i = 0; i < activeTimestamps.length; i++) {
+    for (let i = 0; i < dayNumbers.length; i++) {
       if (i === 0) {
         tempStreak = 1;
       } else {
-        const diffDays = Math.round((activeTimestamps[i] - activeTimestamps[i - 1]) / oneDayMs);
+        const diffDays = dayNumbers[i] - dayNumbers[i - 1];
         if (diffDays === 1) {
           tempStreak += 1;
         } else if (diffDays > 1) {
@@ -393,23 +529,21 @@ export class StudyTracker {
       }
     }
 
-    // Calculate current streak backwards from today or yesterday
-    const now = new Date();
-    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const yesterdayMidnight = todayMidnight - oneDayMs;
+    // DST-safe backward calendar date walk for current streak
+    const activeDateSet = new Set(dates);
+    const yesterdayStr = addCalendarDaysToStr(todayStr, -1);
+    let checkDateStr = isStudiedToday ? todayStr : yesterdayStr;
+    let currentStreak = 0;
 
-    let checkTime = isStudiedToday ? todayMidnight : yesterdayMidnight;
-    const activeSet = new Set(activeTimestamps);
-
-    while (activeSet.has(checkTime)) {
+    while (activeDateSet.has(checkDateStr)) {
       currentStreak += 1;
-      checkTime -= oneDayMs;
+      checkDateStr = addCalendarDaysToStr(checkDateStr, -1);
     }
 
     return {
       currentStreak,
       maxStreak: Math.max(maxStreak, currentStreak),
-      isStudiedToday: !!isStudiedToday
+      isStudiedToday
     };
   }
 
@@ -425,7 +559,7 @@ export class StudyTracker {
     let totalTimeCorrect = 0;
     let totalTimeWrong = 0;
 
-    const chapterTotals = {}; // chapterId -> { correct: 0, wrong: 0, timeSeconds: 0 }
+    const chapterTotals = {};
 
     for (const d of days) {
       if (!d) continue;
@@ -457,7 +591,7 @@ export class StudyTracker {
       }
     }
 
-    const accuracyPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const accuracyPct = totalQuestions > 0 ? Math.min(100, Math.round((totalCorrect / totalQuestions) * 100)) : 0;
     const avgTimePerQuestion = totalQuestions > 0 ? Math.round((totalTimeSeconds / totalQuestions) * 10) / 10 : 0;
     const avgTimeCorrect = totalCorrect > 0 ? Math.round((totalTimeCorrect / totalCorrect) * 10) / 10 : 0;
     const avgTimeWrong = totalWrong > 0 ? Math.round((totalTimeWrong / totalWrong) * 10) / 10 : 0;
@@ -492,23 +626,23 @@ export class StudyTracker {
   getGlobalAnalytics() {
     const allDays = Object.values(this.history).sort((a, b) => a.dateStr.localeCompare(b.dateStr));
     const analytics = this.getAnalyticsForDays(allDays);
-    // For global analytics, firstPass covers all unique records ever
     analytics.firstPass = this.getFirstPassAnalytics();
     return analytics;
   }
 
   /**
-   * Get days filtered by range: 'today' | '7' | '30' | 'all'
+   * Get days filtered by range: 'today' | '7' | '30' | 'all' (read-only, never mutates history)
    */
   getDaysByRange(range = '30') {
     if (range === 'today') {
-      const todayStr = this.getTodayDateStr();
-      return [this.getOrCreateDayRecord(todayStr)];
+      return [this.getDayRecord(this.getTodayDateStr())];
     }
 
-    const allDays = Object.values(this.history).sort((a, b) => a.dateStr.localeCompare(b.dateStr));
+    const allDays = Object.values(this.history)
+      .filter(d => d && d.dateStr)
+      .sort((a, b) => a.dateStr.localeCompare(b.dateStr));
     if (range === 'all') {
-      return allDays.length > 0 ? allDays : [this.getOrCreateDayRecord(this.getTodayDateStr())];
+      return allDays.length > 0 ? allDays : [this.getDayRecord(this.getTodayDateStr())];
     }
 
     const numDays = parseInt(range, 10) || 30;
@@ -516,31 +650,15 @@ export class StudyTracker {
     const result = [];
 
     for (let i = numDays - 1; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const dateStr = `${year}-${month}-${day}`;
-      result.push(this.history[dateStr] || {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}
-      });
+      const dateStr = formatCalendarDateStr(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      result.push(this.getDayRecord(dateStr));
     }
 
     return result;
   }
 
   /**
-   * Get days filtered by custom date range: [startDateStr, endDateStr]
+   * Get days filtered by custom date range: [startDateStr, endDateStr] using DST-safe calendar dates
    */
   getDaysByCustomRange(startDateStr, endDateStr) {
     if (!startDateStr || !endDateStr) return this.getDaysByRange('7');
@@ -550,90 +668,45 @@ export class StudyTracker {
       [start, end] = [end, start];
     }
 
-    const partsStart = start.split('-').map(Number);
-    const partsEnd = end.split('-').map(Number);
-    const dStart = new Date(partsStart[0], partsStart[1] - 1, partsStart[2]);
-    const dEnd = new Date(partsEnd[0], partsEnd[1] - 1, partsEnd[2]);
+    const pStart = parseCalendarDateStr(start);
+    const startUtcDay = dateStrToUtcDayNumber(start);
+    const endUtcDay = dateStrToUtcDayNumber(end);
+    if (!pStart || startUtcDay === null || endUtcDay === null) {
+      return this.getDaysByRange('7');
+    }
 
+    const diffDays = Math.min(365, Math.max(0, endUtcDay - startUtcDay));
     const result = [];
-    const oneDayMs = 24 * 60 * 60 * 1000;
-    const diffDays = Math.min(365, Math.round((dEnd.getTime() - dStart.getTime()) / oneDayMs));
 
     for (let i = 0; i <= diffDays; i++) {
-      const cur = new Date(dStart.getTime() + i * oneDayMs);
-      const y = cur.getFullYear();
-      const m = String(cur.getMonth() + 1).padStart(2, '0');
-      const d = String(cur.getDate()).padStart(2, '0');
-      const dateStr = `${y}-${m}-${d}`;
-      result.push(this.history[dateStr] || {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}
-      });
+      const dateStr = formatCalendarDateStr(pStart.year, pStart.month - 1, pStart.day + i);
+      result.push(this.getDayRecord(dateStr));
     }
 
     return result;
   }
 
   /**
-   * Merge external study history object (e.g. from Google Cloud Firestore)
+   * Merge external study history object into active module
    */
   mergeHistory(remoteHistory) {
-    if (!remoteHistory || typeof remoteHistory !== 'object') return false;
-
-    for (const [dateStr, rDay] of Object.entries(remoteHistory)) {
-      if (!rDay || typeof rDay !== 'object') continue;
-      const lDay = this.history[dateStr];
-
-      if (!lDay) {
-        this.history[dateStr] = { ...rDay };
-      } else {
-        // Non-destructive combination: retain highest question volume or combine sessions
-        const maxQuestions = Math.max(lDay.totalQuestions || 0, rDay.totalQuestions || 0);
-        const maxCorrect = Math.max(lDay.correctAnswers || 0, rDay.correctAnswers || 0);
-        const maxWrong = Math.max(lDay.wrongAnswers || 0, rDay.wrongAnswers || 0);
-        const maxTime = Math.max(lDay.totalTimeSeconds || 0, rDay.totalTimeSeconds || 0);
-        const maxSessions = Math.max(lDay.sessionsCount || 0, rDay.sessionsCount || 0);
-
-        lDay.totalQuestions = maxQuestions;
-        lDay.correctAnswers = maxCorrect;
-        lDay.wrongAnswers = maxWrong;
-        lDay.totalTimeSeconds = maxTime;
-        lDay.sessionsCount = maxSessions;
-        lDay.avgTimePerQuestion = maxQuestions > 0 ? Math.round((maxTime / maxQuestions) * 10) / 10 : 0;
-        lDay.lastActivityTimestamp = Math.max(lDay.lastActivityTimestamp || 0, rDay.lastActivityTimestamp || 0);
-
-        lDay.firstPassQuestions = Math.max(lDay.firstPassQuestions || 0, rDay.firstPassQuestions || 0);
-        lDay.firstPassCorrect = Math.max(lDay.firstPassCorrect || 0, rDay.firstPassCorrect || 0);
-        lDay.firstPassWrong = Math.max(lDay.firstPassWrong || 0, rDay.firstPassWrong || 0);
-
-        if ((typeof lDay.dailyGoal !== 'number' || lDay.dailyGoal <= 0) && typeof rDay.dailyGoal === 'number' && rDay.dailyGoal > 0) {
-          lDay.dailyGoal = rDay.dailyGoal;
-        }
-
-        // Merge chapter stats
-        if (rDay.chaptersStats) {
-          if (!lDay.chaptersStats) lDay.chaptersStats = {};
-          for (const [chId, rCh] of Object.entries(rDay.chaptersStats)) {
-            const lCh = lDay.chaptersStats[chId] || { correct: 0, wrong: 0, timeSeconds: 0 };
-            lCh.correct = Math.max(lCh.correct || 0, rCh.correct || 0);
-            lCh.wrong = Math.max(lCh.wrong || 0, rCh.wrong || 0);
-            lCh.timeSeconds = Math.max(lCh.timeSeconds || 0, rCh.timeSeconds || 0);
-            lDay.chaptersStats[chId] = lCh;
-          }
-        }
-      }
-    }
-
+    if (!mergeHistoryObjects(this.history, remoteHistory)) return false;
     this.saveHistory();
+    return true;
+  }
+
+  /**
+   * Merge external study history safely into a specific module without cross-module pollution
+   */
+  mergeHistoryForModule(moduleId, remoteHistory) {
+    if (!remoteHistory || typeof remoteHistory !== 'object') return false;
+    const activeMod = typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie';
+    if (!moduleId || moduleId === activeMod) {
+      return this.mergeHistory(remoteHistory);
+    }
+    const modHistory = this.loadHistory(moduleId);
+    mergeHistoryObjects(modHistory, remoteHistory);
+    this.saveHistory(moduleId, modHistory);
     return true;
   }
 
@@ -659,6 +732,29 @@ export class StudyTracker {
     }
     if (modified) {
       this.saveFirstPassRecords();
+    }
+    return modified;
+  }
+
+  mergeFirstPassRecordsForModule(moduleId, remoteRecords) {
+    if (!remoteRecords || typeof remoteRecords !== 'object') return false;
+    const activeMod = typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie';
+    if (!moduleId || moduleId === activeMod) {
+      return this.mergeFirstPassRecords(remoteRecords);
+    }
+    const modRecords = this.loadFirstPassRecords(moduleId);
+    let modified = false;
+    for (const [uid, remoteVal] of Object.entries(remoteRecords)) {
+      if (typeof modRecords[uid] === 'undefined') {
+        modRecords[uid] = !!remoteVal;
+        modified = true;
+      } else if (remoteVal === true && modRecords[uid] === false) {
+        modRecords[uid] = true;
+        modified = true;
+      }
+    }
+    if (modified) {
+      this.saveFirstPassRecords(moduleId, modRecords);
     }
     return modified;
   }

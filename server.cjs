@@ -5,7 +5,10 @@ const { exec } = require('child_process');
 
 // Port de départ
 let port = parseInt(process.env.PORT, 10) || 3000;
-const publicDir = fs.existsSync(path.join(__dirname, 'dist')) ? path.join(__dirname, 'dist') : __dirname;
+const publicDir = path.resolve(
+  fs.existsSync(path.join(__dirname, 'dist')) ? path.join(__dirname, 'dist') : __dirname
+);
+const publicDirWithSep = publicDir.endsWith(path.sep) ? publicDir : publicDir + path.sep;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -26,15 +29,24 @@ const MIME_TYPES = {
 
 function createServer() {
   const server = http.createServer((req, res) => {
-    let cleanUrl = req.url.split('?')[0];
+    const rawPath = (req.url || '/').split('?')[0];
+    let cleanUrl;
+    try {
+      cleanUrl = decodeURIComponent(rawPath);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('400 Requête invalide');
+    }
+
     if (cleanUrl === '/' || cleanUrl === '') {
       cleanUrl = '/index.html';
     }
 
-    let filePath = path.join(publicDir, cleanUrl);
+    // Résolution sécurisée empêchant toute traversée ou accès à un dossier frère
+    const relativePath = cleanUrl.replace(/^[/\\]+/, '');
+    let filePath = path.resolve(publicDir, relativePath);
 
-    // Sécurité: interdire de sortir du dossier
-    if (!filePath.startsWith(publicDir)) {
+    if (filePath !== publicDir && !filePath.startsWith(publicDirWithSep)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('403 Interdit');
     }
@@ -78,7 +90,7 @@ function createServer() {
     console.log('============================================================');
     console.log('  🚀 PédiaDrill — Serveur Local Actif');
     console.log('============================================================');
-    console.log(`  🌐 URL de l\'application : ${url}`);
+    console.log(`  🌐 URL de l'application : ${url}`);
     console.log(`  📂 Dossier servi        : ${publicDir}`);
     console.log('  💡 Appuyez sur Ctrl+C pour arrêter le serveur.');
     console.log('============================================================');

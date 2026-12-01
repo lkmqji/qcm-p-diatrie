@@ -12,13 +12,15 @@ import {
 import { geminiService } from '../services/gemini.js';
 import { appState, getEffectiveArenaQuestion, getActiveChatQuestion } from '../state/appState.js';
 import { escapeHtml, parseMarkdownInline } from './formatters.js';
-import { refreshLucide, showAppToast } from './uiDialogs.js';
+import { refreshLucide } from './uiDialogs.js';
 
 const MEDICAL_CONTENT_SELECTORS = [
   '#view-arena',
   '#view-notebook',
   '#modal-error',
   '#modal-clinical-case-summary',
+  '#modal-search-bank',
+  '#modal-exam-sim',
   '#arena-ai-chatbox'
 ];
 
@@ -31,11 +33,12 @@ const EXCLUDED_SELECTION_SELECTORS = [
   '[contenteditable="true"]',
   '.chapter-title-badge.is-blurred',
   '.chatbox-chapter-blurred.is-blurred',
-  '.arena-header',
-  '.arena-footer-actions',
-  '.arena-clinical-actions',
-  '.notebook-toolbar',
-  '.notebook-controls'
+  '.arena-top-bar',
+  '.arena-actions-bar',
+  '.clinical-run-bar',
+  '.clinical-scroll-master-actions',
+  '.modal-header',
+  '.notebook-toolbar'
 ];
 
 let isTranslatorInitialized = false;
@@ -43,6 +46,10 @@ let popoverEl = null;
 let activeAbortController = null;
 let selectionDebounceTimer = null;
 let lastPointerUpAt = 0;
+let selTransTranslateReqSeq = 0;
+let selTransAiReqSeq = 0;
+let selTransResizeRafId = null;
+let selTransScrollRafId = null;
 
 const translatorState = {
   isOpen: false,
@@ -76,9 +83,19 @@ export function isSelectionTranslatePopoverOpen() {
 }
 
 export function closeSelectionTranslatePopover() {
+  selTransTranslateReqSeq++;
+  selTransAiReqSeq++;
   if (activeAbortController) {
     try { activeAbortController.abort(); } catch {}
     activeAbortController = null;
+  }
+  if (selTransScrollRafId && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(selTransScrollRafId);
+    selTransScrollRafId = null;
+  }
+  if (selTransResizeRafId && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(selTransResizeRafId);
+    selTransResizeRafId = null;
   }
   translatorState.isOpen = false;
   translatorState.selectedText = '';
@@ -184,9 +201,20 @@ function positionPopoverNearRect(rect) {
 
   const spaceAbove = rect.top - margin;
   const spaceBelow = vh - rect.bottom - margin;
+  const isCoarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
   let top;
-  if (spaceAbove >= popHeight + 8 || spaceAbove >= spaceBelow) {
+  if (isCoarsePointer) {
+    // Prefer below selection on touch/Android to avoid colliding with native Copy/Share bar
+    if (spaceBelow >= popHeight + 12 || spaceBelow >= spaceAbove) {
+      top = Math.round(rect.bottom + 14);
+      if (top + popHeight > vh - margin && spaceAbove >= popHeight + 10) {
+        top = Math.round(rect.top - popHeight - 10);
+      }
+    } else {
+      top = Math.round(rect.top - popHeight - 10);
+    }
+  } else if (spaceAbove >= popHeight + 8 || spaceAbove >= spaceBelow) {
     top = Math.round(rect.top - popHeight - 10);
     if (top < margin) top = Math.round(rect.bottom + 10);
   } else {
@@ -291,7 +319,10 @@ function renderPopover() {
         <span>🌐</span>
         <span class="translate-direction-badge">${sourceBadge}</span>
       </div>
-      <div class="translate-lang-switcher">${langButtonsHtml}</div>
+      <div class="translate-header-controls">
+        <div class="translate-lang-switcher">${langButtonsHtml}</div>
+        <button type="button" class="translate-close-btn" data-translate-action="close-popover" aria-label="Fermer" title="Fermer (Échap)">&times;</button>
+      </div>
     </div>
     <div class="translate-source-preview" title="${escapeHtml(translatorState.selectedText)}">
       « ${escapeHtml(translatorState.selectedText)} »
@@ -323,6 +354,8 @@ async function runGoogleTranslationForCurrentSelection() {
   const targetLang = translatorState.targetLang;
   if (!text) return;
 
+  const reqSeq = ++selTransTranslateReqSeq;
+
   if (activeAbortController) {
     try { activeAbortController.abort(); } catch {}
   }
@@ -339,7 +372,7 @@ async function runGoogleTranslationForCurrentSelection() {
     const res = await translateWithGoogle(text, targetLang, {
       signal: activeAbortController ? activeAbortController.signal : undefined
     });
-    if (!translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
       return;
     }
     translatorState.status = 'success';
@@ -349,7 +382,7 @@ async function runGoogleTranslationForCurrentSelection() {
     renderPopover();
   } catch (err) {
     if (err && err.code === 'ABORTED') return;
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text) return;
     translatorState.status = 'error';
     translatorState.errorMessage = (err && err.message) ? err.message : 'Traduction Google indisponible.';
     renderPopover();
@@ -361,20 +394,24 @@ async function runGeminiTranslationFallback() {
   const targetLang = translatorState.targetLang;
   if (!text) return;
 
+  const reqSeq = ++selTransTranslateReqSeq;
+
   translatorState.status = 'loading';
   translatorState.errorMessage = '';
   renderPopover();
 
   try {
-    const question = typeof getEffectiveArenaQuestion === 'function' ? getEffectiveArenaQuestion() : null;
+    const { question } = resolveQuestionContextForSelection(translatorState.sourceElement, text);
     const res = await geminiService.translateWithGemini(text, targetLang, question);
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+      return;
+    }
     translatorState.status = 'success';
     translatorState.translatedText = res.translatedText;
     translatorState.provider = 'gemini';
     renderPopover();
   } catch (err) {
-    if (!translatorState.isOpen) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen) return;
     translatorState.status = 'error';
     const msg = String(err && err.message || '');
     translatorState.errorMessage = msg.includes('NO_API_KEY_CONFIGURED')
@@ -389,21 +426,25 @@ async function runGeminiMedicalExplanation() {
   const targetLang = translatorState.targetLang;
   if (!text || translatorState.aiStatus === 'loading') return;
 
+  const aiSeq = ++selTransAiReqSeq;
+
   translatorState.aiStatus = 'loading';
   translatorState.aiText = '';
   translatorState.aiErrorMessage = '';
   renderPopover();
 
   try {
-    const question = typeof getEffectiveArenaQuestion === 'function' ? getEffectiveArenaQuestion() : null;
+    const { question } = resolveQuestionContextForSelection(translatorState.sourceElement, text);
     const res = await geminiService.explainMedicalTerm(text, targetLang, question);
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+      return;
+    }
     translatorState.aiStatus = 'success';
     translatorState.aiText = res.explanation;
     translatorState.aiModelUsed = res.modelUsed || 'Gemini Flash';
     renderPopover();
   } catch (err) {
-    if (!translatorState.isOpen) return;
+    if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen) return;
     translatorState.aiStatus = 'error';
     translatorState.aiErrorMessage = String(err && err.message || 'Erreur lors de l’explication IA.');
     renderPopover();
@@ -429,18 +470,18 @@ function resolveQuestionByUidLocal(uid) {
 }
 
 function resolveQuestionContextForSelection(sourceEl, selectedText) {
-  const notebookCard = sourceEl && sourceEl.closest
-    ? sourceEl.closest('.grouped-question-card[data-question-uid]')
+  const cardWithUid = sourceEl && sourceEl.closest
+    ? sourceEl.closest('[data-question-uid]')
     : null;
 
-  if (notebookCard) {
-    const uid = notebookCard.getAttribute('data-question-uid') || '';
+  if (cardWithUid) {
+    const uid = cardWithUid.getAttribute('data-question-uid') || '';
     const fullQ = resolveQuestionByUidLocal(uid);
     if (fullQ) {
       return { question: fullQ, isOverride: true };
     }
-    const chapterTitle = notebookCard.querySelector('.note-chapter')?.textContent?.trim() || "Carnet d'erreurs";
-    const questionText = notebookCard.querySelector('.question-collapsed-text')?.textContent?.trim() || selectedText;
+    const chapterTitle = cardWithUid.querySelector?.('.note-chapter')?.textContent?.trim() || "Carnet d'erreurs";
+    const questionText = cardWithUid.querySelector?.('.question-collapsed-text')?.textContent?.trim() || selectedText;
     return {
       question: {
         uid: uid || `notebook_ctx_${Date.now()}`,
@@ -513,9 +554,11 @@ function handlePopoverClick(e) {
     const newLang = langBtn.getAttribute('data-translate-lang');
     const cleanLang = setHighlightTranslateLang(newLang);
     if (translatorState.targetLang !== cleanLang || translatorState.status === 'error') {
+      selTransAiReqSeq++;
       translatorState.targetLang = cleanLang;
       translatorState.aiStatus = 'idle';
       translatorState.aiText = '';
+      translatorState.aiErrorMessage = '';
       runGoogleTranslationForCurrentSelection();
     }
     return;
@@ -525,7 +568,9 @@ function handlePopoverClick(e) {
   if (!actionBtn) return;
 
   const action = actionBtn.getAttribute('data-translate-action');
-  if (action === 'retry-google') {
+  if (action === 'close-popover') {
+    closeSelectionTranslatePopover();
+  } else if (action === 'retry-google') {
     runGoogleTranslationForCurrentSelection();
   } else if (action === 'fallback-gemini') {
     runGeminiTranslationFallback();
@@ -572,6 +617,7 @@ function processCurrentSelection() {
     return;
   }
 
+  selTransAiReqSeq++;
   translatorState.isOpen = true;
   translatorState.selectedText = selectedText;
   translatorState.targetLang = getHighlightTranslateLang();
@@ -635,11 +681,44 @@ export function initSelectionTranslator() {
     }
   });
 
+  // Reposition or close popover on scroll (ignoring scrolls inside the popover itself)
+  document.addEventListener('scroll', (e) => {
+    if (!isSelectionTranslatePopoverOpen()) return;
+    if (popoverEl && e && e.target && (e.target === popoverEl || (typeof popoverEl.contains === 'function' && popoverEl.contains(e.target)))) {
+      return;
+    }
+    if (selTransScrollRafId) return;
+    const sched = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (cb) => setTimeout(cb, 16);
+    selTransScrollRafId = sched(() => {
+      selTransScrollRafId = null;
+      if (!isSelectionTranslatePopoverOpen()) return;
+      const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null;
+      const rect = sel && !sel.isCollapsed ? getSelectionBoundingRect(sel) : null;
+      const vh = typeof window !== 'undefined' ? (window.innerHeight || 640) : 640;
+      if (!rect || rect.bottom < 0 || rect.top > vh) {
+        closeSelectionTranslatePopover();
+        return;
+      }
+      translatorState.anchorRect = rect;
+      positionPopoverNearRect(rect);
+    });
+  }, true);
+
   if (typeof window !== 'undefined') {
     window.addEventListener('resize', () => {
-      if (isSelectionTranslatePopoverOpen() && translatorState.anchorRect) {
-        positionPopoverNearRect(translatorState.anchorRect);
-      }
+      if (!isSelectionTranslatePopoverOpen() || !translatorState.anchorRect) return;
+      if (selTransResizeRafId) return;
+      const sched = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (cb) => setTimeout(cb, 16);
+      selTransResizeRafId = sched(() => {
+        selTransResizeRafId = null;
+        if (!isSelectionTranslatePopoverOpen()) return;
+        const sel = typeof window.getSelection === 'function' ? window.getSelection() : null;
+        const rect = (sel && !sel.isCollapsed ? getSelectionBoundingRect(sel) : null) || translatorState.anchorRect;
+        if (rect) {
+          translatorState.anchorRect = rect;
+          positionPopoverNearRect(rect);
+        }
+      });
     });
   }
 }

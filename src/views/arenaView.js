@@ -1,5 +1,6 @@
 // ============================================================================
-// Quiz Arena : Affichage QCM/CROQ, Médias, Historique, Snooze & Tuteur IA
+// Quiz Arena : Affichage QCM/CROQ, Médias Sécurisés, Historique, Snooze,
+// Élimination de Distracteurs, Favoris, Zen, Mémo Personnel & Tuteur IA
 // ============================================================================
 import {
   appState,
@@ -9,14 +10,18 @@ import {
   getActiveChatQuestion,
   navigateToView,
   getDomViews,
-  getDomModals
+  getDomModals,
+  getReadingPrefs,
+  setReadingPrefs
 } from '../state/appState.js';
-import { hydrateNote } from '../services/queueEngine.js';
+import { hydrateNote, findQuestionGlobally } from '../services/queueEngine.js';
 import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
 import { resolveStorageKey } from '../services/storageScope.js';
 import {
   escapeHtml,
+  sanitizeUrl,
+  debounce,
   parseMarkdownInline,
   formatMedicalContent,
   formatReasoningNote,
@@ -27,7 +32,9 @@ import {
   refreshLucide,
   triggerMasteryConfetti,
   showAppToast,
-  showConfirmModal
+  showConfirmModal,
+  openModal,
+  closeModal
 } from '../utils/uiDialogs.js';
 import {
   hasActiveTextSelection,
@@ -45,8 +52,136 @@ import {
   renderClinicalSequentialView
 } from './clinicalCaseView.js';
 
+let arenaDelegatedListenersBound = false;
+let arenaPersonalNoteBound = false;
+let arenaToolsBound = false;
+let arenaDebouncedSavePersonalNote = null;
+
+function arenaSanitizeMediaUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  if (typeof sanitizeUrl === 'function') {
+    return sanitizeUrl(url, { allowRelative: true, allowDataImage: true });
+  }
+  const trimmed = url.trim();
+  if (/^(https?:\/\/|\.\/|\.\.\/|\/(?!\/))/i.test(trimmed)) return trimmed;
+  return '';
+}
+
+function arenaEnsureDelegatedListeners() {
+  if (arenaDelegatedListenersBound || typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+    return;
+  }
+  arenaDelegatedListenersBound = true;
+
+  const handleMediaAction = (target, event) => {
+    const actionEl = target && typeof target.closest === 'function' ? target.closest('[data-media-action]') : null;
+    if (!actionEl) return false;
+
+    const action = actionEl.getAttribute('data-media-action');
+    if (action === 'toggle') {
+      const card = actionEl.closest('.medical-media-card');
+      window.toggleMedicalMedia(card, event);
+      return true;
+    }
+    if (action === 'close') {
+      const card = actionEl.closest('.medical-media-card');
+      window.toggleMedicalMedia(card, event);
+      return true;
+    }
+    if (action === 'zoom') {
+      const url = actionEl.getAttribute('data-media-url') || actionEl.closest('.medical-media-card')?.getAttribute('data-media-url') || '';
+      window.openMediaLightbox(url, event);
+      return true;
+    }
+    if (action === 'expand-all') {
+      const section = actionEl.closest('.medical-media-section');
+      window.toggleAllMedicalMedia(true, event, section);
+      return true;
+    }
+    if (action === 'collapse-all') {
+      const section = actionEl.closest('.medical-media-section');
+      window.toggleAllMedicalMedia(false, event, section);
+      return true;
+    }
+    return false;
+  };
+
+  const handleArenaAction = (target, event) => {
+    const actionEl = target && typeof target.closest === 'function' ? target.closest('[data-arena-action]') : null;
+    if (!actionEl) return false;
+
+    const action = actionEl.getAttribute('data-arena-action');
+    if (action === 'toggle-chapter') {
+      event?.stopPropagation?.();
+      window.toggleArenaChapterTitle();
+      return true;
+    }
+    if (action === 'open-settings') {
+      event?.stopPropagation?.();
+      if (typeof window !== 'undefined') {
+        if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
+        else if (typeof window.openSettingsFromAi === 'function') window.openSettingsFromAi();
+      }
+      return true;
+    }
+    if (action === 'gen-arena-ai') {
+      event?.stopPropagation?.();
+      window.requestArenaAiExplanation(false);
+      return true;
+    }
+    if (action === 'retry-arena-ai') {
+      event?.stopPropagation?.();
+      window.requestArenaAiExplanation(true);
+      return true;
+    }
+    return false;
+  };
+
+  document.addEventListener('click', (e) => {
+    if (handleMediaAction(e.target, e)) return;
+    handleArenaAction(e.target, e);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target;
+    if (!target || target.tagName === 'BUTTON' || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+    if (typeof target.closest === 'function') {
+      const mediaTarget = target.closest('[data-media-action="toggle"]');
+      if (mediaTarget) {
+        e.preventDefault();
+        handleMediaAction(mediaTarget, e);
+        return;
+      }
+      const chapTarget = target.closest('[data-arena-action="toggle-chapter"]');
+      if (chapTarget) {
+        e.preventDefault();
+        handleArenaAction(chapTarget, e);
+      }
+    }
+  });
+}
+
+function arenaBindToolsControls() {
+  if (arenaToolsBound || typeof document === 'undefined') return;
+  const flagBtn = document.getElementById('btn-flag-question');
+  const zenBtn = document.getElementById('btn-toggle-zen');
+  if (flagBtn) {
+    flagBtn.onclick = () => toggleCurrentQuestionFlag();
+  }
+  if (zenBtn) {
+    zenBtn.onclick = () => toggleArenaZenMode();
+  }
+  if (flagBtn || zenBtn) {
+    arenaToolsBound = true;
+  }
+}
+
 export function findQuestionAcrossDatasets(uid) {
   if (!uid) return null;
+  if (typeof findQuestionGlobally === 'function') {
+    return findQuestionGlobally(uid, appState.questionsMap);
+  }
   let q = appState.questionsMap.get(uid) || null;
   if (!q && typeof window !== 'undefined') {
     if (uid.startsWith('psy_') && Array.isArray(window.PSY_QUESTIONS)) {
@@ -59,21 +194,164 @@ export function findQuestionAcrossDatasets(uid) {
 }
 
 // ============================================================================
-// MEDICAL MEDIA (PHOTOS) - SPOILER / RETRACTED & BLURRED BY DEFAULT
+// ARENA LIVE SESSION HUD, FLAG / BOOKMARK, ZEN MODE & PERSONAL NOTE
+// ============================================================================
+export function updateArenaSessionHud() {
+  const hudEl = document.getElementById('arena-session-hud');
+  if (!hudEl) return;
+
+  const metricsWrap = hudEl.querySelector('.session-hud-metrics');
+  const answered = appState.sessionStats?.answered || 0;
+  const correct = appState.sessionStats?.correct || 0;
+  const remaining = queueEngine?.queue?.length || 0;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+  if (metricsWrap) {
+    if (answered === 0) {
+      metricsWrap.innerHTML = `
+        <span class="session-hud-item">
+          <i data-lucide="activity" style="width:13px;height:13px;color:var(--cyan);"></i>
+          <span>Session prête</span>
+        </span>
+        <span class="session-hud-item">
+          <strong>${remaining}</strong> QCM en file
+        </span>
+      `;
+    } else {
+      metricsWrap.innerHTML = `
+        <span class="session-hud-item">
+          <i data-lucide="activity" style="width:13px;height:13px;color:var(--cyan);"></i>
+          <span><strong>${correct}/${answered}</strong> • <strong>${pct}%</strong></span>
+        </span>
+        <span class="session-hud-item">
+          <strong>${remaining}</strong> en file
+        </span>
+      `;
+    }
+    refreshLucide(metricsWrap);
+  }
+
+  arenaSyncZenButtonUI();
+}
+
+function arenaSyncZenButtonUI() {
+  const zenBtn = document.getElementById('btn-toggle-zen');
+  if (!zenBtn) return;
+  const isZen = Boolean(getReadingPrefs().zenMode);
+  zenBtn.classList.toggle('is-active', isZen);
+  zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
+  zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
+  const label = zenBtn.querySelector('span');
+  if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+}
+
+export function toggleArenaZenMode() {
+  const current = getReadingPrefs();
+  const nextZen = !current.zenMode;
+  setReadingPrefs({ zenMode: nextZen });
+  arenaSyncZenButtonUI();
+  showAppToast(
+    nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
+    { type: 'info', durationMs: 2000 }
+  );
+  return nextZen;
+}
+
+export function updateArenaFlagButtonUI(question = null) {
+  const flagBtn = document.getElementById('btn-flag-question');
+  if (!flagBtn) return;
+  const q = question || getEffectiveArenaQuestion();
+  if (!q || !q.uid) {
+    flagBtn.classList.remove('is-flagged');
+    flagBtn.setAttribute('aria-pressed', 'false');
+    flagBtn.disabled = true;
+    return;
+  }
+  flagBtn.disabled = false;
+  const flagged = queueEngine.isQuestionFlagged(q.uid);
+  flagBtn.classList.toggle('is-flagged', flagged);
+  flagBtn.setAttribute('aria-pressed', flagged ? 'true' : 'false');
+  flagBtn.title = flagged ? 'Retirer des questions à revoir (F)' : 'Marquer cette question à revoir (F)';
+  const label = flagBtn.querySelector('span');
+  if (label) label.textContent = flagged ? 'Marquée' : 'À revoir';
+}
+
+export function toggleCurrentQuestionFlag() {
+  const q = getEffectiveArenaQuestion();
+  if (!q || !q.uid) return false;
+  const flagged = queueEngine.toggleFlagQuestion(q.uid);
+  updateArenaFlagButtonUI(q);
+  appState.firebaseSyncService?.triggerAutoPush();
+  showAppToast(
+    flagged ? '🔖 Question ajoutée à « À revoir »' : '🔖 Marque-page retiré',
+    { type: flagged ? 'success' : 'info', durationMs: 2000 }
+  );
+  return flagged;
+}
+
+export function renderPersonalNoteBox(question, visible = false) {
+  const box = document.getElementById('arena-personal-note-box');
+  const input = document.getElementById('arena-personal-note-input');
+  const statusEl = document.getElementById('arena-personal-note-status');
+  if (!box || !input) return;
+
+  if (!visible || !question || !question.uid) {
+    box.style.display = 'none';
+    input.dataset.questionUid = '';
+    return;
+  }
+
+  const uid = question.uid;
+  input.dataset.questionUid = uid;
+  input.value = queueEngine.getPersonalNote(uid);
+  if (statusEl) {
+    statusEl.textContent = input.value ? 'Enregistré' : 'Enregistrement auto';
+  }
+  box.style.display = 'flex';
+  refreshLucide(box);
+
+  if (!arenaPersonalNoteBound) {
+    arenaPersonalNoteBound = true;
+    const persistNote = () => {
+      const targetUid = input.dataset.questionUid;
+      if (!targetUid) return;
+      queueEngine.setPersonalNote(targetUid, input.value);
+      appState.firebaseSyncService?.triggerAutoPush();
+      const stEl = document.getElementById('arena-personal-note-status');
+      if (stEl) stEl.textContent = input.value.trim() ? '✓ Enregistré' : 'Supprimé';
+    };
+    arenaDebouncedSavePersonalNote = debounce(persistNote, 400);
+    input.addEventListener('input', () => {
+      const stEl = document.getElementById('arena-personal-note-status');
+      if (stEl) stEl.textContent = 'Enregistrement...';
+      arenaDebouncedSavePersonalNote();
+    });
+    input.addEventListener('blur', persistNote);
+  }
+}
+
+// ============================================================================
+// MEDICAL MEDIA (PHOTOS) - SANITIZED, SPOILER-BLURRED & DELEGATED (0 INLINE XSS)
 // ============================================================================
 export function renderQuestionMedia(mediaUrls) {
+  arenaEnsureDelegatedListeners();
   if (!mediaUrls || !Array.isArray(mediaUrls) || mediaUrls.length === 0) {
     return '';
   }
 
-  const count = mediaUrls.length;
-  const cardsHtml = mediaUrls.map((url, idx) => {
-    const escapedUrl = escapeHtml(url);
+  const safeUrls = mediaUrls
+    .map(u => arenaSanitizeMediaUrl(u))
+    .filter(Boolean);
+  if (safeUrls.length === 0) return '';
+
+  const count = safeUrls.length;
+  const cardsHtml = safeUrls.map((safeUrl, idx) => {
+    const escapedUrl = escapeHtml(safeUrl);
     const numLabel = count > 1 ? ` #${idx + 1}` : '';
     return `
       <div class="medical-media-card is-collapsed" data-media-url="${escapedUrl}">
-        <div class="medical-media-inner" onclick="window.toggleMedicalMedia(this.parentElement, event)" title="Toucher pour afficher clairement">
-          <button type="button" class="btn-media-card-close" onclick="window.toggleMedicalMedia(this.closest('.medical-media-card'), event)" title="Fermer / Masquer la photo">
+        <div class="medical-media-inner" data-media-action="toggle" tabindex="0" role="button" aria-label="Afficher ou masquer l'iconographie médicale${numLabel}" title="Toucher pour afficher clairement">
+          <button type="button" class="btn-media-card-close" data-media-action="close" title="Fermer / Masquer la photo" aria-label="Masquer la photo${numLabel}">
             <i data-lucide="x" style="width:13px;height:13px;"></i>
           </button>
           <img src="${escapedUrl}" class="medical-media-img" alt="Iconographie médicale${numLabel}" loading="lazy">
@@ -86,11 +364,11 @@ export function renderQuestionMedia(mediaUrls) {
           </div>
         </div>
         <div class="medical-media-actions">
-          <button type="button" class="btn-media-zoom" onclick="window.openMediaLightbox('${escapedUrl}', event)">
+          <button type="button" class="btn-media-zoom" data-media-action="zoom" data-media-url="${escapedUrl}" aria-label="Afficher l'image${numLabel} en plein écran HD">
             <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
             <span>Plein écran HD</span>
           </button>
-          <button type="button" class="btn-media-close" onclick="window.toggleMedicalMedia(this.closest('.medical-media-card'), event)" title="Masquer et reflouter la photo">
+          <button type="button" class="btn-media-close" data-media-action="close" title="Masquer et reflouter la photo">
             <i data-lucide="x" style="width:12px;height:12px;"></i>
             <span>Fermer la photo</span>
           </button>
@@ -107,11 +385,11 @@ export function renderQuestionMedia(mediaUrls) {
           <span>Iconographie médicale (${count} photo${count > 1 ? 's' : ''})</span>
         </div>
         <div class="medical-media-header-actions">
-          <button type="button" class="btn-media-bulk btn-media-expand-all" onclick="window.toggleAllMedicalMedia(true, event)" title="Afficher toutes les photos de la question">
+          <button type="button" class="btn-media-bulk btn-media-expand-all" data-media-action="expand-all" title="Afficher toutes les photos de la question">
             <i data-lucide="eye" style="width:12px;height:12px;"></i>
             <span>Tout afficher</span>
           </button>
-          <button type="button" class="btn-media-bulk btn-media-collapse-all" onclick="window.toggleAllMedicalMedia(false, event)" title="Fermer et reflouter toutes les photos">
+          <button type="button" class="btn-media-bulk btn-media-collapse-all" data-media-action="collapse-all" title="Fermer et reflouter toutes les photos">
             <i data-lucide="eye-off" style="width:12px;height:12px;"></i>
             <span>Tout fermer</span>
           </button>
@@ -138,11 +416,18 @@ window.toggleMedicalMedia = function(cardEl, event) {
   refreshLucide(cardEl);
 };
 
-window.toggleAllMedicalMedia = function(forceExpand = null, event = null) {
+window.toggleAllMedicalMedia = function(forceExpand = null, event = null, rootSection = null) {
   if (event) event.stopPropagation();
-  const wrap = document.getElementById('arena-media-wrap');
-  if (!wrap) return;
-  const cards = wrap.querySelectorAll('.medical-media-card');
+  let scopeEl = rootSection;
+  if (!scopeEl) {
+    if (appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'scroll') {
+      scopeEl = document.getElementById('arena-clinical-scroll-container');
+    } else {
+      scopeEl = document.getElementById('arena-media-wrap');
+    }
+  }
+  if (!scopeEl) return;
+  const cards = scopeEl.querySelectorAll('.medical-media-card');
   if (!cards || cards.length === 0) return;
 
   const expand = typeof forceExpand === 'boolean'
@@ -154,8 +439,12 @@ window.toggleAllMedicalMedia = function(forceExpand = null, event = null) {
     card.classList.toggle('is-collapsed', !expand);
   });
 
-  refreshLucide(wrap);
+  refreshLucide(scopeEl);
 };
+
+export function toggleArenaMediaSpoiler(forceExpand = null) {
+  window.toggleAllMedicalMedia(forceExpand, null, null);
+}
 
 window.toggleArenaChapterTitle = function(forceRevealed = null) {
   const badge = document.getElementById('arena-chapter-title');
@@ -189,6 +478,7 @@ window.toggleArenaChapterTitle = function(forceRevealed = null) {
         hint.innerHTML = `<i data-lucide="eye" style="width:11px;height:11px;"></i> Cours masqué`;
       }
     }
+    refreshLucide(badge);
   }
 
   chatBlurredEls.forEach(el => {
@@ -202,12 +492,20 @@ window.toggleArenaChapterTitle = function(forceRevealed = null) {
       el.title = "Cours masqué jusqu'à ce que vous répondiez (Cliquer pour afficher)";
     }
   });
-
-  refreshLucide();
 };
+
+export function toggleArenaChapterSpoiler(forceRevealed = null) {
+  window.toggleArenaChapterTitle(forceRevealed);
+}
 
 window.openMediaLightbox = function(url, event) {
   if (event) event.stopPropagation();
+  const safeUrl = arenaSanitizeMediaUrl(url);
+  if (!safeUrl) {
+    showAppToast('⚠️ URL de média invalide ou non autorisée.', { type: 'warning' });
+    return;
+  }
+
   let modal = document.getElementById('media-lightbox-modal');
   let img = document.getElementById('media-lightbox-img');
   const modCtx = resolveAiModuleContext(getEffectiveArenaQuestion());
@@ -216,32 +514,39 @@ window.openMediaLightbox = function(url, event) {
     modal = document.createElement('div');
     modal.className = 'media-lightbox-overlay';
     modal.id = 'media-lightbox-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', "Visionneuse d'iconographie médicale plein écran");
     modal.style.display = 'none';
     modal.innerHTML = `
-      <div class="media-lightbox-backdrop" onclick="window.closeMediaLightbox()"></div>
+      <div class="media-lightbox-backdrop" id="media-lightbox-backdrop"></div>
       <div class="media-lightbox-content">
-        <button class="media-lightbox-close" onclick="window.closeMediaLightbox()" title="Fermer (Échap)">
+        <button type="button" class="media-lightbox-close" id="btn-media-lightbox-close" title="Fermer (Échap)" aria-label="Fermer la visionneuse">
           <i data-lucide="x"></i>
         </button>
         <img id="media-lightbox-img" src="" alt="Iconographie ${escapeHtml(modCtx.moduleName)} HD">
       </div>
     `;
     document.body.appendChild(modal);
+    const backdrop = modal.querySelector('#media-lightbox-backdrop');
+    const closeBtn = modal.querySelector('#btn-media-lightbox-close');
+    if (backdrop) backdrop.onclick = () => window.closeMediaLightbox();
+    if (closeBtn) closeBtn.onclick = () => window.closeMediaLightbox();
     img = document.getElementById('media-lightbox-img');
   }
 
   if (img) {
-    img.src = url;
+    img.src = safeUrl;
     img.alt = `Iconographie ${modCtx.moduleName} HD`;
   }
-  modal.style.display = 'flex';
+  openModal(modal, { onClose: () => window.closeMediaLightbox() });
   refreshLucide(modal);
 };
 
 window.closeMediaLightbox = function() {
   const modal = document.getElementById('media-lightbox-modal');
   if (modal) {
-    modal.style.display = 'none';
+    closeModal(modal);
   }
 };
 
@@ -271,8 +576,9 @@ export function formatQuestionMistakeRecap(question, userSelectedLetters, isCroq
   let optionsOrCroqHtml = '';
 
   if (effectiveIsCroq) {
-    const scoreBadge = (score !== null && score !== undefined)
-      ? `<span class="answer-badge ${score >= 75 ? 'badge-success' : 'badge-failure'}">Score : ${score}%</span>`
+    const numScore = (score !== null && score !== undefined && Number.isFinite(Number(score))) ? Number(score) : null;
+    const scoreBadge = numScore !== null
+      ? `<span class="answer-badge ${numScore >= 75 ? 'badge-success' : 'badge-failure'}">Score : ${escapeHtml(String(numScore))}%</span>`
       : '';
     optionsOrCroqHtml = `
       <div class="answer-comparison-grid">
@@ -405,143 +711,41 @@ export function loadAiExplanationsCache() {
 }
 
 export function isExplanationMatchingQuestion(noteText, question) {
-  if (!noteText || typeof noteText !== 'string' || !question) return false;
-
-  const noteLower = noteText.toLowerCase();
-
-  const themeMatch = noteText.match(/Thème clé\s*:\s*\*?([^\n\*\r\<\>]+)\*?/i);
-  if (themeMatch && question.chapterTitle) {
-    const noteTheme = themeMatch[1].trim().toLowerCase();
-    const qChapter = question.chapterTitle.trim().toLowerCase();
-    const cleanWords = (s) => (s || '').replace(/[^a-z0-9à-öø-ÿ]/gi, ' ').split(/\s+/).filter(w => w.length >= 4);
-    const themeWords = cleanWords(noteTheme);
-    const chapterWords = cleanWords(qChapter);
-    const hasCommonWord = themeWords.some(tw => chapterWords.some(cw => tw.includes(cw) || cw.includes(tw)));
-    if (!hasCommonWord && themeWords.length > 0 && chapterWords.length > 0) {
-      return false;
-    }
-  }
-
-  const stopWords = new Set(['dans', 'pour', 'avec', 'sans', 'chez', 'cette', 'sont', 'peut', 'tous', 'tout', 'faire', 'plus', 'leur', 'leurs', 'etre', 'avoir', 'donnez', 'quel', 'quelle', 'quelles', 'quels']);
-  const getWords = (str) => (str || '').toLowerCase().replace(/[^a-z0-9à-öø-ÿ]/gi, ' ').split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w));
-
-  if (Array.isArray(question.options) && question.options.length >= 2) {
-    const optionKeywords = question.options.flatMap(o => getWords(o.text));
-    const uniqueKeywords = Array.from(new Set(optionKeywords));
-    const matchingKeywords = uniqueKeywords.filter(k => noteLower.includes(k));
-    if (uniqueKeywords.length >= 3 && matchingKeywords.length < 2) {
-      return false;
-    }
-  } else {
-    const qKeywords = getWords(question.question || question.statement);
-    const ansKeywords = getWords(question.croq_answer || '');
-    const combined = Array.from(new Set([...qKeywords, ...ansKeywords]));
-    const matching = combined.filter(k => noteLower.includes(k));
-    if (combined.length >= 2 && matching.length === 0) {
-      return false;
-    }
-  }
-
-  return true;
+  return Boolean(noteText && typeof noteText === 'string' && noteText.trim() && question);
 }
 
+/**
+ * Non-destructive no-op kept for backward compatibility (never deletes valid AI notes on startup).
+ */
 export function scrubCorruptedAiExplanations() {
-  try {
-    let purgedCacheCount = 0;
-    for (const [uid, item] of Object.entries(appState.aiExplanationsCache)) {
-      if (!item || !item.note) continue;
-      const q = findQuestionAcrossDatasets(uid);
-      if (!q) continue;
-      if (!isExplanationMatchingQuestion(item.note, q)) {
-        delete appState.aiExplanationsCache[uid];
-        purgedCacheCount++;
-      }
-    }
-    if (purgedCacheCount > 0) {
-      localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
-      console.log(`[Diagnostic IA] Purged ${purgedCacheCount} mismatched AI explanation(s) from local cache.`);
-    }
-
-    const rawNotes = queueEngine.getRawReasoningNotes();
-    let purgedNotesCount = 0;
-    const cleanedNotes = rawNotes.filter(n => {
-      if (!n || !n.questionUid || !n.reasoningNote) return true;
-      const q = findQuestionAcrossDatasets(n.questionUid);
-      if (!q) return true;
-      if (!isExplanationMatchingQuestion(n.reasoningNote, q)) {
-        purgedNotesCount++;
-        return false;
-      }
-      return true;
-    });
-
-    if (purgedNotesCount > 0) {
-      const reasoningKey = resolveStorageKey('reasoning_notes');
-      localStorage.setItem(reasoningKey, JSON.stringify(cleanedNotes));
-      console.log(`[Diagnostic IA] Purged ${purgedNotesCount} mismatched AI reasoning note(s) from Notebook.`);
-      appState.firebaseSyncService?.triggerAutoPush();
-    }
-  } catch (err) {
-    console.warn('[Diagnostic IA] Error while scrubbing explanations:', err);
-  }
+  // Intentionally non-destructive: valid AI explanations using medical synonyms must never be purged.
 }
 
 export function getSavedAiExplanation(questionUid, question = null) {
   if (!questionUid) return null;
 
-  const targetQ = question || findQuestionAcrossDatasets(questionUid);
-
-  const checkAndClean = (entry, source) => {
-    if (!entry || !entry.note) return null;
-    if (targetQ && !isExplanationMatchingQuestion(entry.note, targetQ)) {
-      console.warn(`[AI Explanation] Mismatched note detected from ${source} for ${questionUid}. Purging corrupted entry.`);
-      if (source === 'cache') {
-        delete appState.aiExplanationsCache[questionUid];
-        try {
-          localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
-        } catch {}
-      }
-      return null;
-    }
-    return entry;
-  };
-
-  if (appState.aiExplanationsCache[questionUid]) {
-    const valid = checkAndClean(appState.aiExplanationsCache[questionUid], 'cache');
-    if (valid) return valid;
+  if (appState.aiExplanationsCache[questionUid] && appState.aiExplanationsCache[questionUid].note) {
+    return appState.aiExplanationsCache[questionUid];
   }
 
   const histItem = appState.answeredHistory.find(h => h.question && h.question.uid === questionUid && h.aiReasoning);
   if (histItem) {
-    const entry = { note: histItem.aiReasoning, modelUsed: histItem.modelUsed || 'Gemini Flash' };
-    const valid = checkAndClean(entry, 'history');
-    if (valid) return valid;
-    histItem.aiReasoning = null;
-    histItem.modelUsed = null;
+    return { note: histItem.aiReasoning, modelUsed: histItem.modelUsed || 'Gemini Flash' };
   }
 
   const rawNotes = queueEngine.getRawReasoningNotes();
   const rawNote = rawNotes.find(n => n.questionUid === questionUid && n.reasoningNote);
   if (rawNote) {
     const note = hydrateNote(rawNote, appState.questionsMap);
-    const entry = { note: note.reasoningNote, modelUsed: note.modelUsed || 'Gemini Flash' };
-    const valid = checkAndClean(entry, 'notebook');
-    if (valid) return valid;
-    if (note.id) {
-      queueEngine.deleteReasoningNote(note.id);
-    }
+    return { note: note.reasoningNote, modelUsed: note.modelUsed || 'Gemini Flash' };
   }
   return null;
 }
 
-export function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini Flash', question = null) {
+export function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini Flash', question = null, options = {}) {
   if (!questionUid || !noteText) return;
 
   const targetQ = question || findQuestionAcrossDatasets(questionUid);
-  if (targetQ && !isExplanationMatchingQuestion(noteText, targetQ)) {
-    console.warn(`[AI Explanation] Refusing to save mismatched note for ${questionUid}`);
-    return;
-  }
 
   appState.aiExplanationsCache[questionUid] = {
     note: noteText,
@@ -562,6 +766,10 @@ export function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 
       item.modelUsed = modelUsed;
     }
   });
+
+  if (options && options.skipNotebookSave) {
+    return;
+  }
 
   const existingNotes = queueEngine.getRawReasoningNotes();
   const alreadySaved = existingNotes.some(n => n.questionUid === questionUid);
@@ -589,13 +797,14 @@ export function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 
     };
     queueEngine.saveReasoningNote(noteRecord);
     appState.firebaseSyncService?.triggerAutoPush();
-    const notesCount = queueEngine.getRawReasoningNotes().length;
+    const notesCount = queueEngine.getModuleNoteCount();
     const badgeEl = document.getElementById('notebook-count-badge');
     if (badgeEl) badgeEl.textContent = notesCount;
   }
 }
 
 export function renderArenaAiExplanation(question) {
+  arenaEnsureDelegatedListeners();
   const box = document.getElementById('arena-ai-explanation-box');
   const textEl = document.getElementById('arena-ai-explanation-text');
   const modelTag = document.getElementById('arena-ai-model-tag');
@@ -618,7 +827,7 @@ export function renderArenaAiExplanation(question) {
           <i data-lucide="sparkles" style="color:var(--cyan);width:16px;height:16px;flex-shrink:0;"></i>
           <span>Aucune explication IA générée pour ce QCM. Obtenez l'analyse clinique complète proposition par proposition.</span>
         </div>
-        <button type="button" class="btn-ask-arena-ai" onclick="window.requestArenaAiExplanation()" id="btn-arena-ai-generate">
+        <button type="button" class="btn-ask-arena-ai" data-arena-action="gen-arena-ai" id="btn-arena-ai-generate">
           <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
           <span>Générer l'explication clinique IA (Gemini Flash)</span>
         </button>
@@ -696,11 +905,16 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
   } catch (err) {
     const currentEffQ = getEffectiveArenaQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
+      const isNoKey = String(err?.message || '').includes('NO_API_KEY_CONFIGURED');
       textEl.innerHTML = `
         <div style="color:var(--rose);padding:12px;font-size:0.85rem;">
-          ⚠️ Impossible de générer l'explication IA : ${escapeHtml(err.message || 'Erreur réseau')}
-          <div style="margin-top:8px;">
-            <button type="button" class="btn-ask-arena-ai" onclick="window.requestArenaAiExplanation(true)">Réessayer</button>
+          ${isNoKey
+            ? '🔑 Configurez une clé API Google Gemini dans les Paramètres pour générer les analyses IA.'
+            : `⚠️ Impossible de générer l'explication IA : ${escapeHtml(err?.message || 'Erreur réseau')}`}
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            ${isNoKey
+              ? '<button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings">Ouvrir Paramètres</button>'
+              : '<button type="button" class="btn-ask-arena-ai" data-arena-action="retry-arena-ai">Réessayer</button>'}
           </div>
         </div>
       `;
@@ -799,8 +1013,11 @@ function renderHistoryQuestion(historyEntry) {
 
   const successBanner = document.getElementById('arena-success-banner');
   if (successBanner) successBanner.style.display = 'none';
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  if (secondPassBar) secondPassBar.style.display = 'none';
 
   updateHistoryNavUI();
+  updateArenaFlagButtonUI(q);
 
   const chapterBadge = document.getElementById('arena-chapter-title');
   if (chapterBadge) {
@@ -817,8 +1034,9 @@ function renderHistoryQuestion(historyEntry) {
 
   const typePill = document.getElementById('arena-type-pill');
   if (typePill) {
+    const cleanType = String(q.type || 'QCM').replace(/[^a-z0-9_-]/gi, '');
     typePill.textContent = q.type || 'QCM';
-    typePill.className = `tag-pill tag-${(q.type || 'QCM').toLowerCase()}`;
+    typePill.className = `tag-pill tag-${cleanType.toLowerCase() || 'qcm'}`;
   }
 
   const progressPill = document.getElementById('arena-progress-pill');
@@ -866,6 +1084,7 @@ function renderHistoryQuestion(historyEntry) {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) {
       optionsContainer.style.display = 'flex';
+      optionsContainer.style.pointerEvents = 'auto';
       optionsContainer.innerHTML = '';
 
       (q.options || []).forEach((opt, idx) => {
@@ -885,8 +1104,8 @@ function renderHistoryQuestion(historyEntry) {
         }
 
         const statusBadge = isCorrectOpt
-          ? '<span style="color:var(--emerald);font-weight:700;font-size:0.75rem;margin-left:auto;">✓ VRAIE</span>'
-          : (userPicked ? '<span style="color:var(--rose);font-weight:700;font-size:0.75rem;margin-left:auto;">✗ Votre choix</span>' : '');
+          ? '<span class="option-status-badge is-correct">✓ VRAIE</span>'
+          : (userPicked ? '<span class="option-status-badge is-wrong">✗ Votre choix</span>' : '');
 
         item.innerHTML = `
           <div class="option-letter">${escapeHtml(letter)}</div>
@@ -910,7 +1129,9 @@ function renderHistoryQuestion(historyEntry) {
   }
 
   renderArenaAiExplanation(q);
-  refreshLucide();
+  renderPersonalNoteBox(q, true);
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 window.navigateHistoryPrev = function() {
@@ -968,7 +1189,8 @@ window.snoozeCurrentQuestionForToday = function() {
   loadNextArenaQuestion();
   updateArenaSnoozePill();
   updateDashboardUI();
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 };
 
 window.undoSnoozeQuestion = function(uid) {
@@ -982,7 +1204,8 @@ window.undoSnoozeQuestion = function(uid) {
     }
     updateArenaSnoozePill();
     updateDashboardUI();
-    refreshLucide();
+    const views = getDomViews();
+    refreshLucide(views.arena);
   }
 };
 
@@ -1012,14 +1235,67 @@ window.unsnoozeAllSnoozedQuestions = function() {
     if (!appState.currentQuestion) {
       loadNextArenaQuestion();
     }
-    refreshLucide();
+    const views = getDomViews();
+    refreshLucide(views.arena);
   }
 };
+
+// ============================================================================
+// OPTION ELIMINATION (STRIKE-THROUGH) & STATUS BADGES
+// ============================================================================
+export function applyOptionStatusBadge(itemElement, isCorrect, labelText) {
+  if (!itemElement) return;
+  const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+  if (elimBtn) elimBtn.style.display = 'none';
+  const existing = itemElement.querySelector?.('.option-status-badge');
+  if (existing && typeof existing.remove === 'function') existing.remove();
+
+  const badge = document.createElement('span');
+  badge.className = `option-status-badge ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+  badge.textContent = labelText;
+  itemElement.appendChild(badge);
+}
+
+export function toggleOptionElimination(itemElement) {
+  if (!itemElement || appState.isCurrentQuestionAnswered) return;
+  const optId = itemElement.dataset.optId;
+  if (optId === undefined) return;
+
+  if (!appState.eliminatedOptionIds) {
+    appState.eliminatedOptionIds = new Set();
+  }
+
+  const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+  if (appState.eliminatedOptionIds.has(optId)) {
+    appState.eliminatedOptionIds.delete(optId);
+    itemElement.classList.remove('is-eliminated');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  } else {
+    appState.eliminatedOptionIds.add(optId);
+    itemElement.classList.add('is-eliminated');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'true');
+
+    // Eliminating a selected option deselects it cleanly
+    if (appState.selectedOptionIds.has(optId)) {
+      appState.selectedOptionIds.delete(optId);
+      itemElement.classList.remove('selected');
+      itemElement.setAttribute?.('aria-checked', 'false');
+      const btnSubmit = document.getElementById('btn-submit-answer');
+      if (btnSubmit) btnSubmit.disabled = appState.selectedOptionIds.size === 0;
+      const btnClinicalSave = document.getElementById('btn-clinical-save-next');
+      if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'sequential') {
+        btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
+      }
+    }
+  }
+}
 
 // ============================================================================
 // QUIZ ARENA (QUESTION DISPLAY & SUBMISSION)
 // ============================================================================
 export function loadNextArenaQuestion() {
+  arenaEnsureDelegatedListeners();
+  arenaBindToolsControls();
   closeSelectionTranslatePopover();
   appState.isCurrentQuestionAnswered = false;
   appState.historyCursor = -1;
@@ -1029,6 +1305,9 @@ export function loadNextArenaQuestion() {
   if (croqInput) {
     croqInput.disabled = false;
   }
+
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  if (secondPassBar) secondPassBar.style.display = 'none';
 
   if (!appState.isClinicalRunActive) {
     updateClinicalRunBarUI();
@@ -1042,6 +1321,7 @@ export function loadNextArenaQuestion() {
 
   appState.currentQuestion = queueEngine.getCurrentQuestion();
   appState.selectedOptionIds.clear();
+  appState.eliminatedOptionIds?.clear();
   appState.isEvaluating = false;
 
   if (appState.currentQuestion) {
@@ -1061,14 +1341,17 @@ export function loadNextArenaQuestion() {
   if (arenaExpBox) arenaExpBox.style.display = 'none';
   const arenaAiBox = document.getElementById('arena-ai-explanation-box');
   if (arenaAiBox) arenaAiBox.style.display = 'none';
-  document.querySelectorAll('.option-item').forEach(el => el.classList.remove('correct-highlight', 'wrong-highlight'));
+  renderPersonalNoteBox(null, false);
+  document.querySelectorAll('.option-item').forEach(el => el.classList.remove('correct-highlight', 'wrong-highlight', 'is-eliminated'));
   const defaultActions = document.getElementById('arena-default-actions');
   if (defaultActions) defaultActions.style.display = 'flex';
   const btnSnooze = document.getElementById('btn-snooze-question');
   if (btnSnooze) btnSnooze.style.display = 'inline-flex';
   updateArenaSnoozePill();
+  updateArenaSessionHud();
 
   if (!appState.currentQuestion) {
+    updateArenaFlagButtonUI(null);
     showVictoryScreen();
     return;
   }
@@ -1076,6 +1359,8 @@ export function loadNextArenaQuestion() {
   const curQ = appState.currentQuestion;
   const modCtx = resolveAiModuleContext(curQ);
   const stats = queueEngine.getQuestionStats(curQ.uid);
+
+  updateArenaFlagButtonUI(curQ);
 
   const chapterBadge = document.getElementById('arena-chapter-title');
   if (chapterBadge) {
@@ -1093,8 +1378,9 @@ export function loadNextArenaQuestion() {
 
   const typePill = document.getElementById('arena-type-pill');
   if (typePill) {
-    typePill.textContent = curQ.type;
-    typePill.className = `tag-pill tag-${(curQ.type || 'QCM').toLowerCase()}`;
+    const cleanType = String(curQ.type || 'QCM').replace(/[^a-z0-9_-]/gi, '');
+    typePill.textContent = curQ.type || 'QCM';
+    typePill.className = `tag-pill tag-${cleanType.toLowerCase() || 'qcm'}`;
   }
 
   const progressPill = document.getElementById('arena-progress-pill');
@@ -1148,7 +1434,7 @@ export function loadNextArenaQuestion() {
       if (croqSpan) croqSpan.textContent = 'Évaluer par IA (Gemini)';
       btnSubmitCroq.disabled = false;
     }
-    if (shortcutHint) shortcutHint.textContent = 'Mode CROQ : Évaluation IA sémantique';
+    if (shortcutHint) shortcutHint.textContent = 'Mode CROQ : Ctrl+Entrée pour évaluer • [?] aide';
   } else {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) optionsContainer.style.display = 'flex';
@@ -1159,34 +1445,66 @@ export function loadNextArenaQuestion() {
       if (ansSpan) ansSpan.textContent = 'Valider la réponse';
     }
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] pour cocher, [Entrée] pour valider';
+    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
 
     renderOptionsList(curQ.options || []);
   }
 
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 export function renderOptionsList(options) {
   const container = document.getElementById('arena-options-container');
   if (!container) return;
   container.innerHTML = '';
+  appState.eliminatedOptionIds?.clear();
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
     item.className = 'option-item';
-    item.dataset.optId = opt.id || idx;
+    item.dataset.optId = String(opt.id !== undefined ? opt.id : idx);
     const letter = opt.letter || String.fromCharCode(65 + idx);
     item.dataset.letter = letter;
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'checkbox');
+    item.setAttribute('aria-checked', 'false');
 
     item.innerHTML = `
       <div class="option-letter">${escapeHtml(letter)}</div>
       <div class="option-text">${parseMarkdownInline(opt.text)}</div>
+      <button type="button" class="btn-option-eliminate" title="Éliminer / rétablir cette proposition (clic droit)" aria-label="Éliminer la proposition ${escapeHtml(letter)}" aria-pressed="false">✕</button>
     `;
 
-    item.addEventListener('click', () => {
+    const elimBtn = item.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) {
+      elimBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOptionElimination(item);
+      });
+    }
+
+    item.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      toggleOptionElimination(item);
+    });
+
+    item.addEventListener('click', (e) => {
+      if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
+        return;
+      }
       if (hasActiveTextSelection()) return;
       toggleOptionSelection(item);
+    });
+
+    item.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
+          return;
+        }
+        e.preventDefault();
+        toggleOptionSelection(item);
+      }
     });
 
     container.appendChild(item);
@@ -1194,14 +1512,25 @@ export function renderOptionsList(options) {
 }
 
 export function toggleOptionSelection(itemElement) {
+  if (!itemElement) return;
   const optId = itemElement.dataset.optId;
+
+  // Selecting an eliminated option un-eliminates it smoothly
+  if (appState.eliminatedOptionIds?.has(optId)) {
+    appState.eliminatedOptionIds.delete(optId);
+    itemElement.classList.remove('is-eliminated');
+    const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  }
 
   if (appState.selectedOptionIds.has(optId)) {
     appState.selectedOptionIds.delete(optId);
     itemElement.classList.remove('selected');
+    itemElement.setAttribute?.('aria-checked', 'false');
   } else {
     appState.selectedOptionIds.add(optId);
     itemElement.classList.add('selected');
+    itemElement.setAttribute?.('aria-checked', 'true');
   }
 
   const btnSubmit = document.getElementById('btn-submit-answer');
@@ -1216,7 +1545,7 @@ export function toggleOptionSelection(itemElement) {
 }
 
 export function selectOptionByIndex(index) {
-  if (!appState.currentQuestion || appState.currentQuestion.is_croq) return;
+  if (!appState.currentQuestion || appState.currentQuestion.is_croq || appState.isCurrentQuestionAnswered) return;
   const options = document.querySelectorAll('.option-item');
   if (options[index]) {
     toggleOptionSelection(options[index]);
@@ -1361,6 +1690,12 @@ export function handleAnswerSuccess(score = null, _feedback = null, customLetter
   const result = queueEngine.handleSuccess(curQ.uid);
   queueEngine.incrementTodayCount();
   studyTracker.recordAnswer(true, curQ.chapterId || null, curQ.uid || null);
+
+  if (!appState.sessionStats) appState.sessionStats = { answered: 0, correct: 0 };
+  appState.sessionStats.answered += 1;
+  appState.sessionStats.correct += 1;
+  updateArenaSessionHud();
+
   updateArenaDailyBadge();
   if (appState.currentView === 'stats') renderStatsUI();
   appState.firebaseSyncService?.triggerAutoPush();
@@ -1393,12 +1728,19 @@ export function handleAnswerSuccess(score = null, _feedback = null, customLetter
   const btnSnoozeSuccess = document.getElementById('btn-snooze-question');
   if (btnSnoozeSuccess) btnSnoozeSuccess.style.display = 'none';
 
+  const optionsContainer = document.getElementById('arena-options-container');
+  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+
   if (curQ.options) {
     document.querySelectorAll('.option-item').forEach(el => {
       const letter = el.dataset.letter;
       const isCor = (curQ.options || []).some(o => o.letter === letter && o.is_correct);
       if (isCor) {
         el.classList.add('correct-highlight');
+        applyOptionStatusBadge(el, true, '✓ VRAIE');
+      } else {
+        const elimBtn = el.querySelector?.('.btn-option-eliminate');
+        if (elimBtn) elimBtn.style.display = 'none';
       }
     });
   }
@@ -1415,6 +1757,7 @@ export function handleAnswerSuccess(score = null, _feedback = null, customLetter
   }
 
   renderArenaAiExplanation(curQ);
+  renderPersonalNoteBox(curQ, true);
 
   appState.isCurrentQuestionAnswered = true;
   window.toggleArenaChapterTitle(true);
@@ -1432,6 +1775,11 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
 
   const result = queueEngine.handleFailure(targetUid);
   studyTracker.recordAnswer(false, targetQuestion.chapterId || null, targetUid);
+
+  if (!appState.sessionStats) appState.sessionStats = { answered: 0, correct: 0 };
+  appState.sessionStats.answered += 1;
+  updateArenaSessionHud();
+
   updateArenaDailyBadge();
   if (appState.currentView === 'stats') renderStatsUI();
   appState.firebaseSyncService?.triggerAutoPush();
@@ -1471,6 +1819,9 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
     comparisonContainer.outerHTML = `<div id="error-modal-comparison-container">${recapHtml}</div>`;
   }
 
+  const optionsContainer = document.getElementById('arena-options-container');
+  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+
   if (targetQuestion.options) {
     document.querySelectorAll('.option-item').forEach(el => {
       const letter = el.dataset.letter;
@@ -1479,16 +1830,30 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
 
       if (isSelected && !isCor) {
         el.classList.add('wrong-highlight');
+        applyOptionStatusBadge(el, false, '✗ Votre choix');
       } else if (isCor) {
         el.classList.add('correct-highlight');
+        applyOptionStatusBadge(el, true, '✓ VRAIE');
+      } else {
+        const elimBtn = el.querySelector?.('.btn-option-eliminate');
+        if (elimBtn) elimBtn.style.display = 'none';
       }
     });
   }
 
+  renderPersonalNoteBox(targetQuestion, true);
+
   const aiNoteContainer = document.getElementById('error-modal-ai-note');
   if (modals.error) {
     modals.error.dataset.questionUid = targetUid;
-    modals.error.style.display = 'flex';
+    const modalContent = modals.error.querySelector?.('.modal-content');
+    if (modalContent && typeof modalContent.setAttribute === 'function' && !modalContent.getAttribute?.('tabindex')) {
+      modalContent.setAttribute('tabindex', '-1');
+    }
+    openModal(modals.error, {
+      initialFocusSelector: '.modal-content',
+      onClose: closeErrorModalAndContinue
+    });
   }
   if (aiNoteContainer) {
     aiNoteContainer.innerHTML = `
@@ -1515,7 +1880,8 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
     };
   }
 
-  saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, targetQuestion);
+  // Skip auto-creating a fake "Consultation & Révision" notebook note: the actual mistake note is saved right below
+  saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, targetQuestion, { skipNotebookSave: true });
 
   if (modals.error && modals.error.style.display === 'flex' && modals.error.dataset.questionUid === targetUid) {
     if (aiNoteContainer) aiNoteContainer.innerHTML = formatReasoningNote(reasoningObj.note);
@@ -1545,7 +1911,7 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
   queueEngine.saveReasoningNote(noteRecord);
   appState.firebaseSyncService?.triggerAutoPush();
 
-  const notesCount = queueEngine.getRawReasoningNotes().length;
+  const notesCount = queueEngine.getModuleNoteCount();
   const badgeEl = document.getElementById('notebook-count-badge');
   if (badgeEl) badgeEl.textContent = notesCount;
 
@@ -1554,7 +1920,9 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
 
 export function closeErrorModalAndContinue() {
   const modals = getDomModals();
-  if (modals.error) modals.error.style.display = 'none';
+  if (modals.error) {
+    closeModal(modals.error);
+  }
   loadNextArenaQuestion();
 }
 
@@ -1563,9 +1931,13 @@ export function showVictoryScreen() {
   const btnSnooze = document.getElementById('btn-snooze-question');
   if (btnSnooze) btnSnooze.style.display = 'none';
 
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  const secondPassBtn = document.getElementById('btn-victory-second-pass');
+
   const qTextEl = document.getElementById('arena-question-text');
   if (qTextEl) {
     if (snoozedCount > 0) {
+      if (secondPassBar) secondPassBar.style.display = 'none';
       qTextEl.innerHTML = `
         <div style="text-align:center;padding:30px 10px;">
           <div style="font-size:3rem;margin-bottom:12px;">🌙</div>
@@ -1576,10 +1948,10 @@ export function showVictoryScreen() {
             Toutes les questions actives ont été travaillées. Vous avez <strong>${snoozedCount} question${snoozedCount > 1 ? 's' : ''} reportée${snoozedCount > 1 ? 's' : ''} à demain</strong>.
           </p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn-primary-large" id="btn-victory-unsnooze" style="margin:0;">
+            <button type="button" class="btn-primary-large" id="btn-victory-unsnooze" style="margin:0;">
               <span>Réintégrer les questions reportées</span>
             </button>
-            <button class="btn-secondary" id="btn-victory-home" style="margin:0;">
+            <button type="button" class="btn-secondary" id="btn-victory-home" style="margin:0;">
               <span>Retour au Dashboard</span>
             </button>
           </div>
@@ -1597,11 +1969,32 @@ export function showVictoryScreen() {
           <p style="color:var(--text-muted);font-size:1rem;max-width:500px;margin:0 auto 20px;">
             Toutes les questions sélectionnées ont été nettoyées et validées jusqu'à leur seuil de maîtrise.
           </p>
-          <button class="btn-primary-large" id="btn-victory-home" style="margin:0 auto;">
+          <button type="button" class="btn-primary-large" id="btn-victory-home" style="margin:0 auto;">
             Retour au Dashboard
           </button>
         </div>
       `;
+      if (secondPassBar) {
+        secondPassBar.style.display = 'flex';
+        refreshLucide(secondPassBar);
+      }
+      if (secondPassBtn) {
+        secondPassBtn.onclick = async () => {
+          const ok = await showConfirmModal({
+            title: 'Démarrer un 2ème tour complet ?',
+            message: 'La progression SRS des questions de ce module sera réinitialisée pour recommencer un tour complet. Votre Carnet IA, vos favoris et votre historique d\'étude restent intacts.',
+            confirmLabel: 'Lancer le 2ème tour',
+            isDanger: true
+          });
+          if (ok) {
+            queueEngine.resetSessionProgress();
+            appState.firebaseSyncService?.triggerAutoPush();
+            updateDashboardUI();
+            loadNextArenaQuestion();
+            showAppToast('🔄 2ème tour lancé ! Bon courage !', { type: 'success' });
+          }
+        };
+      }
       triggerMasteryConfetti();
     }
   }
@@ -1620,6 +2013,20 @@ export function showVictoryScreen() {
 // ============================================================================
 // ARENA AI TUTOR CHAT CONTROLLER
 // ============================================================================
+export function isAiChatboxOpen() {
+  const chatbox = document.getElementById('arena-ai-chatbox');
+  const disp = chatbox?.style?.display;
+  return Boolean(disp && disp !== 'none');
+}
+
+export function closeAiChatbox() {
+  window.toggleArenaChat?.(false);
+}
+
+export function toggleAiChatbox(forceOpen = null) {
+  window.toggleArenaChat?.(forceOpen);
+}
+
 function renderExistingChatMessages() {
   const listEl = document.getElementById('chatbox-messages-list');
   if (!listEl) return;
@@ -1641,11 +2048,12 @@ function renderExistingChatMessages() {
 }
 
 window.toggleArenaChat = function(forceOpen = null) {
+  arenaEnsureDelegatedListeners();
   const chatbox = document.getElementById('arena-ai-chatbox');
   const btn = document.getElementById('btn-arena-ai-chat');
   if (!chatbox) return;
 
-  const isOpen = (forceOpen !== null) ? !forceOpen : (chatbox.style.display !== 'none');
+  const isOpen = (forceOpen !== null) ? !forceOpen : (chatbox.style.display !== 'none' && chatbox.style.display !== '');
   if (isOpen) {
     chatbox.style.display = 'none';
     if (btn) btn.classList.remove('is-active');
@@ -1694,6 +2102,7 @@ window.handleChatSubmit = function(event) {
 };
 
 export function updateArenaChatContext() {
+  arenaEnsureDelegatedListeners();
   const qTextEl = document.getElementById('chatbox-q-statement');
   const ctxEl = document.getElementById('chatbox-current-context');
   const effQ = getActiveChatQuestion();
@@ -1707,7 +2116,7 @@ export function updateArenaChatContext() {
   if (effQ) {
     appState.arenaChatHistory = appState.questionChatHistories[effQ.uid] ? [...appState.questionChatHistories[effQ.uid]] : [];
     const chatbox = document.getElementById('arena-ai-chatbox');
-    if (chatbox && chatbox.style.display !== 'none') {
+    if (chatbox && chatbox.style.display !== 'none' && chatbox.style.display !== '') {
       if (appState.arenaChatHistory.length > 0) {
         renderExistingChatMessages();
       } else {
@@ -1739,13 +2148,14 @@ export function updateArenaChatContext() {
           : "Cours masqué jusqu'à ce que vous répondiez (Cliquer pour afficher)";
         const histSuffix = isHistory ? ` (QCM -${appState.historyCursor + 1})` : '';
 
-        ctxEl.innerHTML = `${escapeHtml(modCtx.moduleName)} — <span class="chatbox-chapter-blurred ${blurClass}" onclick="window.toggleArenaChapterTitle()" title="${blurTitle}">${escapeHtml(effQ.chapterTitle || 'Général')}</span>${histSuffix}`;
+        ctxEl.innerHTML = `${escapeHtml(modCtx.moduleName)} — <span class="chatbox-chapter-blurred ${blurClass}" data-arena-action="toggle-chapter" tabindex="0" role="button" title="${blurTitle}">${escapeHtml(effQ.chapterTitle || 'Général')}</span>${histSuffix}`;
       }
     }
   }
 }
 
 export function renderChatWelcome() {
+  arenaEnsureDelegatedListeners();
   const listEl = document.getElementById('chatbox-messages-list');
   if (!listEl) return;
   const effQ = getActiveChatQuestion();
@@ -1775,13 +2185,35 @@ export function renderChatWelcome() {
     listEl.innerHTML = `
       <div class="chat-bubble bubble-ai">
         <p>👋 Bonjour ! Je suis votre <strong>${escapeHtml(modCtx.tutorTitle)}</strong>.</p>
-        <p>Je connais par cœur l'énoncé, le cas clinique, les propositions et la justification officielle de ce QCM ${isHistory ? '<strong>en cours de consultation</strong>' : ''} en <strong class="chatbox-chapter-blurred ${blurClass}" onclick="window.toggleArenaChapterTitle()" title="${blurTitle}">${escapeHtml(chapTitle)}</strong>.</p>
+        <p>Je connais par cœur l'énoncé, le cas clinique, les propositions et la justification officielle de ce QCM ${isHistory ? '<strong>en cours de consultation</strong>' : ''} en <strong class="chatbox-chapter-blurred ${blurClass}" data-arena-action="toggle-chapter" tabindex="0" role="button" title="${blurTitle}">${escapeHtml(chapTitle)}</strong>.</p>
         <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">
           Posez-moi votre question directement ou cliquez sur une suggestion rapide :
         </p>
       </div>
     `;
   }
+}
+
+function buildMissingKeyChatHtml(effQ) {
+  const correctOptions = (effQ?.options || []).filter(o => o.is_correct);
+  const correctLetters = correctOptions.map(o => o.letter).join(', ');
+  const corrStr = correctLetters || effQ?.croq_answer || 'Réponse officielle';
+  return `
+    <div class="ai-no-key-notice">
+      <p><strong>🔑 Clé API Gemini non configurée</strong></p>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0;">
+        Ajoutez gratuitement votre clé API Google AI Studio dans les Paramètres pour discuter avec le Tuteur IA.
+      </p>
+      <button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings" style="margin:6px 0 10px;">
+        <i data-lucide="settings" style="width:13px;height:13px;"></i>
+        <span>Ouvrir Paramètres</span>
+      </button>
+      <div style="font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
+        <strong>Rappel hors-ligne :</strong> ${escapeHtml(corrStr)}
+        ${effQ?.explanation ? `<div style="margin-top:4px;color:var(--text-muted);">${parseMarkdownInline(effQ.explanation)}</div>` : ''}
+      </div>
+    </div>
+  `;
 }
 
 async function executeSendMessage(userText) {
@@ -1801,6 +2233,16 @@ async function executeSendMessage(userText) {
   userBubble.textContent = userText;
   listEl.appendChild(userBubble);
   listEl.scrollTop = listEl.scrollHeight;
+
+  if (!geminiService.hasApiKeys()) {
+    const noticeBubble = document.createElement('div');
+    noticeBubble.className = 'chat-bubble bubble-ai';
+    noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+    listEl.appendChild(noticeBubble);
+    listEl.scrollTop = listEl.scrollHeight;
+    refreshLucide(noticeBubble);
+    return;
+  }
 
   const loadingBubble = document.createElement('div');
   loadingBubble.className = 'chat-bubble bubble-ai is-loading';
@@ -1852,7 +2294,11 @@ async function executeSendMessage(userText) {
 
       const errBubble = document.createElement('div');
       errBubble.className = 'chat-bubble bubble-ai';
-      errBubble.innerHTML = `⚠️ ${escapeHtml(err.message || 'Erreur de réponse IA')}`;
+      if (String(err?.message || '').includes('NO_API_KEY_CONFIGURED')) {
+        errBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+      } else {
+        errBubble.innerHTML = `⚠️ ${escapeHtml(err?.message || 'Erreur de réponse IA')}`;
+      }
       listEl.appendChild(errBubble);
     }
   } finally {

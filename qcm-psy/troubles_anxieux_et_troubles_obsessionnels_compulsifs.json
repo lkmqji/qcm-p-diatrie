@@ -5150,12 +5150,6 @@
           "text": " Neuroleptiques.",
           "letter": "D",
           "is_correct": true
-        },
-        {
-          "id": 220041,
-          "text": " Neuroleptiques.",
-          "letter": "E",
-          "is_correct": false
         }
       ],
       "metadata": {

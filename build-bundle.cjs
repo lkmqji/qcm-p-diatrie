@@ -2,17 +2,25 @@ const fs = require('fs');
 const path = require('path');
 
 const isDevMode = process.argv.includes('--dev') || process.env.PEDIA_DEV === '1';
+const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
+const appVersion = pkg.version || '1.0.0';
 
-// 1. Synchronize template.html CSS with src/style.css
+// 1. Synchronize template.html CSS with src/style.css (safe function replacer against $& / $$)
 const cssContent = fs.readFileSync(path.join(__dirname, 'src', 'style.css'), 'utf8');
-let templateHtml = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+const templatePath = path.join(__dirname, 'template.html');
+const rawTemplateHtml = fs.readFileSync(templatePath, 'utf8');
 
-templateHtml = templateHtml.replace(
+const templateHtml = rawTemplateHtml.replace(
   /<style>[\s\S]*?<\/style>/,
-  `<style>\n${cssContent}\n</style>`
+  () => `<style>\n${cssContent}\n</style>`
 );
-fs.writeFileSync(path.join(__dirname, 'template.html'), templateHtml, 'utf8');
-console.log('[bundle] template.html synchronized with src/style.css');
+
+if (templateHtml !== rawTemplateHtml) {
+  fs.writeFileSync(templatePath, templateHtml, 'utf8');
+  console.log('[bundle] template.html synchronized with src/style.css');
+} else {
+  console.log('[bundle] template.html CSS already up to date');
+}
 
 // 2. Assemble src/app.bundle.js from modular src files
 function cleanModuleCode(code) {
@@ -47,17 +55,34 @@ const orderedSourceFiles = [
   ['src', 'views', 'notebookView.js'],
   ['src', 'views', 'statsView.js'],
   ['src', 'views', 'lessonView.js'],
+  ['src', 'views', 'searchBankView.js'],
+  ['src', 'views', 'examSimView.js'],
   ['src', 'app.js']
 ];
 
-const cleanedParts = orderedSourceFiles.map(segments => {
+const optionalFiles = new Set([
+  'src/views/searchBankView.js',
+  'src/views/examSimView.js'
+]);
+
+const cleanedParts = [];
+for (const segments of orderedSourceFiles) {
+  const rel = segments.join('/');
   const fullPath = path.join(__dirname, ...segments);
+  if (!fs.existsSync(fullPath)) {
+    if (optionalFiles.has(rel)) {
+      console.log(`[bundle] Skipping optional view not yet present: ${rel}`);
+      continue;
+    }
+    console.error(`[bundle] Error: missing required source file ${rel}`);
+    process.exit(1);
+  }
   const raw = fs.readFileSync(fullPath, 'utf8');
-  return `// --- ${segments.join('/')} ---\n${cleanModuleCode(raw)}`;
-});
+  cleanedParts.push(`// --- ${rel} ---\n${cleanModuleCode(raw)}`);
+}
 
 const bundle = `// ==========================================
-// PédiaDrill Unified Client Bundle
+// PédiaDrill Unified Client Bundle (v${appVersion})
 // ==========================================
 (function() {
 ${cleanedParts.join('\n\n')}
@@ -67,7 +92,7 @@ ${cleanedParts.join('\n\n')}
 fs.writeFileSync(path.join(__dirname, 'src', 'app.bundle.js'), bundle, 'utf8');
 console.log(`[bundle] src/app.bundle.js created (${bundle.length} bytes)`);
 
-// 3. Assemble index.html directly from src/data datasets
+// 3. Assemble index.html directly from src/data datasets (single clean closing </body></html>)
 function readDataScript(fileName, required = false) {
   const fullPath = path.join(__dirname, 'src', 'data', fileName);
   if (!fs.existsSync(fullPath)) {
@@ -85,9 +110,13 @@ const pediaQuestionsJs = readDataScript('questions.js', true);
 const psyChaptersJs = readDataScript('psy_chapters.js', false);
 const psyQuestionsJs = readDataScript('psy_questions.js', false);
 
-const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar -->\n  <script src="agentation.bundle.js"></script>`;
+const devToolbarHtml = isDevMode
+  ? `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar (Dev Only) -->\n  <script src="agentation.bundle.js"></script>`
+  : '';
 
-const updatedIndex = `${templateHtml.replace('</body>', '')}
+const baseTemplateHtml = templateHtml.replace(/<\/body>[\s\S]*?<\/html>\s*$/i, '');
+
+const updatedIndex = `${baseTemplateHtml}
   <script>
 ${pediaChaptersJs}
   </script>
@@ -110,6 +139,21 @@ ${bundle}
 fs.writeFileSync(path.join(__dirname, 'index.html'), updatedIndex, 'utf8');
 console.log(`[bundle] index.html updated successfully (${updatedIndex.length} bytes, mode=${isDevMode ? 'dev' : 'prod'})`);
 
-// 4. Update vendor/ and dist/ directory
+// 4. Auto-sync Service Worker CACHE_NAME with package.json version before copying to dist/
+const swPath = path.join(__dirname, 'sw.js');
+if (fs.existsSync(swPath)) {
+  const swRaw = fs.readFileSync(swPath, 'utf8');
+  const expectedCacheName = `pedia-drill-v${appVersion}`;
+  const swUpdated = swRaw.replace(
+    /const CACHE_NAME\s*=\s*['"][^'"]+['"];/,
+    () => `const CACHE_NAME = '${expectedCacheName}';`
+  );
+  if (swUpdated !== swRaw) {
+    fs.writeFileSync(swPath, swUpdated, 'utf8');
+    console.log(`[bundle] sw.js CACHE_NAME synced to '${expectedCacheName}'`);
+  }
+}
+
+// 5. Update vendor/ and dist/ directory
 const { buildDist } = require('./build.cjs');
 buildDist({ isDev: isDevMode });

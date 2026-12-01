@@ -1,10 +1,14 @@
-// Spaced Repetition Queue Engine with Dynamic Penalty & Mastery Thresholds
+// Spaced Repetition Queue Engine with Dynamic Penalty, Mastery Thresholds, Targeted Drills, Flagging, Personal Notes & v3 Multi-Module Backup
 import {
   getActiveModuleId,
+  normalizeModuleId,
   doesQuestionBelongToModule,
-  resolveModuleIdForQuestionUid
+  resolveModuleIdForQuestionUid,
+  getAllExamDates,
+  getExamDatesUpdatedAt,
+  setAllExamDates
 } from './moduleCatalog.js';
-import { resolveStorageKey } from './storageScope.js';
+import { resolveStorageKey, getBackupModuleIds } from './storageScope.js';
 
 function getStorageKey(moduleId = null) {
   return typeof resolveStorageKey === 'function' ? resolveStorageKey('drill_state', moduleId) : 'pedia_drill_state_v1';
@@ -20,20 +24,27 @@ function getTodayTrackerKey(moduleId = null) {
 
 /**
  * Strips redundant static question data (questionText, options, clinicalCase, explanation)
- * that is already permanently bundled in PEDIA_QUESTIONS. Keeps only user attempt data
+ * that is already permanently bundled in question banks. Keeps only user attempt data
  * and AI reasoning note text. Reduces note storage footprint by ~80%.
  */
 export function slimNote(note) {
   if (!note || typeof note !== 'object') return note;
+  let cleanScore = null;
+  if (note.score !== undefined && note.score !== null && String(note.score).trim() !== '') {
+    const parsedScore = Number(note.score);
+    if (Number.isFinite(parsedScore)) {
+      cleanScore = parsedScore;
+    }
+  }
   return {
-    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     questionUid: note.questionUid || '',
     userAnswer: note.userAnswer || '',
     userAnswerLetters: Array.isArray(note.userAnswerLetters)
       ? note.userAnswerLetters
       : (note.userAnswer ? [note.userAnswer] : []),
     correctAnswer: note.correctAnswer || '',
-    score: (note.score !== undefined && note.score !== null) ? Number(note.score) : null,
+    score: cleanScore,
     isCroq: !!note.isCroq,
     reasoningNote: note.reasoningNote || '',
     modelUsed: note.modelUsed || '',
@@ -43,6 +54,65 @@ export function slimNote(note) {
 
 let cachedQuestionsMap = null;
 let lastQuestionsListRef = null;
+
+// Lazy global O(1) question lookup across all loaded datasets
+let globalQuestionsIndexMap = null;
+let globalPediaRef = null;
+let globalPsyRef = null;
+let globalDatasetsRef = null;
+
+export function invalidateGlobalQuestionsIndex() {
+  globalQuestionsIndexMap = null;
+  globalPediaRef = null;
+  globalPsyRef = null;
+  globalDatasetsRef = null;
+}
+
+function ensureGlobalQuestionsIndex() {
+  if (typeof window === 'undefined') return null;
+  const pedia = Array.isArray(window.PEDIA_QUESTIONS) ? window.PEDIA_QUESTIONS : null;
+  const psy = Array.isArray(window.PSY_QUESTIONS) ? window.PSY_QUESTIONS : null;
+  const extra = (window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') ? window.MODULE_DATASETS : null;
+
+  if (
+    globalQuestionsIndexMap &&
+    globalPediaRef === pedia &&
+    globalPsyRef === psy &&
+    globalDatasetsRef === extra
+  ) {
+    return globalQuestionsIndexMap;
+  }
+
+  const map = new Map();
+  if (pedia) {
+    for (let i = 0; i < pedia.length; i++) {
+      const q = pedia[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
+  if (psy) {
+    for (let i = 0; i < psy.length; i++) {
+      const q = psy[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
+  if (extra) {
+    for (const ds of Object.values(extra)) {
+      if (ds && Array.isArray(ds.questions)) {
+        for (let i = 0; i < ds.questions.length; i++) {
+          const q = ds.questions[i];
+          if (q && q.uid) map.set(q.uid, q);
+        }
+      }
+    }
+  }
+
+  globalQuestionsIndexMap = map;
+  globalPediaRef = pedia;
+  globalPsyRef = psy;
+  globalDatasetsRef = extra;
+  return map;
+}
 
 export function getQuestionsMap(questionsList = []) {
   if (questionsList instanceof Map) return questionsList;
@@ -54,21 +124,32 @@ export function getQuestionsMap(questionsList = []) {
 }
 
 /**
- * Re-hydrates a slim note with full question metadata from the question bank.
+ * O(1) lookup of a question across a provided Map/Array and all globally loaded datasets
+ */
+export function findQuestionGlobally(uid, fallbackQuestionsList = null) {
+  if (!uid) return null;
+  if (fallbackQuestionsList instanceof Map) {
+    const found = fallbackQuestionsList.get(uid);
+    if (found) return found;
+  } else if (Array.isArray(fallbackQuestionsList) && fallbackQuestionsList.length > 0) {
+    const found = getQuestionsMap(fallbackQuestionsList).get(uid);
+    if (found) return found;
+  }
+  const globalMap = ensureGlobalQuestionsIndex();
+  if (globalMap && globalMap.has(uid)) {
+    return globalMap.get(uid);
+  }
+  return null;
+}
+
+/**
+ * Re-hydrates a slim note with full question metadata from the question bank in O(1).
  */
 export function hydrateNote(note, questionsList = []) {
   if (!note || typeof note !== 'object') return note;
-  const qMap = getQuestionsMap(questionsList);
-  let q = qMap.get(note.questionUid) || null;
-  if (!q && typeof window !== 'undefined') {
-    if (note.questionUid && note.questionUid.startsWith('psy_') && window.PSY_QUESTIONS) {
-      q = window.PSY_QUESTIONS.find(x => x.uid === note.questionUid) || null;
-    } else if (window.PEDIA_QUESTIONS) {
-      q = window.PEDIA_QUESTIONS.find(x => x.uid === note.questionUid) || null;
-    }
-  }
-
-  const defaultChapter = (note.questionUid && note.questionUid.startsWith('psy_'))
+  const q = findQuestionGlobally(note.questionUid, questionsList);
+  const resolvedMod = resolveModuleIdForQuestionUid(note.questionUid, getActiveModuleId());
+  const defaultChapter = resolvedMod === 'psychiatrie'
     ? 'Psychiatrie Générale'
     : 'Pédiatrie Générale';
 
@@ -101,48 +182,77 @@ export class QueueEngine {
     this.chapters = chapters;
     this.questionsMap = getQuestionsMap(allQuestions);
     this._cachedMetrics = null;
+    this._moduleNoteCountCache = new Map();
+
     this.selectedChapterIds = []; // Empty = all chapters (Grand Mix)
-    this.selectedChaptersUpdatedAt = 0; // Timestamp of last chapter selection change
-    
+    this.selectedChaptersUpdatedAt = 0;
+    this.activeDrillMode = 'all'; // 'all' | 'mistakes' | 'flagged' | 'clinical' | 'croq' | 'unseen' | 'custom'
+
     // Per-question state map: uid -> { target: number, current: number, mistakes: number, done: boolean }
     this.stats = {};
-    
-    // Ordered array of question UIDs currently in the spaced queue
     this.queue = [];
-    
-    // Index of the current question in this.queue
     this.cursor = 0;
-    
-    // Total mistakes counter
     this.totalMistakesCount = 0;
 
     // Per-question snoozed map: uid -> 'YYYY-MM-DD'
     this.snoozedQuestions = {};
 
-    // Load persisted state if exists
+    // Per-question bookmarks, personal notes & dismissed notebook auto-heal tombstones (persisted & cloud-synced)
+    this.flaggedQuestions = {}; // uid -> timestamp
+    this.personalNotes = {};    // uid -> string
+    this.personalNotesUpdatedAt = {}; // uid -> timestamp
+    this.dismissedNoteUids = {}; // uid -> true
+
     this.loadState();
   }
 
-  setQuestions(allQuestions, chapters) {
-    this.allQuestions = allQuestions;
-    this.chapters = chapters;
-    this.questionsMap = getQuestionsMap(allQuestions);
-    this._cachedMetrics = null;
-    if (this.queue.length === 0) {
-      this.initSession();
+  _invalidateNoteCountCache(moduleId = null) {
+    if (!this._moduleNoteCountCache) this._moduleNoteCountCache = new Map();
+    if (moduleId) {
+      this._moduleNoteCountCache.delete(normalizeModuleId(moduleId));
+    } else {
+      this._moduleNoteCountCache.clear();
     }
+  }
+
+  setQuestions(allQuestions, chapters) {
+    this.allQuestions = allQuestions || [];
+    this.chapters = chapters || [];
+    this.questionsMap = getQuestionsMap(this.allQuestions);
+    this._cachedMetrics = null;
+    if (this.queue.length === 0 && this.allQuestions.length > 0) {
+      this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
+    }
+  }
+
+  _resetInMemoryState() {
+    this.stats = {};
+    this.queue = [];
+    this.cursor = 0;
+    this.selectedChapterIds = [];
+    this.selectedChaptersUpdatedAt = 0;
+    this.totalMistakesCount = 0;
+    this.snoozedQuestions = {};
+    this.flaggedQuestions = {};
+    this.personalNotes = {};
+    this.personalNotesUpdatedAt = {};
+    this.dismissedNoteUids = {};
+    this.activeDrillMode = 'all';
+    this._cachedMetrics = null;
   }
 
   loadState(moduleId = null) {
     try {
-      const activeMod = moduleId || this.activeModuleId || getActiveModuleId();
+      const activeMod = normalizeModuleId(moduleId || getActiveModuleId());
       this.activeModuleId = activeMod;
+      this._resetInMemoryState();
+      this._invalidateNoteCountCache(activeMod);
       this.sanitizeReasoningNotesStorage(activeMod);
-      const saved = localStorage.getItem(getStorageKey(activeMod));
+
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(getStorageKey(activeMod)) : null;
       if (saved) {
         const parsed = JSON.parse(saved);
         const rawStats = parsed.stats || {};
-        this.stats = {};
         for (const [uid, st] of Object.entries(rawStats)) {
           if (!doesQuestionBelongToModule(uid, activeMod)) continue;
           if (st && typeof st === 'object') {
@@ -155,17 +265,47 @@ export class QueueEngine {
         this.queue = Array.isArray(parsed.queue)
           ? parsed.queue.filter(uid => doesQuestionBelongToModule(uid, activeMod))
           : [];
-        this.cursor = Math.min(parsed.cursor || 0, Math.max(0, this.queue.length - 1));
-        this.selectedChapterIds = parsed.selectedChapterIds || [];
-        this.selectedChaptersUpdatedAt = parsed.selectedChaptersUpdatedAt || 0;
-        this.totalMistakesCount = parsed.totalMistakesCount || 0;
+        this.cursor = Math.min(Math.max(0, parsed.cursor || 0), Math.max(0, this.queue.length - 1));
+        this.selectedChapterIds = Array.isArray(parsed.selectedChapterIds) ? parsed.selectedChapterIds : [];
+        this.selectedChaptersUpdatedAt = Number(parsed.selectedChaptersUpdatedAt || 0);
+        this.totalMistakesCount = Number(parsed.totalMistakesCount || 0);
+        this.activeDrillMode = typeof parsed.activeDrillMode === 'string' ? parsed.activeDrillMode : 'all';
+
         const rawSnoozed = (parsed.snoozedQuestions && typeof parsed.snoozedQuestions === 'object') ? parsed.snoozedQuestions : {};
-        this.snoozedQuestions = {};
         for (const [uid, dateStr] of Object.entries(rawSnoozed)) {
           if (doesQuestionBelongToModule(uid, activeMod)) {
             this.snoozedQuestions[uid] = dateStr;
           }
         }
+
+        const rawFlagged = (parsed.flaggedQuestions && typeof parsed.flaggedQuestions === 'object') ? parsed.flaggedQuestions : {};
+        for (const [uid, ts] of Object.entries(rawFlagged)) {
+          if (ts && doesQuestionBelongToModule(uid, activeMod)) {
+            this.flaggedQuestions[uid] = Number(ts) || Date.now();
+          }
+        }
+
+        const rawNotes = (parsed.personalNotes && typeof parsed.personalNotes === 'object') ? parsed.personalNotes : {};
+        for (const [uid, txt] of Object.entries(rawNotes)) {
+          if (typeof txt === 'string' && txt.trim() && doesQuestionBelongToModule(uid, activeMod)) {
+            this.personalNotes[uid] = txt;
+          }
+        }
+
+        const rawNotesTs = (parsed.personalNotesUpdatedAt && typeof parsed.personalNotesUpdatedAt === 'object') ? parsed.personalNotesUpdatedAt : {};
+        for (const [uid, ts] of Object.entries(rawNotesTs)) {
+          if (doesQuestionBelongToModule(uid, activeMod) && Number.isFinite(Number(ts))) {
+            this.personalNotesUpdatedAt[uid] = Number(ts);
+          }
+        }
+
+        const rawDismissed = (parsed.dismissedNoteUids && typeof parsed.dismissedNoteUids === 'object') ? parsed.dismissedNoteUids : {};
+        for (const [uid, flag] of Object.entries(rawDismissed)) {
+          if (flag && doesQuestionBelongToModule(uid, activeMod)) {
+            this.dismissedNoteUids[uid] = true;
+          }
+        }
+
         this.cleanExpiredSnoozes();
       }
       this.autoHealNotesFromMistakes();
@@ -177,12 +317,11 @@ export class QueueEngine {
   /**
    * Automatically reconstructs baseline reasoning notes for any question
    * that was missed in training (mistakes >= 1) if no note currently exists in storage.
-   * Strictly scoped to the active module's questions.
    */
   autoHealNotesFromMistakes() {
     if (typeof localStorage === 'undefined') return;
     try {
-      const activeMod = getActiveModuleId();
+      const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
       const rawNotes = this.getRawReasoningNotes(activeMod);
       const existingUids = new Set(rawNotes.map(n => n && n.questionUid).filter(Boolean));
       const healedNotes = [];
@@ -190,6 +329,7 @@ export class QueueEngine {
       for (const [uid, stat] of Object.entries(this.stats || {})) {
         if (!stat || !stat.mistakes || stat.mistakes <= 0) continue;
         if (!doesQuestionBelongToModule(uid, activeMod)) continue;
+        if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) continue;
         if (existingUids.has(uid)) continue;
 
         const q = (this.questionsMap && this.questionsMap.get(uid)) || null;
@@ -197,14 +337,14 @@ export class QueueEngine {
 
         const isCroq = !!q.is_croq;
         const correctLetters = isCroq ? [] : (q.options || []).filter(o => o.is_correct).map(o => o.letter);
-        const correctText = isCroq 
-          ? (q.croq_answer || '') 
+        const correctText = isCroq
+          ? (q.croq_answer || '')
           : (q.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
 
-        const defaultChap = uid.startsWith('psy_') ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
+        const defaultChap = activeMod === 'psychiatrie' ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
         const chapTitle = q.chapterTitle || defaultChap;
-        const expText = (q.explanation && q.explanation.trim()) 
-          ? q.explanation.trim() 
+        const expText = (q.explanation && q.explanation.trim())
+          ? q.explanation.trim()
           : `Référence clinique officielle pour le cours ${chapTitle}.`;
 
         const noteText = `### 1. 🎯 ANALYSE DE L'ERREUR & CONTEXTE :
@@ -237,6 +377,7 @@ ${expText}`;
         console.log(`[QueueEngine] Auto-healed ${healedNotes.length} reasoning note(s) for module ${activeMod}.`);
         const updated = [...healedNotes, ...rawNotes].slice(0, 500);
         localStorage.setItem(getReasoningKey(activeMod), JSON.stringify(updated.map(n => slimNote(n))));
+        this._invalidateNoteCountCache(activeMod);
       }
     } catch (err) {
       console.warn('[QueueEngine] Auto-heal notes failed:', err);
@@ -248,8 +389,8 @@ ${expText}`;
    */
   sanitizeReasoningNotesStorage(moduleId = null) {
     try {
-      const targetMod = moduleId || this.activeModuleId || getActiveModuleId();
-      const raw = localStorage.getItem(getReasoningKey(targetMod));
+      const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getReasoningKey(targetMod)) : null;
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -258,6 +399,7 @@ ${expText}`;
           console.log(`[Storage] Optimizing ${parsed.length} reasoning notes to lean format...`);
           const slimmed = parsed.map(n => slimNote(n));
           localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(slimmed));
+          this._invalidateNoteCountCache(targetMod);
         }
       }
     } catch (e) {
@@ -268,15 +410,21 @@ ${expText}`;
   saveState() {
     this._cachedMetrics = null;
     try {
-      const targetMod = this.activeModuleId || getActiveModuleId();
+      if (typeof localStorage === 'undefined') return;
+      const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
       const data = {
         stats: this.stats,
         queue: this.queue,
         cursor: this.cursor,
         selectedChapterIds: this.selectedChapterIds,
-        selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || Date.now(),
+        selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || 0,
         totalMistakesCount: this.totalMistakesCount,
         snoozedQuestions: this.snoozedQuestions || {},
+        flaggedQuestions: this.flaggedQuestions || {},
+        personalNotes: this.personalNotes || {},
+        personalNotesUpdatedAt: this.personalNotesUpdatedAt || {},
+        dismissedNoteUids: this.dismissedNoteUids || {},
+        activeDrillMode: this.activeDrillMode || 'all',
         lastUpdated: Date.now()
       };
       localStorage.setItem(getStorageKey(targetMod), JSON.stringify(data));
@@ -285,23 +433,153 @@ ${expText}`;
     }
   }
 
+  _setNoteDismissalState(questionUid, isDismissed, moduleId = null) {
+    if (!questionUid) return;
+    const targetMod = normalizeModuleId(moduleId || resolveModuleIdForQuestionUid(questionUid, this.activeModuleId || getActiveModuleId()));
+    const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
+
+    if (targetMod === activeMod) {
+      if (!this.dismissedNoteUids || typeof this.dismissedNoteUids !== 'object') {
+        this.dismissedNoteUids = {};
+      }
+      if (isDismissed) {
+        if (!this.dismissedNoteUids[questionUid]) {
+          this.dismissedNoteUids[questionUid] = true;
+          this.saveState();
+        }
+      } else if (this.dismissedNoteUids[questionUid]) {
+        delete this.dismissedNoteUids[questionUid];
+        this.saveState();
+      }
+      return;
+    }
+
+    // Also keep dismissedNoteUids synced in localStorage when editing a non-active module's notes
+    if (typeof localStorage === 'undefined') return;
+    try {
+      const storageKey = getStorageKey(targetMod);
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== 'object') return;
+      if (!parsed.dismissedNoteUids || typeof parsed.dismissedNoteUids !== 'object') {
+        parsed.dismissedNoteUids = {};
+      }
+      if (isDismissed) {
+        parsed.dismissedNoteUids[questionUid] = true;
+      } else {
+        delete parsed.dismissedNoteUids[questionUid];
+      }
+      localStorage.setItem(storageKey, JSON.stringify(parsed));
+    } catch {}
+  }
+
+  // ============================================================================
+  // BOOKMARKING / FLAGGING & PERSONAL NOTES
+  // ============================================================================
+  toggleFlagQuestion(uid) {
+    if (!uid) return false;
+    if (!this.flaggedQuestions) this.flaggedQuestions = {};
+    let isNowFlagged = false;
+    if (this.flaggedQuestions[uid]) {
+      delete this.flaggedQuestions[uid];
+      isNowFlagged = false;
+    } else {
+      this.flaggedQuestions[uid] = Date.now();
+      isNowFlagged = true;
+    }
+    this.saveState();
+    return isNowFlagged;
+  }
+
+  isQuestionFlagged(uid) {
+    return Boolean(uid && this.flaggedQuestions && this.flaggedQuestions[uid]);
+  }
+
+  getFlaggedCount() {
+    if (!this.flaggedQuestions) return 0;
+    return Object.keys(this.flaggedQuestions).length;
+  }
+
+  getPersonalNote(uid) {
+    if (!uid || !this.personalNotes) return '';
+    return typeof this.personalNotes[uid] === 'string' ? this.personalNotes[uid] : '';
+  }
+
+  setPersonalNote(uid, text) {
+    if (!uid) return '';
+    if (!this.personalNotes) this.personalNotes = {};
+    if (!this.personalNotesUpdatedAt) this.personalNotesUpdatedAt = {};
+    const clean = String(text || '').trim();
+    const now = Date.now();
+    if (clean) {
+      this.personalNotes[uid] = clean;
+    } else {
+      delete this.personalNotes[uid];
+    }
+    this.personalNotesUpdatedAt[uid] = now;
+    this.saveState();
+    return clean;
+  }
+
   /**
-   * Initialize or reset a session with selected chapters (or all)
+   * Compute available unmastered/unsnoozed question counts for every targeted drill mode
    */
-  initSession(chapterIds = []) {
-    this.selectedChapterIds = chapterIds;
-    this.selectedChaptersUpdatedAt = Date.now();
-    
-    // Filter questions
-    let filtered = this.allQuestions;
-    if (chapterIds && chapterIds.length > 0) {
-      const set = new Set(chapterIds);
-      filtered = this.allQuestions.filter(q => set.has(q.chapterId));
+  getDrillModeCounts(chapterIds = null) {
+    const scopeChapters = Array.isArray(chapterIds) ? chapterIds : (this.selectedChapterIds || []);
+    let pool = this.allQuestions || [];
+    if (scopeChapters.length > 0) {
+      const chSet = new Set(scopeChapters);
+      pool = pool.filter(q => chSet.has(q.chapterId));
+    }
+
+    const todayStr = this.getTodayDateStr();
+    const counts = {
+      all: 0,
+      mistakes: 0,
+      flagged: 0,
+      clinical: 0,
+      croq: 0,
+      unseen: 0
+    };
+
+    for (let i = 0; i < pool.length; i++) {
+      const q = pool[i];
+      if (!q || !q.uid) continue;
+      const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+      if (st.done || this.isQuestionSnoozed(q.uid, todayStr)) continue;
+
+      counts.all++;
+      if ((st.mistakes || 0) > 0) counts.mistakes++;
+      if (this.isQuestionFlagged(q.uid)) counts.flagged++;
+      if (q.clinical_case && String(q.clinical_case).trim().length > 0) counts.clinical++;
+      if (q.is_croq) counts.croq++;
+      if ((st.current || 0) === 0 && (st.mistakes || 0) === 0) counts.unseen++;
+    }
+
+    return counts;
+  }
+
+  /**
+   * Initialize or reset a session with selected chapters, targeted drill mode, or custom UIDs.
+   * @param {string[]|null} chapterIds Array of chapterIds ([] = all), or null to keep current selection
+   * @param {object} options { preserveTimestamp?: boolean, mode?: string|null, customUids?: string[]|null, shuffle?: boolean }
+   */
+  initSession(chapterIds = null, options = {}) {
+    const opts = (options && typeof options === 'object') ? options : {};
+
+    if (Array.isArray(chapterIds)) {
+      this.selectedChapterIds = [...chapterIds];
+      if (!opts.preserveTimestamp) {
+        this.selectedChaptersUpdatedAt = Date.now();
+      }
+    } else if (!Array.isArray(this.selectedChapterIds)) {
+      this.selectedChapterIds = [];
     }
 
     // Ensure all questions across the entire bank have a stats entry if not already present
-    this.allQuestions.forEach(q => {
-      if (!this.stats[q.uid]) {
+    for (let i = 0; i < this.allQuestions.length; i++) {
+      const q = this.allQuestions[i];
+      if (q && q.uid && !this.stats[q.uid]) {
         this.stats[q.uid] = {
           target: 3,
           current: 0,
@@ -309,20 +587,59 @@ ${expText}`;
           done: false
         };
       }
-    });
+    }
 
     const todayStr = this.getTodayDateStr();
     this.cleanExpiredSnoozes(todayStr);
 
-    // Build initial queue from unmastered and un-snoozed questions in randomized order
-    const unmasteredUids = filtered
-      .filter(q => !this.stats[q.uid].done && !this.isQuestionSnoozed(q.uid, todayStr))
+    let candidateUids = [];
+
+    if (Array.isArray(opts.customUids)) {
+      this.activeDrillMode = opts.mode || 'custom';
+      const seen = new Set();
+      for (const uid of opts.customUids) {
+        if (!uid || seen.has(uid)) continue;
+        if (!this.questionsMap || !this.questionsMap.has(uid)) continue;
+        seen.add(uid);
+        const st = this.getQuestionStats(uid);
+        if (!st.done && !this.isQuestionSnoozed(uid, todayStr)) {
+          candidateUids.push(uid);
+        }
+      }
+      this.queue = opts.shuffle === false ? candidateUids : this.shuffleArray(candidateUids);
+      this.cursor = 0;
+      this.saveState();
+      return { queueLength: this.queue.length, mode: this.activeDrillMode };
+    }
+
+    const effectiveMode = opts.mode || 'all';
+    this.activeDrillMode = effectiveMode;
+
+    let filtered = this.allQuestions;
+    if (this.selectedChapterIds && this.selectedChapterIds.length > 0) {
+      const set = new Set(this.selectedChapterIds);
+      filtered = this.allQuestions.filter(q => set.has(q.chapterId));
+    }
+
+    candidateUids = filtered
+      .filter(q => {
+        if (!q || !q.uid) return false;
+        const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+        if (st.done || this.isQuestionSnoozed(q.uid, todayStr)) return false;
+
+        if (effectiveMode === 'mistakes') return (st.mistakes || 0) > 0;
+        if (effectiveMode === 'flagged') return this.isQuestionFlagged(q.uid);
+        if (effectiveMode === 'clinical') return Boolean(q.clinical_case && String(q.clinical_case).trim().length > 0);
+        if (effectiveMode === 'croq') return Boolean(q.is_croq);
+        if (effectiveMode === 'unseen') return (st.current || 0) === 0 && (st.mistakes || 0) === 0;
+        return true;
+      })
       .map(q => q.uid);
 
-    // Shuffle
-    this.queue = this.shuffleArray(unmasteredUids);
+    this.queue = opts.shuffle === false ? candidateUids : this.shuffleArray(candidateUids);
     this.cursor = 0;
     this.saveState();
+    return { queueLength: this.queue.length, mode: this.activeDrillMode };
   }
 
   shuffleArray(arr) {
@@ -334,27 +651,58 @@ ${expText}`;
     return copy;
   }
 
+  /**
+   * Remove all occurrences of uid from queue while preserving cursor alignment
+   */
+  _removeUidFromQueue(uid) {
+    let idx;
+    let removed = false;
+    while ((idx = this.queue.indexOf(uid)) !== -1) {
+      this.queue.splice(idx, 1);
+      removed = true;
+      if (idx < this.cursor && this.cursor > 0) {
+        this.cursor--;
+      }
+    }
+    if (this.cursor >= this.queue.length && this.queue.length > 0) {
+      this.cursor = 0;
+    } else if (this.queue.length === 0) {
+      this.cursor = 0;
+    }
+    return removed;
+  }
+
   getCurrentQuestion() {
     if (this.queue.length === 0) return null;
 
     const todayStr = this.getTodayDateStr();
-    let iterations = 0;
-    while (this.queue.length > 0 && iterations < this.queue.length) {
-      if (this.cursor >= this.queue.length) {
+    const maxIter = this.queue.length;
+    let mutated = false;
+
+    for (let iterations = 0; iterations < maxIter && this.queue.length > 0; iterations++) {
+      if (this.cursor >= this.queue.length || this.cursor < 0) {
         this.cursor = 0;
       }
       const uid = this.queue[this.cursor];
       const isSnoozed = this.isQuestionSnoozed(uid, todayStr);
-      const isDone = this.stats[uid] && this.stats[uid].done;
+      const isDone = Boolean(this.stats[uid] && this.stats[uid].done);
+      const question = (this.questionsMap ? this.questionsMap.get(uid) : this.allQuestions.find(q => q.uid === uid)) || null;
 
-      if (isSnoozed || isDone) {
+      if (isSnoozed || isDone || !question) {
         this.queue.splice(this.cursor, 1);
+        mutated = true;
       } else {
-        return (this.questionsMap ? this.questionsMap.get(uid) : this.allQuestions.find(q => q.uid === uid)) || null;
+        if (mutated) {
+          this.saveState();
+        }
+        return question;
       }
-      iterations++;
     }
 
+    if (mutated) {
+      this.cursor = 0;
+      this.saveState();
+    }
     return null;
   }
 
@@ -394,14 +742,7 @@ ${expText}`;
     if (!this.snoozedQuestions) this.snoozedQuestions = {};
     this.snoozedQuestions[uid] = today;
 
-    // Retirer la question de la file active du jour
-    const indexInQueue = this.queue.indexOf(uid);
-    if (indexInQueue !== -1) {
-      this.queue.splice(indexInQueue, 1);
-      if (this.cursor >= this.queue.length && this.queue.length > 0) {
-        this.cursor = 0;
-      }
-    }
+    this._removeUidFromQueue(uid);
 
     this.saveState();
     return {
@@ -466,10 +807,6 @@ ${expText}`;
 
   /**
    * Process a correct response
-   * - Normally reappears after 50 to 100 questions
-   * - When exactly 1 answer remains to permanently clear the question:
-   *   reappears randomly within the last 50% of total remaining questions in the queue!
-   * - If threshold met (st.current >= st.target), permanently removed from the queue!
    */
   handleSuccess(uid) {
     const st = this.getQuestionStats(uid);
@@ -479,23 +816,17 @@ ${expText}`;
     let isPenultimate = false;
     let pushDistance = 0;
 
+    // Safely locate and remove uid (never blindly splicing this.cursor)
+    this._removeUidFromQueue(uid);
+
     if (st.current >= st.target) {
-      // MASTERED! Remove permanently
       st.done = true;
       permanentlyRemoved = true;
-      // Remove from queue completely
-      this.queue.splice(this.cursor, 1);
-      // Cursor stays on next item (which slid into current index)
     } else {
-      // Remove from current position first
-      this.queue.splice(this.cursor, 1);
-
       const remainingNeeded = st.target - st.current;
       let insertIndex;
 
       if (remainingNeeded === 1) {
-        // Quand il reste une seule réponse pour clear la question :
-        // La question est placée parmi les 50% dernières questions totales restantes
         isPenultimate = true;
         const remainingCount = this.queue.length - this.cursor;
         if (remainingCount <= 2) {
@@ -507,13 +838,11 @@ ${expText}`;
         }
         pushDistance = insertIndex - this.cursor;
       } else {
-        // En cas de bonne réponse normale : réapparition après 50 à 100 questions
         pushDistance = Math.floor(Math.random() * 51) + 50; // 50 à 100 questions
         insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
       }
 
       this.queue.splice(insertIndex, 0, uid);
-      // Cursor stays on current position (points to next item)
     }
 
     if (this.cursor >= this.queue.length && this.queue.length > 0) {
@@ -534,10 +863,6 @@ ${expText}`;
 
   /**
    * Process an incorrect response
-   * - Increases repetitions required to clear question up to a maximum cap of 10
-   * - When target 10 is reached (st.target >= 10): a wrong answer decrements current successes
-   *   (e.g., 7/10 becomes 6/10, bounded at minimum 0)
-   * - Reappears in 5 to 7 cards to reinforce the reflex
    */
   handleFailure(uid) {
     const st = this.getQuestionStats(uid);
@@ -546,23 +871,24 @@ ${expText}`;
     let decremented = false;
 
     st.mistakes += 1;
+    st.done = false;
     this.totalMistakesCount += 1;
+    if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
+      delete this.dismissedNoteUids[uid];
+    }
 
     if (targetWasAtMax) {
-      // Quand le plafond de 10 est atteint, une réponse fausse diminue le nombre de réussites (ex: 7/10 devient 6/10)
       if (st.current > 0) {
         st.current -= 1;
         decremented = true;
       }
     } else {
-      // Sinon, la faute augmente le nombre de répétitions jusqu'à max 10
       st.target = Math.min(10, 3 + st.mistakes);
     }
 
-    // Remove from current position and re-insert in 5 to 7 cards
+    // Safely remove uid from wherever it sits in queue and re-insert in 5 to 7 cards
+    this._removeUidFromQueue(uid);
     const pushDistance = Math.floor(Math.random() * 3) + 5; // 5 to 7
-    this.queue.splice(this.cursor, 1);
-
     const insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
     this.queue.splice(insertIndex, 0, uid);
 
@@ -585,9 +911,6 @@ ${expText}`;
 
   /**
    * Process full clinical case validation when 100% of questions are answered correctly
-   * - Advances all questions of the case (+1 current success)
-   * - Marks mastered questions if current >= target
-   * - Distributes remaining questions in the queue
    */
   handleClinicalCaseSuccess(uids = []) {
     if (!Array.isArray(uids) || uids.length === 0) return { success: true, count: 0, activeCreditedCount: 0, alreadyMasteredCount: 0, newlyMasteredCount: 0 };
@@ -596,18 +919,8 @@ ${expText}`;
     let alreadyMasteredCount = 0;
     let activeCreditedCount = 0;
 
-    // Remove all case uids from their current positions in the queue
-    uids.forEach(uid => {
-      let idx;
-      while ((idx = this.queue.indexOf(uid)) !== -1) {
-        this.queue.splice(idx, 1);
-        if (idx < this.cursor && this.cursor > 0) {
-          this.cursor--;
-        }
-      }
-    });
+    uids.forEach(uid => this._removeUidFromQueue(uid));
 
-    // Advance each question: ONLY non-cleaned questions advance and count
     uids.forEach(uid => {
       const st = this.getQuestionStats(uid);
       const wasAlreadyDone = !!st.done;
@@ -625,7 +938,6 @@ ${expText}`;
         return;
       }
 
-      // Question active (non encore nettoyée)
       activeCreditedCount++;
       st.current += 1;
       let permanentlyRemoved = false;
@@ -685,22 +997,19 @@ ${expText}`;
 
   /**
    * Process full clinical case validation when at least 1 question is incorrect
-   * Strict Rule:
-   * - ZERO question is credited with a success (none of the questions advance)
-   * - Failed questions get mistakes++ and target incremented (or decremented if target >= 10)
-   * - ALL questions of the clinical case are removed from their current positions
-   *   and re-inserted as a contiguous block in 5 to 7 cards to reappear together for retrieval!
    */
   handleClinicalCaseFailure(allCaseUids = [], failedUids = []) {
     if (!Array.isArray(allCaseUids) || allCaseUids.length === 0) return { success: false, failedCount: 0 };
-    const failedSet = new Set(failedUids);
 
-    // Apply penalties to failed questions
     failedUids.forEach(uid => {
       const st = this.getQuestionStats(uid);
       const targetWasAtMax = st.target >= 10;
       st.mistakes += 1;
+      st.done = false;
       this.totalMistakesCount += 1;
+      if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
+        delete this.dismissedNoteUids[uid];
+      }
 
       if (targetWasAtMax) {
         if (st.current > 0) st.current -= 1;
@@ -709,23 +1018,20 @@ ${expText}`;
       }
     });
 
-    // Remove ALL questions of the case from the queue first
-    allCaseUids.forEach(uid => {
-      let idx;
-      while ((idx = this.queue.indexOf(uid)) !== -1) {
-        this.queue.splice(idx, 1);
-        if (idx < this.cursor && this.cursor > 0) {
-          this.cursor--;
-        }
-      }
+    allCaseUids.forEach(uid => this._removeUidFromQueue(uid));
+
+    // Only re-insert non-mastered sub-questions contiguously in 5 to 7 cards
+    const uidsToReinsert = allCaseUids.filter(uid => {
+      const st = this.stats[uid];
+      return !(st && st.done);
     });
 
-    // Re-insert the whole clinical case GROUPED CONTIGUOUSLY in 5 to 7 cards
     const pushDistance = Math.floor(Math.random() * 3) + 5; // 5 to 7
     const insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
 
-    // Splice in the contiguous case questions
-    this.queue.splice(insertIndex, 0, ...allCaseUids);
+    if (uidsToReinsert.length > 0) {
+      this.queue.splice(insertIndex, 0, ...uidsToReinsert);
+    }
 
     if (this.cursor >= this.queue.length && this.queue.length > 0) {
       this.cursor = 0;
@@ -743,11 +1049,7 @@ ${expText}`;
   }
 
   /**
-   * Compute live dashboard metrics
-   * Toujours calculé sur l'intégralité des 1 905 questions (tous les cours confondus)
-   * afin que le total d'itérations pour tout clearer (5 715) et la cadence journalière
-   * d'examen (ex: 205 QCM/j) reflètent fidèlement l'objectif global de tout nettoyer
-   * et ne diffèrent jamais lorsqu'un cours spécifique est sélectionné pour l'entraînement.
+   * Compute live dashboard metrics across the full active module bank
    */
   getDashboardMetrics() {
     if (this._cachedMetrics) {
@@ -770,8 +1072,8 @@ ${expText}`;
       }
     }
 
-    const progressPct = totalPoolCount > 0 
-      ? Math.round((masteredCount / totalPoolCount) * 100) 
+    const progressPct = totalPoolCount > 0
+      ? Math.round((masteredCount / totalPoolCount) * 100)
       : 0;
 
     this._cachedMetrics = {
@@ -782,7 +1084,9 @@ ${expText}`;
       progressPct,
       queueLength: this.queue.length,
       totalMistakes: this.totalMistakesCount,
-      selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0
+      selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0,
+      flaggedCount: this.getFlaggedCount(),
+      activeDrillMode: this.activeDrillMode || 'all'
     };
     return this._cachedMetrics;
   }
@@ -796,7 +1100,11 @@ ${expText}`;
       const existing = this.getRawReasoningNotes(targetMod);
       const slimmed = slimNote(noteData);
       const updated = [slimmed, ...existing.filter(n => n.questionUid !== noteData.questionUid || n.id !== noteData.id)];
-      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(updated.slice(0, 500))); // Keep up to 500 notes
+      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(updated.slice(0, 500)));
+      this._invalidateNoteCountCache(targetMod);
+      if (noteData?.questionUid) {
+        this._setNoteDismissalState(noteData.questionUid, false, targetMod);
+      }
     } catch (err) {
       console.warn("Failed to save reasoning note:", err);
     }
@@ -804,33 +1112,44 @@ ${expText}`;
 
   getRawReasoningNotes(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const raw = localStorage.getItem(getReasoningKey(targetMod));
-      if (!raw) return [];
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getReasoningKey(targetMod)) : null;
+      if (!raw) {
+        if (this._moduleNoteCountCache) this._moduleNoteCountCache.set(targetMod, 0);
+        return [];
+      }
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(n => n && typeof n === 'object' && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod)));
+      const filtered = parsed.filter(n => n && typeof n === 'object' && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod)));
+      if (this._moduleNoteCountCache) this._moduleNoteCountCache.set(targetMod, filtered.length);
+      return filtered;
     } catch {
       return [];
     }
   }
 
+  /**
+   * Cached O(1) note count per module for fast Notebook nav pill rendering
+   */
+  getModuleNoteCount(moduleId = null) {
+    const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+    if (this._moduleNoteCountCache && this._moduleNoteCountCache.has(targetMod)) {
+      return this._moduleNoteCountCache.get(targetMod);
+    }
+    return this.getRawReasoningNotes(targetMod).length;
+  }
+
   getReasoningNotes(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const activeMod = getActiveModuleId();
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const activeMod = normalizeModuleId(getActiveModuleId());
       if (targetMod === activeMod) {
         this.autoHealNotesFromMistakes();
       }
       const rawNotes = this.getRawReasoningNotes(targetMod);
-      let qListOrMap;
-      if (targetMod === activeMod) {
-        qListOrMap = this.questionsMap || getQuestionsMap(this.allQuestions);
-      } else if (typeof window !== 'undefined') {
-        qListOrMap = targetMod === 'psychiatrie' ? (window.PSY_QUESTIONS || []) : (window.PEDIA_QUESTIONS || []);
-      } else {
-        qListOrMap = [];
-      }
+      const qListOrMap = targetMod === activeMod
+        ? (this.questionsMap || getQuestionsMap(this.allQuestions))
+        : null;
       return rawNotes.map(n => hydrateNote(n, qListOrMap));
     } catch {
       return [];
@@ -839,8 +1158,8 @@ ${expText}`;
 
   getModuleMistakesCount(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const activeMod = getActiveModuleId();
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const activeMod = normalizeModuleId(getActiveModuleId());
       let statsObj = null;
       if (targetMod === activeMod) {
         statsObj = this.stats || {};
@@ -864,10 +1183,20 @@ ${expText}`;
     }
   }
 
-  deleteReasoningNote(id) {
+  deleteReasoningNote(id, moduleId = null) {
     try {
-      const notes = this.getRawReasoningNotes().filter(n => n.id !== id);
-      localStorage.setItem(getReasoningKey(), JSON.stringify(notes));
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const existing = this.getRawReasoningNotes(targetMod);
+      const removedNotes = existing.filter(n => n.id === id);
+      const notes = existing.filter(n => n.id !== id);
+      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(notes));
+      this._invalidateNoteCountCache(targetMod);
+      for (const removed of removedNotes) {
+        const uid = removed?.questionUid;
+        if (uid && !notes.some(n => n.questionUid === uid)) {
+          this._setNoteDismissalState(uid, true, targetMod);
+        }
+      }
     } catch {}
   }
 
@@ -877,27 +1206,33 @@ ${expText}`;
       const targetMod = resolveModuleIdForQuestionUid(questionUid, getActiveModuleId());
       const notes = this.getRawReasoningNotes(targetMod).filter(n => n.questionUid !== questionUid);
       localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(notes));
+      this._invalidateNoteCountCache(targetMod);
+      this._setNoteDismissalState(questionUid, true, targetMod);
     } catch {}
   }
 
   /**
-   * Reset session progress
+   * Reset session progress for active module (clears stats, queue, snoozes, dismissed notes, drill mode)
    */
   resetSessionProgress() {
     this.stats = {};
     this.queue = [];
     this.cursor = 0;
     this.totalMistakesCount = 0;
-    this.initSession(this.selectedChapterIds);
+    this.snoozedQuestions = {};
+    this.dismissedNoteUids = {};
+    this.activeDrillMode = 'all';
+    this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
   }
 
   /**
    * Daily QCM counter for current day (strictly aligned with local calendar date)
    */
-  getTodayTracker() {
+  getTodayTracker(moduleId = null) {
+    const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
     const todayStr = this.getTodayDateStr();
     try {
-      const raw = localStorage.getItem(getTodayTrackerKey());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getTodayTrackerKey(targetMod)) : null;
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.dateStr === todayStr) {
@@ -907,44 +1242,59 @@ ${expText}`;
     } catch {}
     const fresh = { dateStr: todayStr, count: 0 };
     try {
-      localStorage.setItem(getTodayTrackerKey(), JSON.stringify(fresh));
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(getTodayTrackerKey(targetMod), JSON.stringify(fresh));
+      }
     } catch {}
     return fresh;
   }
 
   incrementTodayCount(amount = 1) {
-    const tracker = this.getTodayTracker();
+    const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
+    const tracker = this.getTodayTracker(targetMod);
     tracker.count = (tracker.count || 0) + (amount > 0 ? amount : 1);
     try {
-      localStorage.setItem(getTodayTrackerKey(), JSON.stringify(tracker));
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(getTodayTrackerKey(targetMod), JSON.stringify(tracker));
+      }
     } catch {}
     return tracker.count;
   }
 
   /**
-   * Switch active module dataset and reinitialize queue/stats
+   * Switch active module dataset while preserving target module's saved queue, spacing, cursor & timestamps
    */
   switchModule(newQuestions, newChapters, newModuleId = null) {
     this.saveState();
-    this.activeModuleId = newModuleId || getActiveModuleId();
+    this.activeModuleId = normalizeModuleId(newModuleId || getActiveModuleId());
     this.allQuestions = newQuestions || [];
     this.chapters = newChapters || [];
     this.questionsMap = getQuestionsMap(this.allQuestions);
     this._cachedMetrics = null;
-    this.stats = {};
-    this.queue = [];
-    this.cursor = 0;
-    this.totalMistakesCount = 0;
-    this.selectedChapterIds = [];
-    this.snoozedQuestions = {};
+
     this.loadState(this.activeModuleId);
-    this.initSession(this.selectedChapterIds);
+
+    // Ensure every question in the new dataset has a stats slot without disturbing saved queue order
+    for (let i = 0; i < this.allQuestions.length; i++) {
+      const q = this.allQuestions[i];
+      if (q && q.uid && !this.stats[q.uid]) {
+        this.stats[q.uid] = { target: 3, current: 0, mistakes: 0, done: false };
+      }
+    }
+
+    // Only build a fresh queue if the saved queue is empty (never clobber an active saved queue!)
+    if (this.queue.length === 0 && this.allQuestions.length > 0) {
+      this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
+    } else {
+      this.saveState();
+    }
   }
 
   /**
    * Return raw state object with lean notes representation
    */
   getStateObject() {
+    const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
     return {
       version: 2,
       exportedAt: new Date().toISOString(),
@@ -952,28 +1302,285 @@ ${expText}`;
       queue: this.queue,
       cursor: this.cursor,
       selectedChapterIds: this.selectedChapterIds,
-      selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || Date.now(),
+      selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || 0,
       totalMistakesCount: this.totalMistakesCount,
       snoozedQuestions: this.snoozedQuestions || {},
-      reasoningNotes: this.getRawReasoningNotes().map(n => slimNote(n)),
-      todayTracker: this.getTodayTracker()
+      flaggedQuestions: this.flaggedQuestions || {},
+      personalNotes: this.personalNotes || {},
+      personalNotesUpdatedAt: this.personalNotesUpdatedAt || {},
+      dismissedNoteUids: this.dismissedNoteUids || {},
+      activeDrillMode: this.activeDrillMode || 'all',
+      reasoningNotes: this.getRawReasoningNotes(targetMod).map(n => slimNote(n)),
+      todayTracker: this.getTodayTracker(targetMod)
     };
   }
 
-  /**
-   * Export state as JSON string
-   */
   exportState() {
     return JSON.stringify(this.getStateObject(), null, 2);
   }
 
   /**
-   * Apply merged state object safely, ensuring notes and stats are strictly scoped to the active module
+   * Export full v3 multi-module backup (all modules' drill state, reasoning notes, study history,
+   * first-pass records, lesson sessions, today tracker, plus global exam dates & UI settings).
+   */
+  exportFullBackup() {
+    this.saveState();
+    const modIds = typeof getBackupModuleIds === 'function'
+      ? getBackupModuleIds()
+      : ['pediatrie', 'psychiatrie'];
+
+    const readJsonKey = (key, fallback) => {
+      try {
+        if (typeof localStorage === 'undefined') return fallback;
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const modules = {};
+    for (const modId of modIds) {
+      const drillState = readJsonKey(resolveStorageKey('drill_state', modId), null);
+      const reasoningNotes = readJsonKey(resolveStorageKey('reasoning_notes', modId), []);
+      const studyHistory = readJsonKey(resolveStorageKey('study_history', modId), {});
+      const firstPassRecords = readJsonKey(resolveStorageKey('first_pass_records', modId), {});
+      const todayTracker = readJsonKey(resolveStorageKey('today_tracker', modId), null);
+      const lessonSessions = readJsonKey(resolveStorageKey('lesson_sessions', modId), []);
+
+      modules[modId] = {
+        drillState,
+        reasoningNotes: Array.isArray(reasoningNotes) ? reasoningNotes.map(n => slimNote(n)) : [],
+        studyHistory: (studyHistory && typeof studyHistory === 'object') ? studyHistory : {},
+        firstPassRecords: (firstPassRecords && typeof firstPassRecords === 'object') ? firstPassRecords : {},
+        todayTracker,
+        lessonSessions: Array.isArray(lessonSessions) ? lessonSessions : []
+      };
+    }
+
+    let settings = {
+      clinicalCaseMode: 'sequential',
+      highlightTranslateEnabled: true,
+      highlightTranslateLang: 'ar',
+      theme: 'dark',
+      fontSize: 'md',
+      customDailyGoal: null
+    };
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const rawCustomGoal = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+        settings = {
+          clinicalCaseMode: localStorage.getItem('pedia_clinical_case_mode') || 'sequential',
+          highlightTranslateEnabled: localStorage.getItem('pedia_translate_enabled') !== 'false',
+          highlightTranslateLang: localStorage.getItem('pedia_translate_lang') || 'ar',
+          theme: localStorage.getItem('pedia_theme') || 'dark',
+          fontSize: localStorage.getItem('pedia_font_size') || 'md',
+          customDailyGoal: (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null
+        };
+      } catch {}
+    }
+
+    return {
+      version: 3,
+      app: 'PediaDrill',
+      exportedAt: new Date().toISOString(),
+      activeModuleId: getActiveModuleId(),
+      modules,
+      global: {
+        examDates: typeof getAllExamDates === 'function' ? getAllExamDates() : {},
+        examDatesUpdatedAt: typeof getExamDatesUpdatedAt === 'function' ? getExamDatesUpdatedAt() : Date.now(),
+        settings
+      }
+    };
+  }
+
+  /**
+   * Import either a v3 full multi-module backup or a legacy v1/v2 single-module backup.
+   * Returns { success, version, modulesRestored, notesRestored, error? }
+   */
+  importFullBackup(dataOrJson) {
+    try {
+      const parsed = typeof dataOrJson === 'string' ? JSON.parse(dataOrJson) : dataOrJson;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: 'Objet JSON invalide.' };
+      }
+
+      // 1. Modern v3 multi-module backup
+      if (parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object') {
+        let modulesRestored = 0;
+        let notesRestored = 0;
+        const activeMod = normalizeModuleId(getActiveModuleId());
+
+        for (const [rawModId, modBundle] of Object.entries(parsed.modules)) {
+          if (!modBundle || typeof modBundle !== 'object') continue;
+          if (!/^[a-z0-9_]+$/i.test(rawModId)) continue;
+          const modId = normalizeModuleId(rawModId);
+
+          if (typeof localStorage !== 'undefined') {
+            if (modBundle.drillState && typeof modBundle.drillState === 'object') {
+              const existingRaw = localStorage.getItem(resolveStorageKey('drill_state', modId));
+              const existingState = existingRaw ? JSON.parse(existingRaw) : {};
+              const mergedStats = { ...(existingState.stats || {}) };
+              for (const [uid, st] of Object.entries(modBundle.drillState.stats || {})) {
+                if (!st || typeof st !== 'object' || !doesQuestionBelongToModule(uid, modId)) continue;
+                const cur = mergedStats[uid];
+                if (!cur) {
+                  mergedStats[uid] = { ...st, target: Math.min(10, st.target || 3) };
+                } else {
+                  mergedStats[uid] = {
+                    current: Math.max(cur.current || 0, st.current || 0),
+                    target: Math.min(10, Math.max(cur.target || 3, st.target || 3)),
+                    mistakes: Math.max(cur.mistakes || 0, st.mistakes || 0),
+                    done: !!(cur.done || st.done)
+                  };
+                }
+              }
+
+              const nextDrillState = {
+                ...existingState,
+                ...modBundle.drillState,
+                stats: mergedStats,
+                queue: Array.isArray(modBundle.drillState.queue)
+                  ? modBundle.drillState.queue.filter(uid => doesQuestionBelongToModule(uid, modId))
+                  : (existingState.queue || []),
+                flaggedQuestions: {
+                  ...(existingState.flaggedQuestions || {}),
+                  ...(modBundle.drillState.flaggedQuestions || {})
+                },
+                personalNotes: {
+                  ...(existingState.personalNotes || {}),
+                  ...(modBundle.drillState.personalNotes || {})
+                },
+                personalNotesUpdatedAt: {
+                  ...(existingState.personalNotesUpdatedAt || {}),
+                  ...(modBundle.drillState.personalNotesUpdatedAt || {})
+                },
+                dismissedNoteUids: {
+                  ...(existingState.dismissedNoteUids || {}),
+                  ...(modBundle.drillState.dismissedNoteUids || {})
+                }
+              };
+              localStorage.setItem(resolveStorageKey('drill_state', modId), JSON.stringify(nextDrillState));
+            }
+
+            if (Array.isArray(modBundle.reasoningNotes)) {
+              const existingNotes = this.getRawReasoningNotes(modId);
+              const notesMap = new Map();
+              for (const n of [...existingNotes, ...modBundle.reasoningNotes]) {
+                if (!n || typeof n !== 'object') continue;
+                const slim = slimNote(n);
+                if (slim.questionUid && !doesQuestionBelongToModule(slim.questionUid, modId)) continue;
+                const key = slim.id || `${slim.questionUid}_${slim.timestamp}`;
+                notesMap.set(key, slim);
+              }
+              const mergedNotes = Array.from(notesMap.values())
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                .slice(0, 500);
+              localStorage.setItem(resolveStorageKey('reasoning_notes', modId), JSON.stringify(mergedNotes));
+              notesRestored += modBundle.reasoningNotes.length;
+              this._invalidateNoteCountCache(modId);
+            }
+
+            if (modBundle.studyHistory && typeof modBundle.studyHistory === 'object') {
+              const histKey = resolveStorageKey('study_history', modId);
+              const curHist = (() => { try { return JSON.parse(localStorage.getItem(histKey) || '{}'); } catch { return {}; } })();
+              const combinedHist = { ...curHist, ...modBundle.studyHistory };
+              localStorage.setItem(histKey, JSON.stringify(combinedHist));
+            }
+
+            if (modBundle.firstPassRecords && typeof modBundle.firstPassRecords === 'object') {
+              const fpKey = resolveStorageKey('first_pass_records', modId);
+              const curFp = (() => { try { return JSON.parse(localStorage.getItem(fpKey) || '{}'); } catch { return {}; } })();
+              const combinedFp = { ...curFp, ...modBundle.firstPassRecords };
+              localStorage.setItem(fpKey, JSON.stringify(combinedFp));
+            }
+
+            if (modBundle.todayTracker && typeof modBundle.todayTracker === 'object') {
+              const todayKey = resolveStorageKey('today_tracker', modId);
+              const curToday = this.getTodayTracker(modId);
+              if (modBundle.todayTracker.dateStr === curToday.dateStr) {
+                curToday.count = Math.max(curToday.count || 0, Number(modBundle.todayTracker.count) || 0);
+                localStorage.setItem(todayKey, JSON.stringify(curToday));
+              }
+            }
+
+            if (Array.isArray(modBundle.lessonSessions)) {
+              const sessKey = resolveStorageKey('lesson_sessions', modId);
+              const curSess = (() => { try { return JSON.parse(localStorage.getItem(sessKey) || '[]'); } catch { return []; } })();
+              const sessMap = new Map();
+              for (const s of [...(Array.isArray(curSess) ? curSess : []), ...modBundle.lessonSessions]) {
+                if (s && s.id) sessMap.set(s.id, s);
+              }
+              const mergedSess = Array.from(sessMap.values()).sort((a, b) => (b.endTime || 0) - (a.endTime || 0));
+              localStorage.setItem(sessKey, JSON.stringify(mergedSess));
+            }
+          }
+
+          modulesRestored++;
+        }
+
+        // Restore global exam dates & UI settings
+        if (parsed.global && typeof parsed.global === 'object') {
+          if (parsed.global.examDates && typeof parsed.global.examDates === 'object' && typeof setAllExamDates === 'function') {
+            setAllExamDates(parsed.global.examDates, parsed.global.examDatesUpdatedAt || Date.now(), false);
+          }
+          if (parsed.global.settings && typeof parsed.global.settings === 'object' && typeof localStorage !== 'undefined') {
+            const s = parsed.global.settings;
+            if (s.clinicalCaseMode === 'scroll' || s.clinicalCaseMode === 'sequential') {
+              localStorage.setItem('pedia_clinical_case_mode', s.clinicalCaseMode);
+            }
+            if (typeof s.highlightTranslateEnabled === 'boolean') {
+              localStorage.setItem('pedia_translate_enabled', s.highlightTranslateEnabled ? 'true' : 'false');
+            }
+            if (typeof s.highlightTranslateLang === 'string' && s.highlightTranslateLang) {
+              localStorage.setItem('pedia_translate_lang', s.highlightTranslateLang);
+            }
+            if (s.theme === 'light' || s.theme === 'dark') {
+              localStorage.setItem('pedia_theme', s.theme);
+            }
+            if (s.fontSize === 'sm' || s.fontSize === 'md' || s.fontSize === 'lg') {
+              localStorage.setItem('pedia_font_size', s.fontSize);
+            }
+            if (typeof s.customDailyGoal === 'number' && s.customDailyGoal > 0) {
+              localStorage.setItem('pedia_custom_daily_goal', String(Math.round(s.customDailyGoal)));
+            }
+          }
+        }
+
+        this.loadState(activeMod);
+        return { success: true, version: 3, modulesRestored, notesRestored };
+      }
+
+      // 2. Legacy v1/v2 single-module backup compatibility
+      const hasLegacyShape = Boolean(
+        (parsed.stats && typeof parsed.stats === 'object') ||
+        Array.isArray(parsed.queue) ||
+        Array.isArray(parsed.reasoningNotes)
+      );
+      if (!hasLegacyShape) {
+        return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: 'Format de sauvegarde non reconnu.' };
+      }
+
+      const ok = this.applyMergedState(parsed);
+      return {
+        success: ok,
+        version: Number(parsed.version) || 2,
+        modulesRestored: ok ? 1 : 0,
+        notesRestored: Array.isArray(parsed.reasoningNotes) ? parsed.reasoningNotes.length : 0
+      };
+    } catch (err) {
+      console.error('importFullBackup failed:', err);
+      return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: err.message || 'Fichier JSON invalide.' };
+    }
+  }
+
+  /**
+   * Apply merged state object safely, ensuring notes, stats, flags and personal notes are scoped to the active module
    */
   applyMergedState(merged) {
     if (!merged || typeof merged !== 'object') return false;
     try {
-      const activeMod = getActiveModuleId();
+      const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
 
       if (merged.stats && typeof merged.stats === 'object') {
         const scopedStats = {};
@@ -988,7 +1595,7 @@ ${expText}`;
         this.queue = merged.queue.filter(uid => doesQuestionBelongToModule(uid, activeMod));
       }
       if (typeof merged.cursor === 'number') {
-        this.cursor = Math.min(merged.cursor, Math.max(0, this.queue.length - 1));
+        this.cursor = Math.min(Math.max(0, merged.cursor), Math.max(0, this.queue.length - 1));
       }
       if (Array.isArray(merged.selectedChapterIds)) {
         const prevChapters = (this.selectedChapterIds || []).slice().sort().join(',');
@@ -998,11 +1605,12 @@ ${expText}`;
           this.selectedChaptersUpdatedAt = merged.selectedChaptersUpdatedAt;
         }
         if (prevChapters !== newChapters) {
-          // Re-filter and initialize session queue to immediately reflect synchronized chapters
-          this.initSession(this.selectedChapterIds);
+          this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
         }
       }
       if (typeof merged.totalMistakesCount === 'number') this.totalMistakesCount = merged.totalMistakesCount;
+      if (typeof merged.activeDrillMode === 'string') this.activeDrillMode = merged.activeDrillMode;
+
       if (merged.snoozedQuestions && typeof merged.snoozedQuestions === 'object') {
         const combinedSnoozed = { ...(this.snoozedQuestions || {}), ...merged.snoozedQuestions };
         this.snoozedQuestions = {};
@@ -1013,6 +1621,47 @@ ${expText}`;
         }
         this.cleanExpiredSnoozes();
       }
+
+      if (merged.flaggedQuestions && typeof merged.flaggedQuestions === 'object') {
+        const scopedFlags = {};
+        for (const [uid, ts] of Object.entries(merged.flaggedQuestions)) {
+          if (ts && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedFlags[uid] = Number(ts) || Date.now();
+          }
+        }
+        this.flaggedQuestions = scopedFlags;
+      }
+
+      if (merged.personalNotes && typeof merged.personalNotes === 'object') {
+        const scopedNotes = {};
+        for (const [uid, txt] of Object.entries(merged.personalNotes)) {
+          if (typeof txt === 'string' && txt.trim() && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedNotes[uid] = txt;
+          }
+        }
+        this.personalNotes = scopedNotes;
+      }
+
+      if (merged.personalNotesUpdatedAt && typeof merged.personalNotesUpdatedAt === 'object') {
+        const scopedTs = {};
+        for (const [uid, ts] of Object.entries(merged.personalNotesUpdatedAt)) {
+          if (doesQuestionBelongToModule(uid, activeMod) && Number.isFinite(Number(ts))) {
+            scopedTs[uid] = Number(ts);
+          }
+        }
+        this.personalNotesUpdatedAt = scopedTs;
+      }
+
+      if (merged.dismissedNoteUids && typeof merged.dismissedNoteUids === 'object') {
+        const scopedDismissed = {};
+        for (const [uid, flag] of Object.entries(merged.dismissedNoteUids)) {
+          if (flag && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedDismissed[uid] = true;
+          }
+        }
+        this.dismissedNoteUids = scopedDismissed;
+      }
+
       if (Array.isArray(merged.reasoningNotes)) {
         const activeNotes = [];
         const foreignNotesByMod = new Map();
@@ -1032,8 +1681,8 @@ ${expText}`;
         });
 
         localStorage.setItem(getReasoningKey(activeMod), JSON.stringify(activeNotes.slice(0, 500)));
+        this._invalidateNoteCountCache(activeMod);
 
-        // Safely rescue any cross-module notes from legacy remote snapshots into their own module storage
         for (const [otherMod, notesList] of foreignNotesByMod.entries()) {
           try {
             const existingOther = this.getRawReasoningNotes(otherMod);
@@ -1047,14 +1696,15 @@ ${expText}`;
               }
             });
             localStorage.setItem(getReasoningKey(otherMod), JSON.stringify(mergedOther.slice(0, 500)));
+            this._invalidateNoteCountCache(otherMod);
           } catch {}
         }
       }
       if (merged.todayTracker && typeof merged.todayTracker === 'object') {
-        const currentTracker = this.getTodayTracker();
+        const currentTracker = this.getTodayTracker(activeMod);
         if (merged.todayTracker.dateStr === currentTracker.dateStr) {
           currentTracker.count = Math.max(currentTracker.count, merged.todayTracker.count || 0);
-          localStorage.setItem(getTodayTrackerKey(), JSON.stringify(currentTracker));
+          localStorage.setItem(getTodayTrackerKey(activeMod), JSON.stringify(currentTracker));
         }
       }
       this.saveState();
@@ -1067,15 +1717,10 @@ ${expText}`;
   }
 
   /**
-   * Import state from JSON string
+   * Import state from JSON string (supports v1/v2 and v3 backups)
    */
   importState(jsonString) {
-    try {
-      const parsed = JSON.parse(jsonString);
-      return this.applyMergedState(parsed);
-    } catch (err) {
-      console.error("Import failed:", err);
-      return false;
-    }
+    const res = this.importFullBackup(jsonString);
+    return Boolean(res && res.success);
   }
 }

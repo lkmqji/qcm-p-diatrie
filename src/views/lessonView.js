@@ -1,13 +1,14 @@
 // ============================================================================
 // Suivi des Cours & Chronomètre d'Étude par Leçon
 // ============================================================================
-import { appState, navigateToView } from '../state/appState.js';
+import { appState, queueEngine, navigateToView } from '../state/appState.js';
 import { lessonTracker, identifySessionModule } from '../services/lessonTracker.js';
 import {
   getActiveModuleId,
   getActiveModule,
   findModuleById
 } from '../services/moduleCatalog.js';
+import { resolveStorageKey } from '../services/storageScope.js';
 import {
   escapeHtml,
   getDateStrWithOffset,
@@ -19,7 +20,9 @@ import {
 import {
   refreshLucide,
   showAppToast,
-  showConfirmModal
+  showConfirmModal,
+  openModal,
+  closeModal
 } from '../utils/uiDialogs.js';
 
 let currentLessonSelected = {
@@ -29,6 +32,7 @@ let currentLessonSelected = {
 let lessonTimerInterval = null;
 let currentStatsSubpage = 'qcm'; // 'qcm' | 'lessons'
 let isLessonOutsideClickBound = false;
+let isLessonVisibilityBound = false;
 
 let currentLessonStatsRange = 'today'; // 'today' | '7' | '14' | '21' | '28' | '30' | 'all' | 'custom'
 let selectedLessonDayOffset = 0;
@@ -40,6 +44,26 @@ let lessonDistModuleFilter = getActiveModuleId();
 let lessonMatrixModuleFilter = getActiveModuleId();
 let lessonSummaryModuleFilter = getActiveModuleId();
 let lessonRecentModuleFilter = getActiveModuleId();
+
+function getLessonSubpageRoot() {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById('stats-subpage-lessons') || document.getElementById('view-stats');
+}
+
+export function syncLessonTimerInterval() {
+  const active = lessonTracker ? lessonTracker.activeTimer : null;
+  const isPageVisible = (typeof document === 'undefined') ? true : !document.hidden;
+  const shouldTick = Boolean(active && active.isRunning && !active.isPaused && isPageVisible);
+
+  if (shouldTick) {
+    if (!lessonTimerInterval) {
+      lessonTimerInterval = setInterval(updateLessonTimerTick, 1000);
+    }
+  } else if (lessonTimerInterval) {
+    clearInterval(lessonTimerInterval);
+    lessonTimerInterval = null;
+  }
+}
 
 export function getCurrentStatsSubpage() {
   return currentStatsSubpage;
@@ -76,6 +100,54 @@ function getModuleDisplayMeta(modId) {
   return { title, shortTitle: title.slice(0, 6), pillClass: 'mod-pedia' };
 }
 
+function readLessonModuleStats(modId) {
+  const activeModId = getActiveModuleId();
+  if (modId === activeModId) {
+    return queueEngine ? (queueEngine.stats || {}) : {};
+  }
+  if (typeof localStorage === 'undefined') return {};
+  try {
+    const key = resolveStorageKey('drill_state', modId);
+    const raw = localStorage.getItem(key);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return (parsed && parsed.stats && typeof parsed.stats === 'object') ? parsed.stats : {};
+  } catch {
+    return {};
+  }
+}
+
+function buildLessonQcmMasteryMap(modId) {
+  const masteryMap = new Map();
+  const activeModId = getActiveModuleId();
+  let questions = [];
+  if (modId === activeModId) {
+    questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  } else if (typeof window !== 'undefined') {
+    questions = (modId === 'psychiatrie' || modId === 'psychiatrie_5')
+      ? (window.PSY_QUESTIONS || [])
+      : (window.PEDIA_QUESTIONS || []);
+  }
+  const statsObj = readLessonModuleStats(modId);
+
+  for (let i = 0; i < questions.length; i++) {
+    const q = questions[i];
+    if (!q || !q.chapterId) continue;
+    let rec = masteryMap.get(q.chapterId);
+    if (!rec) {
+      rec = { total: 0, mastered: 0, attempted: 0 };
+      masteryMap.set(q.chapterId, rec);
+    }
+    rec.total++;
+    const st = statsObj[q.uid];
+    if (st) {
+      if (st.done || (st.target > 0 && st.current >= st.target)) rec.mastered++;
+      if ((st.current || 0) > 0 || (st.mistakes || 0) > 0) rec.attempted++;
+    }
+  }
+  return masteryMap;
+}
+
 export function switchStatsSubpage(subtab, animate = true) {
   currentStatsSubpage = subtab;
   const btnQcm = document.getElementById('btn-subnav-qcm');
@@ -102,6 +174,8 @@ export function switchStatsSubpage(subtab, animate = true) {
 
     if (rangeWrapQcm) rangeWrapQcm.style.display = 'flex';
     if (rangeWrapLessons) rangeWrapLessons.style.display = 'none';
+    refreshLucide(pageQcm);
+    if (rangeWrapQcm) refreshLucide(rangeWrapQcm);
   } else {
     if (btnLessons) btnLessons.classList.add('active');
     if (btnQcm) btnQcm.classList.remove('active');
@@ -118,8 +192,8 @@ export function switchStatsSubpage(subtab, animate = true) {
     if (rangeWrapQcm) rangeWrapQcm.style.display = 'none';
     if (rangeWrapLessons) rangeWrapLessons.style.display = 'flex';
     renderLessonTrackerUI();
+    if (rangeWrapLessons) refreshLucide(rangeWrapLessons);
   }
-  refreshLucide();
 }
 
 function getLessonFilteredSessions(range = currentLessonStatsRange, offset = selectedLessonDayOffset, customStart = customLessonStatsStart, customEnd = customLessonStatsEnd) {
@@ -290,6 +364,8 @@ export function updateLessonTimerTick() {
         : 'Prêt à démarrer';
     }
   }
+
+  syncLessonTimerInterval();
 }
 
 function renderLessonAnalytics(rangeStr = currentLessonStatsRange) {
@@ -454,7 +530,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
     const yPos = padTop + chartH - (yRatio * chartH);
     svgHtml += `
       <line x1="${padLeft}" y1="${yPos}" x2="${svgWidth - padRight}" y2="${yPos}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
-      <text x="${padLeft - 8}" y="${yPos + 4}" fill="#64748b" font-size="10" text-anchor="end" font-family="var(--font-body)">${hVal % 1 === 0 ? hVal : hVal.toFixed(1)}h</text>
+      <text x="${padLeft - 8}" y="${yPos + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="var(--font-body)">${hVal % 1 === 0 ? hVal : hVal.toFixed(1)}h</text>
     `;
   });
 
@@ -490,10 +566,10 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
       const label = hrs > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}` : `${mins} min`;
       svgHtml += `<text x="${xCenter}" y="${y - 8}" fill="#00d4ff" font-size="12" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${label}</text>`;
     } else {
-      svgHtml += `<text x="${xCenter}" y="${padTop + chartH / 2}" fill="#64748b" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session enregistrée ce jour-là</text>`;
+      svgHtml += `<text x="${xCenter}" y="${padTop + chartH / 2}" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session enregistrée ce jour-là</text>`;
     }
 
-    svgHtml += `<text x="${xCenter}" y="${padTop + chartH + 20}" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(item.dayLabel)} (${formatDateFr(item.dateStr)})</text>`;
+    svgHtml += `<text x="${xCenter}" y="${padTop + chartH + 20}" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(item.dayLabel)} (${escapeHtml(formatDateFr(item.dateStr))})</text>`;
   } else {
     const colStep = chartW / daysCount;
     const barWidth = Math.min(36, Math.max(6, Math.floor(colStep * 0.65)));
@@ -534,7 +610,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
           </rect>
         `;
         if (daysCount <= 10) {
-          svgHtml += `<text x="${xCenter}" y="${padTop + chartH - 9}" fill="#64748b" font-size="9" text-anchor="middle" font-family="var(--font-body)">—</text>`;
+          svgHtml += `<text x="${xCenter}" y="${padTop + chartH - 9}" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="var(--font-body)">—</text>`;
         }
       }
 
@@ -548,7 +624,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
     });
 
     if (totalPeriodSeconds === 0) {
-      svgHtml += `<text x="${padLeft + chartW / 2}" y="${padTop + chartH / 2}" fill="#64748b" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session de cours chronométrée sur cette période</text>`;
+      svgHtml += `<text x="${padLeft + chartW / 2}" y="${padTop + chartH / 2}" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session de cours chronométrée sur cette période</text>`;
     }
   }
 
@@ -598,7 +674,7 @@ function renderLessonDistribution(filterMod = lessonDistModuleFilter) {
             ${escapeHtml(s.lessonName)}
             ${modTag}
           </span>
-          <span class="lesson-dist-time">${formatDuration(s.totalDurationSeconds)}</span>
+          <span class="lesson-dist-time">${escapeHtml(formatDuration(s.totalDurationSeconds))}</span>
         </div>
         <div class="lesson-dist-bar-wrap">
           <div class="lesson-dist-bar-fill" style="width: ${pct}%;"></div>
@@ -608,6 +684,7 @@ function renderLessonDistribution(filterMod = lessonDistModuleFilter) {
   });
 
   container.innerHTML = html;
+  refreshLucide(container);
 }
 
 function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
@@ -641,6 +718,25 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
 
   const summaries = lessonTracker ? lessonTracker.getLessonSummaries(filterMod) : [];
 
+  // Precompute QCM mastery per module once (O(N) fast)
+  const masteryByModule = new Map();
+  const getChapterQcmInfo = (ch) => {
+    const mId = ch.moduleId || 'pediatrie';
+    if (!masteryByModule.has(mId)) {
+      masteryByModule.set(mId, buildLessonQcmMasteryMap(mId));
+    }
+    const rec = masteryByModule.get(mId).get(ch.id);
+    if (!rec || rec.total === 0) {
+      return { total: ch.count || 0, mastered: 0, attempted: 0, pct: 0 };
+    }
+    return {
+      total: rec.total,
+      mastered: rec.mastered,
+      attempted: rec.attempted,
+      pct: Math.round((rec.mastered / rec.total) * 100)
+    };
+  };
+
   function renderChapterBadge(ch, idx) {
     const chSum = summaries.find(s => (s.chapterId && s.chapterId === ch.id) || (s.lessonName && s.lessonName.trim().toLowerCase() === ch.title.trim().toLowerCase()));
     const durationSec = chSum ? chSum.totalDurationSeconds : 0;
@@ -652,20 +748,38 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
     else if (durationSec > 0) levelClass = 'level-1';
 
     const durationText = durationSec > 0 ? formatDuration(durationSec) : '0 min';
+    const qcmInfo = getChapterQcmInfo(ch);
+    const needsQcmPractice = durationSec > 0 && qcmInfo.attempted === 0;
     const modMeta = getModuleDisplayMeta(ch.moduleId);
     const modTag = (filterMod === 'all')
       ? `<span class="session-module-pill ${modMeta.pillClass}" style="font-size:0.58rem;padding:1px 4px;margin-left:auto;">${escapeHtml(modMeta.shortTitle)}</span>`
       : '';
 
+    const qcmMetaHtml = needsQcmPractice
+      ? `<span class="matrix-badge-qcm-hint" style="display:inline-block;margin-top:2px;font-size:0.64rem;font-weight:700;color:var(--amber);background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);border-radius:9999px;padding:1px 6px;">Cours vu • 0% QCM</span>`
+      : `<span class="matrix-badge-qcm" style="font-size:0.66rem;font-weight:600;color:${qcmInfo.pct >= 75 ? 'var(--emerald)' : (qcmInfo.pct > 0 ? 'var(--cyan)' : 'var(--text-dim)')};">QCM ${qcmInfo.pct}%</span>`;
+
+    const fullLabel = `${ch.title} — Cours : ${durationText} • QCM : ${qcmInfo.pct}%${needsQcmPractice ? ' (Cours vu, 0% QCM)' : ''}`;
+
     return `
-      <div class="chapter-matrix-badge ${levelClass}" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-module="${escapeHtml(ch.moduleId || 'pediatrie')}" title="${escapeHtml(ch.title)} (${durationText})">
+      <button type="button"
+        class="chapter-matrix-badge ${levelClass}"
+        data-chapter-id="${escapeHtml(ch.id)}"
+        data-chapter-title="${escapeHtml(ch.title)}"
+        data-chapter-module="${escapeHtml(ch.moduleId || 'pediatrie')}"
+        title="${escapeHtml(fullLabel)}"
+        aria-label="${escapeHtml(fullLabel)}"
+        style="text-align:left;font:inherit;color:inherit;">
         <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
           <span class="matrix-badge-num">#${idx + 1}</span>
           ${modTag}
         </div>
         <span class="matrix-badge-title">${escapeHtml(ch.title)}</span>
-        <span class="matrix-badge-duration">${durationText}</span>
-      </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:wrap;">
+          <span class="matrix-badge-duration">${escapeHtml(durationText)}</span>
+          ${qcmMetaHtml}
+        </div>
+      </button>
     `;
   }
 
@@ -707,6 +821,8 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
       currentLessonSelected.moduleId = chMod;
       const searchInput = document.getElementById('lesson-search-input');
       if (searchInput) searchInput.value = chTitle;
+      const clearBtn = document.getElementById('btn-clear-lesson-input');
+      if (clearBtn) clearBtn.style.display = chTitle ? 'block' : 'none';
       const activeNameEl = document.getElementById('active-lesson-name');
       if (activeNameEl) activeNameEl.textContent = chTitle;
       const timerCard = document.querySelector('.lesson-timer-card');
@@ -726,9 +842,19 @@ export function initLessonTracker() {
 
   setupLessonTrackerEventListeners();
 
-  if (!lessonTimerInterval) {
-    lessonTimerInterval = setInterval(updateLessonTimerTick, 1000);
+  // Pause 1-second timer DOM polling while tab/app is hidden; resync immediately on return
+  if (!isLessonVisibilityBound && typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    isLessonVisibilityBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        syncLessonTimerInterval();
+      } else {
+        updateLessonTimerTick();
+      }
+    });
   }
+
+  // Perform a single initial sync; interval starts ONLY if timer is actively running & unpaused
   updateLessonTimerTick();
 }
 
@@ -839,7 +965,7 @@ export function renderLessonTrackerUI() {
             </td>
             ${isAll ? `<td>${modPill}</td>` : ''}
             <td>
-              <span class="table-time-pill">${formatDuration(s.totalDurationSeconds)}</span>
+              <span class="table-time-pill">${escapeHtml(formatDuration(s.totalDurationSeconds))}</span>
             </td>
             <td>
               <span class="table-sessions-badge">${s.sessionsCount} session${s.sessionsCount > 1 ? 's' : ''}</span>
@@ -891,11 +1017,11 @@ export function renderLessonTrackerUI() {
                 <span class="session-module-pill ${modMeta.pillClass}">${escapeHtml(modMeta.title)}</span>
                 <span class="session-lesson-title">${escapeHtml(sess.lessonName)}</span>
               </div>
-              <span class="session-date-time">${escapeHtml(dateFormatted)}${timeStr ? ' à ' + timeStr : ''}</span>
+              <span class="session-date-time">${escapeHtml(dateFormatted)}${timeStr ? ' à ' + escapeHtml(timeStr) : ''}</span>
             </div>
             <div class="session-right-actions">
-              <span class="session-duration-tag">${formatDuration(sess.durationSeconds)}</span>
-              <button type="button" class="btn-delete-session" data-session-id="${escapeHtml(sess.id)}" title="Supprimer cette session">
+              <span class="session-duration-tag">${escapeHtml(formatDuration(sess.durationSeconds))}</span>
+              <button type="button" class="btn-delete-session" data-session-id="${escapeHtml(sess.id)}" title="Supprimer cette session" aria-label="Supprimer cette session">
                 <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
               </button>
             </div>
@@ -956,17 +1082,18 @@ export function renderLessonTrackerUI() {
 
   renderLessonAnalytics(currentLessonStatsRange);
   updateLessonTimerTick();
-  refreshLucide();
+  refreshLucide(getLessonSubpageRoot());
 }
 
-function bindModuleFilterPills(selector, onSelect) {
+function bindModuleFilterPills(selector, onSelect, lucideContainerId = null) {
   const pills = document.querySelectorAll(selector);
   pills.forEach(btn => {
     btn.onclick = () => {
       pills.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       onSelect(btn.dataset.mod || 'all');
-      refreshLucide();
+      const target = lucideContainerId ? document.getElementById(lucideContainerId) : getLessonSubpageRoot();
+      refreshLucide(target || getLessonSubpageRoot());
     };
   });
 }
@@ -988,10 +1115,10 @@ function setupLessonTrackerEventListeners() {
     let itemsHtml = '';
     matches.forEach(ch => {
       itemsHtml += `
-        <div class="lesson-dropdown-item" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}">
+        <button type="button" class="lesson-dropdown-item" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}" style="width:100%;background:transparent;border:none;text-align:left;font:inherit;">
           <span>${escapeHtml(ch.title)}</span>
           <span class="item-badge">${ch.count || 0} QCM</span>
-        </div>
+        </button>
       `;
     });
 
@@ -999,10 +1126,10 @@ function setupLessonTrackerEventListeners() {
       const trimmed = (filterText || '').trim();
       if (trimmed) {
         itemsHtml = `
-          <div class="lesson-dropdown-item custom-choice" data-chapter-id="" data-chapter-title="${escapeHtml(trimmed)}">
+          <button type="button" class="lesson-dropdown-item custom-choice" data-chapter-id="" data-chapter-title="${escapeHtml(trimmed)}" style="width:100%;border:none;text-align:left;font:inherit;">
             <span>✏️ Utiliser « <strong>${escapeHtml(trimmed)}</strong> »</span>
             <span class="item-badge">Nom libre</span>
-          </div>
+          </button>
         ` + itemsHtml;
       }
     }
@@ -1119,7 +1246,6 @@ function setupLessonTrackerEventListeners() {
       document.getElementById('btn-lesson-range-day')?.classList.add('active');
       if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
       renderLessonTrackerUI();
-      refreshLucide();
     };
   }
 
@@ -1134,7 +1260,6 @@ function setupLessonTrackerEventListeners() {
         document.getElementById('btn-lesson-range-day')?.classList.add('active');
         if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
         renderLessonTrackerUI();
-        refreshLucide();
       }
     };
   }
@@ -1172,7 +1297,6 @@ function setupLessonTrackerEventListeners() {
           if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
           renderLessonTrackerUI();
         }
-        refreshLucide();
       };
     });
   }
@@ -1202,7 +1326,6 @@ function setupLessonTrackerEventListeners() {
         return;
       }
       renderLessonTrackerUI();
-      refreshLucide();
     };
   }
 
@@ -1217,6 +1340,12 @@ function setupLessonTrackerEventListeners() {
   const manualDropdown = document.getElementById('manual-lesson-dropdown');
   const manualDropdownItems = document.getElementById('manual-dropdown-items');
 
+  function closeManualSessionModal() {
+    if (!modalManual) return;
+    if (manualDropdown) manualDropdown.style.display = 'none';
+    closeModal(modalManual);
+  }
+
   function openManualSessionModal() {
     if (!modalManual) return;
     if (manualDateInput) manualDateInput.value = lessonTracker.getTodayDateStr();
@@ -1224,14 +1353,11 @@ function setupLessonTrackerEventListeners() {
       manualLessonInput.value = currentLessonSelected.name || '';
       if (manualClearBtn) manualClearBtn.style.display = manualLessonInput.value ? 'block' : 'none';
     }
-    modalManual.style.display = 'flex';
+    openModal(modalManual, {
+      initialFocusSelector: '#manual-lesson-input',
+      onClose: closeManualSessionModal
+    });
     refreshLucide(modalManual);
-  }
-
-  function closeManualSessionModal() {
-    if (!modalManual) return;
-    modalManual.style.display = 'none';
-    if (manualDropdown) manualDropdown.style.display = 'none';
   }
 
   if (btnOpenManual) btnOpenManual.onclick = openManualSessionModal;
@@ -1263,9 +1389,9 @@ function setupLessonTrackerEventListeners() {
       let itemsHtml = '';
       matches.slice(0, 15).forEach(ch => {
         itemsHtml += `
-          <div class="lesson-dropdown-item manual-item" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-id="${escapeHtml(ch.id)}">
+          <button type="button" class="lesson-dropdown-item manual-item" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-id="${escapeHtml(ch.id)}" style="width:100%;background:transparent;border:none;text-align:left;font:inherit;">
             <span>${escapeHtml(ch.title)}</span>
-          </div>
+          </button>
         `;
       });
       manualDropdownItems.innerHTML = itemsHtml;
@@ -1329,7 +1455,6 @@ function setupLessonTrackerEventListeners() {
       if (session) {
         closeManualSessionModal();
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
         showAppToast(`✅ Session de cours enregistrée : ${formatDuration(durationSeconds)} sur « ${lessonName} » !`, { type: 'success' });
       }
@@ -1360,7 +1485,6 @@ function setupLessonTrackerEventListeners() {
       if (customWrap) customWrap.style.display = 'none';
 
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -1370,7 +1494,6 @@ function setupLessonTrackerEventListeners() {
     btnPause.onclick = () => {
       lessonTracker.pauseTimer();
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -1380,7 +1503,6 @@ function setupLessonTrackerEventListeners() {
     btnResume.onclick = () => {
       lessonTracker.resumeTimer();
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -1391,13 +1513,11 @@ function setupLessonTrackerEventListeners() {
       const session = lessonTracker.stopAndSaveSession();
       if (session) {
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
         showAppToast(`✅ Session enregistrée : ${formatDuration(session.durationSeconds)} !`, { type: 'success' });
       } else {
         showAppToast('Session trop courte (moins de 1 seconde) : non enregistrée.', { type: 'warning' });
         renderLessonTrackerUI();
-        updateLessonTimerTick();
       }
     };
   }
@@ -1414,7 +1534,6 @@ function setupLessonTrackerEventListeners() {
       if (ok) {
         lessonTracker.cancelTimer();
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
       }
     };
@@ -1423,22 +1542,22 @@ function setupLessonTrackerEventListeners() {
   bindModuleFilterPills('#lesson-dist-module-filter .course-pill-btn', (mod) => {
     lessonDistModuleFilter = mod;
     renderLessonDistribution(lessonDistModuleFilter);
-  });
+  }, 'lesson-distribution-container');
 
   bindModuleFilterPills('#lesson-matrix-module-filter .course-pill-btn', (mod) => {
     lessonMatrixModuleFilter = mod;
     renderLessonChaptersMatrix(lessonMatrixModuleFilter);
-  });
+  }, 'lesson-chapters-matrix');
 
   bindModuleFilterPills('#lesson-summary-module-filter .course-pill-btn', (mod) => {
     lessonSummaryModuleFilter = mod;
     renderLessonTrackerUI();
-  });
+  }, 'lesson-summary-table-container');
 
   bindModuleFilterPills('#lesson-recent-module-filter .course-pill-btn', (mod) => {
     lessonRecentModuleFilter = mod;
     renderLessonTrackerUI();
-  });
+  }, 'lesson-sessions-list');
 
   const btnSubnavQcm = document.getElementById('btn-subnav-qcm');
   if (btnSubnavQcm) {

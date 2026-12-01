@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,59 +6,85 @@ import { createMemoryStorage } from './helpers/mockDom.js';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
-globalThis.localStorage = createMemoryStorage();
+if (!globalThis.localStorage) {
+  globalThis.localStorage = createMemoryStorage();
+}
 
-test('TranslateService: preferences default to enabled=true and lang=ar, and validate allowed languages', async () => {
-  localStorage.clear();
-  const {
-    SUPPORTED_TRANSLATE_LANGUAGES,
-    isHighlightTranslateEnabled,
-    setHighlightTranslateEnabled,
-    getHighlightTranslateLang,
-    setHighlightTranslateLang
-  } = await import('../src/services/translateService.js');
+const {
+  SUPPORTED_TRANSLATE_LANGUAGES,
+  isHighlightTranslateEnabled,
+  setHighlightTranslateEnabled,
+  getHighlightTranslateLang,
+  setHighlightTranslateLang,
+  splitTextIntoTranslateChunks,
+  translateWithGoogle
+} = await import('../src/services/translateService.js');
+const { geminiService } = await import('../src/services/gemini.js');
+const { FirebaseSyncService } = await import('../src/services/firebaseSyncService.js');
+const { hasActiveTextSelection } = await import('../src/utils/selectionTranslator.js');
 
-  assert.deepEqual(
-    SUPPORTED_TRANSLATE_LANGUAGES.map(l => l.code),
-    ['ar', 'en', 'fr', 'de']
-  );
-  assert.equal(isHighlightTranslateEnabled(), true);
-  assert.equal(getHighlightTranslateLang(), 'ar');
+describe('TranslateService, SelectionTranslator & Sync Preferences', () => {
+  let originalFetch;
+  let originalNavigatorDesc;
+  let originalWindow;
 
-  setHighlightTranslateEnabled(false);
-  assert.equal(isHighlightTranslateEnabled(), false);
+  beforeEach(() => {
+    originalFetch = globalThis.fetch;
+    originalNavigatorDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    originalWindow = globalThis.window;
+    globalThis.localStorage.clear();
+  });
 
-  setHighlightTranslateEnabled(true);
-  assert.equal(isHighlightTranslateEnabled(), true);
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    if (originalNavigatorDesc) {
+      Object.defineProperty(globalThis, 'navigator', originalNavigatorDesc);
+    } else {
+      delete globalThis.navigator;
+    }
+    if (originalWindow === undefined) {
+      delete globalThis.window;
+    } else {
+      globalThis.window = originalWindow;
+    }
+    globalThis.localStorage.clear();
+  });
 
-  setHighlightTranslateLang('de');
-  assert.equal(getHighlightTranslateLang(), 'de');
+  it('preferences default to enabled=true and lang=ar, and validate allowed languages', () => {
+    assert.deepEqual(
+      SUPPORTED_TRANSLATE_LANGUAGES.map(l => l.code),
+      ['ar', 'en', 'fr', 'de']
+    );
+    assert.equal(isHighlightTranslateEnabled(), true);
+    assert.equal(getHighlightTranslateLang(), 'ar');
 
-  // Invalid language falls back to default 'ar'
-  setHighlightTranslateLang('xx');
-  assert.equal(getHighlightTranslateLang(), 'ar');
-});
+    setHighlightTranslateEnabled(false);
+    assert.equal(isHighlightTranslateEnabled(), false);
 
-test('TranslateService: splits long text into chunks under max length without dropping content', async () => {
-  const { splitTextIntoTranslateChunks } = await import('../src/services/translateService.js');
+    setHighlightTranslateEnabled(true);
+    assert.equal(isHighlightTranslateEnabled(), true);
 
-  const sentence = 'La déshydratation aiguë du nourrisson nécessite une réhydratation orale rapide. ';
-  const longText = sentence.repeat(35).trim(); // ~2800 chars
-  const chunks = splitTextIntoTranslateChunks(longText, 900);
+    setHighlightTranslateLang('de');
+    assert.equal(getHighlightTranslateLang(), 'de');
 
-  assert.ok(chunks.length >= 3, 'Expected at least 3 chunks for ~2800 chars');
-  for (const chunk of chunks) {
-    assert.ok(chunk.length <= 900, `Chunk exceeded max length: ${chunk.length}`);
-  }
-  assert.equal(chunks.join(' ').replace(/\s+/g, ' '), longText.replace(/\s+/g, ' '));
-});
+    // Invalid language falls back to default 'ar'
+    setHighlightTranslateLang('xx');
+    assert.equal(getHighlightTranslateLang(), 'ar');
+  });
 
-test('TranslateService: translateWithGoogle parses Google response, handles long text, and reports offline error cleanly', async () => {
-  const { translateWithGoogle } = await import('../src/services/translateService.js');
+  it('splits long text into chunks under max length without dropping content', () => {
+    const sentence = 'La déshydratation aiguë du nourrisson nécessite une réhydratation orale rapide. ';
+    const longText = sentence.repeat(35).trim(); // ~2800 chars
+    const chunks = splitTextIntoTranslateChunks(longText, 900);
 
-  const originalFetch = globalThis.fetch;
-  const originalNavigatorDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
-  try {
+    assert.ok(chunks.length >= 3, 'Expected at least 3 chunks for ~2800 chars');
+    for (const chunk of chunks) {
+      assert.ok(chunk.length <= 900, `Chunk exceeded max length: ${chunk.length}`);
+    }
+    assert.equal(chunks.join(' ').replace(/\s+/g, ' '), longText.replace(/\s+/g, ' '));
+  });
+
+  it('translateWithGoogle parses Google response, handles long text, and reports offline error cleanly', async () => {
     const requestedUrls = [];
     Object.defineProperty(globalThis, 'navigator', {
       value: { onLine: true },
@@ -95,73 +121,91 @@ test('TranslateService: translateWithGoogle parses Google response, handles long
       () => translateWithGoogle('Ictère néonatal', 'ar'),
       (err) => err && err.code === 'OFFLINE_ERROR'
     );
-  } finally {
-    globalThis.fetch = originalFetch;
-    if (originalNavigatorDesc) {
-      Object.defineProperty(globalThis, 'navigator', originalNavigatorDesc);
-    }
-  }
-});
+  });
 
-test('GeminiService: translateWithGemini and explainMedicalTerm fail fast without user API keys', async () => {
-  localStorage.clear();
-  const { geminiService } = await import('../src/services/gemini.js');
-  geminiService.setApiKey('');
+  it('translateWithGoogle preserves paragraph breaks (\\n\\n) across multi-paragraph and multi-chunk translations', async () => {
+    Object.defineProperty(globalThis, 'navigator', {
+      value: { onLine: true },
+      configurable: true
+    });
 
-  await assert.rejects(
-    () => geminiService.translateWithGemini('Déshydratation', 'ar'),
-    (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
-  );
+    const receivedChunks = [];
+    globalThis.fetch = async (url) => {
+      const parsed = new URL(String(url));
+      const q = parsed.searchParams.get('q') || '';
+      receivedChunks.push(q);
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return [[[`[TR:${receivedChunks.length}] ${q.slice(0, 18)}`, q, null, null, 1]], null, 'fr'];
+        }
+      };
+    };
 
-  await assert.rejects(
-    () => geminiService.explainMedicalTerm('RCIU', 'ar'),
-    (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
-  );
-});
+    const longParagraph1 = 'La bronchiolite aiguë du nourrisson est majoritairement due au VRS. '.repeat(20).trim(); // > 900 chars -> 2 chunks
+    const paragraph2 = 'La prise en charge repose sur la désobstruction rhinopharyngée et l\'hydratation.';
+    const paragraph3 = 'Critères d\'hospitalisation : âge < 6 semaines, SpO2 < 92%, apnées.';
 
-test('Settings UI and bundle include translation toggle button and 4 languages', () => {
-  const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
-  const distIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'index.html'), 'utf8');
+    const input = `${longParagraph1}\n\n${paragraph2}\n\n\n${paragraph3}`;
+    const res = await translateWithGoogle(input, 'en');
 
-  for (const html of [templateHtml, distIndexHtml]) {
-    assert.ok(html.includes('id="btn-toggle-translate-enabled"'), 'Missing translate toggle button in settings');
-    assert.ok(html.includes('id="settings-translate-lang"'), 'Missing translate language select in settings');
-    assert.ok(html.includes('value="ar"'), 'Missing Arabic option');
-    assert.ok(html.includes('value="en"'), 'Missing English option');
-    assert.ok(html.includes('value="fr"'), 'Missing French option');
-    assert.ok(html.includes('value="de"'), 'Missing German option');
-  }
-});
+    // Paragraph 1 split into >= 2 chunks, plus paragraph 2 and paragraph 3
+    assert.ok(receivedChunks.length >= 4, `Expected >= 4 chunks, got ${receivedChunks.length}`);
 
-test('FirebaseSyncService syncs highlightTranslateEnabled and highlightTranslateLang from remote profile', async () => {
-  localStorage.clear();
-  const {
-    isHighlightTranslateEnabled,
-    getHighlightTranslateLang
-  } = await import('../src/services/translateService.js');
-  const { FirebaseSyncService } = await import('../src/services/firebaseSyncService.js');
+    const outParagraphs = res.translatedText.split('\n\n');
+    assert.equal(outParagraphs.length, 3, 'Must preserve exact 3 paragraphs separated by \\n\\n');
+    assert.ok(outParagraphs[0].includes('[TR:1]') && outParagraphs[0].includes('[TR:2]'), 'Multi-chunk paragraph 1 joined within same paragraph');
+    assert.ok(outParagraphs[1].startsWith(`[TR:${receivedChunks.length - 1}]`), 'Paragraph 2 separated by \\n\\n');
+    assert.ok(outParagraphs[2].startsWith(`[TR:${receivedChunks.length}]`), 'Paragraph 3 separated by \\n\\n');
+  });
 
-  const sync = new FirebaseSyncService();
-  localStorage.setItem('pedia_settings_updated_at', '1000');
+  it('GeminiService: translateWithGemini and explainMedicalTerm fail fast without user API keys', async () => {
+    geminiService.setApiKey('');
 
-  sync.handleRemoteProfileUpdate({
-    settingsUpdatedAt: 5000,
-    settings: {
-      clinicalCaseMode: 'sequential',
-      highlightTranslateEnabled: false,
-      highlightTranslateLang: 'de'
+    await assert.rejects(
+      () => geminiService.translateWithGemini('Déshydratation', 'ar'),
+      (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
+    );
+
+    await assert.rejects(
+      () => geminiService.explainMedicalTerm('RCIU', 'ar'),
+      (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
+    );
+  });
+
+  it('Settings UI and bundle include translation toggle button and 4 languages', () => {
+    const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
+    const distIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'index.html'), 'utf8');
+
+    for (const html of [templateHtml, distIndexHtml]) {
+      assert.ok(html.includes('id="btn-toggle-translate-enabled"'), 'Missing translate toggle button in settings');
+      assert.ok(html.includes('id="settings-translate-lang"'), 'Missing translate language select in settings');
+      assert.ok(html.includes('value="ar"'), 'Missing Arabic option');
+      assert.ok(html.includes('value="en"'), 'Missing English option');
+      assert.ok(html.includes('value="fr"'), 'Missing French option');
+      assert.ok(html.includes('value="de"'), 'Missing German option');
     }
   });
 
-  assert.equal(isHighlightTranslateEnabled(), false);
-  assert.equal(getHighlightTranslateLang(), 'de');
-});
+  it('FirebaseSyncService syncs highlightTranslateEnabled and highlightTranslateLang from remote profile', () => {
+    const sync = new FirebaseSyncService();
+    localStorage.setItem('pedia_settings_updated_at', '1000');
 
-test('SelectionTranslator: hasActiveTextSelection detects non-empty selection cleanly', async () => {
-  const { hasActiveTextSelection } = await import('../src/utils/selectionTranslator.js');
-  const originalWindow = globalThis.window;
+    sync.handleRemoteProfileUpdate({
+      settingsUpdatedAt: 5000,
+      settings: {
+        clinicalCaseMode: 'sequential',
+        highlightTranslateEnabled: false,
+        highlightTranslateLang: 'de'
+      }
+    });
 
-  try {
+    assert.equal(isHighlightTranslateEnabled(), false);
+    assert.equal(getHighlightTranslateLang(), 'de');
+  });
+
+  it('SelectionTranslator: hasActiveTextSelection detects non-empty selection cleanly', () => {
     globalThis.window = {
       getSelection: () => ({ isCollapsed: true, toString: () => '' })
     };
@@ -171,7 +215,5 @@ test('SelectionTranslator: hasActiveTextSelection detects non-empty selection cl
       getSelection: () => ({ isCollapsed: false, toString: () => 'bronchiolite' })
     };
     assert.equal(hasActiveTextSelection(), true);
-  } finally {
-    globalThis.window = originalWindow;
-  }
+  });
 });

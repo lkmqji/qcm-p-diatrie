@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle
+// PédiaDrill Unified Client Bundle (v1.7.0)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -96,14 +96,14 @@ const MEDICAL_YEARS = [
     cycle: "Pathologie Médicale & Chirurgicale II",
     modulesCount: 6,
     coursesCount: 211,
-    qcmCount: 9537,
+    qcmCount: 9535,
     modules: [
-      { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1905, available: true },
-      { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false },
-      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false },
-      { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false },
-      { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false },
-      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 20, qcm: 862, available: true }
+      { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1904, available: true, uidPrefix: "" },
+      { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false, uidPrefix: "locomoteur_5_" },
+      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false, uidPrefix: "gynecologie_5_" },
+      { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false, uidPrefix: "urologie_nephro_5_" },
+      { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false, uidPrefix: "endocrinologie_5_" },
+      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 20, qcm: 861, available: true, uidPrefix: "psy_" }
     ]
   },
   {
@@ -134,21 +134,27 @@ const ACTIVE_MODULE_STORAGE_KEY = 'pediadrill_active_module_id';
 const EXAM_DATE_STORAGE_PREFIX = 'pediadrill_exam_date_';
 const EXAM_DATES_UPDATED_AT_KEY = 'pediadrill_exam_dates_updated_at';
 
+function normalizeModuleId(moduleId) {
+  if (!moduleId) return 'pediatrie';
+  return (moduleId === 'psychiatrie_5') ? 'psychiatrie' : String(moduleId);
+}
+
 function getActiveModuleId() {
   try {
-    return localStorage.getItem(ACTIVE_MODULE_STORAGE_KEY) || 'pediatrie';
+    return normalizeModuleId(localStorage.getItem(ACTIVE_MODULE_STORAGE_KEY) || 'pediatrie');
   } catch (e) {
     return 'pediatrie';
   }
 }
 
 function setActiveModuleId(moduleId) {
-  const mod = findModuleById(moduleId);
+  const normalizedId = normalizeModuleId(moduleId);
+  const mod = findModuleById(normalizedId);
   if (!mod || !mod.available) {
     throw new Error(`Le module ${moduleId} n'est pas encore disponible.`);
   }
   try {
-    localStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, moduleId);
+    localStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, mod.id);
   } catch (e) {
     console.error('[moduleCatalog] Erreur de sauvegarde du module actif', e);
   }
@@ -156,7 +162,7 @@ function setActiveModuleId(moduleId) {
 }
 
 function findModuleById(moduleId) {
-  const targetId = (moduleId === 'psychiatrie_5') ? 'psychiatrie' : moduleId;
+  const targetId = normalizeModuleId(moduleId);
   for (const y of MEDICAL_YEARS) {
     for (const m of y.modules) {
       if (m.id === targetId) {
@@ -165,6 +171,47 @@ function findModuleById(moduleId) {
     }
   }
   return null;
+}
+
+function getAllModuleIds() {
+  const ids = [];
+  for (const y of MEDICAL_YEARS) {
+    for (const m of y.modules) {
+      ids.push(m.id);
+    }
+  }
+  return ids;
+}
+
+function getModuleUidPrefix(moduleId) {
+  const mod = findModuleById(moduleId);
+  if (!mod) return '';
+  if (typeof mod.uidPrefix === 'string') return mod.uidPrefix;
+  return mod.id === 'pediatrie' ? '' : `${mod.id}_`;
+}
+
+let cachedModulePrefixEntries = null;
+function getModulePrefixEntries() {
+  if (cachedModulePrefixEntries) return cachedModulePrefixEntries;
+  const entries = [];
+  for (const y of MEDICAL_YEARS) {
+    for (const m of y.modules) {
+      const prefix = typeof m.uidPrefix === 'string'
+        ? m.uidPrefix
+        : (m.id === 'pediatrie' ? '' : `${m.id}_`);
+      if (prefix) {
+        entries.push({ id: m.id, prefix });
+      }
+      // Also recognize canonical `${m.id}_` prefix if distinct from custom uidPrefix
+      if (m.id !== 'pediatrie' && `${m.id}_` !== prefix) {
+        entries.push({ id: m.id, prefix: `${m.id}_` });
+      }
+    }
+  }
+  // Sort longest prefix first so specific prefixes match before shorter ones
+  entries.sort((a, b) => b.prefix.length - a.prefix.length);
+  cachedModulePrefixEntries = entries;
+  return entries;
 }
 
 function getActiveModule() {
@@ -205,18 +252,32 @@ function getAvailableModules() {
 }
 
 function resolveModuleIdForQuestionUid(questionUid, fallbackModuleId = null) {
+  const fb = normalizeModuleId(fallbackModuleId || getActiveModuleId());
   if (questionUid && typeof questionUid === 'string') {
-    if (questionUid.startsWith('psy_')) {
-      return 'psychiatrie';
+    const entries = getModulePrefixEntries();
+    for (let i = 0; i < entries.length; i++) {
+      if (questionUid.startsWith(entries[i].prefix)) {
+        return entries[i].id;
+      }
     }
-    return 'pediatrie';
+    // Legacy unprefixed UIDs belong to Pédiatrie when filtering Pediatrie/Psychiatrie
+    // (Psychiatrie UIDs always carry the psy_ prefix). For future 3rd+ modules, only
+    // attribute to pediatrie if explicitly found in PEDIA_QUESTIONS; otherwise preserve fallback.
+    if (fb === 'pediatrie' || fb === 'psychiatrie') {
+      return 'pediatrie';
+    }
+    if (typeof window !== 'undefined' && Array.isArray(window.PEDIA_QUESTIONS)) {
+      if (window.PEDIA_QUESTIONS.some(q => q && q.uid === questionUid)) {
+        return 'pediatrie';
+      }
+    }
+    return fb;
   }
-  const fb = fallbackModuleId || getActiveModuleId();
-  return (fb === 'psychiatrie_5') ? 'psychiatrie' : fb;
+  return fb;
 }
 
 function doesQuestionBelongToModule(questionUid, moduleId = null) {
-  const targetMod = (moduleId === 'psychiatrie_5') ? 'psychiatrie' : (moduleId || getActiveModuleId());
+  const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
   if (!questionUid) {
     return targetMod === 'pediatrie';
   }
@@ -336,23 +397,38 @@ function getExamCountdown(moduleId) {
     };
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const parts = String(dateStr).split('-');
+  const examYear = parseInt(parts[0], 10);
+  const examMonth = parseInt(parts[1], 10);
+  const examDay = parseInt(parts[2], 10);
 
-  const parts = dateStr.split('-');
-  const exam = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  exam.setHours(0, 0, 0, 0);
+  if (parts.length < 3 || !Number.isFinite(examYear) || !Number.isFinite(examMonth) || !Number.isFinite(examDay)) {
+    return {
+      hasDate: false,
+      dateString: '',
+      formattedDate: '',
+      shortFormattedDate: '',
+      daysRemaining: null,
+      isToday: false,
+      isExpired: false,
+      statusLabel: 'Date non définie'
+    };
+  }
 
-  const diffTime = exam.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  // DST-safe UTC calendar day arithmetic
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const examUtc = Date.UTC(examYear, examMonth - 1, examDay);
+  const diffDays = Math.round((examUtc - todayUtc) / 86400000);
 
-  const formattedDate = exam.toLocaleDateString('fr-FR', {
+  const examLocalDate = new Date(examYear, examMonth - 1, examDay);
+  const formattedDate = examLocalDate.toLocaleDateString('fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
   });
 
-  const shortFormattedDate = (parts.length >= 3) ? `${parts[2]}/${parts[1]}` : formattedDate;
+  const shortFormattedDate = `${String(examDay).padStart(2, '0')}/${String(examMonth).padStart(2, '0')}`;
 
   if (diffDays === 0) {
     return {
@@ -393,9 +469,12 @@ function getExamCountdown(moduleId) {
 if (typeof window !== 'undefined') {
   window.ModuleCatalog = {
     MEDICAL_YEARS,
+    normalizeModuleId,
     getActiveModuleId,
     setActiveModuleId,
     findModuleById,
+    getAllModuleIds,
+    getModuleUidPrefix,
     getActiveModule,
     getAllYearsWithModules,
     getAvailableModules,
@@ -419,6 +498,16 @@ if (typeof window !== 'undefined') {
 // ============================================================
 
 
+const SCOPED_BACKUP_BASE_KEYS = [
+  'drill_state',
+  'today_tracker',
+  'first_pass_records',
+  'lesson_sessions',
+  'reasoning_notes',
+  'study_history',
+  'ai_cache'
+];
+
 const LEGACY_PEDIA_KEY_MAP = {
   drill_state: 'pedia_drill_state_v1',
   today_tracker: 'pedia_today_tracker',
@@ -436,11 +525,61 @@ const LEGACY_PEDIA_KEY_MAP = {
 };
 
 function resolveStorageKey(baseKey, moduleId) {
-  const modId = moduleId || getActiveModuleId();
+  const modId = normalizeModuleId(moduleId || getActiveModuleId());
   if (modId === 'pediatrie' && LEGACY_PEDIA_KEY_MAP[baseKey]) {
     return LEGACY_PEDIA_KEY_MAP[baseKey];
   }
   return `mod_${modId}_${baseKey}`;
+}
+
+function enumerateModuleStorageKeys(moduleId = null) {
+  const modId = normalizeModuleId(moduleId || getActiveModuleId());
+  const keys = {};
+  for (const baseKey of SCOPED_BACKUP_BASE_KEYS) {
+    keys[baseKey] = resolveStorageKey(baseKey, modId);
+  }
+  return keys;
+}
+
+function getBackupModuleIds() {
+  const moduleIds = new Set(['pediatrie', getActiveModuleId()]);
+
+  if (Array.isArray(MEDICAL_YEARS)) {
+    for (const year of MEDICAL_YEARS) {
+      for (const mod of (year.modules || [])) {
+        if (!mod || !mod.id) continue;
+        if (mod.available) {
+          moduleIds.add(mod.id);
+        } else if (typeof localStorage !== 'undefined') {
+          const hasAnyData = SCOPED_BACKUP_BASE_KEYS.some(baseKey => {
+            try {
+              return localStorage.getItem(resolveStorageKey(baseKey, mod.id)) !== null;
+            } catch {
+              return false;
+            }
+          });
+          if (hasAnyData) moduleIds.add(mod.id);
+        }
+      }
+    }
+  }
+
+  if (typeof localStorage !== 'undefined') {
+    try {
+      const len = localStorage.length || 0;
+      const re = /^mod_([a-z0-9_]+?)_(drill_state|reasoning_notes|study_history|lesson_sessions|first_pass_records|today_tracker|ai_cache)$/i;
+      for (let i = 0; i < len; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        const m = key.match(re);
+        if (m && m[1]) {
+          moduleIds.add(normalizeModuleId(m[1]));
+        }
+      }
+    } catch {}
+  }
+
+  return Array.from(moduleIds);
 }
 
 function getScopedItem(baseKey, moduleId) {
@@ -654,7 +793,10 @@ if (typeof localStorage !== 'undefined') {
 
 if (typeof window !== 'undefined') {
   window.StorageScope = {
+    SCOPED_BACKUP_BASE_KEYS,
     resolveStorageKey,
+    enumerateModuleStorageKeys,
+    getBackupModuleIds,
     getScopedItem,
     setScopedItem,
     removeScopedItem,
@@ -856,84 +998,91 @@ async function translateWithGoogle(text, targetLang = getHighlightTranslateLang(
   }
 
   const langMeta = getTranslateLanguageMeta(targetLang);
-  const chunks = splitTextIntoTranslateChunks(cleanText, 900);
+  const paragraphs = cleanText.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
   const timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 6500;
   const externalSignal = options.signal || null;
 
-  const translatedParts = [];
+  const translatedParagraphs = [];
   let detectedSourceLang = '';
 
-  for (const chunk of chunks) {
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    let timeoutId = null;
-    let abortListener = null;
+  for (const paragraph of paragraphs) {
+    const chunks = splitTextIntoTranslateChunks(paragraph, 900);
+    const translatedParts = [];
 
-    if (controller) {
-      if (externalSignal) {
-        if (externalSignal.aborted) {
-          throw createTranslateError('ABORTED', 'Traduction annulée.');
+    for (const chunk of chunks) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      let timeoutId = null;
+      let abortListener = null;
+
+      if (controller) {
+        if (externalSignal) {
+          if (externalSignal.aborted) {
+            throw createTranslateError('ABORTED', 'Traduction annulée.');
+          }
+          abortListener = () => controller.abort();
+          externalSignal.addEventListener('abort', abortListener, { once: true });
         }
-        abortListener = () => controller.abort();
-        externalSignal.addEventListener('abort', abortListener, { once: true });
+        timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       }
-      timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+      const url =
+        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(langMeta.code)}&dt=t&q=${encodeURIComponent(chunk)}`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          signal: controller ? controller.signal : undefined
+        });
+
+        if (!response || !response.ok) {
+          const status = response ? response.status : 0;
+          throw createTranslateError(
+            status === 429 ? 'RATE_LIMITED' : 'HTTP_ERROR',
+            status === 429
+              ? 'Limite temporaire Google Traduction atteinte.'
+              : `Erreur Google Traduction (HTTP ${status || 'inconnu'}).`
+          );
+        }
+
+        const data = await response.json();
+        const parsed = parseGoogleTranslateResponse(data);
+        translatedParts.push(parsed.translatedText);
+        if (!detectedSourceLang && parsed.detectedSourceLang) {
+          detectedSourceLang = parsed.detectedSourceLang;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          if (externalSignal && externalSignal.aborted) {
+            throw createTranslateError('ABORTED', 'Traduction annulée.');
+          }
+          throw createTranslateError('TIMEOUT_ERROR', 'Délai dépassé lors de la connexion à Google Traduction.');
+        }
+        if (err && err.code) {
+          throw err;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw createTranslateError(
+            'OFFLINE_ERROR',
+            'Traduction indisponible hors-ligne. Vérifiez votre connexion Internet.'
+          );
+        }
+        throw createTranslateError(
+          'NETWORK_ERROR',
+          'Impossible de joindre Google Traduction pour le moment.'
+        );
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (externalSignal && abortListener) {
+          externalSignal.removeEventListener('abort', abortListener);
+        }
+      }
     }
 
-    const url =
-      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(langMeta.code)}&dt=t&q=${encodeURIComponent(chunk)}`;
-
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        signal: controller ? controller.signal : undefined
-      });
-
-      if (!response || !response.ok) {
-        const status = response ? response.status : 0;
-        throw createTranslateError(
-          status === 429 ? 'RATE_LIMITED' : 'HTTP_ERROR',
-          status === 429
-            ? 'Limite temporaire Google Traduction atteinte.'
-            : `Erreur Google Traduction (HTTP ${status || 'inconnu'}).`
-        );
-      }
-
-      const data = await response.json();
-      const parsed = parseGoogleTranslateResponse(data);
-      translatedParts.push(parsed.translatedText);
-      if (!detectedSourceLang && parsed.detectedSourceLang) {
-        detectedSourceLang = parsed.detectedSourceLang;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') {
-        if (externalSignal && externalSignal.aborted) {
-          throw createTranslateError('ABORTED', 'Traduction annulée.');
-        }
-        throw createTranslateError('TIMEOUT_ERROR', 'Délai dépassé lors de la connexion à Google Traduction.');
-      }
-      if (err && err.code) {
-        throw err;
-      }
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        throw createTranslateError(
-          'OFFLINE_ERROR',
-          'Traduction indisponible hors-ligne. Vérifiez votre connexion Internet.'
-        );
-      }
-      throw createTranslateError(
-        'NETWORK_ERROR',
-        'Impossible de joindre Google Traduction pour le moment.'
-      );
-    } finally {
-      if (timeoutId) clearTimeout(timeoutId);
-      if (externalSignal && abortListener) {
-        externalSignal.removeEventListener('abort', abortListener);
-      }
-    }
+    translatedParagraphs.push(translatedParts.join(' ').trim());
   }
 
   return {
-    translatedText: translatedParts.join(' ').trim(),
+    translatedText: translatedParagraphs.join('\n\n').trim(),
     detectedSourceLang,
     targetLang: langMeta.code,
     provider: 'google'
@@ -947,7 +1096,9 @@ async function translateWithGoogle(text, targetLang = getHighlightTranslateLang(
 function resolveAiModuleContext(question = null) {
   const uid = question && question.uid ? String(question.uid) : '';
   const activeModId = (typeof getActiveModuleId === 'function') ? getActiveModuleId() : 'pediatrie';
-  const modId = uid.startsWith('psy_') ? 'psychiatrie' : activeModId;
+  const modId = (uid && typeof resolveModuleIdForQuestionUid === 'function')
+    ? resolveModuleIdForQuestionUid(uid, activeModId)
+    : (uid.startsWith('psy_') ? 'psychiatrie' : activeModId);
   const modMeta = (typeof findModuleById === 'function') ? findModuleById(modId) : null;
 
   if (modId === 'psychiatrie') {
@@ -976,16 +1127,14 @@ function resolveAiModuleContext(question = null) {
 }
 
 /**
- * Cascade de résilience ordonnée : EXCLUSIVEMENT des modèles Flash
- * Priorise la vitesse éclair de Gemini 3 (1.9s à 4.6s) avec le roc de stabilité gemini-2.5-flash en filet de sécurité
+ * Cascade de résilience ordonnée : EXCLUSIVEMENT des modèles Flash valides
+ * Priorise la vitesse de Gemini 3 Flash avec Gemini 2.5 Flash et Flash Lite en secours
  */
 const MODEL_CASCADE = [
-  "gemini-3-flash-preview",    // Priorité #1 : modèle Flash Génération 3 ultra-rapide (testé à ~1.9s - 4.6s)
-  "gemini-flash-lite-latest",  // Secours #2 : Flash Lite Génération 3 ultra-véloce (testé à ~2.6s)
-  "gemini-2.5-flash",          // Secours #3 : Roc de stabilité absolue en cas de pic 503 (débloqué via PediaDrill4)
-  "gemini-3.5-flash-lite",     // Secours #4 : Flash Lite haute disponibilité
-  "gemini-3.1-flash-lite",     // Secours #5 : Flash Lite secours
-  "gemini-3.8-flash"           // Secours #6 : Flash secours
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-flash-lite-latest",
+  "gemini-2.5-flash-lite"
 ];
 
 /**
@@ -1079,18 +1228,22 @@ function cleanLatexMath(str) {
     res = res.replace(/\\[a-zA-Z]+\{([^{}]*)\}/g, '$1');
   } while (res !== prev);
 
-  // 8. Exposants et indices : ^{2} -> ², _{2} -> ₂
+  // 8. Exposants et indices médicaux/chimiques : ^{2} -> ², _{2} -> ₂ (sans altérer les identifiants snake_case)
   const superMap = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻'};
   const subMap = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
-  res = res.replace(/\^\{?([0-9+-])\}?/g, (m, d) => superMap[d] || m);
-  res = res.replace(/_\{?([0-9])\}?/g, (m, d) => subMap[d] || m);
+  const toSuper = (s) => s.split('').map(c => superMap[c] || c).join('');
+  const toSub = (s) => s.split('').map(c => subMap[c] || c).join('');
+  res = res.replace(/\^\{([0-9+-]+)\}/g, (_, digits) => toSuper(digits));
+  res = res.replace(/\^([0-9+-])/g, (m, d) => superMap[d] || m);
+  res = res.replace(/_\{([0-9]+)\}/g, (_, digits) => toSub(digits));
+  res = res.replace(/\b(SpO|PaO|PaCO|SaO|FiO|EtCO|HCO|CO|SO|NO|NH|CH|O|H|N|B|T|IL|Ig|CD|HbA|V|D)_([0-9]{1,2})\b/g, (_, sym, digits) => `${sym}${toSub(digits)}`);
 
-  // 9. Nettoyage des antislashs orphelins résiduels devant des mots
-  res = res.replace(/\\([a-zA-Z]+)/g, '$1');
+  // 9. Nettoyage des antislashs orphelins résiduels devant des commandes LaTeX (2+ lettres pour ne pas altérer \n/\t)
+  res = res.replace(/\\([a-zA-Z]{2,})/g, '$1');
 
-  // 10. Espacements propres
+  // 10. Espacements propres (préserve les retours à la ligne et la ponctuation française)
   res = res.replace(/[ \t]{2,}/g, ' ');
-  res = res.replace(/\s+([,.:;?!])/g, '$1');
+  res = res.replace(/[ \t]+([,.])/g, '$1');
 
   return res.trim();
 }
@@ -1167,6 +1320,11 @@ class GeminiService {
       }
     }
     this._loadKeys();
+    // Clear stale quarantines whenever user updates/replaces API keys
+    this.quarantinedKeys.clear();
+    this.quarantinedModels.clear();
+    this.keyIndex = 0;
+    this._saveQuarantines();
   }
 
   getApiKey() {
@@ -1219,7 +1377,7 @@ class GeminiService {
    * - Quarantaine intelligente mémorisée dans localStorage pour éliminer les latences réseau mortes
    * - Timeout adaptatif (7s ou 18s)
    */
-  async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048) {
+  async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048, options = {}) {
     if (!this.hasApiKeys()) {
       const noKeyErr = new Error('NO_API_KEY_CONFIGURED: Aucune clé API Gemini configurée dans les Paramètres.');
       noKeyErr.code = 'NO_API_KEY_CONFIGURED';
@@ -1240,12 +1398,10 @@ class GeminiService {
     for (const model of candidateModels) {
       if (!model.toLowerCase().includes('flash')) continue;
 
-      // Saut immédiat des modèles indisponibles ou sous quota
       if (this._isModelQuarantined(model)) {
         continue;
       }
 
-      // Construction de la liste des clés ordonnées par Round-Robin
       const numKeys = this.apiKeys.length;
       const startIdx = this.keyIndex % (numKeys || 1);
       const orderedKeys = [];
@@ -1253,27 +1409,33 @@ class GeminiService {
         orderedKeys.push(this.apiKeys[(startIdx + i) % numKeys]);
       }
 
-      let allKeysFailed429 = true;
+      let attemptedCount = 0;
+      let count429 = 0;
+      let count503 = 0;
+      let hit404 = false;
+      let hitTransientClientError = false;
 
       for (const key of orderedKeys) {
         if (this._isKeyQuarantined(key)) {
           continue;
         }
 
-        allKeysFailed429 = false;
+        attemptedCount++;
         const keyAlias = this._getKeyAlias(key);
 
         try {
           this.activeModel = model;
-          const result = await this._callModel(model, prompt, systemInstruction, maxTokens, key);
+          const result = await this._callModel(model, prompt, systemInstruction, maxTokens, key, options);
           if (result && result.text) {
             this.lastSuccessfulModel = model;
             this.quarantinedModels.delete(model);
             this.quarantinedKeys.delete(key);
             this._saveQuarantines();
-            // Rotation de la clé pour le prochain appel
             this.keyIndex = (this.keyIndex + 1) % (numKeys || 1);
             this.callLogs.push({ model, key: keyAlias, success: true, timestamp: Date.now() });
+            if (this.callLogs.length > 100) {
+              this.callLogs.splice(0, this.callLogs.length - 100);
+            }
             return { text: result.text, modelUsed: model };
           }
         } catch (err) {
@@ -1284,23 +1446,29 @@ class GeminiService {
           const isInvalidKey = errMsg.includes('403') || errMsg.includes('401') || errMsg.includes('API_KEY_INVALID') || errMsg.includes('PERMISSION_DENIED');
           const is404 = errMsg.includes('404') || errMsg.includes('not available to new users') || errMsg.includes('NOT_FOUND');
           const is503 = errMsg.includes('503') || errMsg.includes('UNAVAILABLE') || errMsg.includes('high demand');
+          const isClientNetOrTimeout = err.name === 'AbortError' || err.name === 'TypeError';
 
           if (isInvalidKey) {
             console.warn(`[Gemini Multi-Key] Clé ${keyAlias} non autorisée ou API désactivée (403) -> Quarantaine 24h.`);
             this._quarantineKey(key, 24 * 60 * 60 * 1000);
             continue;
           } else if (is429) {
+            count429++;
             console.warn(`[Gemini Multi-Key] Clé ${keyAlias} quota épuisé (429) sur ${model} -> Quarantaine clé 15 min & bascule clé suivante.`);
             this._quarantineKey(key, 15 * 60 * 1000);
             continue;
           } else if (is404) {
-            console.warn(`[Gemini Multi-Key] Modèle ${model} non disponible pour la clé ${keyAlias} (404) -> Bascule clé suivante.`);
-            // Une clé spécifique peut ne pas avoir accès (projet récent vs legacy), on teste les autres clés
-            continue;
+            hit404 = true;
+            console.warn(`[Gemini Multi-Key] Modèle ${model} indisponible (404) -> Bascule immédiate au modèle suivant.`);
+            break;
           } else if (is503) {
+            count503++;
             console.warn(`[Gemini Multi-Key] Modèle ${model} sous tension Google (503) avec ${keyAlias} -> Bascule clé suivante.`);
-            // Tenter une autre clé du pool qui peut être sur un autre compte/projet
             continue;
+          } else if (isClientNetOrTimeout) {
+            hitTransientClientError = true;
+            console.warn(`[Gemini Flash Cascade] ${model} interrompu (réseau/délai) -> Bascule modèle suivant sans quarantaine.`);
+            break;
           } else {
             console.warn(`[Gemini Flash Cascade] ${model} avec ${keyAlias} échoué (${errMsg}) -> Bascule modèle suivant.`);
             break;
@@ -1308,19 +1476,19 @@ class GeminiService {
         }
       }
 
-      // Si toutes les clés ont retourné 429 pour ce modèle spécifique
-      if (allKeysFailed429) {
-        this._quarantineModel(model, 15 * 60 * 1000);
-      } else {
-        // En cas de 503 global sur toutes les clés, courte quarantaine de 60s
-        this._quarantineModel(model, 60 * 1000);
+      if (attemptedCount > 0 && !hitTransientClientError) {
+        if (hit404) {
+          this._quarantineModel(model, 15 * 60 * 1000);
+        } else if (count429 === attemptedCount || count503 === attemptedCount) {
+          this._quarantineModel(model, 60 * 1000);
+        }
       }
     }
 
     throw new Error(`All Gemini Flash models and keys failed: ${JSON.stringify(errors)}`);
   }
 
-  async _callModel(model, prompt, systemInstruction, maxTokens, apiKey) {
+  async _callModel(model, prompt, systemInstruction, maxTokens, apiKey, options = {}) {
     if (!model.toLowerCase().includes('flash')) {
       throw new Error(`Modèle non autorisé (${model}) : seuls les modèles Flash sont autorisés.`);
     }
@@ -1329,8 +1497,8 @@ class GeminiService {
     if (!keyToUse) {
       throw new Error('NO_API_KEY_CONFIGURED: Aucune clé API Gemini configurée.');
     }
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${keyToUse}`;
-    
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
     const contents = [
       {
         role: "user",
@@ -1342,6 +1510,10 @@ class GeminiService {
       temperature: 0.2,
       maxOutputTokens: maxTokens
     };
+
+    if (options && options.responseMimeType) {
+      generationConfig.responseMimeType = options.responseMimeType;
+    }
 
     // Optimisation de latence : désactiver le budget de pensée cachée pour les modèles compatibles
     if (model.includes('gemini-3-flash-preview') || model.includes('gemini-2.5-flash')) {
@@ -1359,33 +1531,41 @@ class GeminiService {
       };
     }
 
-    const controller = new AbortController();
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
     // Timeout adaptatif : 7s pour requêtes courtes (CROQ/Tuteur), 18s pour notes cliniques exhaustives (2500 tokens)
     const timeoutMs = maxTokens >= 2000 ? 18000 : 7000;
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: controller.signal
-    });
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": keyToUse
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
 
-    clearTimeout(timeoutId);
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(`HTTP ${response.status}: ${errData.error?.message || response.statusText}`);
+      }
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(`HTTP ${response.status}: ${errData.error?.message || response.statusText}`);
+      const data = await response.json();
+      const candidate = data.candidates?.[0];
+      const textPart = candidate?.content?.parts?.find(p => p.text);
+      if (!textPart || !textPart.text) {
+        throw new Error("No candidate text returned");
+      }
+
+      const rawText = textPart.text.trim();
+      return {
+        text: (options && options.skipLatexClean) ? rawText : cleanLatexMath(rawText)
+      };
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
-
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    const textPart = candidate?.content?.parts?.find(p => p.text);
-    if (!textPart || !textPart.text) {
-      throw new Error("No candidate text returned");
-    }
-
-    return { text: cleanLatexMath(textPart.text.trim()) };
   }
 
   /**
@@ -1418,8 +1598,18 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
 Évalue la réponse de l'étudiant et retourne UNIQUEMENT l'objet JSON complet.`;
 
     try {
-      const result = await this.callWithFallback(userPrompt, systemPrompt, 1024);
-      const cleaned = result.text.replace(/```json/g, '').replace(/```/g, '').trim();
+      const result = await this.callWithFallback(userPrompt, systemPrompt, 1024, {
+        responseMimeType: 'application/json',
+        skipLatexClean: true
+      });
+      let cleaned = result.text.replace(/```json/gi, '').replace(/```/g, '').trim();
+      if (!cleaned.startsWith('{')) {
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+        }
+      }
       const parsed = JSON.parse(cleaned);
       const score = Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0)));
       return {
@@ -1441,6 +1631,7 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
 
   /**
    * Offline / Local semantic matcher for CROQ when offline or API exhausted
+   * Uses whole-word and prefix-stem matching (preventing short substring false positives)
    */
   localEvaluateCroq(expectedAnswer, userAnswer) {
     if (!userAnswer || !userAnswer.trim()) {
@@ -1453,15 +1644,39 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
       };
     }
 
-    const clean = (s) => (s || "")
+    const stopWords = new Set([
+      'les', 'des', 'une', 'dans', 'pour', 'avec', 'sans', 'par', 'sur', 'est',
+      'sont', 'que', 'qui', 'aux', 'elle', 'ils', 'mais', 'plus', 'tres', 'tout',
+      'tous', 'chez', 'peut', 'etre', 'avoir', 'faire', 'comme', 'cette', 'dont',
+      'aussi', 'entre', 'vers', 'sous', 'donc', 'alors', 'ainsi'
+    ]);
+
+    const tokenize = (s) => (s || "")
       .toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
-      .filter(w => w.length > 2);
+      .filter(w => w.length > 2 && !stopWords.has(w));
 
-    const expWords = clean(expectedAnswer);
-    const userWords = clean(userAnswer);
+    const wordsMatch = (expectedWord, userWord) => {
+      if (expectedWord === userWord) return true;
+      // Handle simple French plural/feminine inflections (-s, -x, -e, -es)
+      const stripInflection = (w) => w.replace(/(es|s|x|e)$/, '');
+      if (expectedWord.length >= 4 && userWord.length >= 4 && stripInflection(expectedWord) === stripInflection(userWord)) {
+        return true;
+      }
+      // Stem prefix match for longer medical words (e.g. cephal... / vomiss...)
+      const minLen = Math.min(expectedWord.length, userWord.length);
+      const maxLen = Math.max(expectedWord.length, userWord.length);
+      if (minLen >= 5 && (minLen / maxLen) >= 0.65) {
+        const stemLen = Math.max(4, Math.floor(minLen * 0.75));
+        return expectedWord.slice(0, stemLen) === userWord.slice(0, stemLen);
+      }
+      return false;
+    };
+
+    const expWords = tokenize(expectedAnswer);
+    const userWords = tokenize(userAnswer);
 
     if (expWords.length === 0) {
       return { score: 100, isValid: true, feedback: "Réponse validée.", reasoningNote: "OK", modelUsed: "Local" };
@@ -1470,7 +1685,7 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
     const expSet = new Set(expWords);
     let matched = 0;
     for (const w of expSet) {
-      if (userWords.some(uw => uw.includes(w) || w.includes(uw))) {
+      if (userWords.some(uw => wordsMatch(w, uw))) {
         matched++;
       }
     }
@@ -1732,13 +1947,12 @@ ${allOptionsText ? `- Propositions de la question active :\n${allOptionsText}\n`
 - Bonne(s) réponse(s) officielle(s) de la question active : ${correctLetters || question.croq_answer || 'Non précisé'}
 ${question.explanation ? `- Explication officielle de la question active : "${question.explanation}"\n` : ''}
 
-Consignes pédagogiques strictes :
-1. Réponds en français médical rigoureux, clair, bienveillant et concis (va droit au but).
-2. Si un DOSSIER CLINIQUE COMPLET est fourni ci-dessus, intègre obligatoirement l'ensemble de l'histoire clinique et l'évolution chronologique depuis la question 1 pour éclairer la question ${clinicalCaseContext ? clinicalCaseContext.currentNum : 'en cours'} avec une rigueur sémiologique et diagnostique absolue.
-3. Mets en valeur les mots-clés en gras et structure avec des tirets/puces pour une lecture rapide pendant le drill.
-4. Justifie sur le plan physiopathologique, sémiologique ou thérapeutique pourquoi telle proposition est vraie ou fausse.
-5. Signale les pièges fréquents au concours de résidanat si pertinent.
-6. 🚫 RÈGLE STRICTE SUR LES CALCULS, DOSES ET FORMULES :
+Consignes strictes (style sec et direct) :
+1. ZÉRO phrase de politesse, ZÉRO salutation, ZÉRO introduction ("Bonjour", "Excellente question", "Voici...") et ZÉRO conclusion ("Bon courage", "N'hésite pas..."). Commence immédiatement par la réponse médicale brute.
+2. Réponds en français médical rigoureux, ultra-concis et factuel : privilégie 3 à 6 puces courtes avec mots-clés en gras. Pas de bavardage ni de paraphrase de l'énoncé.
+3. Si un DOSSIER CLINIQUE COMPLET est fourni ci-dessus, appuie-toi sur l'évolution chronologique depuis la question 1 pour éclairer la question ${clinicalCaseContext ? clinicalCaseContext.currentNum : 'en cours'}.
+4. Justifie brièvement (physiopathologie, sémiologie ou thérapeutique) et signale le piège concours en 1 ligne si pertinent.
+5. 🚫 RÈGLE STRICTE SUR LES CALCULS, DOSES ET FORMULES :
 - INTERDICTION TOTALE d'utiliser la syntaxe ou des balises LaTeX (strictement interdit : \\text{}, \\mathbf{}, \\times, \\frac{}, \\cdot, etc.).
 - Écris TOUJOURS les calculs, posologies, poids et unités en texte français clair et direct (exemples : "14 g/dl" et JAMAIS "14\\text{ g/dl}", "Poids = 3 kg" et JAMAIS "\\mathbf{3}\\text{ kg}", "Déficit = 4 g/dl", "×" ou "x" au lieu de "\\times", "/" au lieu de "\\frac").`;
 
@@ -1751,7 +1965,7 @@ Consignes pédagogiques strictes :
     }
 
     try {
-      const result = await this.callWithFallback(promptWithContext, systemInstruction, 2048);
+      const result = await this.callWithFallback(promptWithContext, systemInstruction, 1024);
       return {
         text: cleanLatexMath(result.text),
         modelUsed: result.modelUsed
@@ -1848,7 +2062,7 @@ if (typeof window !== 'undefined') {
 
 
 // --- src/services/queueEngine.js ---
-// Spaced Repetition Queue Engine with Dynamic Penalty & Mastery Thresholds
+// Spaced Repetition Queue Engine with Dynamic Penalty, Mastery Thresholds, Targeted Drills, Flagging, Personal Notes & v3 Multi-Module Backup
 
 function getStorageKey(moduleId = null) {
   return typeof resolveStorageKey === 'function' ? resolveStorageKey('drill_state', moduleId) : 'pedia_drill_state_v1';
@@ -1864,20 +2078,27 @@ function getTodayTrackerKey(moduleId = null) {
 
 /**
  * Strips redundant static question data (questionText, options, clinicalCase, explanation)
- * that is already permanently bundled in PEDIA_QUESTIONS. Keeps only user attempt data
+ * that is already permanently bundled in question banks. Keeps only user attempt data
  * and AI reasoning note text. Reduces note storage footprint by ~80%.
  */
 function slimNote(note) {
   if (!note || typeof note !== 'object') return note;
+  let cleanScore = null;
+  if (note.score !== undefined && note.score !== null && String(note.score).trim() !== '') {
+    const parsedScore = Number(note.score);
+    if (Number.isFinite(parsedScore)) {
+      cleanScore = parsedScore;
+    }
+  }
   return {
-    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     questionUid: note.questionUid || '',
     userAnswer: note.userAnswer || '',
     userAnswerLetters: Array.isArray(note.userAnswerLetters)
       ? note.userAnswerLetters
       : (note.userAnswer ? [note.userAnswer] : []),
     correctAnswer: note.correctAnswer || '',
-    score: (note.score !== undefined && note.score !== null) ? Number(note.score) : null,
+    score: cleanScore,
     isCroq: !!note.isCroq,
     reasoningNote: note.reasoningNote || '',
     modelUsed: note.modelUsed || '',
@@ -1887,6 +2108,65 @@ function slimNote(note) {
 
 let cachedQuestionsMap = null;
 let lastQuestionsListRef = null;
+
+// Lazy global O(1) question lookup across all loaded datasets
+let globalQuestionsIndexMap = null;
+let globalPediaRef = null;
+let globalPsyRef = null;
+let globalDatasetsRef = null;
+
+function invalidateGlobalQuestionsIndex() {
+  globalQuestionsIndexMap = null;
+  globalPediaRef = null;
+  globalPsyRef = null;
+  globalDatasetsRef = null;
+}
+
+function ensureGlobalQuestionsIndex() {
+  if (typeof window === 'undefined') return null;
+  const pedia = Array.isArray(window.PEDIA_QUESTIONS) ? window.PEDIA_QUESTIONS : null;
+  const psy = Array.isArray(window.PSY_QUESTIONS) ? window.PSY_QUESTIONS : null;
+  const extra = (window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') ? window.MODULE_DATASETS : null;
+
+  if (
+    globalQuestionsIndexMap &&
+    globalPediaRef === pedia &&
+    globalPsyRef === psy &&
+    globalDatasetsRef === extra
+  ) {
+    return globalQuestionsIndexMap;
+  }
+
+  const map = new Map();
+  if (pedia) {
+    for (let i = 0; i < pedia.length; i++) {
+      const q = pedia[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
+  if (psy) {
+    for (let i = 0; i < psy.length; i++) {
+      const q = psy[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
+  if (extra) {
+    for (const ds of Object.values(extra)) {
+      if (ds && Array.isArray(ds.questions)) {
+        for (let i = 0; i < ds.questions.length; i++) {
+          const q = ds.questions[i];
+          if (q && q.uid) map.set(q.uid, q);
+        }
+      }
+    }
+  }
+
+  globalQuestionsIndexMap = map;
+  globalPediaRef = pedia;
+  globalPsyRef = psy;
+  globalDatasetsRef = extra;
+  return map;
+}
 
 function getQuestionsMap(questionsList = []) {
   if (questionsList instanceof Map) return questionsList;
@@ -1898,21 +2178,32 @@ function getQuestionsMap(questionsList = []) {
 }
 
 /**
- * Re-hydrates a slim note with full question metadata from the question bank.
+ * O(1) lookup of a question across a provided Map/Array and all globally loaded datasets
+ */
+function findQuestionGlobally(uid, fallbackQuestionsList = null) {
+  if (!uid) return null;
+  if (fallbackQuestionsList instanceof Map) {
+    const found = fallbackQuestionsList.get(uid);
+    if (found) return found;
+  } else if (Array.isArray(fallbackQuestionsList) && fallbackQuestionsList.length > 0) {
+    const found = getQuestionsMap(fallbackQuestionsList).get(uid);
+    if (found) return found;
+  }
+  const globalMap = ensureGlobalQuestionsIndex();
+  if (globalMap && globalMap.has(uid)) {
+    return globalMap.get(uid);
+  }
+  return null;
+}
+
+/**
+ * Re-hydrates a slim note with full question metadata from the question bank in O(1).
  */
 function hydrateNote(note, questionsList = []) {
   if (!note || typeof note !== 'object') return note;
-  const qMap = getQuestionsMap(questionsList);
-  let q = qMap.get(note.questionUid) || null;
-  if (!q && typeof window !== 'undefined') {
-    if (note.questionUid && note.questionUid.startsWith('psy_') && window.PSY_QUESTIONS) {
-      q = window.PSY_QUESTIONS.find(x => x.uid === note.questionUid) || null;
-    } else if (window.PEDIA_QUESTIONS) {
-      q = window.PEDIA_QUESTIONS.find(x => x.uid === note.questionUid) || null;
-    }
-  }
-
-  const defaultChapter = (note.questionUid && note.questionUid.startsWith('psy_'))
+  const q = findQuestionGlobally(note.questionUid, questionsList);
+  const resolvedMod = resolveModuleIdForQuestionUid(note.questionUid, getActiveModuleId());
+  const defaultChapter = resolvedMod === 'psychiatrie'
     ? 'Psychiatrie Générale'
     : 'Pédiatrie Générale';
 
@@ -1945,48 +2236,77 @@ class QueueEngine {
     this.chapters = chapters;
     this.questionsMap = getQuestionsMap(allQuestions);
     this._cachedMetrics = null;
+    this._moduleNoteCountCache = new Map();
+
     this.selectedChapterIds = []; // Empty = all chapters (Grand Mix)
-    this.selectedChaptersUpdatedAt = 0; // Timestamp of last chapter selection change
-    
+    this.selectedChaptersUpdatedAt = 0;
+    this.activeDrillMode = 'all'; // 'all' | 'mistakes' | 'flagged' | 'clinical' | 'croq' | 'unseen' | 'custom'
+
     // Per-question state map: uid -> { target: number, current: number, mistakes: number, done: boolean }
     this.stats = {};
-    
-    // Ordered array of question UIDs currently in the spaced queue
     this.queue = [];
-    
-    // Index of the current question in this.queue
     this.cursor = 0;
-    
-    // Total mistakes counter
     this.totalMistakesCount = 0;
 
     // Per-question snoozed map: uid -> 'YYYY-MM-DD'
     this.snoozedQuestions = {};
 
-    // Load persisted state if exists
+    // Per-question bookmarks, personal notes & dismissed notebook auto-heal tombstones (persisted & cloud-synced)
+    this.flaggedQuestions = {}; // uid -> timestamp
+    this.personalNotes = {};    // uid -> string
+    this.personalNotesUpdatedAt = {}; // uid -> timestamp
+    this.dismissedNoteUids = {}; // uid -> true
+
     this.loadState();
   }
 
-  setQuestions(allQuestions, chapters) {
-    this.allQuestions = allQuestions;
-    this.chapters = chapters;
-    this.questionsMap = getQuestionsMap(allQuestions);
-    this._cachedMetrics = null;
-    if (this.queue.length === 0) {
-      this.initSession();
+  _invalidateNoteCountCache(moduleId = null) {
+    if (!this._moduleNoteCountCache) this._moduleNoteCountCache = new Map();
+    if (moduleId) {
+      this._moduleNoteCountCache.delete(normalizeModuleId(moduleId));
+    } else {
+      this._moduleNoteCountCache.clear();
     }
+  }
+
+  setQuestions(allQuestions, chapters) {
+    this.allQuestions = allQuestions || [];
+    this.chapters = chapters || [];
+    this.questionsMap = getQuestionsMap(this.allQuestions);
+    this._cachedMetrics = null;
+    if (this.queue.length === 0 && this.allQuestions.length > 0) {
+      this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
+    }
+  }
+
+  _resetInMemoryState() {
+    this.stats = {};
+    this.queue = [];
+    this.cursor = 0;
+    this.selectedChapterIds = [];
+    this.selectedChaptersUpdatedAt = 0;
+    this.totalMistakesCount = 0;
+    this.snoozedQuestions = {};
+    this.flaggedQuestions = {};
+    this.personalNotes = {};
+    this.personalNotesUpdatedAt = {};
+    this.dismissedNoteUids = {};
+    this.activeDrillMode = 'all';
+    this._cachedMetrics = null;
   }
 
   loadState(moduleId = null) {
     try {
-      const activeMod = moduleId || this.activeModuleId || getActiveModuleId();
+      const activeMod = normalizeModuleId(moduleId || getActiveModuleId());
       this.activeModuleId = activeMod;
+      this._resetInMemoryState();
+      this._invalidateNoteCountCache(activeMod);
       this.sanitizeReasoningNotesStorage(activeMod);
-      const saved = localStorage.getItem(getStorageKey(activeMod));
+
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(getStorageKey(activeMod)) : null;
       if (saved) {
         const parsed = JSON.parse(saved);
         const rawStats = parsed.stats || {};
-        this.stats = {};
         for (const [uid, st] of Object.entries(rawStats)) {
           if (!doesQuestionBelongToModule(uid, activeMod)) continue;
           if (st && typeof st === 'object') {
@@ -1999,17 +2319,47 @@ class QueueEngine {
         this.queue = Array.isArray(parsed.queue)
           ? parsed.queue.filter(uid => doesQuestionBelongToModule(uid, activeMod))
           : [];
-        this.cursor = Math.min(parsed.cursor || 0, Math.max(0, this.queue.length - 1));
-        this.selectedChapterIds = parsed.selectedChapterIds || [];
-        this.selectedChaptersUpdatedAt = parsed.selectedChaptersUpdatedAt || 0;
-        this.totalMistakesCount = parsed.totalMistakesCount || 0;
+        this.cursor = Math.min(Math.max(0, parsed.cursor || 0), Math.max(0, this.queue.length - 1));
+        this.selectedChapterIds = Array.isArray(parsed.selectedChapterIds) ? parsed.selectedChapterIds : [];
+        this.selectedChaptersUpdatedAt = Number(parsed.selectedChaptersUpdatedAt || 0);
+        this.totalMistakesCount = Number(parsed.totalMistakesCount || 0);
+        this.activeDrillMode = typeof parsed.activeDrillMode === 'string' ? parsed.activeDrillMode : 'all';
+
         const rawSnoozed = (parsed.snoozedQuestions && typeof parsed.snoozedQuestions === 'object') ? parsed.snoozedQuestions : {};
-        this.snoozedQuestions = {};
         for (const [uid, dateStr] of Object.entries(rawSnoozed)) {
           if (doesQuestionBelongToModule(uid, activeMod)) {
             this.snoozedQuestions[uid] = dateStr;
           }
         }
+
+        const rawFlagged = (parsed.flaggedQuestions && typeof parsed.flaggedQuestions === 'object') ? parsed.flaggedQuestions : {};
+        for (const [uid, ts] of Object.entries(rawFlagged)) {
+          if (ts && doesQuestionBelongToModule(uid, activeMod)) {
+            this.flaggedQuestions[uid] = Number(ts) || Date.now();
+          }
+        }
+
+        const rawNotes = (parsed.personalNotes && typeof parsed.personalNotes === 'object') ? parsed.personalNotes : {};
+        for (const [uid, txt] of Object.entries(rawNotes)) {
+          if (typeof txt === 'string' && txt.trim() && doesQuestionBelongToModule(uid, activeMod)) {
+            this.personalNotes[uid] = txt;
+          }
+        }
+
+        const rawNotesTs = (parsed.personalNotesUpdatedAt && typeof parsed.personalNotesUpdatedAt === 'object') ? parsed.personalNotesUpdatedAt : {};
+        for (const [uid, ts] of Object.entries(rawNotesTs)) {
+          if (doesQuestionBelongToModule(uid, activeMod) && Number.isFinite(Number(ts))) {
+            this.personalNotesUpdatedAt[uid] = Number(ts);
+          }
+        }
+
+        const rawDismissed = (parsed.dismissedNoteUids && typeof parsed.dismissedNoteUids === 'object') ? parsed.dismissedNoteUids : {};
+        for (const [uid, flag] of Object.entries(rawDismissed)) {
+          if (flag && doesQuestionBelongToModule(uid, activeMod)) {
+            this.dismissedNoteUids[uid] = true;
+          }
+        }
+
         this.cleanExpiredSnoozes();
       }
       this.autoHealNotesFromMistakes();
@@ -2021,12 +2371,11 @@ class QueueEngine {
   /**
    * Automatically reconstructs baseline reasoning notes for any question
    * that was missed in training (mistakes >= 1) if no note currently exists in storage.
-   * Strictly scoped to the active module's questions.
    */
   autoHealNotesFromMistakes() {
     if (typeof localStorage === 'undefined') return;
     try {
-      const activeMod = getActiveModuleId();
+      const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
       const rawNotes = this.getRawReasoningNotes(activeMod);
       const existingUids = new Set(rawNotes.map(n => n && n.questionUid).filter(Boolean));
       const healedNotes = [];
@@ -2034,6 +2383,7 @@ class QueueEngine {
       for (const [uid, stat] of Object.entries(this.stats || {})) {
         if (!stat || !stat.mistakes || stat.mistakes <= 0) continue;
         if (!doesQuestionBelongToModule(uid, activeMod)) continue;
+        if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) continue;
         if (existingUids.has(uid)) continue;
 
         const q = (this.questionsMap && this.questionsMap.get(uid)) || null;
@@ -2041,14 +2391,14 @@ class QueueEngine {
 
         const isCroq = !!q.is_croq;
         const correctLetters = isCroq ? [] : (q.options || []).filter(o => o.is_correct).map(o => o.letter);
-        const correctText = isCroq 
-          ? (q.croq_answer || '') 
+        const correctText = isCroq
+          ? (q.croq_answer || '')
           : (q.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
 
-        const defaultChap = uid.startsWith('psy_') ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
+        const defaultChap = activeMod === 'psychiatrie' ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
         const chapTitle = q.chapterTitle || defaultChap;
-        const expText = (q.explanation && q.explanation.trim()) 
-          ? q.explanation.trim() 
+        const expText = (q.explanation && q.explanation.trim())
+          ? q.explanation.trim()
           : `Référence clinique officielle pour le cours ${chapTitle}.`;
 
         const noteText = `### 1. 🎯 ANALYSE DE L'ERREUR & CONTEXTE :
@@ -2081,6 +2431,7 @@ ${expText}`;
         console.log(`[QueueEngine] Auto-healed ${healedNotes.length} reasoning note(s) for module ${activeMod}.`);
         const updated = [...healedNotes, ...rawNotes].slice(0, 500);
         localStorage.setItem(getReasoningKey(activeMod), JSON.stringify(updated.map(n => slimNote(n))));
+        this._invalidateNoteCountCache(activeMod);
       }
     } catch (err) {
       console.warn('[QueueEngine] Auto-heal notes failed:', err);
@@ -2092,8 +2443,8 @@ ${expText}`;
    */
   sanitizeReasoningNotesStorage(moduleId = null) {
     try {
-      const targetMod = moduleId || this.activeModuleId || getActiveModuleId();
-      const raw = localStorage.getItem(getReasoningKey(targetMod));
+      const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getReasoningKey(targetMod)) : null;
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -2102,6 +2453,7 @@ ${expText}`;
           console.log(`[Storage] Optimizing ${parsed.length} reasoning notes to lean format...`);
           const slimmed = parsed.map(n => slimNote(n));
           localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(slimmed));
+          this._invalidateNoteCountCache(targetMod);
         }
       }
     } catch (e) {
@@ -2112,15 +2464,21 @@ ${expText}`;
   saveState() {
     this._cachedMetrics = null;
     try {
-      const targetMod = this.activeModuleId || getActiveModuleId();
+      if (typeof localStorage === 'undefined') return;
+      const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
       const data = {
         stats: this.stats,
         queue: this.queue,
         cursor: this.cursor,
         selectedChapterIds: this.selectedChapterIds,
-        selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || Date.now(),
+        selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || 0,
         totalMistakesCount: this.totalMistakesCount,
         snoozedQuestions: this.snoozedQuestions || {},
+        flaggedQuestions: this.flaggedQuestions || {},
+        personalNotes: this.personalNotes || {},
+        personalNotesUpdatedAt: this.personalNotesUpdatedAt || {},
+        dismissedNoteUids: this.dismissedNoteUids || {},
+        activeDrillMode: this.activeDrillMode || 'all',
         lastUpdated: Date.now()
       };
       localStorage.setItem(getStorageKey(targetMod), JSON.stringify(data));
@@ -2129,23 +2487,153 @@ ${expText}`;
     }
   }
 
+  _setNoteDismissalState(questionUid, isDismissed, moduleId = null) {
+    if (!questionUid) return;
+    const targetMod = normalizeModuleId(moduleId || resolveModuleIdForQuestionUid(questionUid, this.activeModuleId || getActiveModuleId()));
+    const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
+
+    if (targetMod === activeMod) {
+      if (!this.dismissedNoteUids || typeof this.dismissedNoteUids !== 'object') {
+        this.dismissedNoteUids = {};
+      }
+      if (isDismissed) {
+        if (!this.dismissedNoteUids[questionUid]) {
+          this.dismissedNoteUids[questionUid] = true;
+          this.saveState();
+        }
+      } else if (this.dismissedNoteUids[questionUid]) {
+        delete this.dismissedNoteUids[questionUid];
+        this.saveState();
+      }
+      return;
+    }
+
+    // Also keep dismissedNoteUids synced in localStorage when editing a non-active module's notes
+    if (typeof localStorage === 'undefined') return;
+    try {
+      const storageKey = getStorageKey(targetMod);
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== 'object') return;
+      if (!parsed.dismissedNoteUids || typeof parsed.dismissedNoteUids !== 'object') {
+        parsed.dismissedNoteUids = {};
+      }
+      if (isDismissed) {
+        parsed.dismissedNoteUids[questionUid] = true;
+      } else {
+        delete parsed.dismissedNoteUids[questionUid];
+      }
+      localStorage.setItem(storageKey, JSON.stringify(parsed));
+    } catch {}
+  }
+
+  // ============================================================================
+  // BOOKMARKING / FLAGGING & PERSONAL NOTES
+  // ============================================================================
+  toggleFlagQuestion(uid) {
+    if (!uid) return false;
+    if (!this.flaggedQuestions) this.flaggedQuestions = {};
+    let isNowFlagged = false;
+    if (this.flaggedQuestions[uid]) {
+      delete this.flaggedQuestions[uid];
+      isNowFlagged = false;
+    } else {
+      this.flaggedQuestions[uid] = Date.now();
+      isNowFlagged = true;
+    }
+    this.saveState();
+    return isNowFlagged;
+  }
+
+  isQuestionFlagged(uid) {
+    return Boolean(uid && this.flaggedQuestions && this.flaggedQuestions[uid]);
+  }
+
+  getFlaggedCount() {
+    if (!this.flaggedQuestions) return 0;
+    return Object.keys(this.flaggedQuestions).length;
+  }
+
+  getPersonalNote(uid) {
+    if (!uid || !this.personalNotes) return '';
+    return typeof this.personalNotes[uid] === 'string' ? this.personalNotes[uid] : '';
+  }
+
+  setPersonalNote(uid, text) {
+    if (!uid) return '';
+    if (!this.personalNotes) this.personalNotes = {};
+    if (!this.personalNotesUpdatedAt) this.personalNotesUpdatedAt = {};
+    const clean = String(text || '').trim();
+    const now = Date.now();
+    if (clean) {
+      this.personalNotes[uid] = clean;
+    } else {
+      delete this.personalNotes[uid];
+    }
+    this.personalNotesUpdatedAt[uid] = now;
+    this.saveState();
+    return clean;
+  }
+
   /**
-   * Initialize or reset a session with selected chapters (or all)
+   * Compute available unmastered/unsnoozed question counts for every targeted drill mode
    */
-  initSession(chapterIds = []) {
-    this.selectedChapterIds = chapterIds;
-    this.selectedChaptersUpdatedAt = Date.now();
-    
-    // Filter questions
-    let filtered = this.allQuestions;
-    if (chapterIds && chapterIds.length > 0) {
-      const set = new Set(chapterIds);
-      filtered = this.allQuestions.filter(q => set.has(q.chapterId));
+  getDrillModeCounts(chapterIds = null) {
+    const scopeChapters = Array.isArray(chapterIds) ? chapterIds : (this.selectedChapterIds || []);
+    let pool = this.allQuestions || [];
+    if (scopeChapters.length > 0) {
+      const chSet = new Set(scopeChapters);
+      pool = pool.filter(q => chSet.has(q.chapterId));
+    }
+
+    const todayStr = this.getTodayDateStr();
+    const counts = {
+      all: 0,
+      mistakes: 0,
+      flagged: 0,
+      clinical: 0,
+      croq: 0,
+      unseen: 0
+    };
+
+    for (let i = 0; i < pool.length; i++) {
+      const q = pool[i];
+      if (!q || !q.uid) continue;
+      const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+      if (st.done || this.isQuestionSnoozed(q.uid, todayStr)) continue;
+
+      counts.all++;
+      if ((st.mistakes || 0) > 0) counts.mistakes++;
+      if (this.isQuestionFlagged(q.uid)) counts.flagged++;
+      if (q.clinical_case && String(q.clinical_case).trim().length > 0) counts.clinical++;
+      if (q.is_croq) counts.croq++;
+      if ((st.current || 0) === 0 && (st.mistakes || 0) === 0) counts.unseen++;
+    }
+
+    return counts;
+  }
+
+  /**
+   * Initialize or reset a session with selected chapters, targeted drill mode, or custom UIDs.
+   * @param {string[]|null} chapterIds Array of chapterIds ([] = all), or null to keep current selection
+   * @param {object} options { preserveTimestamp?: boolean, mode?: string|null, customUids?: string[]|null, shuffle?: boolean }
+   */
+  initSession(chapterIds = null, options = {}) {
+    const opts = (options && typeof options === 'object') ? options : {};
+
+    if (Array.isArray(chapterIds)) {
+      this.selectedChapterIds = [...chapterIds];
+      if (!opts.preserveTimestamp) {
+        this.selectedChaptersUpdatedAt = Date.now();
+      }
+    } else if (!Array.isArray(this.selectedChapterIds)) {
+      this.selectedChapterIds = [];
     }
 
     // Ensure all questions across the entire bank have a stats entry if not already present
-    this.allQuestions.forEach(q => {
-      if (!this.stats[q.uid]) {
+    for (let i = 0; i < this.allQuestions.length; i++) {
+      const q = this.allQuestions[i];
+      if (q && q.uid && !this.stats[q.uid]) {
         this.stats[q.uid] = {
           target: 3,
           current: 0,
@@ -2153,20 +2641,59 @@ ${expText}`;
           done: false
         };
       }
-    });
+    }
 
     const todayStr = this.getTodayDateStr();
     this.cleanExpiredSnoozes(todayStr);
 
-    // Build initial queue from unmastered and un-snoozed questions in randomized order
-    const unmasteredUids = filtered
-      .filter(q => !this.stats[q.uid].done && !this.isQuestionSnoozed(q.uid, todayStr))
+    let candidateUids = [];
+
+    if (Array.isArray(opts.customUids)) {
+      this.activeDrillMode = opts.mode || 'custom';
+      const seen = new Set();
+      for (const uid of opts.customUids) {
+        if (!uid || seen.has(uid)) continue;
+        if (!this.questionsMap || !this.questionsMap.has(uid)) continue;
+        seen.add(uid);
+        const st = this.getQuestionStats(uid);
+        if (!st.done && !this.isQuestionSnoozed(uid, todayStr)) {
+          candidateUids.push(uid);
+        }
+      }
+      this.queue = opts.shuffle === false ? candidateUids : this.shuffleArray(candidateUids);
+      this.cursor = 0;
+      this.saveState();
+      return { queueLength: this.queue.length, mode: this.activeDrillMode };
+    }
+
+    const effectiveMode = opts.mode || 'all';
+    this.activeDrillMode = effectiveMode;
+
+    let filtered = this.allQuestions;
+    if (this.selectedChapterIds && this.selectedChapterIds.length > 0) {
+      const set = new Set(this.selectedChapterIds);
+      filtered = this.allQuestions.filter(q => set.has(q.chapterId));
+    }
+
+    candidateUids = filtered
+      .filter(q => {
+        if (!q || !q.uid) return false;
+        const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+        if (st.done || this.isQuestionSnoozed(q.uid, todayStr)) return false;
+
+        if (effectiveMode === 'mistakes') return (st.mistakes || 0) > 0;
+        if (effectiveMode === 'flagged') return this.isQuestionFlagged(q.uid);
+        if (effectiveMode === 'clinical') return Boolean(q.clinical_case && String(q.clinical_case).trim().length > 0);
+        if (effectiveMode === 'croq') return Boolean(q.is_croq);
+        if (effectiveMode === 'unseen') return (st.current || 0) === 0 && (st.mistakes || 0) === 0;
+        return true;
+      })
       .map(q => q.uid);
 
-    // Shuffle
-    this.queue = this.shuffleArray(unmasteredUids);
+    this.queue = opts.shuffle === false ? candidateUids : this.shuffleArray(candidateUids);
     this.cursor = 0;
     this.saveState();
+    return { queueLength: this.queue.length, mode: this.activeDrillMode };
   }
 
   shuffleArray(arr) {
@@ -2178,27 +2705,58 @@ ${expText}`;
     return copy;
   }
 
+  /**
+   * Remove all occurrences of uid from queue while preserving cursor alignment
+   */
+  _removeUidFromQueue(uid) {
+    let idx;
+    let removed = false;
+    while ((idx = this.queue.indexOf(uid)) !== -1) {
+      this.queue.splice(idx, 1);
+      removed = true;
+      if (idx < this.cursor && this.cursor > 0) {
+        this.cursor--;
+      }
+    }
+    if (this.cursor >= this.queue.length && this.queue.length > 0) {
+      this.cursor = 0;
+    } else if (this.queue.length === 0) {
+      this.cursor = 0;
+    }
+    return removed;
+  }
+
   getCurrentQuestion() {
     if (this.queue.length === 0) return null;
 
     const todayStr = this.getTodayDateStr();
-    let iterations = 0;
-    while (this.queue.length > 0 && iterations < this.queue.length) {
-      if (this.cursor >= this.queue.length) {
+    const maxIter = this.queue.length;
+    let mutated = false;
+
+    for (let iterations = 0; iterations < maxIter && this.queue.length > 0; iterations++) {
+      if (this.cursor >= this.queue.length || this.cursor < 0) {
         this.cursor = 0;
       }
       const uid = this.queue[this.cursor];
       const isSnoozed = this.isQuestionSnoozed(uid, todayStr);
-      const isDone = this.stats[uid] && this.stats[uid].done;
+      const isDone = Boolean(this.stats[uid] && this.stats[uid].done);
+      const question = (this.questionsMap ? this.questionsMap.get(uid) : this.allQuestions.find(q => q.uid === uid)) || null;
 
-      if (isSnoozed || isDone) {
+      if (isSnoozed || isDone || !question) {
         this.queue.splice(this.cursor, 1);
+        mutated = true;
       } else {
-        return (this.questionsMap ? this.questionsMap.get(uid) : this.allQuestions.find(q => q.uid === uid)) || null;
+        if (mutated) {
+          this.saveState();
+        }
+        return question;
       }
-      iterations++;
     }
 
+    if (mutated) {
+      this.cursor = 0;
+      this.saveState();
+    }
     return null;
   }
 
@@ -2238,14 +2796,7 @@ ${expText}`;
     if (!this.snoozedQuestions) this.snoozedQuestions = {};
     this.snoozedQuestions[uid] = today;
 
-    // Retirer la question de la file active du jour
-    const indexInQueue = this.queue.indexOf(uid);
-    if (indexInQueue !== -1) {
-      this.queue.splice(indexInQueue, 1);
-      if (this.cursor >= this.queue.length && this.queue.length > 0) {
-        this.cursor = 0;
-      }
-    }
+    this._removeUidFromQueue(uid);
 
     this.saveState();
     return {
@@ -2310,10 +2861,6 @@ ${expText}`;
 
   /**
    * Process a correct response
-   * - Normally reappears after 50 to 100 questions
-   * - When exactly 1 answer remains to permanently clear the question:
-   *   reappears randomly within the last 50% of total remaining questions in the queue!
-   * - If threshold met (st.current >= st.target), permanently removed from the queue!
    */
   handleSuccess(uid) {
     const st = this.getQuestionStats(uid);
@@ -2323,23 +2870,17 @@ ${expText}`;
     let isPenultimate = false;
     let pushDistance = 0;
 
+    // Safely locate and remove uid (never blindly splicing this.cursor)
+    this._removeUidFromQueue(uid);
+
     if (st.current >= st.target) {
-      // MASTERED! Remove permanently
       st.done = true;
       permanentlyRemoved = true;
-      // Remove from queue completely
-      this.queue.splice(this.cursor, 1);
-      // Cursor stays on next item (which slid into current index)
     } else {
-      // Remove from current position first
-      this.queue.splice(this.cursor, 1);
-
       const remainingNeeded = st.target - st.current;
       let insertIndex;
 
       if (remainingNeeded === 1) {
-        // Quand il reste une seule réponse pour clear la question :
-        // La question est placée parmi les 50% dernières questions totales restantes
         isPenultimate = true;
         const remainingCount = this.queue.length - this.cursor;
         if (remainingCount <= 2) {
@@ -2351,13 +2892,11 @@ ${expText}`;
         }
         pushDistance = insertIndex - this.cursor;
       } else {
-        // En cas de bonne réponse normale : réapparition après 50 à 100 questions
         pushDistance = Math.floor(Math.random() * 51) + 50; // 50 à 100 questions
         insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
       }
 
       this.queue.splice(insertIndex, 0, uid);
-      // Cursor stays on current position (points to next item)
     }
 
     if (this.cursor >= this.queue.length && this.queue.length > 0) {
@@ -2378,10 +2917,6 @@ ${expText}`;
 
   /**
    * Process an incorrect response
-   * - Increases repetitions required to clear question up to a maximum cap of 10
-   * - When target 10 is reached (st.target >= 10): a wrong answer decrements current successes
-   *   (e.g., 7/10 becomes 6/10, bounded at minimum 0)
-   * - Reappears in 5 to 7 cards to reinforce the reflex
    */
   handleFailure(uid) {
     const st = this.getQuestionStats(uid);
@@ -2390,23 +2925,24 @@ ${expText}`;
     let decremented = false;
 
     st.mistakes += 1;
+    st.done = false;
     this.totalMistakesCount += 1;
+    if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
+      delete this.dismissedNoteUids[uid];
+    }
 
     if (targetWasAtMax) {
-      // Quand le plafond de 10 est atteint, une réponse fausse diminue le nombre de réussites (ex: 7/10 devient 6/10)
       if (st.current > 0) {
         st.current -= 1;
         decremented = true;
       }
     } else {
-      // Sinon, la faute augmente le nombre de répétitions jusqu'à max 10
       st.target = Math.min(10, 3 + st.mistakes);
     }
 
-    // Remove from current position and re-insert in 5 to 7 cards
+    // Safely remove uid from wherever it sits in queue and re-insert in 5 to 7 cards
+    this._removeUidFromQueue(uid);
     const pushDistance = Math.floor(Math.random() * 3) + 5; // 5 to 7
-    this.queue.splice(this.cursor, 1);
-
     const insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
     this.queue.splice(insertIndex, 0, uid);
 
@@ -2429,9 +2965,6 @@ ${expText}`;
 
   /**
    * Process full clinical case validation when 100% of questions are answered correctly
-   * - Advances all questions of the case (+1 current success)
-   * - Marks mastered questions if current >= target
-   * - Distributes remaining questions in the queue
    */
   handleClinicalCaseSuccess(uids = []) {
     if (!Array.isArray(uids) || uids.length === 0) return { success: true, count: 0, activeCreditedCount: 0, alreadyMasteredCount: 0, newlyMasteredCount: 0 };
@@ -2440,18 +2973,8 @@ ${expText}`;
     let alreadyMasteredCount = 0;
     let activeCreditedCount = 0;
 
-    // Remove all case uids from their current positions in the queue
-    uids.forEach(uid => {
-      let idx;
-      while ((idx = this.queue.indexOf(uid)) !== -1) {
-        this.queue.splice(idx, 1);
-        if (idx < this.cursor && this.cursor > 0) {
-          this.cursor--;
-        }
-      }
-    });
+    uids.forEach(uid => this._removeUidFromQueue(uid));
 
-    // Advance each question: ONLY non-cleaned questions advance and count
     uids.forEach(uid => {
       const st = this.getQuestionStats(uid);
       const wasAlreadyDone = !!st.done;
@@ -2469,7 +2992,6 @@ ${expText}`;
         return;
       }
 
-      // Question active (non encore nettoyée)
       activeCreditedCount++;
       st.current += 1;
       let permanentlyRemoved = false;
@@ -2529,22 +3051,19 @@ ${expText}`;
 
   /**
    * Process full clinical case validation when at least 1 question is incorrect
-   * Strict Rule:
-   * - ZERO question is credited with a success (none of the questions advance)
-   * - Failed questions get mistakes++ and target incremented (or decremented if target >= 10)
-   * - ALL questions of the clinical case are removed from their current positions
-   *   and re-inserted as a contiguous block in 5 to 7 cards to reappear together for retrieval!
    */
   handleClinicalCaseFailure(allCaseUids = [], failedUids = []) {
     if (!Array.isArray(allCaseUids) || allCaseUids.length === 0) return { success: false, failedCount: 0 };
-    const failedSet = new Set(failedUids);
 
-    // Apply penalties to failed questions
     failedUids.forEach(uid => {
       const st = this.getQuestionStats(uid);
       const targetWasAtMax = st.target >= 10;
       st.mistakes += 1;
+      st.done = false;
       this.totalMistakesCount += 1;
+      if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
+        delete this.dismissedNoteUids[uid];
+      }
 
       if (targetWasAtMax) {
         if (st.current > 0) st.current -= 1;
@@ -2553,23 +3072,20 @@ ${expText}`;
       }
     });
 
-    // Remove ALL questions of the case from the queue first
-    allCaseUids.forEach(uid => {
-      let idx;
-      while ((idx = this.queue.indexOf(uid)) !== -1) {
-        this.queue.splice(idx, 1);
-        if (idx < this.cursor && this.cursor > 0) {
-          this.cursor--;
-        }
-      }
+    allCaseUids.forEach(uid => this._removeUidFromQueue(uid));
+
+    // Only re-insert non-mastered sub-questions contiguously in 5 to 7 cards
+    const uidsToReinsert = allCaseUids.filter(uid => {
+      const st = this.stats[uid];
+      return !(st && st.done);
     });
 
-    // Re-insert the whole clinical case GROUPED CONTIGUOUSLY in 5 to 7 cards
     const pushDistance = Math.floor(Math.random() * 3) + 5; // 5 to 7
     const insertIndex = Math.min(this.queue.length, this.cursor + pushDistance);
 
-    // Splice in the contiguous case questions
-    this.queue.splice(insertIndex, 0, ...allCaseUids);
+    if (uidsToReinsert.length > 0) {
+      this.queue.splice(insertIndex, 0, ...uidsToReinsert);
+    }
 
     if (this.cursor >= this.queue.length && this.queue.length > 0) {
       this.cursor = 0;
@@ -2587,11 +3103,7 @@ ${expText}`;
   }
 
   /**
-   * Compute live dashboard metrics
-   * Toujours calculé sur l'intégralité des 1 905 questions (tous les cours confondus)
-   * afin que le total d'itérations pour tout clearer (5 715) et la cadence journalière
-   * d'examen (ex: 205 QCM/j) reflètent fidèlement l'objectif global de tout nettoyer
-   * et ne diffèrent jamais lorsqu'un cours spécifique est sélectionné pour l'entraînement.
+   * Compute live dashboard metrics across the full active module bank
    */
   getDashboardMetrics() {
     if (this._cachedMetrics) {
@@ -2614,8 +3126,8 @@ ${expText}`;
       }
     }
 
-    const progressPct = totalPoolCount > 0 
-      ? Math.round((masteredCount / totalPoolCount) * 100) 
+    const progressPct = totalPoolCount > 0
+      ? Math.round((masteredCount / totalPoolCount) * 100)
       : 0;
 
     this._cachedMetrics = {
@@ -2626,7 +3138,9 @@ ${expText}`;
       progressPct,
       queueLength: this.queue.length,
       totalMistakes: this.totalMistakesCount,
-      selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0
+      selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0,
+      flaggedCount: this.getFlaggedCount(),
+      activeDrillMode: this.activeDrillMode || 'all'
     };
     return this._cachedMetrics;
   }
@@ -2640,7 +3154,11 @@ ${expText}`;
       const existing = this.getRawReasoningNotes(targetMod);
       const slimmed = slimNote(noteData);
       const updated = [slimmed, ...existing.filter(n => n.questionUid !== noteData.questionUid || n.id !== noteData.id)];
-      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(updated.slice(0, 500))); // Keep up to 500 notes
+      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(updated.slice(0, 500)));
+      this._invalidateNoteCountCache(targetMod);
+      if (noteData?.questionUid) {
+        this._setNoteDismissalState(noteData.questionUid, false, targetMod);
+      }
     } catch (err) {
       console.warn("Failed to save reasoning note:", err);
     }
@@ -2648,33 +3166,44 @@ ${expText}`;
 
   getRawReasoningNotes(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const raw = localStorage.getItem(getReasoningKey(targetMod));
-      if (!raw) return [];
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getReasoningKey(targetMod)) : null;
+      if (!raw) {
+        if (this._moduleNoteCountCache) this._moduleNoteCountCache.set(targetMod, 0);
+        return [];
+      }
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(n => n && typeof n === 'object' && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod)));
+      const filtered = parsed.filter(n => n && typeof n === 'object' && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod)));
+      if (this._moduleNoteCountCache) this._moduleNoteCountCache.set(targetMod, filtered.length);
+      return filtered;
     } catch {
       return [];
     }
   }
 
+  /**
+   * Cached O(1) note count per module for fast Notebook nav pill rendering
+   */
+  getModuleNoteCount(moduleId = null) {
+    const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+    if (this._moduleNoteCountCache && this._moduleNoteCountCache.has(targetMod)) {
+      return this._moduleNoteCountCache.get(targetMod);
+    }
+    return this.getRawReasoningNotes(targetMod).length;
+  }
+
   getReasoningNotes(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const activeMod = getActiveModuleId();
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const activeMod = normalizeModuleId(getActiveModuleId());
       if (targetMod === activeMod) {
         this.autoHealNotesFromMistakes();
       }
       const rawNotes = this.getRawReasoningNotes(targetMod);
-      let qListOrMap;
-      if (targetMod === activeMod) {
-        qListOrMap = this.questionsMap || getQuestionsMap(this.allQuestions);
-      } else if (typeof window !== 'undefined') {
-        qListOrMap = targetMod === 'psychiatrie' ? (window.PSY_QUESTIONS || []) : (window.PEDIA_QUESTIONS || []);
-      } else {
-        qListOrMap = [];
-      }
+      const qListOrMap = targetMod === activeMod
+        ? (this.questionsMap || getQuestionsMap(this.allQuestions))
+        : null;
       return rawNotes.map(n => hydrateNote(n, qListOrMap));
     } catch {
       return [];
@@ -2683,8 +3212,8 @@ ${expText}`;
 
   getModuleMistakesCount(moduleId = null) {
     try {
-      const targetMod = moduleId || getActiveModuleId();
-      const activeMod = getActiveModuleId();
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const activeMod = normalizeModuleId(getActiveModuleId());
       let statsObj = null;
       if (targetMod === activeMod) {
         statsObj = this.stats || {};
@@ -2708,10 +3237,20 @@ ${expText}`;
     }
   }
 
-  deleteReasoningNote(id) {
+  deleteReasoningNote(id, moduleId = null) {
     try {
-      const notes = this.getRawReasoningNotes().filter(n => n.id !== id);
-      localStorage.setItem(getReasoningKey(), JSON.stringify(notes));
+      const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
+      const existing = this.getRawReasoningNotes(targetMod);
+      const removedNotes = existing.filter(n => n.id === id);
+      const notes = existing.filter(n => n.id !== id);
+      localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(notes));
+      this._invalidateNoteCountCache(targetMod);
+      for (const removed of removedNotes) {
+        const uid = removed?.questionUid;
+        if (uid && !notes.some(n => n.questionUid === uid)) {
+          this._setNoteDismissalState(uid, true, targetMod);
+        }
+      }
     } catch {}
   }
 
@@ -2721,27 +3260,33 @@ ${expText}`;
       const targetMod = resolveModuleIdForQuestionUid(questionUid, getActiveModuleId());
       const notes = this.getRawReasoningNotes(targetMod).filter(n => n.questionUid !== questionUid);
       localStorage.setItem(getReasoningKey(targetMod), JSON.stringify(notes));
+      this._invalidateNoteCountCache(targetMod);
+      this._setNoteDismissalState(questionUid, true, targetMod);
     } catch {}
   }
 
   /**
-   * Reset session progress
+   * Reset session progress for active module (clears stats, queue, snoozes, dismissed notes, drill mode)
    */
   resetSessionProgress() {
     this.stats = {};
     this.queue = [];
     this.cursor = 0;
     this.totalMistakesCount = 0;
-    this.initSession(this.selectedChapterIds);
+    this.snoozedQuestions = {};
+    this.dismissedNoteUids = {};
+    this.activeDrillMode = 'all';
+    this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
   }
 
   /**
    * Daily QCM counter for current day (strictly aligned with local calendar date)
    */
-  getTodayTracker() {
+  getTodayTracker(moduleId = null) {
+    const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
     const todayStr = this.getTodayDateStr();
     try {
-      const raw = localStorage.getItem(getTodayTrackerKey());
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(getTodayTrackerKey(targetMod)) : null;
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.dateStr === todayStr) {
@@ -2751,44 +3296,59 @@ ${expText}`;
     } catch {}
     const fresh = { dateStr: todayStr, count: 0 };
     try {
-      localStorage.setItem(getTodayTrackerKey(), JSON.stringify(fresh));
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(getTodayTrackerKey(targetMod), JSON.stringify(fresh));
+      }
     } catch {}
     return fresh;
   }
 
   incrementTodayCount(amount = 1) {
-    const tracker = this.getTodayTracker();
+    const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
+    const tracker = this.getTodayTracker(targetMod);
     tracker.count = (tracker.count || 0) + (amount > 0 ? amount : 1);
     try {
-      localStorage.setItem(getTodayTrackerKey(), JSON.stringify(tracker));
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(getTodayTrackerKey(targetMod), JSON.stringify(tracker));
+      }
     } catch {}
     return tracker.count;
   }
 
   /**
-   * Switch active module dataset and reinitialize queue/stats
+   * Switch active module dataset while preserving target module's saved queue, spacing, cursor & timestamps
    */
   switchModule(newQuestions, newChapters, newModuleId = null) {
     this.saveState();
-    this.activeModuleId = newModuleId || getActiveModuleId();
+    this.activeModuleId = normalizeModuleId(newModuleId || getActiveModuleId());
     this.allQuestions = newQuestions || [];
     this.chapters = newChapters || [];
     this.questionsMap = getQuestionsMap(this.allQuestions);
     this._cachedMetrics = null;
-    this.stats = {};
-    this.queue = [];
-    this.cursor = 0;
-    this.totalMistakesCount = 0;
-    this.selectedChapterIds = [];
-    this.snoozedQuestions = {};
+
     this.loadState(this.activeModuleId);
-    this.initSession(this.selectedChapterIds);
+
+    // Ensure every question in the new dataset has a stats slot without disturbing saved queue order
+    for (let i = 0; i < this.allQuestions.length; i++) {
+      const q = this.allQuestions[i];
+      if (q && q.uid && !this.stats[q.uid]) {
+        this.stats[q.uid] = { target: 3, current: 0, mistakes: 0, done: false };
+      }
+    }
+
+    // Only build a fresh queue if the saved queue is empty (never clobber an active saved queue!)
+    if (this.queue.length === 0 && this.allQuestions.length > 0) {
+      this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
+    } else {
+      this.saveState();
+    }
   }
 
   /**
    * Return raw state object with lean notes representation
    */
   getStateObject() {
+    const targetMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
     return {
       version: 2,
       exportedAt: new Date().toISOString(),
@@ -2796,28 +3356,285 @@ ${expText}`;
       queue: this.queue,
       cursor: this.cursor,
       selectedChapterIds: this.selectedChapterIds,
-      selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || Date.now(),
+      selectedChaptersUpdatedAt: this.selectedChaptersUpdatedAt || 0,
       totalMistakesCount: this.totalMistakesCount,
       snoozedQuestions: this.snoozedQuestions || {},
-      reasoningNotes: this.getRawReasoningNotes().map(n => slimNote(n)),
-      todayTracker: this.getTodayTracker()
+      flaggedQuestions: this.flaggedQuestions || {},
+      personalNotes: this.personalNotes || {},
+      personalNotesUpdatedAt: this.personalNotesUpdatedAt || {},
+      dismissedNoteUids: this.dismissedNoteUids || {},
+      activeDrillMode: this.activeDrillMode || 'all',
+      reasoningNotes: this.getRawReasoningNotes(targetMod).map(n => slimNote(n)),
+      todayTracker: this.getTodayTracker(targetMod)
     };
   }
 
-  /**
-   * Export state as JSON string
-   */
   exportState() {
     return JSON.stringify(this.getStateObject(), null, 2);
   }
 
   /**
-   * Apply merged state object safely, ensuring notes and stats are strictly scoped to the active module
+   * Export full v3 multi-module backup (all modules' drill state, reasoning notes, study history,
+   * first-pass records, lesson sessions, today tracker, plus global exam dates & UI settings).
+   */
+  exportFullBackup() {
+    this.saveState();
+    const modIds = typeof getBackupModuleIds === 'function'
+      ? getBackupModuleIds()
+      : ['pediatrie', 'psychiatrie'];
+
+    const readJsonKey = (key, fallback) => {
+      try {
+        if (typeof localStorage === 'undefined') return fallback;
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const modules = {};
+    for (const modId of modIds) {
+      const drillState = readJsonKey(resolveStorageKey('drill_state', modId), null);
+      const reasoningNotes = readJsonKey(resolveStorageKey('reasoning_notes', modId), []);
+      const studyHistory = readJsonKey(resolveStorageKey('study_history', modId), {});
+      const firstPassRecords = readJsonKey(resolveStorageKey('first_pass_records', modId), {});
+      const todayTracker = readJsonKey(resolveStorageKey('today_tracker', modId), null);
+      const lessonSessions = readJsonKey(resolveStorageKey('lesson_sessions', modId), []);
+
+      modules[modId] = {
+        drillState,
+        reasoningNotes: Array.isArray(reasoningNotes) ? reasoningNotes.map(n => slimNote(n)) : [],
+        studyHistory: (studyHistory && typeof studyHistory === 'object') ? studyHistory : {},
+        firstPassRecords: (firstPassRecords && typeof firstPassRecords === 'object') ? firstPassRecords : {},
+        todayTracker,
+        lessonSessions: Array.isArray(lessonSessions) ? lessonSessions : []
+      };
+    }
+
+    let settings = {
+      clinicalCaseMode: 'sequential',
+      highlightTranslateEnabled: true,
+      highlightTranslateLang: 'ar',
+      theme: 'dark',
+      fontSize: 'md',
+      customDailyGoal: null
+    };
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const rawCustomGoal = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+        settings = {
+          clinicalCaseMode: localStorage.getItem('pedia_clinical_case_mode') || 'sequential',
+          highlightTranslateEnabled: localStorage.getItem('pedia_translate_enabled') !== 'false',
+          highlightTranslateLang: localStorage.getItem('pedia_translate_lang') || 'ar',
+          theme: localStorage.getItem('pedia_theme') || 'dark',
+          fontSize: localStorage.getItem('pedia_font_size') || 'md',
+          customDailyGoal: (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null
+        };
+      } catch {}
+    }
+
+    return {
+      version: 3,
+      app: 'PediaDrill',
+      exportedAt: new Date().toISOString(),
+      activeModuleId: getActiveModuleId(),
+      modules,
+      global: {
+        examDates: typeof getAllExamDates === 'function' ? getAllExamDates() : {},
+        examDatesUpdatedAt: typeof getExamDatesUpdatedAt === 'function' ? getExamDatesUpdatedAt() : Date.now(),
+        settings
+      }
+    };
+  }
+
+  /**
+   * Import either a v3 full multi-module backup or a legacy v1/v2 single-module backup.
+   * Returns { success, version, modulesRestored, notesRestored, error? }
+   */
+  importFullBackup(dataOrJson) {
+    try {
+      const parsed = typeof dataOrJson === 'string' ? JSON.parse(dataOrJson) : dataOrJson;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: 'Objet JSON invalide.' };
+      }
+
+      // 1. Modern v3 multi-module backup
+      if (parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object') {
+        let modulesRestored = 0;
+        let notesRestored = 0;
+        const activeMod = normalizeModuleId(getActiveModuleId());
+
+        for (const [rawModId, modBundle] of Object.entries(parsed.modules)) {
+          if (!modBundle || typeof modBundle !== 'object') continue;
+          if (!/^[a-z0-9_]+$/i.test(rawModId)) continue;
+          const modId = normalizeModuleId(rawModId);
+
+          if (typeof localStorage !== 'undefined') {
+            if (modBundle.drillState && typeof modBundle.drillState === 'object') {
+              const existingRaw = localStorage.getItem(resolveStorageKey('drill_state', modId));
+              const existingState = existingRaw ? JSON.parse(existingRaw) : {};
+              const mergedStats = { ...(existingState.stats || {}) };
+              for (const [uid, st] of Object.entries(modBundle.drillState.stats || {})) {
+                if (!st || typeof st !== 'object' || !doesQuestionBelongToModule(uid, modId)) continue;
+                const cur = mergedStats[uid];
+                if (!cur) {
+                  mergedStats[uid] = { ...st, target: Math.min(10, st.target || 3) };
+                } else {
+                  mergedStats[uid] = {
+                    current: Math.max(cur.current || 0, st.current || 0),
+                    target: Math.min(10, Math.max(cur.target || 3, st.target || 3)),
+                    mistakes: Math.max(cur.mistakes || 0, st.mistakes || 0),
+                    done: !!(cur.done || st.done)
+                  };
+                }
+              }
+
+              const nextDrillState = {
+                ...existingState,
+                ...modBundle.drillState,
+                stats: mergedStats,
+                queue: Array.isArray(modBundle.drillState.queue)
+                  ? modBundle.drillState.queue.filter(uid => doesQuestionBelongToModule(uid, modId))
+                  : (existingState.queue || []),
+                flaggedQuestions: {
+                  ...(existingState.flaggedQuestions || {}),
+                  ...(modBundle.drillState.flaggedQuestions || {})
+                },
+                personalNotes: {
+                  ...(existingState.personalNotes || {}),
+                  ...(modBundle.drillState.personalNotes || {})
+                },
+                personalNotesUpdatedAt: {
+                  ...(existingState.personalNotesUpdatedAt || {}),
+                  ...(modBundle.drillState.personalNotesUpdatedAt || {})
+                },
+                dismissedNoteUids: {
+                  ...(existingState.dismissedNoteUids || {}),
+                  ...(modBundle.drillState.dismissedNoteUids || {})
+                }
+              };
+              localStorage.setItem(resolveStorageKey('drill_state', modId), JSON.stringify(nextDrillState));
+            }
+
+            if (Array.isArray(modBundle.reasoningNotes)) {
+              const existingNotes = this.getRawReasoningNotes(modId);
+              const notesMap = new Map();
+              for (const n of [...existingNotes, ...modBundle.reasoningNotes]) {
+                if (!n || typeof n !== 'object') continue;
+                const slim = slimNote(n);
+                if (slim.questionUid && !doesQuestionBelongToModule(slim.questionUid, modId)) continue;
+                const key = slim.id || `${slim.questionUid}_${slim.timestamp}`;
+                notesMap.set(key, slim);
+              }
+              const mergedNotes = Array.from(notesMap.values())
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                .slice(0, 500);
+              localStorage.setItem(resolveStorageKey('reasoning_notes', modId), JSON.stringify(mergedNotes));
+              notesRestored += modBundle.reasoningNotes.length;
+              this._invalidateNoteCountCache(modId);
+            }
+
+            if (modBundle.studyHistory && typeof modBundle.studyHistory === 'object') {
+              const histKey = resolveStorageKey('study_history', modId);
+              const curHist = (() => { try { return JSON.parse(localStorage.getItem(histKey) || '{}'); } catch { return {}; } })();
+              const combinedHist = { ...curHist, ...modBundle.studyHistory };
+              localStorage.setItem(histKey, JSON.stringify(combinedHist));
+            }
+
+            if (modBundle.firstPassRecords && typeof modBundle.firstPassRecords === 'object') {
+              const fpKey = resolveStorageKey('first_pass_records', modId);
+              const curFp = (() => { try { return JSON.parse(localStorage.getItem(fpKey) || '{}'); } catch { return {}; } })();
+              const combinedFp = { ...curFp, ...modBundle.firstPassRecords };
+              localStorage.setItem(fpKey, JSON.stringify(combinedFp));
+            }
+
+            if (modBundle.todayTracker && typeof modBundle.todayTracker === 'object') {
+              const todayKey = resolveStorageKey('today_tracker', modId);
+              const curToday = this.getTodayTracker(modId);
+              if (modBundle.todayTracker.dateStr === curToday.dateStr) {
+                curToday.count = Math.max(curToday.count || 0, Number(modBundle.todayTracker.count) || 0);
+                localStorage.setItem(todayKey, JSON.stringify(curToday));
+              }
+            }
+
+            if (Array.isArray(modBundle.lessonSessions)) {
+              const sessKey = resolveStorageKey('lesson_sessions', modId);
+              const curSess = (() => { try { return JSON.parse(localStorage.getItem(sessKey) || '[]'); } catch { return []; } })();
+              const sessMap = new Map();
+              for (const s of [...(Array.isArray(curSess) ? curSess : []), ...modBundle.lessonSessions]) {
+                if (s && s.id) sessMap.set(s.id, s);
+              }
+              const mergedSess = Array.from(sessMap.values()).sort((a, b) => (b.endTime || 0) - (a.endTime || 0));
+              localStorage.setItem(sessKey, JSON.stringify(mergedSess));
+            }
+          }
+
+          modulesRestored++;
+        }
+
+        // Restore global exam dates & UI settings
+        if (parsed.global && typeof parsed.global === 'object') {
+          if (parsed.global.examDates && typeof parsed.global.examDates === 'object' && typeof setAllExamDates === 'function') {
+            setAllExamDates(parsed.global.examDates, parsed.global.examDatesUpdatedAt || Date.now(), false);
+          }
+          if (parsed.global.settings && typeof parsed.global.settings === 'object' && typeof localStorage !== 'undefined') {
+            const s = parsed.global.settings;
+            if (s.clinicalCaseMode === 'scroll' || s.clinicalCaseMode === 'sequential') {
+              localStorage.setItem('pedia_clinical_case_mode', s.clinicalCaseMode);
+            }
+            if (typeof s.highlightTranslateEnabled === 'boolean') {
+              localStorage.setItem('pedia_translate_enabled', s.highlightTranslateEnabled ? 'true' : 'false');
+            }
+            if (typeof s.highlightTranslateLang === 'string' && s.highlightTranslateLang) {
+              localStorage.setItem('pedia_translate_lang', s.highlightTranslateLang);
+            }
+            if (s.theme === 'light' || s.theme === 'dark') {
+              localStorage.setItem('pedia_theme', s.theme);
+            }
+            if (s.fontSize === 'sm' || s.fontSize === 'md' || s.fontSize === 'lg') {
+              localStorage.setItem('pedia_font_size', s.fontSize);
+            }
+            if (typeof s.customDailyGoal === 'number' && s.customDailyGoal > 0) {
+              localStorage.setItem('pedia_custom_daily_goal', String(Math.round(s.customDailyGoal)));
+            }
+          }
+        }
+
+        this.loadState(activeMod);
+        return { success: true, version: 3, modulesRestored, notesRestored };
+      }
+
+      // 2. Legacy v1/v2 single-module backup compatibility
+      const hasLegacyShape = Boolean(
+        (parsed.stats && typeof parsed.stats === 'object') ||
+        Array.isArray(parsed.queue) ||
+        Array.isArray(parsed.reasoningNotes)
+      );
+      if (!hasLegacyShape) {
+        return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: 'Format de sauvegarde non reconnu.' };
+      }
+
+      const ok = this.applyMergedState(parsed);
+      return {
+        success: ok,
+        version: Number(parsed.version) || 2,
+        modulesRestored: ok ? 1 : 0,
+        notesRestored: Array.isArray(parsed.reasoningNotes) ? parsed.reasoningNotes.length : 0
+      };
+    } catch (err) {
+      console.error('importFullBackup failed:', err);
+      return { success: false, version: 0, modulesRestored: 0, notesRestored: 0, error: err.message || 'Fichier JSON invalide.' };
+    }
+  }
+
+  /**
+   * Apply merged state object safely, ensuring notes, stats, flags and personal notes are scoped to the active module
    */
   applyMergedState(merged) {
     if (!merged || typeof merged !== 'object') return false;
     try {
-      const activeMod = getActiveModuleId();
+      const activeMod = normalizeModuleId(this.activeModuleId || getActiveModuleId());
 
       if (merged.stats && typeof merged.stats === 'object') {
         const scopedStats = {};
@@ -2832,7 +3649,7 @@ ${expText}`;
         this.queue = merged.queue.filter(uid => doesQuestionBelongToModule(uid, activeMod));
       }
       if (typeof merged.cursor === 'number') {
-        this.cursor = Math.min(merged.cursor, Math.max(0, this.queue.length - 1));
+        this.cursor = Math.min(Math.max(0, merged.cursor), Math.max(0, this.queue.length - 1));
       }
       if (Array.isArray(merged.selectedChapterIds)) {
         const prevChapters = (this.selectedChapterIds || []).slice().sort().join(',');
@@ -2842,11 +3659,12 @@ ${expText}`;
           this.selectedChaptersUpdatedAt = merged.selectedChaptersUpdatedAt;
         }
         if (prevChapters !== newChapters) {
-          // Re-filter and initialize session queue to immediately reflect synchronized chapters
-          this.initSession(this.selectedChapterIds);
+          this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
         }
       }
       if (typeof merged.totalMistakesCount === 'number') this.totalMistakesCount = merged.totalMistakesCount;
+      if (typeof merged.activeDrillMode === 'string') this.activeDrillMode = merged.activeDrillMode;
+
       if (merged.snoozedQuestions && typeof merged.snoozedQuestions === 'object') {
         const combinedSnoozed = { ...(this.snoozedQuestions || {}), ...merged.snoozedQuestions };
         this.snoozedQuestions = {};
@@ -2857,6 +3675,47 @@ ${expText}`;
         }
         this.cleanExpiredSnoozes();
       }
+
+      if (merged.flaggedQuestions && typeof merged.flaggedQuestions === 'object') {
+        const scopedFlags = {};
+        for (const [uid, ts] of Object.entries(merged.flaggedQuestions)) {
+          if (ts && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedFlags[uid] = Number(ts) || Date.now();
+          }
+        }
+        this.flaggedQuestions = scopedFlags;
+      }
+
+      if (merged.personalNotes && typeof merged.personalNotes === 'object') {
+        const scopedNotes = {};
+        for (const [uid, txt] of Object.entries(merged.personalNotes)) {
+          if (typeof txt === 'string' && txt.trim() && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedNotes[uid] = txt;
+          }
+        }
+        this.personalNotes = scopedNotes;
+      }
+
+      if (merged.personalNotesUpdatedAt && typeof merged.personalNotesUpdatedAt === 'object') {
+        const scopedTs = {};
+        for (const [uid, ts] of Object.entries(merged.personalNotesUpdatedAt)) {
+          if (doesQuestionBelongToModule(uid, activeMod) && Number.isFinite(Number(ts))) {
+            scopedTs[uid] = Number(ts);
+          }
+        }
+        this.personalNotesUpdatedAt = scopedTs;
+      }
+
+      if (merged.dismissedNoteUids && typeof merged.dismissedNoteUids === 'object') {
+        const scopedDismissed = {};
+        for (const [uid, flag] of Object.entries(merged.dismissedNoteUids)) {
+          if (flag && doesQuestionBelongToModule(uid, activeMod)) {
+            scopedDismissed[uid] = true;
+          }
+        }
+        this.dismissedNoteUids = scopedDismissed;
+      }
+
       if (Array.isArray(merged.reasoningNotes)) {
         const activeNotes = [];
         const foreignNotesByMod = new Map();
@@ -2876,8 +3735,8 @@ ${expText}`;
         });
 
         localStorage.setItem(getReasoningKey(activeMod), JSON.stringify(activeNotes.slice(0, 500)));
+        this._invalidateNoteCountCache(activeMod);
 
-        // Safely rescue any cross-module notes from legacy remote snapshots into their own module storage
         for (const [otherMod, notesList] of foreignNotesByMod.entries()) {
           try {
             const existingOther = this.getRawReasoningNotes(otherMod);
@@ -2891,14 +3750,15 @@ ${expText}`;
               }
             });
             localStorage.setItem(getReasoningKey(otherMod), JSON.stringify(mergedOther.slice(0, 500)));
+            this._invalidateNoteCountCache(otherMod);
           } catch {}
         }
       }
       if (merged.todayTracker && typeof merged.todayTracker === 'object') {
-        const currentTracker = this.getTodayTracker();
+        const currentTracker = this.getTodayTracker(activeMod);
         if (merged.todayTracker.dateStr === currentTracker.dateStr) {
           currentTracker.count = Math.max(currentTracker.count, merged.todayTracker.count || 0);
-          localStorage.setItem(getTodayTrackerKey(), JSON.stringify(currentTracker));
+          localStorage.setItem(getTodayTrackerKey(activeMod), JSON.stringify(currentTracker));
         }
       }
       this.saveState();
@@ -2911,16 +3771,11 @@ ${expText}`;
   }
 
   /**
-   * Import state from JSON string
+   * Import state from JSON string (supports v1/v2 and v3 backups)
    */
   importState(jsonString) {
-    try {
-      const parsed = JSON.parse(jsonString);
-      return this.applyMergedState(parsed);
-    } catch (err) {
-      console.error("Import failed:", err);
-      return false;
-    }
+    const res = this.importFullBackup(jsonString);
+    return Boolean(res && res.success);
   }
 }
 
@@ -2929,12 +3784,153 @@ ${expText}`;
 // Study Progress & Analytics Tracking Service for PédiaDrill
 // Manages daily study history, intelligent sessions, precise question timers, streaks, first-pass discovery tracking, and analytics.
 
-function getStudyHistoryKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('study_history') : 'pedia_study_history_v1';
+function getStudyHistoryKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('study_history', moduleId) : 'pedia_study_history_v1';
 }
 
-function getFirstPassKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('first_pass_records') : 'pedia_first_pass_records_v2';
+function getFirstPassKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('first_pass_records', moduleId) : 'pedia_first_pass_records_v2';
+}
+
+function readCustomDailyGoalOverride() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+    return (Number.isFinite(raw) && raw > 0) ? Math.round(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatCalendarDateStr(year, monthIndex, day) {
+  const d = new Date(year, monthIndex, day);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+
+function parseCalendarDateStr(dateStr) {
+  const parts = String(dateStr || '').split('-').map(Number);
+  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
+  return { year: parts[0], month: parts[1], day: parts[2] };
+}
+
+function dateStrToUtcDayNumber(dateStr) {
+  const p = parseCalendarDateStr(dateStr);
+  if (!p) return null;
+  return Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86400000);
+}
+
+function addCalendarDaysToStr(dateStr, deltaDays) {
+  const p = parseCalendarDateStr(dateStr);
+  if (!p) return dateStr;
+  return formatCalendarDateStr(p.year, p.month - 1, p.day + deltaDays);
+}
+
+function createEmptyDayRecord(dateStr) {
+  return {
+    dateStr,
+    totalQuestions: 0,
+    correctAnswers: 0,
+    wrongAnswers: 0,
+    totalTimeSeconds: 0,
+    sessionsCount: 0,
+    avgTimePerQuestion: 0,
+    totalTimeCorrect: 0,
+    totalTimeWrong: 0,
+    avgTimeCorrect: 0,
+    avgTimeWrong: 0,
+    firstPassQuestions: 0,
+    firstPassCorrect: 0,
+    firstPassWrong: 0,
+    chaptersStats: {},
+    lastActivityTimestamp: 0
+  };
+}
+
+function mergeHistoryObjects(targetHistory, remoteHistory) {
+  if (!remoteHistory || typeof remoteHistory !== 'object') return false;
+  const target = (targetHistory && typeof targetHistory === 'object') ? targetHistory : {};
+
+  for (const [dateStr, rDay] of Object.entries(remoteHistory)) {
+    if (!rDay || typeof rDay !== 'object') continue;
+    const lDay = target[dateStr];
+
+    if (!lDay) {
+      const copy = { ...createEmptyDayRecord(dateStr), ...rDay, dateStr };
+      const cor = Math.max(0, Number(copy.correctAnswers) || 0);
+      const wr = Math.max(0, Number(copy.wrongAnswers) || 0);
+      copy.correctAnswers = cor;
+      copy.wrongAnswers = wr;
+      copy.totalQuestions = cor + wr;
+      target[dateStr] = copy;
+    } else {
+      const maxCorrect = Math.max(lDay.correctAnswers || 0, rDay.correctAnswers || 0);
+      const maxWrong = Math.max(lDay.wrongAnswers || 0, rDay.wrongAnswers || 0);
+      const totalQuestions = maxCorrect + maxWrong;
+
+      const lTimeCor = (typeof lDay.totalTimeCorrect === 'number' && lDay.totalTimeCorrect > 0)
+        ? lDay.totalTimeCorrect
+        : Math.round((lDay.avgTimeCorrect || 0) * (lDay.correctAnswers || 0));
+      const rTimeCor = (typeof rDay.totalTimeCorrect === 'number' && rDay.totalTimeCorrect > 0)
+        ? rDay.totalTimeCorrect
+        : Math.round((rDay.avgTimeCorrect || 0) * (rDay.correctAnswers || 0));
+      const maxTimeCorrect = Math.max(lTimeCor, rTimeCor);
+
+      const lTimeWr = (typeof lDay.totalTimeWrong === 'number' && lDay.totalTimeWrong > 0)
+        ? lDay.totalTimeWrong
+        : Math.round((lDay.avgTimeWrong || 0) * (lDay.wrongAnswers || 0));
+      const rTimeWr = (typeof rDay.totalTimeWrong === 'number' && rDay.totalTimeWrong > 0)
+        ? rDay.totalTimeWrong
+        : Math.round((rDay.avgTimeWrong || 0) * (rDay.wrongAnswers || 0));
+      const maxTimeWrong = Math.max(lTimeWr, rTimeWr);
+
+      const maxTime = Math.max(
+        lDay.totalTimeSeconds || 0,
+        rDay.totalTimeSeconds || 0,
+        maxTimeCorrect + maxTimeWrong
+      );
+      const maxSessions = Math.max(lDay.sessionsCount || 0, rDay.sessionsCount || 0);
+
+      lDay.correctAnswers = maxCorrect;
+      lDay.wrongAnswers = maxWrong;
+      lDay.totalQuestions = totalQuestions;
+      lDay.totalTimeCorrect = maxTimeCorrect;
+      lDay.totalTimeWrong = maxTimeWrong;
+      lDay.totalTimeSeconds = maxTime;
+      lDay.sessionsCount = maxSessions;
+      lDay.avgTimePerQuestion = totalQuestions > 0 ? Math.round((maxTime / totalQuestions) * 10) / 10 : 0;
+      lDay.avgTimeCorrect = maxCorrect > 0 ? Math.round((maxTimeCorrect / maxCorrect) * 10) / 10 : 0;
+      lDay.avgTimeWrong = maxWrong > 0 ? Math.round((maxTimeWrong / maxWrong) * 10) / 10 : 0;
+      lDay.lastActivityTimestamp = Math.max(lDay.lastActivityTimestamp || 0, rDay.lastActivityTimestamp || 0);
+
+      lDay.firstPassCorrect = Math.max(lDay.firstPassCorrect || 0, rDay.firstPassCorrect || 0);
+      lDay.firstPassWrong = Math.max(lDay.firstPassWrong || 0, rDay.firstPassWrong || 0);
+      lDay.firstPassQuestions = Math.max(
+        lDay.firstPassQuestions || 0,
+        rDay.firstPassQuestions || 0,
+        lDay.firstPassCorrect + lDay.firstPassWrong
+      );
+
+      if ((typeof lDay.dailyGoal !== 'number' || lDay.dailyGoal <= 0) && typeof rDay.dailyGoal === 'number' && rDay.dailyGoal > 0) {
+        lDay.dailyGoal = rDay.dailyGoal;
+      }
+
+      if (rDay.chaptersStats && typeof rDay.chaptersStats === 'object') {
+        if (!lDay.chaptersStats) lDay.chaptersStats = {};
+        for (const [chId, rCh] of Object.entries(rDay.chaptersStats)) {
+          if (!rCh || typeof rCh !== 'object') continue;
+          const lCh = lDay.chaptersStats[chId] || { correct: 0, wrong: 0, timeSeconds: 0 };
+          lCh.correct = Math.max(lCh.correct || 0, rCh.correct || 0);
+          lCh.wrong = Math.max(lCh.wrong || 0, rCh.wrong || 0);
+          lCh.timeSeconds = Math.max(lCh.timeSeconds || 0, rCh.timeSeconds || 0);
+          lDay.chaptersStats[chId] = lCh;
+        }
+      }
+    }
+  }
+  return true;
 }
 
 const INACTIVITY_THRESHOLD_MS = 2 * 60 * 1000; // 2 minutes: pause timer
@@ -2961,6 +3957,27 @@ class StudyTracker {
     this.dailyGoalProvider = typeof providerFn === 'function' ? providerFn : null;
   }
 
+  /**
+   * Resolve effective daily goal, honoring customDailyGoal override when configured
+   */
+  resolveEffectiveDailyGoal() {
+    const customOverride = readCustomDailyGoalOverride();
+    if (customOverride && customOverride > 0) {
+      return customOverride;
+    }
+    if (typeof this.dailyGoalProvider === 'function') {
+      try {
+        const goal = Number(this.dailyGoalProvider());
+        if (Number.isFinite(goal) && goal > 0) {
+          return Math.round(goal);
+        }
+      } catch (e) {
+        console.warn("Failed to resolve daily goal:", e);
+      }
+    }
+    return null;
+  }
+
   reloadForModule() {
     this.history = this.loadHistory();
     this.firstPassRecords = this.loadFirstPassRecords();
@@ -2972,10 +3989,10 @@ class StudyTracker {
     this.lastActionTimestamp = Date.now();
   }
 
-  loadHistory() {
+  loadHistory(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return {};
-      const raw = localStorage.getItem(getStudyHistoryKey());
+      const raw = localStorage.getItem(getStudyHistoryKey(moduleId));
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return (parsed && typeof parsed === 'object') ? parsed : {};
@@ -2985,23 +4002,25 @@ class StudyTracker {
     }
   }
 
-  saveHistory() {
+  saveHistory(moduleId = null, historyObj = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getStudyHistoryKey(), JSON.stringify(this.history));
+      const payload = historyObj || this.history;
+      localStorage.setItem(getStudyHistoryKey(moduleId), JSON.stringify(payload));
     } catch (e) {
       console.warn("Failed to save study history:", e);
     }
   }
 
-  loadFirstPassRecords() {
+  loadFirstPassRecords(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return {};
+      const key = getFirstPassKey(moduleId);
       // Purge legacy biased v1 store if migrating to v2
-      if (localStorage.getItem('pedia_first_pass_records_v1') && !localStorage.getItem(getFirstPassKey())) {
+      if (!moduleId && localStorage.getItem('pedia_first_pass_records_v1') && !localStorage.getItem(key)) {
         localStorage.removeItem('pedia_first_pass_records_v1');
       }
-      const raw = localStorage.getItem(getFirstPassKey());
+      const raw = localStorage.getItem(key);
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return (parsed && typeof parsed === 'object') ? parsed : {};
@@ -3011,10 +4030,11 @@ class StudyTracker {
     }
   }
 
-  saveFirstPassRecords() {
+  saveFirstPassRecords(moduleId = null, recordsObj = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getFirstPassKey(), JSON.stringify(this.firstPassRecords));
+      const payload = recordsObj || this.firstPassRecords;
+      localStorage.setItem(getFirstPassKey(moduleId), JSON.stringify(payload));
     } catch (e) {
       console.warn("Failed to save first-pass records:", e);
     }
@@ -3022,16 +4042,10 @@ class StudyTracker {
 
   /**
    * Seed first-pass records from pre-existing queueEngine.stats and reasoning notes
-   * Option B: Reconstructs realistic discovery history:
-   * - Any question with registered mistakes (st.mistakes > 0 or in reasoningNotes notebook)
-   *   is identified as failed upon 1st discovery encounter.
-   * - Any question cleared without mistakes (st.current > 0 && st.mistakes === 0)
-   *   is identified as succeeded on 1st discovery encounter.
    */
   seedFirstPassFromExistingStats(queueStats, rawReasoningNotes = []) {
     if (!queueStats || typeof queueStats !== 'object') return;
 
-    // Collect mistake question UIDs from AI reasoning notebook
     const notebookMistakeUids = new Set();
     if (Array.isArray(rawReasoningNotes)) {
       rawReasoningNotes.forEach(note => {
@@ -3048,14 +4062,12 @@ class StudyTracker {
       const hasMistakes = (st.mistakes > 0) || notebookMistakeUids.has(uid);
       const hasAttempts = (st.current > 0) || (st.mistakes > 0);
 
-      if (!hasAttempts) continue; // Unanswered question
+      if (!hasAttempts) continue;
 
       if (hasMistakes) {
-        // Option B reconstruction: In SRS, any question with an error was failed on discovery pass
         this.firstPassRecords[uid] = false;
         modified = true;
       } else if (st.current > 0 && st.mistakes === 0) {
-        // Cleared flawlessly with 0 mistakes
         this.firstPassRecords[uid] = true;
         modified = true;
       }
@@ -3068,33 +4080,26 @@ class StudyTracker {
 
   getTodayDateStr() {
     const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    return formatCalendarDateStr(now.getFullYear(), now.getMonth(), now.getDate());
   }
 
   /**
-   * Get or initialize daily study record
+   * Read-only day record lookup: NEVER mutates this.history for missing dates
+   */
+  getDayRecord(dateStr = this.getTodayDateStr()) {
+    if (this.history && this.history[dateStr]) {
+      return this.history[dateStr];
+    }
+    return createEmptyDayRecord(dateStr);
+  }
+
+  /**
+   * Get or initialize daily study record (write path)
    */
   getOrCreateDayRecord(dateStr = this.getTodayDateStr()) {
     if (!this.history[dateStr]) {
       this.history[dateStr] = {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        totalTimeCorrect: 0,
-        totalTimeWrong: 0,
-        avgTimeCorrect: 0,
-        avgTimeWrong: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}, // chapterId -> { correct: 0, wrong: 0, timeSeconds: 0 }
+        ...createEmptyDayRecord(dateStr),
         lastActivityTimestamp: Date.now()
       };
     }
@@ -3108,7 +4113,6 @@ class StudyTracker {
     const now = Date.now();
     const dayRecord = this.getOrCreateDayRecord();
 
-    // Check if we need to increment session count
     const timeSinceLastAction = now - (dayRecord.lastActivityTimestamp || 0);
     if (!this.activeSessionStarted || timeSinceLastAction > SESSION_GAP_THRESHOLD_MS) {
       dayRecord.sessionsCount = (dayRecord.sessionsCount || 0) + 1;
@@ -3150,35 +4154,36 @@ class StudyTracker {
 
   /**
    * Called when a question is answered (right or wrong)
-   * Returns elapsed time in seconds for this question
+   * Optional explicitDurationSeconds allows clinical cases to distribute elapsed time evenly
    */
-  recordAnswer(isCorrect, chapterId = 'general', questionUid = null) {
+  recordAnswer(isCorrect, chapterId = 'general', questionUid = null, explicitDurationSeconds = null) {
     const now = Date.now();
-    let durationMs = this.accumulatedQuestionTimeMs;
+    let durationSeconds;
 
-    if (this.currentQuestionStartTime && !this.isTimerPaused) {
-      durationMs += (now - this.currentQuestionStartTime);
-    }
-
-    // Default to at least 1 second if answered very quickly, and cap at max to avoid idle inflation
-    let durationSeconds = Math.round(durationMs / 1000);
-    if (durationSeconds < 1) durationSeconds = 1;
-    if (durationSeconds > MAX_QUESTION_TIME_CAP_SEC) {
-      durationSeconds = MAX_QUESTION_TIME_CAP_SEC;
+    if (typeof explicitDurationSeconds === 'number' && Number.isFinite(explicitDurationSeconds) && explicitDurationSeconds > 0) {
+      durationSeconds = Math.min(MAX_QUESTION_TIME_CAP_SEC, Math.max(1, Math.round(explicitDurationSeconds)));
+    } else {
+      let durationMs = this.accumulatedQuestionTimeMs;
+      if (this.currentQuestionStartTime && !this.isTimerPaused) {
+        const elapsed = now - this.currentQuestionStartTime;
+        // Enforce INACTIVITY_THRESHOLD_MS cap on single unbroken segment
+        durationMs += Math.min(elapsed, INACTIVITY_THRESHOLD_MS);
+      }
+      durationSeconds = Math.round(durationMs / 1000);
+      if (durationSeconds < 1) durationSeconds = 1;
+      if (durationSeconds > MAX_QUESTION_TIME_CAP_SEC) {
+        durationSeconds = MAX_QUESTION_TIME_CAP_SEC;
+      }
     }
 
     const todayStr = this.getTodayDateStr();
     const day = this.getOrCreateDayRecord(todayStr);
 
-    // Freeze initial daily goal on the first QCM answered today
-    if ((typeof day.dailyGoal !== 'number' || day.dailyGoal <= 0) && typeof this.dailyGoalProvider === 'function') {
-      try {
-        const goal = Number(this.dailyGoalProvider());
-        if (Number.isFinite(goal) && goal > 0) {
-          day.dailyGoal = Math.round(goal);
-        }
-      } catch (e) {
-        console.warn("Failed to resolve daily goal:", e);
+    // Freeze initial daily goal on the first QCM answered today (honoring customDailyGoal override)
+    if (typeof day.dailyGoal !== 'number' || day.dailyGoal <= 0) {
+      const effectiveGoal = this.resolveEffectiveDailyGoal();
+      if (effectiveGoal && effectiveGoal > 0) {
+        day.dailyGoal = effectiveGoal;
       }
     }
 
@@ -3206,9 +4211,8 @@ class StudyTracker {
       }
     }
 
-    // Averages
-    day.avgTimePerQuestion = day.totalQuestions > 0 
-      ? Math.round((day.totalTimeSeconds / day.totalQuestions) * 10) / 10 
+    day.avgTimePerQuestion = day.totalQuestions > 0
+      ? Math.round((day.totalTimeSeconds / day.totalQuestions) * 10) / 10
       : 0;
 
     day.avgTimeCorrect = day.correctAnswers > 0
@@ -3219,7 +4223,6 @@ class StudyTracker {
       ? Math.round((day.totalTimeWrong / day.wrongAnswers) * 10) / 10
       : 0;
 
-    // Chapter breakdown
     if (chapterId) {
       if (!day.chaptersStats) day.chaptersStats = {};
       if (!day.chaptersStats[chapterId]) {
@@ -3234,7 +4237,6 @@ class StudyTracker {
     day.lastActivityTimestamp = now;
     this.lastActionTimestamp = now;
 
-    // Reset current question timers
     this.currentQuestionStartTime = null;
     this.accumulatedQuestionTimeMs = 0;
     this.isTimerPaused = false;
@@ -3252,12 +4254,7 @@ class StudyTracker {
     const correct = records.filter(r => r === true).length;
     const wrong = total - correct;
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-    return {
-      total,
-      correct,
-      wrong,
-      pct
-    };
+    return { total, correct, wrong, pct };
   }
 
   /**
@@ -3268,6 +4265,7 @@ class StudyTracker {
     let correct = 0;
     let wrong = 0;
     for (const d of days) {
+      if (!d) continue;
       total += (d.firstPassQuestions || 0);
       correct += (d.firstPassCorrect || 0);
       wrong += (d.firstPassWrong || 0);
@@ -3277,11 +4275,11 @@ class StudyTracker {
   }
 
   /**
-   * Calculate consecutive days study streak
+   * Calculate consecutive days study streak using DST-safe calendar arithmetic
    */
   getStreakMetrics() {
     const dates = Object.keys(this.history)
-      .filter(d => this.history[d].totalQuestions > 0)
+      .filter(d => this.history[d] && (this.history[d].totalQuestions || 0) > 0 && dateStrToUtcDayNumber(d) !== null)
       .sort();
 
     if (dates.length === 0) {
@@ -3289,26 +4287,18 @@ class StudyTracker {
     }
 
     const todayStr = this.getTodayDateStr();
-    const isStudiedToday = (this.history[todayStr] && this.history[todayStr].totalQuestions > 0);
+    const isStudiedToday = Boolean(this.history[todayStr] && (this.history[todayStr].totalQuestions || 0) > 0);
 
-    // Date math
-    const oneDayMs = 24 * 60 * 60 * 1000;
-    let currentStreak = 0;
+    // DST-safe integer UTC day numbers for max streak calculation
+    const dayNumbers = dates.map(d => dateStrToUtcDayNumber(d)).sort((a, b) => a - b);
+
     let maxStreak = 0;
     let tempStreak = 0;
-
-    // Parse all active dates as midnight timestamps
-    const activeTimestamps = dates.map(d => {
-      const parts = d.split('-').map(Number);
-      return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
-    }).sort((a, b) => a - b);
-
-    // Calculate max streak across all time
-    for (let i = 0; i < activeTimestamps.length; i++) {
+    for (let i = 0; i < dayNumbers.length; i++) {
       if (i === 0) {
         tempStreak = 1;
       } else {
-        const diffDays = Math.round((activeTimestamps[i] - activeTimestamps[i - 1]) / oneDayMs);
+        const diffDays = dayNumbers[i] - dayNumbers[i - 1];
         if (diffDays === 1) {
           tempStreak += 1;
         } else if (diffDays > 1) {
@@ -3320,23 +4310,21 @@ class StudyTracker {
       }
     }
 
-    // Calculate current streak backwards from today or yesterday
-    const now = new Date();
-    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const yesterdayMidnight = todayMidnight - oneDayMs;
+    // DST-safe backward calendar date walk for current streak
+    const activeDateSet = new Set(dates);
+    const yesterdayStr = addCalendarDaysToStr(todayStr, -1);
+    let checkDateStr = isStudiedToday ? todayStr : yesterdayStr;
+    let currentStreak = 0;
 
-    let checkTime = isStudiedToday ? todayMidnight : yesterdayMidnight;
-    const activeSet = new Set(activeTimestamps);
-
-    while (activeSet.has(checkTime)) {
+    while (activeDateSet.has(checkDateStr)) {
       currentStreak += 1;
-      checkTime -= oneDayMs;
+      checkDateStr = addCalendarDaysToStr(checkDateStr, -1);
     }
 
     return {
       currentStreak,
       maxStreak: Math.max(maxStreak, currentStreak),
-      isStudiedToday: !!isStudiedToday
+      isStudiedToday
     };
   }
 
@@ -3352,7 +4340,7 @@ class StudyTracker {
     let totalTimeCorrect = 0;
     let totalTimeWrong = 0;
 
-    const chapterTotals = {}; // chapterId -> { correct: 0, wrong: 0, timeSeconds: 0 }
+    const chapterTotals = {};
 
     for (const d of days) {
       if (!d) continue;
@@ -3384,7 +4372,7 @@ class StudyTracker {
       }
     }
 
-    const accuracyPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const accuracyPct = totalQuestions > 0 ? Math.min(100, Math.round((totalCorrect / totalQuestions) * 100)) : 0;
     const avgTimePerQuestion = totalQuestions > 0 ? Math.round((totalTimeSeconds / totalQuestions) * 10) / 10 : 0;
     const avgTimeCorrect = totalCorrect > 0 ? Math.round((totalTimeCorrect / totalCorrect) * 10) / 10 : 0;
     const avgTimeWrong = totalWrong > 0 ? Math.round((totalTimeWrong / totalWrong) * 10) / 10 : 0;
@@ -3419,23 +4407,23 @@ class StudyTracker {
   getGlobalAnalytics() {
     const allDays = Object.values(this.history).sort((a, b) => a.dateStr.localeCompare(b.dateStr));
     const analytics = this.getAnalyticsForDays(allDays);
-    // For global analytics, firstPass covers all unique records ever
     analytics.firstPass = this.getFirstPassAnalytics();
     return analytics;
   }
 
   /**
-   * Get days filtered by range: 'today' | '7' | '30' | 'all'
+   * Get days filtered by range: 'today' | '7' | '30' | 'all' (read-only, never mutates history)
    */
   getDaysByRange(range = '30') {
     if (range === 'today') {
-      const todayStr = this.getTodayDateStr();
-      return [this.getOrCreateDayRecord(todayStr)];
+      return [this.getDayRecord(this.getTodayDateStr())];
     }
 
-    const allDays = Object.values(this.history).sort((a, b) => a.dateStr.localeCompare(b.dateStr));
+    const allDays = Object.values(this.history)
+      .filter(d => d && d.dateStr)
+      .sort((a, b) => a.dateStr.localeCompare(b.dateStr));
     if (range === 'all') {
-      return allDays.length > 0 ? allDays : [this.getOrCreateDayRecord(this.getTodayDateStr())];
+      return allDays.length > 0 ? allDays : [this.getDayRecord(this.getTodayDateStr())];
     }
 
     const numDays = parseInt(range, 10) || 30;
@@ -3443,31 +4431,15 @@ class StudyTracker {
     const result = [];
 
     for (let i = numDays - 1; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const dateStr = `${year}-${month}-${day}`;
-      result.push(this.history[dateStr] || {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}
-      });
+      const dateStr = formatCalendarDateStr(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      result.push(this.getDayRecord(dateStr));
     }
 
     return result;
   }
 
   /**
-   * Get days filtered by custom date range: [startDateStr, endDateStr]
+   * Get days filtered by custom date range: [startDateStr, endDateStr] using DST-safe calendar dates
    */
   getDaysByCustomRange(startDateStr, endDateStr) {
     if (!startDateStr || !endDateStr) return this.getDaysByRange('7');
@@ -3477,90 +4449,45 @@ class StudyTracker {
       [start, end] = [end, start];
     }
 
-    const partsStart = start.split('-').map(Number);
-    const partsEnd = end.split('-').map(Number);
-    const dStart = new Date(partsStart[0], partsStart[1] - 1, partsStart[2]);
-    const dEnd = new Date(partsEnd[0], partsEnd[1] - 1, partsEnd[2]);
+    const pStart = parseCalendarDateStr(start);
+    const startUtcDay = dateStrToUtcDayNumber(start);
+    const endUtcDay = dateStrToUtcDayNumber(end);
+    if (!pStart || startUtcDay === null || endUtcDay === null) {
+      return this.getDaysByRange('7');
+    }
 
+    const diffDays = Math.min(365, Math.max(0, endUtcDay - startUtcDay));
     const result = [];
-    const oneDayMs = 24 * 60 * 60 * 1000;
-    const diffDays = Math.min(365, Math.round((dEnd.getTime() - dStart.getTime()) / oneDayMs));
 
     for (let i = 0; i <= diffDays; i++) {
-      const cur = new Date(dStart.getTime() + i * oneDayMs);
-      const y = cur.getFullYear();
-      const m = String(cur.getMonth() + 1).padStart(2, '0');
-      const d = String(cur.getDate()).padStart(2, '0');
-      const dateStr = `${y}-${m}-${d}`;
-      result.push(this.history[dateStr] || {
-        dateStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0,
-        firstPassQuestions: 0,
-        firstPassCorrect: 0,
-        firstPassWrong: 0,
-        chaptersStats: {}
-      });
+      const dateStr = formatCalendarDateStr(pStart.year, pStart.month - 1, pStart.day + i);
+      result.push(this.getDayRecord(dateStr));
     }
 
     return result;
   }
 
   /**
-   * Merge external study history object (e.g. from Google Cloud Firestore)
+   * Merge external study history object into active module
    */
   mergeHistory(remoteHistory) {
-    if (!remoteHistory || typeof remoteHistory !== 'object') return false;
-
-    for (const [dateStr, rDay] of Object.entries(remoteHistory)) {
-      if (!rDay || typeof rDay !== 'object') continue;
-      const lDay = this.history[dateStr];
-
-      if (!lDay) {
-        this.history[dateStr] = { ...rDay };
-      } else {
-        // Non-destructive combination: retain highest question volume or combine sessions
-        const maxQuestions = Math.max(lDay.totalQuestions || 0, rDay.totalQuestions || 0);
-        const maxCorrect = Math.max(lDay.correctAnswers || 0, rDay.correctAnswers || 0);
-        const maxWrong = Math.max(lDay.wrongAnswers || 0, rDay.wrongAnswers || 0);
-        const maxTime = Math.max(lDay.totalTimeSeconds || 0, rDay.totalTimeSeconds || 0);
-        const maxSessions = Math.max(lDay.sessionsCount || 0, rDay.sessionsCount || 0);
-
-        lDay.totalQuestions = maxQuestions;
-        lDay.correctAnswers = maxCorrect;
-        lDay.wrongAnswers = maxWrong;
-        lDay.totalTimeSeconds = maxTime;
-        lDay.sessionsCount = maxSessions;
-        lDay.avgTimePerQuestion = maxQuestions > 0 ? Math.round((maxTime / maxQuestions) * 10) / 10 : 0;
-        lDay.lastActivityTimestamp = Math.max(lDay.lastActivityTimestamp || 0, rDay.lastActivityTimestamp || 0);
-
-        lDay.firstPassQuestions = Math.max(lDay.firstPassQuestions || 0, rDay.firstPassQuestions || 0);
-        lDay.firstPassCorrect = Math.max(lDay.firstPassCorrect || 0, rDay.firstPassCorrect || 0);
-        lDay.firstPassWrong = Math.max(lDay.firstPassWrong || 0, rDay.firstPassWrong || 0);
-
-        if ((typeof lDay.dailyGoal !== 'number' || lDay.dailyGoal <= 0) && typeof rDay.dailyGoal === 'number' && rDay.dailyGoal > 0) {
-          lDay.dailyGoal = rDay.dailyGoal;
-        }
-
-        // Merge chapter stats
-        if (rDay.chaptersStats) {
-          if (!lDay.chaptersStats) lDay.chaptersStats = {};
-          for (const [chId, rCh] of Object.entries(rDay.chaptersStats)) {
-            const lCh = lDay.chaptersStats[chId] || { correct: 0, wrong: 0, timeSeconds: 0 };
-            lCh.correct = Math.max(lCh.correct || 0, rCh.correct || 0);
-            lCh.wrong = Math.max(lCh.wrong || 0, rCh.wrong || 0);
-            lCh.timeSeconds = Math.max(lCh.timeSeconds || 0, rCh.timeSeconds || 0);
-            lDay.chaptersStats[chId] = lCh;
-          }
-        }
-      }
-    }
-
+    if (!mergeHistoryObjects(this.history, remoteHistory)) return false;
     this.saveHistory();
+    return true;
+  }
+
+  /**
+   * Merge external study history safely into a specific module without cross-module pollution
+   */
+  mergeHistoryForModule(moduleId, remoteHistory) {
+    if (!remoteHistory || typeof remoteHistory !== 'object') return false;
+    const activeMod = typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie';
+    if (!moduleId || moduleId === activeMod) {
+      return this.mergeHistory(remoteHistory);
+    }
+    const modHistory = this.loadHistory(moduleId);
+    mergeHistoryObjects(modHistory, remoteHistory);
+    this.saveHistory(moduleId, modHistory);
     return true;
   }
 
@@ -3589,6 +4516,29 @@ class StudyTracker {
     }
     return modified;
   }
+
+  mergeFirstPassRecordsForModule(moduleId, remoteRecords) {
+    if (!remoteRecords || typeof remoteRecords !== 'object') return false;
+    const activeMod = typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie';
+    if (!moduleId || moduleId === activeMod) {
+      return this.mergeFirstPassRecords(remoteRecords);
+    }
+    const modRecords = this.loadFirstPassRecords(moduleId);
+    let modified = false;
+    for (const [uid, remoteVal] of Object.entries(remoteRecords)) {
+      if (typeof modRecords[uid] === 'undefined') {
+        modRecords[uid] = !!remoteVal;
+        modified = true;
+      } else if (remoteVal === true && modRecords[uid] === false) {
+        modRecords[uid] = true;
+        modified = true;
+      }
+    }
+    if (modified) {
+      this.saveFirstPassRecords(moduleId, modRecords);
+    }
+    return modified;
+  }
 }
 
 const studyTracker = new StudyTracker();
@@ -3596,7 +4546,11 @@ const studyTracker = new StudyTracker();
 
 // --- src/services/lessonTracker.js ---
 // Lesson Timer & Study Time Tracking Service for PédiaDrill
-// Tracks focused study time per lesson/chapter with persistent stopwatch, background tracking, and summary analytics.
+// Tracks focused study time per lesson/chapter with persistent global stopwatch, background tracking, deletion tombstones, and multi-module analytics.
+
+const GLOBAL_LESSON_TIMER_KEY = 'pedia_lesson_tracker_state_v1';
+const GLOBAL_LESSON_CLEARED_KEY = 'pedia_lesson_timer_cleared_at';
+const GLOBAL_DELETED_LESSON_SESSIONS_KEY = 'pedia_deleted_lesson_session_ids_v1';
 
 function getAllLessonSessionStorageKeys() {
   const keys = new Set(['pedia_lesson_sessions_v1', 'mod_psychiatrie_lesson_sessions']);
@@ -3615,12 +4569,12 @@ function getAllLessonSessionStorageKeys() {
 function inferModuleFromStorageKey(storageKey) {
   if (!storageKey || storageKey === 'pedia_lesson_sessions_v1') return 'pediatrie';
   const match = storageKey.match(/^mod_(.+)_lesson_sessions$/);
-  return match ? match[1] : 'pediatrie';
+  return match ? normalizeModuleId(match[1]) : 'pediatrie';
 }
 
-function identifySessionModule(sess) {
+function identifySessionModule(sess, fallbackMod = 'pediatrie') {
   if (sess && sess.moduleId) {
-    return (sess.moduleId === 'psychiatrie_5') ? 'psychiatrie' : sess.moduleId;
+    return normalizeModuleId(sess.moduleId);
   }
   const chId = sess && sess.chapterId;
   const name = sess && sess.lessonName ? sess.lessonName.trim().toLowerCase() : '';
@@ -3645,38 +4599,51 @@ function identifySessionModule(sess) {
     }
   }
 
-  return 'pediatrie';
+  return normalizeModuleId(fallbackMod || 'pediatrie');
 }
 
 function getLessonStateKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_tracker_state') : 'pedia_lesson_tracker_state_v1';
+  // Always stored globally (matching Firestore profile/state.activeLessonTimer) so switching modules never kills a running stopwatch
+  return GLOBAL_LESSON_TIMER_KEY;
 }
 
-function getLessonSessionsKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_sessions') : 'pedia_lesson_sessions_v1';
+function getLessonSessionsKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_sessions', moduleId) : 'pedia_lesson_sessions_v1';
 }
 
 function getLessonClearedKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_timer_cleared') : 'pedia_lesson_timer_cleared_at';
+  return GLOBAL_LESSON_CLEARED_KEY;
 }
 
 class LessonTracker {
   constructor() {
     this.activeTimer = this.loadActiveTimer();
     this.sessions = this.loadSessions();
+    this.deletedSessionIds = this.loadDeletedSessionIds();
     this.lastTimerClearedAt = (typeof localStorage !== 'undefined') ? Number(localStorage.getItem(getLessonClearedKey()) || 0) : 0;
   }
 
   reloadForModule() {
-    this.activeTimer = this.loadActiveTimer();
+    // Keep global activeTimer intact when switching modules; only reload scoped sessions & tombstones
     this.sessions = this.loadSessions();
-    this.lastTimerClearedAt = (typeof localStorage !== 'undefined') ? Number(localStorage.getItem(getLessonClearedKey()) || 0) : 0;
+    this.deletedSessionIds = this.loadDeletedSessionIds();
   }
 
   loadActiveTimer() {
     try {
       if (typeof localStorage === 'undefined') return null;
-      const raw = localStorage.getItem(getLessonStateKey());
+      let raw = localStorage.getItem(getLessonStateKey());
+      // One-time migration fallback if a legacy per-module active timer existed
+      if (!raw && typeof resolveStorageKey === 'function') {
+        const legacyScopedKey = resolveStorageKey('lesson_tracker_state');
+        if (legacyScopedKey !== getLessonStateKey()) {
+          raw = localStorage.getItem(legacyScopedKey);
+          if (raw) {
+            localStorage.setItem(getLessonStateKey(), raw);
+            localStorage.removeItem(legacyScopedKey);
+          }
+        }
+      }
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.lessonName) {
@@ -3703,10 +4670,10 @@ class LessonTracker {
     }
   }
 
-  loadSessions() {
+  loadSessions(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return [];
-      const raw = localStorage.getItem(getLessonSessionsKey());
+      const raw = localStorage.getItem(getLessonSessionsKey(moduleId));
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed : [];
@@ -3716,13 +4683,38 @@ class LessonTracker {
     }
   }
 
-  saveSessions() {
+  saveSessions(moduleId = null, sessionsList = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getLessonSessionsKey(), JSON.stringify(this.sessions));
+      const targetList = Array.isArray(sessionsList) ? sessionsList : this.sessions;
+      localStorage.setItem(getLessonSessionsKey(moduleId), JSON.stringify(targetList));
     } catch (e) {
       console.warn('Failed to save lesson sessions:', e);
     }
+  }
+
+  loadDeletedSessionIds() {
+    try {
+      if (typeof localStorage === 'undefined') return new Set();
+      const raw = localStorage.getItem(GLOBAL_DELETED_LESSON_SESSIONS_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? new Set(parsed.filter(Boolean)) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  saveDeletedSessionIds() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      const list = Array.from(this.deletedSessionIds).slice(-500);
+      localStorage.setItem(GLOBAL_DELETED_LESSON_SESSIONS_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  getDeletedSessionIds() {
+    return Array.from(this.deletedSessionIds || []);
   }
 
   getTodayDateStr() {
@@ -3748,7 +4740,7 @@ class LessonTracker {
     const cleanName = (lessonName || '').trim() || 'Leçon sans titre';
     const now = Date.now();
     const offsetMs = Math.max(0, Math.floor((Number(offsetSeconds) || 0) * 1000));
-    const activeModId = moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const activeModId = normalizeModuleId(moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
 
     this.activeTimer = {
       lessonName: cleanName,
@@ -3766,9 +4758,6 @@ class LessonTracker {
     return this.activeTimer;
   }
 
-  /**
-   * Pause the active timer
-   */
   pauseTimer() {
     if (!this.activeTimer || !this.activeTimer.isRunning || this.activeTimer.isPaused) {
       return this.activeTimer;
@@ -3785,9 +4774,6 @@ class LessonTracker {
     return this.activeTimer;
   }
 
-  /**
-   * Resume the active timer
-   */
   resumeTimer() {
     if (!this.activeTimer || !this.activeTimer.isRunning || !this.activeTimer.isPaused) {
       return this.activeTimer;
@@ -3803,12 +4789,12 @@ class LessonTracker {
 
   /**
    * Merge remote active timer from multi-device Firestore synchronization
+   * Strictly honors timestamps so stale remote snapshots NEVER resurrect a locally stopped/cancelled timer.
    */
   mergeActiveTimer(remoteTimer, remoteUpdatedAt = null) {
     const localUpdatedAt = this.getLastTimerUpdatedAt();
-    const rUpdatedAt = (remoteTimer && remoteTimer.updatedAt) || Number(remoteUpdatedAt) || 0;
+    const rUpdatedAt = (remoteTimer && Number(remoteTimer.updatedAt)) || Number(remoteUpdatedAt) || 0;
 
-    // If remote explicitly cleared the timer more recently than local update
     if (!remoteTimer) {
       if (rUpdatedAt > localUpdatedAt && this.activeTimer) {
         this.activeTimer = null;
@@ -3819,9 +4805,7 @@ class LessonTracker {
       return false;
     }
 
-    // Remote has an active timer:
-    // If local has no active timer, or remote is strictly newer
-    if (!this.activeTimer || rUpdatedAt > localUpdatedAt) {
+    if (rUpdatedAt > localUpdatedAt) {
       this.activeTimer = { ...remoteTimer };
       this.saveActiveTimer();
       return true;
@@ -3830,9 +4814,6 @@ class LessonTracker {
     return false;
   }
 
-  /**
-   * Get total elapsed time in milliseconds
-   */
   getElapsedTimeMs() {
     if (!this.activeTimer || !this.activeTimer.isRunning) return 0;
     let totalMs = this.activeTimer.accumulatedMs || 0;
@@ -3842,11 +4823,25 @@ class LessonTracker {
     return totalMs;
   }
 
-  /**
-   * Get total elapsed time in whole seconds
-   */
   getElapsedTimeSeconds() {
     return Math.floor(this.getElapsedTimeMs() / 1000);
+  }
+
+  /**
+   * Persist a new session into its own module's storage partition
+   */
+  _persistSessionToModuleStorage(session) {
+    const targetMod = normalizeModuleId(session.moduleId || getActiveModuleId());
+    const activeMod = normalizeModuleId(typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+
+    if (targetMod === activeMod) {
+      this.sessions.unshift(session);
+      this.saveSessions(targetMod, this.sessions);
+    } else {
+      const modSessions = this.loadSessions(targetMod);
+      modSessions.unshift(session);
+      this.saveSessions(targetMod, modSessions);
+    }
   }
 
   /**
@@ -3858,13 +4853,13 @@ class LessonTracker {
     const durationSeconds = Math.max(1, Math.floor(Number(sessionData.durationSeconds) || 0));
     const now = Date.now();
     const dateStr = sessionData.dateStr || this.getTodayDateStr();
-    const activeModId = sessionData.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const targetModId = normalizeModuleId(sessionData.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
 
     const session = {
       id: `sess_manual_${now}_${Math.random().toString(36).substring(2, 7)}`,
       lessonName: cleanName,
       chapterId: sessionData.chapterId || null,
-      moduleId: activeModId,
+      moduleId: targetModId,
       startTime: now - (durationSeconds * 1000),
       endTime: now,
       durationSeconds,
@@ -3872,39 +4867,36 @@ class LessonTracker {
       isManual: true
     };
 
-    this.sessions.unshift(session);
-    this.saveSessions();
+    this._persistSessionToModuleStorage(session);
     return session;
   }
 
   /**
-   * Stop active timer and record session in persistent history
+   * Stop active timer and record session in its originating module's persistent history
    */
   stopAndSaveSession() {
     if (!this.activeTimer) return null;
 
     const durationSeconds = this.getElapsedTimeSeconds();
     if (durationSeconds < 1) {
-      // Too short to record as a meaningful session
       this.cancelTimer();
       return null;
     }
 
     const now = Date.now();
-    const activeModId = this.activeTimer.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const originModId = normalizeModuleId(this.activeTimer.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
     const session = {
       id: `sess_${now}_${Math.random().toString(36).substring(2, 7)}`,
       lessonName: this.activeTimer.lessonName,
       chapterId: this.activeTimer.chapterId || null,
-      moduleId: activeModId,
+      moduleId: originModId,
       startTime: this.activeTimer.initialStartTimestamp || (now - durationSeconds * 1000),
       endTime: now,
       durationSeconds,
       dateStr: this.getTodayDateStr()
     };
 
-    this.sessions.unshift(session);
-    this.saveSessions();
+    this._persistSessionToModuleStorage(session);
 
     this.activeTimer = null;
     this.lastTimerClearedAt = now;
@@ -3913,9 +4905,6 @@ class LessonTracker {
     return session;
   }
 
-  /**
-   * Cancel active timer without saving
-   */
   cancelTimer() {
     this.activeTimer = null;
     this.lastTimerClearedAt = Date.now();
@@ -3923,11 +4912,17 @@ class LessonTracker {
   }
 
   /**
-   * Delete an existing session from history across memory and storage keys
+   * Delete an existing session across memory & storage keys, recording a tombstone to prevent sync resurrection
    */
   deleteSession(sessionId) {
     if (!sessionId) return false;
     let modified = false;
+
+    if (!this.deletedSessionIds) this.deletedSessionIds = new Set();
+    if (!this.deletedSessionIds.has(sessionId)) {
+      this.deletedSessionIds.add(sessionId);
+      this.saveDeletedSessionIds();
+    }
 
     const initialLen = this.sessions.length;
     this.sessions = this.sessions.filter(s => s && s.id !== sessionId);
@@ -3964,11 +4959,13 @@ class LessonTracker {
   getAllSessions() {
     try {
       const sessionMap = new Map();
+      const deletedSet = this.deletedSessionIds || new Set();
+      const activeMod = normalizeModuleId(typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
 
       // 1. In-memory sessions
       (this.sessions || []).forEach(s => {
-        if (s && s.id) {
-          const modId = identifySessionModule(s);
+        if (s && s.id && !deletedSet.has(s.id)) {
+          const modId = identifySessionModule(s, activeMod);
           sessionMap.set(s.id, { ...s, moduleId: modId });
         }
       });
@@ -3984,8 +4981,8 @@ class LessonTracker {
               if (Array.isArray(parsed)) {
                 const fallbackMod = inferModuleFromStorageKey(k);
                 parsed.forEach(s => {
-                  if (s && s.id && !sessionMap.has(s.id)) {
-                    const modId = (s.moduleId ? identifySessionModule(s) : null) || identifySessionModule(s) || fallbackMod;
+                  if (s && s.id && !deletedSet.has(s.id) && !sessionMap.has(s.id)) {
+                    const modId = identifySessionModule(s, fallbackMod);
                     sessionMap.set(s.id, { ...s, moduleId: modId });
                   }
                 });
@@ -4004,20 +5001,17 @@ class LessonTracker {
     }
   }
 
-  /**
-   * Get recorded sessions, optionally filtered by module ('all' | moduleId)
-   */
   getSessions(filterModuleId = 'all') {
     const all = this.getAllSessions();
     if (!filterModuleId || filterModuleId === 'all') {
       return all;
     }
-    return all.filter(s => (s.moduleId || identifySessionModule(s)) === filterModuleId);
+    const targetMod = normalizeModuleId(filterModuleId);
+    return all.filter(s => normalizeModuleId(s.moduleId || identifySessionModule(s)) === targetMod);
   }
 
   /**
-   * Aggregates study metrics per lesson, optionally filtered by module
-   * Returns array sorted by total duration descending
+   * Aggregates study metrics per lesson (keyed by moduleId::lessonName to prevent cross-module name collisions)
    */
   getLessonSummaries(filterModuleId = 'all') {
     const map = new Map();
@@ -4025,10 +5019,10 @@ class LessonTracker {
 
     sessions.forEach(sess => {
       if (!sess || !sess.lessonName) return;
-      const key = sess.lessonName.trim().toLowerCase();
+      const modId = normalizeModuleId(sess.moduleId || identifySessionModule(sess));
+      const key = `${modId}::${sess.lessonName.trim().toLowerCase()}`;
 
       if (!map.has(key)) {
-        const modId = sess.moduleId || identifySessionModule(sess);
         const modMeta = typeof findModuleById === 'function' ? findModuleById(modId) : null;
         const moduleTitle = modId === 'psychiatrie' ? 'Psychiatrie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId));
         map.set(key, {
@@ -4059,10 +5053,27 @@ class LessonTracker {
   }
 
   /**
-   * Merge remote sessions from Firestore multi-device synchronization
+   * Merge remote sessions & deletion tombstones from Firestore multi-device synchronization
    */
-  mergeSessions(remoteSessions) {
-    if (!Array.isArray(remoteSessions) || remoteSessions.length === 0) return false;
+  mergeSessions(remoteSessions, remoteDeletedIds = []) {
+    let changed = false;
+
+    // 1. Apply incoming deletion tombstones first
+    if (Array.isArray(remoteDeletedIds) && remoteDeletedIds.length > 0) {
+      for (const delId of remoteDeletedIds) {
+        if (!delId) continue;
+        if (!this.deletedSessionIds.has(delId)) {
+          this.deletedSessionIds.add(delId);
+          changed = true;
+        }
+        if (this.deleteSession(delId)) {
+          changed = true;
+        }
+      }
+      this.saveDeletedSessionIds();
+    }
+
+    if (!Array.isArray(remoteSessions) || remoteSessions.length === 0) return changed;
 
     const allExisting = this.getAllSessions();
     const existingIds = new Set(allExisting.map(s => s && s.id).filter(Boolean));
@@ -4070,13 +5081,14 @@ class LessonTracker {
 
     remoteSessions.forEach(remoteSess => {
       if (!remoteSess || !remoteSess.lessonName || !remoteSess.durationSeconds) return;
-
+      if (remoteSess.id && this.deletedSessionIds.has(remoteSess.id)) {
+        return; // Respect tombstone
+      }
       if (remoteSess.id && existingIds.has(remoteSess.id)) {
-        return; // Already present
+        return;
       }
 
-      // Check for fuzzy duplicate (same lesson, same start time within 5s window)
-      const isDuplicate = allExisting.some(s => 
+      const isDuplicate = allExisting.some(s =>
         s && s.lessonName === remoteSess.lessonName &&
         Math.abs((s.startTime || 0) - (remoteSess.startTime || 0)) < 5000
       );
@@ -4092,7 +5104,7 @@ class LessonTracker {
       if (typeof localStorage !== 'undefined') {
         const groupedByMod = new Map();
         toAdd.forEach(s => {
-          const modId = s.moduleId || 'pediatrie';
+          const modId = normalizeModuleId(s.moduleId || 'pediatrie');
           if (!groupedByMod.has(modId)) groupedByMod.set(modId, []);
           groupedByMod.get(modId).push(s);
         });
@@ -4113,7 +5125,7 @@ class LessonTracker {
       this.sessions = this.loadSessions();
       return true;
     }
-    return false;
+    return changed;
   }
 
   getRawSessions() {
@@ -4127,8 +5139,8 @@ const lessonTracker = new LessonTracker();
 // --- src/services/firebaseSyncService.js ---
 // Firebase Authentication (Google Sign-In) & Firestore Real-time Sync Service for PédiaDrill
 // Provides seamless multi-device progress sync across PC, Smartphone, and Tablet.
-// Supports multi-modules, global profile sync (exam dates, clinical mode, Gemini API key, timers),
-// and chunked anti-quota reasoning notes.
+// Supports multi-modules, global profile sync (exam dates, reading prefs, timers, opt-in Gemini key sync),
+// serialized push queue with clientWriteId echo filtering, and chunked anti-quota reasoning notes.
 
 const FIREBASE_CONFIG_STORAGE_KEY = 'pedia_firebase_config';
 
@@ -4151,18 +5163,32 @@ function getLocalDateStr() {
   return `${year}-${month}-${day}`;
 }
 
+function isSyncGeminiKeysOptedIn() {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    return localStorage.getItem('pedia_sync_gemini_keys') === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function toSlimNote(note) {
   if (typeof slimNote === 'function') return slimNote(note);
   if (!note || typeof note !== 'object') return note;
+  let cleanScore = null;
+  if (note.score !== undefined && note.score !== null && String(note.score).trim() !== '') {
+    const num = Number(note.score);
+    if (Number.isFinite(num)) cleanScore = num;
+  }
   return {
-    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     questionUid: note.questionUid || '',
     userAnswer: note.userAnswer || '',
     userAnswerLetters: Array.isArray(note.userAnswerLetters)
       ? note.userAnswerLetters
       : (note.userAnswer ? [note.userAnswer] : []),
     correctAnswer: note.correctAnswer || '',
-    score: (note.score !== undefined && note.score !== null) ? Number(note.score) : null,
+    score: cleanScore,
     isCroq: !!note.isCroq,
     reasoningNote: note.reasoningNote || '',
     modelUsed: note.modelUsed || '',
@@ -4171,23 +5197,31 @@ function toSlimNote(note) {
 }
 
 /**
- * Intelligent module state merger: unites local and remote progress non-destructively.
- * - Takes highest current mastery hits
- * - Takes highest penalty target and mistakes
- * - Logical OR for question done state
- * - Full union of all unique AI reasoning notes (no notes deleted) in lean format
- * - Non-destructive merge of study history and first-pass records
+ * Pure, intelligent module state merger: unites local and remote progress non-destructively.
+ * - Preserves decrement penalties when target === 10 (uses mistakes count tie-breaker)
+ * - Fixes cursor=0 jump when using local queue
+ * - Merges flaggedQuestions and personalNotes (per-UID LWW timestamps)
+ * - Full union of all unique AI reasoning notes in lean format
+ * - Never mutates global studyTracker singleton (caller applies studyHistory/firstPassRecords explicitly per moduleId)
  */
 function mergeStates(local, remote) {
   if (!remote || typeof remote !== 'object') return local;
   if (!local || typeof local !== 'object') return remote;
 
+  const useLocalQueue = Array.isArray(local.queue) && local.queue.length > 0;
+  const resolvedQueue = useLocalQueue
+    ? local.queue
+    : (Array.isArray(remote.queue) ? remote.queue : []);
+  const resolvedCursor = useLocalQueue
+    ? (typeof local.cursor === 'number' && Number.isFinite(local.cursor) ? local.cursor : 0)
+    : (typeof remote.cursor === 'number' && Number.isFinite(remote.cursor) ? remote.cursor : 0);
+
   const merged = {
     version: 2,
     exportedAt: new Date().toISOString(),
     stats: {},
-    queue: Array.isArray(local.queue) && local.queue.length > 0 ? local.queue : (remote.queue || []),
-    cursor: local.cursor || remote.cursor || 0,
+    queue: resolvedQueue,
+    cursor: Math.min(Math.max(0, resolvedCursor), Math.max(0, resolvedQueue.length - 1)),
     selectedChapterIds: (() => {
       const localTs = Number(local.selectedChaptersUpdatedAt || 0);
       const remoteTs = Number(remote.selectedChaptersUpdatedAt || 0);
@@ -4206,10 +5240,59 @@ function mergeStates(local, remote) {
       ...((remote && remote.snoozedQuestions) || {}),
       ...((local && local.snoozedQuestions) || {})
     },
+    flaggedQuestions: {
+      ...((remote && remote.flaggedQuestions) || {}),
+      ...((local && local.flaggedQuestions) || {})
+    },
+    personalNotes: {},
+    personalNotesUpdatedAt: {},
+    dismissedNoteUids: (() => {
+      const mergedDismissed = {};
+      const rDismissed = (remote && remote.dismissedNoteUids && typeof remote.dismissedNoteUids === 'object') ? remote.dismissedNoteUids : {};
+      const lDismissed = (local && local.dismissedNoteUids && typeof local.dismissedNoteUids === 'object') ? local.dismissedNoteUids : {};
+      for (const [uid, flag] of Object.entries({ ...rDismissed, ...lDismissed })) {
+        if (flag) mergedDismissed[uid] = true;
+      }
+      return mergedDismissed;
+    })(),
+    activeDrillMode: local.activeDrillMode || remote.activeDrillMode || 'all',
     reasoningNotes: []
   };
 
-  // Merge question stats
+  // Merge personalNotes per-UID using LWW timestamps
+  const lNotes = (local.personalNotes && typeof local.personalNotes === 'object') ? local.personalNotes : {};
+  const rNotes = (remote.personalNotes && typeof remote.personalNotes === 'object') ? remote.personalNotes : {};
+  const lNotesTs = (local.personalNotesUpdatedAt && typeof local.personalNotesUpdatedAt === 'object') ? local.personalNotesUpdatedAt : {};
+  const rNotesTs = (remote.personalNotesUpdatedAt && typeof remote.personalNotesUpdatedAt === 'object') ? remote.personalNotesUpdatedAt : {};
+  const allNoteUids = new Set([
+    ...Object.keys(lNotes),
+    ...Object.keys(rNotes),
+    ...Object.keys(lNotesTs),
+    ...Object.keys(rNotesTs)
+  ]);
+  for (const uid of allNoteUids) {
+    const lt = Number(lNotesTs[uid] || 0);
+    const rt = Number(rNotesTs[uid] || 0);
+    let chosenText = '';
+    let chosenTs = Math.max(lt, rt);
+    if (rt > lt) {
+      chosenText = typeof rNotes[uid] === 'string' ? rNotes[uid] : '';
+    } else if (lt > rt) {
+      chosenText = typeof lNotes[uid] === 'string' ? lNotes[uid] : '';
+    } else {
+      chosenText = (typeof lNotes[uid] === 'string' && lNotes[uid].trim())
+        ? lNotes[uid]
+        : (typeof rNotes[uid] === 'string' ? rNotes[uid] : '');
+    }
+    if (chosenText && chosenText.trim()) {
+      merged.personalNotes[uid] = chosenText;
+    }
+    if (chosenTs > 0) {
+      merged.personalNotesUpdatedAt[uid] = chosenTs;
+    }
+  }
+
+  // Merge question stats (preserving target === 10 decrement penalties when mistakes increased)
   const allUids = new Set([
     ...Object.keys(local.stats || {}),
     ...Object.keys(remote.stats || {})
@@ -4220,15 +5303,24 @@ function mergeStates(local, remote) {
     const r = (remote.stats && remote.stats[uid]) || null;
 
     if (l && r) {
-      merged.stats[uid] = {
-        current: Math.max(l.current || 0, r.current || 0),
-        target: Math.min(10, Math.max(l.target || 3, r.target || 3)),
-        mistakes: Math.max(l.mistakes || 0, r.mistakes || 0),
-        done: !!(l.done || r.done)
-      };
-      if (merged.stats[uid].current >= merged.stats[uid].target) {
-        merged.stats[uid].done = true;
+      const target = Math.min(10, Math.max(l.target || 3, r.target || 3));
+      const lMistakes = l.mistakes || 0;
+      const rMistakes = r.mistakes || 0;
+      const mistakes = Math.max(lMistakes, rMistakes);
+
+      let current;
+      let done;
+      if (target >= 10 && lMistakes !== rMistakes) {
+        // Side with more mistakes carries the newer penalty decrement at cap 10
+        const newerSide = rMistakes > lMistakes ? r : l;
+        current = newerSide.current || 0;
+        done = Boolean(newerSide.done && current >= target);
+      } else {
+        current = Math.max(l.current || 0, r.current || 0);
+        done = Boolean(l.done || r.done || current >= target);
       }
+
+      merged.stats[uid] = { current, target, mistakes, done };
     } else if (l) {
       merged.stats[uid] = { ...l, target: Math.min(10, l.target || 3) };
     } else if (r) {
@@ -4236,7 +5328,7 @@ function mergeStates(local, remote) {
     }
   }
 
-  // Merge reasoning notes without loss in lean format
+  // Merge reasoning notes without loss in lean format (excluding dismissed auto-healed notes)
   const notesMap = new Map();
   const localNotes = Array.isArray(local.reasoningNotes) ? local.reasoningNotes : [];
   const remoteNotes = Array.isArray(remote.reasoningNotes) ? remote.reasoningNotes : [];
@@ -4244,13 +5336,16 @@ function mergeStates(local, remote) {
   for (const rawNote of [...remoteNotes, ...localNotes]) {
     if (!rawNote) continue;
     const note = toSlimNote(rawNote);
+    if (note.questionUid && merged.dismissedNoteUids[note.questionUid]) {
+      continue;
+    }
     const key = note.id || `${note.questionUid}_${note.timestamp}`;
     notesMap.set(key, note);
   }
 
   merged.reasoningNotes = Array.from(notesMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-  // Merge today's QCM count non-destructively
+  // Merge today's QCM count non-destructively (local calendar date)
   const todayStr = getLocalDateStr();
   const effectiveDate = (local.todayTracker?.dateStr === remote.todayTracker?.dateStr && local.todayTracker?.dateStr)
     ? local.todayTracker.dateStr
@@ -4262,25 +5357,12 @@ function mergeStates(local, remote) {
     count: Math.max(localToday, remoteToday)
   };
 
-  // Merge study history across devices non-destructively
-  if (remote.studyHistory && typeof remote.studyHistory === 'object') {
-    if (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.mergeHistory === 'function') {
-      studyTracker.mergeHistory(remote.studyHistory);
-    }
-  }
-
-  // Merge first pass discovery records across devices
-  if (remote.firstPassRecords && typeof remote.firstPassRecords === 'object') {
-    if (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.mergeFirstPassRecords === 'function') {
-      studyTracker.mergeFirstPassRecords(remote.firstPassRecords);
-    }
-  }
-
   return merged;
 }
 
 /**
- * Sanitize any object for Firestore: converts undefined to null or omits them
+ * Sanitize plain data objects for Firestore: converts undefined to null.
+ * IMPORTANT: Never pass FieldValue.serverTimestamp() inside this function; attach sentinels AFTER sanitizing!
  */
 function sanitizeForFirestore(obj) {
   if (obj === undefined) return null;
@@ -4292,31 +5374,60 @@ function sanitizeForFirestore(obj) {
 class FirebaseSyncService {
   constructor(queueEngine, onStateChange = null, onDataMerged = null, onRemoteModuleSwitch = null) {
     this.queueEngine = queueEngine;
-    this.onStateChange = onStateChange; // (status, detail, user, lastSyncText) => void
-    this.onDataMerged = onDataMerged;   // (mergedState) => void - Re-renders UI
-    this.onRemoteModuleSwitch = onRemoteModuleSwitch; // (newModuleId) => void - Called when another device switched module
+    this.onStateChange = onStateChange;
+    this.onDataMerged = onDataMerged;
+    this.onRemoteModuleSwitch = onRemoteModuleSwitch;
     this.user = null;
     this.isInitialized = false;
 
-    // Separate Firestore listeners
+    // Separate Firestore & Auth listeners
+    this.authUnsubscribe = null;
     this.profileUnsubscribe = null;
     this.moduleUnsubscribe = null;
     this.activeListeningModuleId = null;
 
-    // Protection flags
+    // Concurrency & echo-loop protection
+    this.clientId = `dev_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
+    this._recentWriteIds = new Set();
     this.autoPushTimer = null;
     this.isPushing = false;
-    this.isApplyingRemoteSnapshot = false; // Anti ping-pong loop guard
+    this._pendingPush = false;
+    this._remoteSnapshotDepth = 0;
     this.lastLocalModuleSwitchTimestamp = Date.now();
     this._syncLoginPromise = null;
 
-    this.lastSyncedAt = localStorage.getItem('pedia_firebase_last_synced') || null;
-    this.status = 'idle'; // 'idle' | 'syncing' | 'synced' | 'error' | 'offline'
+    this.lastSyncedAt = (typeof localStorage !== 'undefined' ? localStorage.getItem('pedia_firebase_last_synced') : null) || null;
+    this.status = 'idle';
+  }
+
+  get isApplyingRemoteSnapshot() {
+    return this._remoteSnapshotDepth > 0;
+  }
+
+  set isApplyingRemoteSnapshot(val) {
+    if (val) this._remoteSnapshotDepth++;
+    else this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
+  }
+
+  _nextClientWriteId() {
+    const id = `${this.clientId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    this._recentWriteIds.add(id);
+    if (this._recentWriteIds.size > 30) {
+      const oldest = this._recentWriteIds.values().next().value;
+      this._recentWriteIds.delete(oldest);
+    }
+    return id;
+  }
+
+  _isOwnEchoWrite(doc, data) {
+    if (doc && doc.metadata && doc.metadata.hasPendingWrites) return true;
+    if (data && data.lastWriteId && this._recentWriteIds.has(data.lastWriteId)) return true;
+    return false;
   }
 
   getSavedConfig() {
     try {
-      const saved = localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY);
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY) : null;
       if (saved) {
         return JSON.parse(saved);
       }
@@ -4358,10 +5469,20 @@ class FirebaseSyncService {
     try {
       if (window.firebase.apps.length > 0) {
         if (forceReinit) {
+          this.unsubscribeAllListeners();
+          if (this.authUnsubscribe) {
+            this.authUnsubscribe();
+            this.authUnsubscribe = null;
+          }
           window.firebase.app().delete().then(() => {
             window.firebase.initializeApp(config);
             this.configureFirestoreSettings();
+            this.isInitialized = true;
             this.setupAuthListener();
+          }).catch((delErr) => {
+            console.error('Firebase re-init error:', delErr);
+            this.isInitialized = false;
+            this.updateStatus('error', `Erreur réinitialisation Firebase: ${delErr.message}`);
           });
           return true;
         }
@@ -4387,7 +5508,7 @@ class FirebaseSyncService {
         db.settings({ ignoreUndefinedProperties: true });
       }
     } catch (e) {
-      // Settings can only be applied before any firestore operation, ignore if already set
+      // Settings can only be applied before any firestore operation
     }
   }
 
@@ -4402,9 +5523,24 @@ class FirebaseSyncService {
     if (!this.lastSyncedAt) return 'Jamais synchronisé avec Firestore';
     try {
       const date = new Date(Number(this.lastSyncedAt));
+      if (Number.isNaN(date.getTime())) return 'Synchronisé';
       const hours = date.getHours().toString().padStart(2, '0');
       const mins = date.getMinutes().toString().padStart(2, '0');
-      return `Synchronisé aujourd'hui à ${hours}:${mins}`;
+
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const syncUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+      const diffDays = Math.round((todayUtc - syncUtc) / 86400000);
+
+      if (diffDays === 0) {
+        return `Synchronisé aujourd'hui à ${hours}:${mins}`;
+      }
+      if (diffDays === 1) {
+        return `Synchronisé hier à ${hours}:${mins}`;
+      }
+      const dayStr = String(date.getDate()).padStart(2, '0');
+      const monthStr = String(date.getMonth() + 1).padStart(2, '0');
+      return `Synchronisé le ${dayStr}/${monthStr} à ${hours}:${mins}`;
     } catch {
       return 'Synchronisé';
     }
@@ -4413,13 +5549,16 @@ class FirebaseSyncService {
   setupAuthListener() {
     if (!window.firebase || !window.firebase.auth) return;
 
-    window.firebase.auth().onAuthStateChanged(async (user) => {
+    if (this.authUnsubscribe) {
+      this.authUnsubscribe();
+      this.authUnsubscribe = null;
+    }
+
+    this.authUnsubscribe = window.firebase.auth().onAuthStateChanged(async (user) => {
       this.user = user;
       if (user) {
         console.log('Firebase User logged in:', user.displayName || user.email);
         this.updateStatus('syncing', `Connecté : ${user.displayName || user.email}`);
-        
-        // Initial sync on sign-in: check migration, pull remote profile & module, and setup listeners
         await this.syncOnLogin();
       } else {
         console.log('Firebase User logged out.');
@@ -4443,7 +5582,7 @@ class FirebaseSyncService {
 
   /**
    * Launch official Google Sign-In: uses native Google dialog on Android/Capacitor,
-   * with seamless fallback to popup/redirect on Web/Desktop.
+   * with fallback to popup/redirect on Web/Desktop (respecting user popup cancellation).
    */
   async signInWithGoogle() {
     if (!this.isInitialized) {
@@ -4456,9 +5595,8 @@ class FirebaseSyncService {
       }
     }
 
-    // 1. Détection de l'environnement natif Capacitor (Android / iOS)
-    const isNative = typeof window.Capacitor !== 'undefined' && 
-                     typeof window.Capacitor.isNativePlatform === 'function' && 
+    const isNative = typeof window.Capacitor !== 'undefined' &&
+                     typeof window.Capacitor.isNativePlatform === 'function' &&
                      window.Capacitor.isNativePlatform();
     const nativeAuth = window.Capacitor?.Plugins?.FirebaseAuthentication;
 
@@ -4490,7 +5628,7 @@ class FirebaseSyncService {
       }
     }
 
-    // 2. Flux Web / PC Desktop (Popup avec secours redirect)
+    // Web / Desktop flow (never force redirect if user intentionally closed the popup)
     try {
       this.updateStatus('syncing', 'Ouverture de la fenêtre Google...');
       const provider = new window.firebase.auth.GoogleAuthProvider();
@@ -4503,10 +5641,14 @@ class FirebaseSyncService {
         this.updateStatus('synced', `Connecté avec ${this.user.displayName || this.user.email}`);
         return { success: true, user: this.user };
       } catch (popupErr) {
-        if (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/popup-closed-by-user') {
+        if (popupErr.code === 'auth/popup-blocked') {
           console.warn('Popup blocked, attempting signInWithRedirect...');
           await window.firebase.auth().signInWithRedirect(provider);
           return { success: true, redirecting: true };
+        }
+        if (popupErr.code === 'auth/popup-closed-by-user' || popupErr.code === 'auth/cancelled-popup-request') {
+          this.updateStatus('idle', 'Connexion annulée.');
+          return { success: false, error: "Connexion annulée par l'utilisateur." };
         }
         throw popupErr;
       }
@@ -4519,12 +5661,12 @@ class FirebaseSyncService {
   }
 
   async signOut() {
-    const isNative = typeof window.Capacitor !== 'undefined' && 
-                     typeof window.Capacitor.isNativePlatform === 'function' && 
+    const isNative = typeof window.Capacitor !== 'undefined' &&
+                     typeof window.Capacitor.isNativePlatform === 'function' &&
                      window.Capacitor.isNativePlatform();
     const nativeAuth = window.Capacitor?.Plugins?.FirebaseAuthentication;
     if (isNative && nativeAuth && typeof nativeAuth.signOut === 'function') {
-      try { await nativeAuth.signOut(); } catch(e) { console.warn('Native signOut error:', e); }
+      try { await nativeAuth.signOut(); } catch (e) { console.warn('Native signOut error:', e); }
     }
 
     if (!window.firebase || !window.firebase.auth) return;
@@ -4541,7 +5683,7 @@ class FirebaseSyncService {
   }
 
   /**
-   * Fetch reasoning notes from chunked Firestore subcollection (or fallback to legacy pedia doc chunks)
+   * Fetch reasoning notes from chunked Firestore subcollection `modules/{id}/notes_chunks/chunk_{i}`
    */
   async fetchRemoteNotes(moduleDocRef, remoteData) {
     const notes = [];
@@ -4565,11 +5707,38 @@ class FirebaseSyncService {
       }
     }
 
-    // Fallback: Check reasoningNotes embedded in remoteData if chunks failed
     if (notes.length === 0 && Array.isArray(remoteData?.reasoningNotes) && remoteData.reasoningNotes.length > 0) {
       notes.push(...remoteData.reasoningNotes);
     }
 
+    return notes.map(n => toSlimNote(n));
+  }
+
+  /**
+   * Fetch legacy notes stored directly as `users/{uid}/pedia/notes_{i}` documents
+   */
+  async fetchLegacyPediaNotes(legacyPediaCollectionRef, legacyData) {
+    const notes = [];
+    const chunksCount = Number(legacyData?.notesChunksCount || 0);
+    if (chunksCount > 0 && legacyPediaCollectionRef && typeof legacyPediaCollectionRef.doc === 'function') {
+      try {
+        const promises = [];
+        for (let i = 0; i < chunksCount; i++) {
+          promises.push(legacyPediaCollectionRef.doc(`notes_${i}`).get());
+        }
+        const snaps = await Promise.all(promises);
+        for (const snap of snaps) {
+          if (snap.exists && Array.isArray(snap.data()?.notes)) {
+            notes.push(...snap.data().notes);
+          }
+        }
+      } catch (e) {
+        console.warn('Error fetching legacy pedia note chunks:', e);
+      }
+    }
+    if (notes.length === 0 && Array.isArray(legacyData?.reasoningNotes)) {
+      notes.push(...legacyData.reasoningNotes);
+    }
     return notes.map(n => toSlimNote(n));
   }
 
@@ -4583,15 +5752,12 @@ class FirebaseSyncService {
       const newProfileDoc = await userDocRef.collection('profile').doc('state').get();
       const newPediaDoc = await userDocRef.collection('modules').doc('pediatrie').get();
 
-      // If new profile or module already exists, migration is not needed
       if (newProfileDoc.exists || newPediaDoc.exists) {
         return false;
       }
 
-      // Check if legacy data exists
       const legacyPediaRef = userDocRef.collection('pedia');
       const legacyProgressSnap = await legacyPediaRef.doc('progress').get();
-
       if (!legacyProgressSnap.exists) {
         return false;
       }
@@ -4600,52 +5766,42 @@ class FirebaseSyncService {
       this.updateStatus('syncing', 'Migration automatique des données vers le format multi-modules...');
 
       const legacyData = legacyProgressSnap.data() || {};
+      const legacyNotes = await this.fetchLegacyPediaNotes(legacyPediaRef, legacyData);
 
-      // 1. Fetch legacy notes chunks
-      const legacyNotes = [];
-      const legacyChunksCount = Number(legacyData.notesChunksCount || 0);
-      if (legacyChunksCount > 0) {
-        for (let i = 0; i < legacyChunksCount; i++) {
-          try {
-            const snap = await legacyPediaRef.doc(`notes_${i}`).get();
-            if (snap.exists && Array.isArray(snap.data()?.notes)) {
-              legacyNotes.push(...snap.data().notes);
-            }
-          } catch (e) {}
-        }
-      }
-      if (legacyNotes.length === 0 && Array.isArray(legacyData.reasoningNotes)) {
-        legacyNotes.push(...legacyData.reasoningNotes);
-      }
-
-      // 2. Prepare modern profile document
       const currentExamDates = typeof getAllExamDates === 'function' ? getAllExamDates() : {};
       const currentClinicalMode = localStorage.getItem('pedia_clinical_case_mode') || 'sequential';
-      const currentGeminiKey = localStorage.getItem('pedia_gemini_key') || '';
       const currentTranslateEnabled = typeof isHighlightTranslateEnabled === 'function' ? isHighlightTranslateEnabled() : true;
       const currentTranslateLang = typeof getHighlightTranslateLang === 'function' ? getHighlightTranslateLang() : 'ar';
+      const syncKeys = isSyncGeminiKeysOptedIn();
+      const settingsObj = {
+        clinicalCaseMode: currentClinicalMode,
+        highlightTranslateEnabled: currentTranslateEnabled,
+        highlightTranslateLang: currentTranslateLang,
+        syncGeminiKeys: syncKeys
+      };
+      if (syncKeys) {
+        settingsObj.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
+      }
+
+      const writeId = this._nextClientWriteId();
 
       const profileData = sanitizeForFirestore({
         activeModuleId: 'pediatrie',
         activeModuleUpdatedAt: Date.now(),
         examDates: currentExamDates,
         examDatesUpdatedAt: Date.now(),
-        settings: {
-          clinicalCaseMode: currentClinicalMode,
-          geminiApiKey: currentGeminiKey,
-          highlightTranslateEnabled: currentTranslateEnabled,
-          highlightTranslateLang: currentTranslateLang
-        },
+        settings: settingsObj,
         settingsUpdatedAt: Date.now(),
         activeLessonTimer: legacyData.activeLessonTimer || null,
         activeLessonTimerUpdatedAt: legacyData.activeLessonTimerUpdatedAt || Date.now(),
         lessonSessions: legacyData.lessonSessions || [],
+        deletedLessonSessionIds: [],
         userEmail: this.user.email || '',
         userDisplayName: this.user.displayName || '',
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+      profileData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // 3. Prepare modern module document for pediatrie
       const moduleData = sanitizeForFirestore({
         moduleId: 'pediatrie',
         version: 2,
@@ -4657,34 +5813,38 @@ class FirebaseSyncService {
         selectedChaptersUpdatedAt: legacyData.selectedChaptersUpdatedAt || Date.now(),
         totalMistakesCount: legacyData.totalMistakesCount || 0,
         snoozedQuestions: legacyData.snoozedQuestions || {},
+        flaggedQuestions: {},
+        personalNotes: {},
+        personalNotesUpdatedAt: {},
+        dismissedNoteUids: {},
         todayTracker: legacyData.todayTracker || null,
         studyHistory: legacyData.studyHistory || {},
         firstPassRecords: {},
         notesCount: legacyNotes.length,
         notesChunksCount: Math.ceil(legacyNotes.length / 50),
         reasoningNotes: [],
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+      moduleData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // Batch write migration
       const batch = db.batch();
       batch.set(userDocRef.collection('profile').doc('state'), profileData);
-      
+
       const newPediaRef = userDocRef.collection('modules').doc('pediatrie');
       batch.set(newPediaRef, moduleData);
 
-      // Write chunk notes to subcollection
       const CHUNK_SIZE = 50;
       for (let i = 0; i < legacyNotes.length; i += CHUNK_SIZE) {
         const chunkIndex = Math.floor(i / CHUNK_SIZE);
         const chunkNotes = legacyNotes.slice(i, i + CHUNK_SIZE).map(n => toSlimNote(n));
         const chunkRef = newPediaRef.collection('notes_chunks').doc(`chunk_${chunkIndex}`);
-        batch.set(chunkRef, {
+        const chunkPayload = sanitizeForFirestore({
           chunkIndex,
           totalChunks: Math.ceil(legacyNotes.length / CHUNK_SIZE),
-          notes: chunkNotes,
-          updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          notes: chunkNotes
         });
+        chunkPayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
+        batch.set(chunkRef, chunkPayload);
       }
 
       await batch.commit();
@@ -4697,7 +5857,7 @@ class FirebaseSyncService {
   }
 
   /**
-   * Set up real-time listener on the user's global profile state
+   * Set up real-time listener on the user's global profile state (uses clientWriteId echo filter)
    */
   setupProfileListener() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -4712,9 +5872,10 @@ class FirebaseSyncService {
       const profileDocRef = db.collection('users').doc(this.user.uid).collection('profile').doc('state');
 
       this.profileUnsubscribe = profileDocRef.onSnapshot((doc) => {
-        if (!doc.exists || this.isPushing) return;
+        if (!doc.exists) return;
         const remoteProfile = doc.data();
         if (!remoteProfile) return;
+        if (this._isOwnEchoWrite(doc, remoteProfile)) return;
 
         this.handleRemoteProfileUpdate(remoteProfile);
       }, (err) => {
@@ -4726,49 +5887,53 @@ class FirebaseSyncService {
   }
 
   /**
-   * Set up real-time listener on the current active module progress
+   * Set up real-time listener on the current active module progress (uses clientWriteId echo filter)
    */
   setupModuleListener(moduleId = getActiveModuleId()) {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
+
+    const normalizedMod = normalizeModuleId(moduleId);
 
     if (this.moduleUnsubscribe) {
       this.moduleUnsubscribe();
       this.moduleUnsubscribe = null;
     }
 
-    this.activeListeningModuleId = moduleId;
+    this.activeListeningModuleId = normalizedMod;
 
     try {
       const db = window.firebase.firestore();
-      const moduleDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(moduleId);
+      const moduleDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(normalizedMod);
 
       this.moduleUnsubscribe = moduleDocRef.onSnapshot(async (doc) => {
-        if (!doc.exists || this.isPushing) return;
+        if (!doc.exists) return;
         const remoteData = doc.data();
         if (!remoteData) return;
+        if (this._isOwnEchoWrite(doc, remoteData)) return;
 
-        await this.handleRemoteModuleUpdate(moduleId, moduleDocRef, remoteData);
+        await this.handleRemoteModuleUpdate(normalizedMod, moduleDocRef, remoteData);
       }, (err) => {
-        console.warn(`Module snapshot error for ${moduleId}:`, err);
+        console.warn(`Module snapshot error for ${normalizedMod}:`, err);
         const friendly = this.getFriendlyFirestoreError(err);
         this.updateStatus('error', friendly);
       });
     } catch (e) {
-      console.warn(`Could not setup module listener for ${moduleId}:`, e);
+      console.warn(`Could not setup module listener for ${normalizedMod}:`, e);
     }
   }
 
   /**
-   * Handle incoming remote profile updates (settings, exam dates, stopwatch, active module)
+   * Handle incoming remote profile updates (settings, reading prefs, exam dates, stopwatch, active module)
    */
-  handleRemoteProfileUpdate(remoteProfile) {
-    if (!remoteProfile || this.isApplyingRemoteSnapshot) return;
-    this.isApplyingRemoteSnapshot = true;
+  handleRemoteProfileUpdate(remoteProfile, options = {}) {
+    if (!remoteProfile) return;
+    if (!options.allowNested && this.isApplyingRemoteSnapshot) return;
+    this._remoteSnapshotDepth++;
 
     try {
       let uiNeedsRefresh = false;
 
-      // 1. Sync Exam Dates (respecting timestamp & propagating deletions)
+      // 1. Sync Exam Dates
       if (remoteProfile.examDates && typeof remoteProfile.examDates === 'object') {
         if (typeof setAllExamDates === 'function') {
           const remoteExamTs = Number(remoteProfile.examDatesUpdatedAt || 0);
@@ -4780,7 +5945,7 @@ class FirebaseSyncService {
         }
       }
 
-      // 2. Sync Settings (Clinical Mode, Gemini API Key) respecting settingsUpdatedAt
+      // 2. Sync Settings (Clinical Mode, Reading Prefs, Custom Goal, Translate, Opt-In Gemini Key)
       if (remoteProfile.settings && typeof remoteProfile.settings === 'object') {
         const remoteSettingsTs = Number(remoteProfile.settingsUpdatedAt || 0);
         const localSettingsTs = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
@@ -4791,8 +5956,13 @@ class FirebaseSyncService {
             clinicalCaseMode,
             geminiApiKey,
             highlightTranslateEnabled,
-            highlightTranslateLang
+            highlightTranslateLang,
+            theme,
+            fontSize,
+            customDailyGoal,
+            syncGeminiKeys
           } = remoteProfile.settings;
+
           if (clinicalCaseMode) {
             const localMode = localStorage.getItem('pedia_clinical_case_mode');
             if (localMode !== clinicalCaseMode) {
@@ -4812,6 +5982,37 @@ class FirebaseSyncService {
               uiNeedsRefresh = true;
             }
           }
+          if (theme === 'light' || theme === 'dark') {
+            if (localStorage.getItem('pedia_theme') !== theme) {
+              localStorage.setItem('pedia_theme', theme);
+              if (typeof window !== 'undefined' && typeof window.applyReadingPrefs === 'function') {
+                window.applyReadingPrefs();
+              }
+              uiNeedsRefresh = true;
+            }
+          }
+          if (fontSize === 'sm' || fontSize === 'md' || fontSize === 'lg') {
+            if (localStorage.getItem('pedia_font_size') !== fontSize) {
+              localStorage.setItem('pedia_font_size', fontSize);
+              if (typeof window !== 'undefined' && typeof window.applyReadingPrefs === 'function') {
+                window.applyReadingPrefs();
+              }
+              uiNeedsRefresh = true;
+            }
+          }
+          if (customDailyGoal !== undefined) {
+            const numGoal = Number(customDailyGoal);
+            if (Number.isFinite(numGoal) && numGoal > 0) {
+              localStorage.setItem('pedia_custom_daily_goal', String(Math.round(numGoal)));
+            } else if (customDailyGoal === null && remoteSettingsTs > localSettingsTs) {
+              localStorage.removeItem('pedia_custom_daily_goal');
+            }
+            uiNeedsRefresh = true;
+          }
+          if (typeof syncGeminiKeys === 'boolean') {
+            localStorage.setItem('pedia_sync_gemini_keys', syncGeminiKeys ? 'true' : 'false');
+          }
+          // Opt-in Gemini API Key sync: never wipe existing local keys if remote omits geminiApiKey
           if (typeof geminiApiKey === 'string') {
             const trimmedRemoteKey = geminiApiKey.trim();
             const localKey = (localStorage.getItem('pedia_gemini_key') || '').trim();
@@ -4819,12 +6020,6 @@ class FirebaseSyncService {
               localStorage.setItem('pedia_gemini_key', trimmedRemoteKey);
               if (typeof window !== 'undefined' && window.geminiService) {
                 window.geminiService.setApiKey(trimmedRemoteKey);
-              }
-              uiNeedsRefresh = true;
-            } else if (!trimmedRemoteKey && remoteSettingsTs > localSettingsTs && localKey) {
-              localStorage.removeItem('pedia_gemini_key');
-              if (typeof window !== 'undefined' && window.geminiService) {
-                window.geminiService.setApiKey('');
               }
               uiNeedsRefresh = true;
             }
@@ -4839,34 +6034,63 @@ class FirebaseSyncService {
       if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeActiveTimer === 'function') {
         const remoteTimer = remoteProfile.activeLessonTimer || null;
         const remoteTimerUpdatedAt = remoteProfile.activeLessonTimerUpdatedAt || (remoteTimer ? remoteTimer.updatedAt : null);
-        lessonTracker.mergeActiveTimer(remoteTimer, remoteTimerUpdatedAt);
-        uiNeedsRefresh = true;
+        if (lessonTracker.mergeActiveTimer(remoteTimer, remoteTimerUpdatedAt)) {
+          uiNeedsRefresh = true;
+        }
       }
 
-      // 4. Sync Lesson Sessions
-      if (Array.isArray(remoteProfile.lessonSessions) && remoteProfile.lessonSessions.length > 0) {
-        if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeSessions === 'function') {
-          const added = lessonTracker.mergeSessions(remoteProfile.lessonSessions);
-          if (added) uiNeedsRefresh = true;
+      // 4. Sync Lesson Sessions + Deletion Tombstones
+      if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeSessions === 'function') {
+        const remoteSessions = Array.isArray(remoteProfile.lessonSessions) ? remoteProfile.lessonSessions : [];
+        const remoteDeleted = Array.isArray(remoteProfile.deletedLessonSessionIds) ? remoteProfile.deletedLessonSessionIds : [];
+        if (remoteSessions.length > 0 || remoteDeleted.length > 0) {
+          const changed = lessonTracker.mergeSessions(remoteSessions, remoteDeleted);
+          if (changed) uiNeedsRefresh = true;
         }
       }
 
       // 5. Active Module Cross-Device Sync
-      if (remoteProfile.activeModuleId && remoteProfile.activeModuleId !== getActiveModuleId()) {
+      if (remoteProfile.activeModuleId && normalizeModuleId(remoteProfile.activeModuleId) !== getActiveModuleId()) {
         const remoteTs = Number(remoteProfile.activeModuleUpdatedAt || 0);
         if (remoteTs > this.lastLocalModuleSwitchTimestamp) {
-          console.log(`📡 Remote module switch requested: ${remoteProfile.activeModuleId}`);
+          const targetMod = normalizeModuleId(remoteProfile.activeModuleId);
+          console.log(`📡 Remote module switch requested: ${targetMod}`);
           if (typeof this.onRemoteModuleSwitch === 'function') {
-            this.onRemoteModuleSwitch(remoteProfile.activeModuleId);
+            this.onRemoteModuleSwitch(targetMod);
           }
         }
       }
 
-      if (uiNeedsRefresh && typeof this.onDataMerged === 'function') {
+      if (uiNeedsRefresh && !options.suppressCallback && typeof this.onDataMerged === 'function') {
         this.onDataMerged(null);
       }
     } finally {
-      this.isApplyingRemoteSnapshot = false;
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
+    }
+  }
+
+  /**
+   * Apply remote studyHistory & firstPassRecords strictly to targetModuleId
+   */
+  _applyRemoteTrackerDataForModule(targetModuleId, remoteData) {
+    if (!remoteData || typeof remoteData !== 'object') return;
+    if (remoteData.studyHistory && typeof remoteData.studyHistory === 'object') {
+      if (typeof studyTracker !== 'undefined' && studyTracker) {
+        if (typeof studyTracker.mergeHistoryForModule === 'function') {
+          studyTracker.mergeHistoryForModule(targetModuleId, remoteData.studyHistory);
+        } else if (typeof studyTracker.mergeHistory === 'function') {
+          studyTracker.mergeHistory(remoteData.studyHistory);
+        }
+      }
+    }
+    if (remoteData.firstPassRecords && typeof remoteData.firstPassRecords === 'object') {
+      if (typeof studyTracker !== 'undefined' && studyTracker) {
+        if (typeof studyTracker.mergeFirstPassRecordsForModule === 'function') {
+          studyTracker.mergeFirstPassRecordsForModule(targetModuleId, remoteData.firstPassRecords);
+        } else if (typeof studyTracker.mergeFirstPassRecords === 'function') {
+          studyTracker.mergeFirstPassRecords(remoteData.firstPassRecords);
+        }
+      }
     }
   }
 
@@ -4875,15 +6099,20 @@ class FirebaseSyncService {
    */
   async handleRemoteModuleUpdate(moduleId, moduleDocRef, remoteData) {
     if (!remoteData || this.isApplyingRemoteSnapshot) return;
-    if (moduleId !== getActiveModuleId()) return;
+    const normalizedMod = normalizeModuleId(moduleId);
+    if (normalizedMod !== getActiveModuleId()) return;
 
-    this.isApplyingRemoteSnapshot = true;
+    this._remoteSnapshotDepth++;
     try {
-      console.log(`📡 Real-time update received for module ${moduleId}`);
+      console.log(`📡 Real-time update received for module ${normalizedMod}`);
 
-      // Fetch chunked reasoning notes
       const remoteNotes = await this.fetchRemoteNotes(moduleDocRef, remoteData);
       remoteData.reasoningNotes = remoteNotes;
+
+      // Re-verify active module did not switch while awaiting note chunks
+      if (normalizedMod !== getActiveModuleId()) return;
+
+      this._applyRemoteTrackerDataForModule(normalizedMod, remoteData);
 
       const localState = this.queueEngine.getStateObject();
       const merged = mergeStates(localState, remoteData);
@@ -4897,9 +6126,9 @@ class FirebaseSyncService {
       }
 
       const notesCount = (merged.reasoningNotes || []).length;
-      this.updateStatus('synced', `En direct (${moduleId}) : ${notesCount} note${notesCount > 1 ? 's' : ''} synchronisée${notesCount > 1 ? 's' : ''}`);
+      this.updateStatus('synced', `En direct (${normalizedMod}) : ${notesCount} note${notesCount > 1 ? 's' : ''} synchronisée${notesCount > 1 ? 's' : ''}`);
     } finally {
-      this.isApplyingRemoteSnapshot = false;
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
     }
   }
 
@@ -4907,17 +6136,17 @@ class FirebaseSyncService {
    * Switch the active Firestore listener when student changes module
    */
   switchListeningModule(newModuleId) {
+    const normalizedMod = normalizeModuleId(newModuleId);
     this.lastLocalModuleSwitchTimestamp = Date.now();
     if (!this.user || !this.isInitialized) return;
-    if (this.activeListeningModuleId === newModuleId) return;
+    if (this.activeListeningModuleId === normalizedMod) return;
 
-    this.setupModuleListener(newModuleId);
-    // Push new active module to profile in background
+    this.setupModuleListener(normalizedMod);
     this.pushProfileToFirestore();
   }
 
   /**
-   * Full synchronisation on login: migrates if needed, pulls profile, pulls active module, sets listeners, pushes back
+   * Full synchronisation on login: migrates if needed, pulls profile & active module, sets listeners, pushes back
    */
   async syncOnLogin() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -4926,24 +6155,23 @@ class FirebaseSyncService {
     this._syncLoginPromise = (async () => {
       try {
         const db = window.firebase.firestore();
-        
-        // 1. Run transparent migration if legacy format detected
+
         await this.checkAndMigrateLegacyData(db);
 
-        // 2. Setup listeners
-        const currentModId = getActiveModuleId();
-        this.setupProfileListener();
-        this.setupModuleListener(currentModId);
-
-        // 3. Pull and merge initial remote state
+        // Pull and merge initial remote state FIRST (may switch active module from profile!)
         await this.pullFromFirestore();
 
-        // 4. Push combined state back
+        // Setup listeners on the resolved active module
+        const resolvedModId = getActiveModuleId();
+        this.setupProfileListener();
+        this.setupModuleListener(resolvedModId);
+
+        // Push combined state back
         await this.pushToFirestore();
 
         this.lastSyncedAt = Date.now().toString();
         localStorage.setItem('pedia_firebase_last_synced', this.lastSyncedAt);
-        this.updateStatus('synced', `Profil & progression synchronisés avec votre compte Google !`);
+        this.updateStatus('synced', 'Profil & progression synchronisés avec votre compte Google !');
       } catch (err) {
         console.error('Sync on login error:', err);
         const friendly = this.getFriendlyFirestoreError(err);
@@ -4957,7 +6185,7 @@ class FirebaseSyncService {
   }
 
   /**
-   * Pull global profile and active module state from Firestore
+   * Pull global profile and active module state from Firestore safely without cross-module corruption
    */
   async pullFromFirestore() {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
@@ -4965,20 +6193,21 @@ class FirebaseSyncService {
     }
 
     this.updateStatus('syncing', 'Récupération depuis Google Cloud...');
+    this._remoteSnapshotDepth++;
 
     try {
       const db = window.firebase.firestore();
       const userDocRef = db.collection('users').doc(this.user.uid);
-      const activeModId = getActiveModuleId();
 
-      // 1. Pull Profile
+      // 1. Pull Profile FIRST (may trigger a remote module switch)
       const profileSnap = await userDocRef.collection('profile').doc('state').get();
       if (profileSnap.exists) {
-        this.handleRemoteProfileUpdate(profileSnap.data());
+        this.handleRemoteProfileUpdate(profileSnap.data(), { allowNested: true, suppressCallback: true });
       }
 
-      // 2. Pull Active Module Progress
-      const modDocRef = userDocRef.collection('modules').doc(activeModId);
+      // 2. Re-read effective activeModuleId AFTER profile update!
+      const effectiveModId = getActiveModuleId();
+      const modDocRef = userDocRef.collection('modules').doc(effectiveModId);
       const modSnap = await modDocRef.get();
 
       let merged = null;
@@ -4987,17 +6216,23 @@ class FirebaseSyncService {
         const remoteNotes = await this.fetchRemoteNotes(modDocRef, remoteData);
         remoteData.reasoningNotes = remoteNotes;
 
-        const localState = this.queueEngine.getStateObject();
-        merged = mergeStates(localState, remoteData);
-        this.queueEngine.applyMergedState(merged);
-      } else {
-        // Fallback: If modules/pediatrie does not exist yet, check legacy pedia
-        if (activeModId === 'pediatrie') {
-          const legacySnap = await userDocRef.collection('pedia').doc('progress').get();
-          if (legacySnap.exists) {
-            const legacyData = legacySnap.data() || {};
-            const legacyNotes = await this.fetchRemoteNotes(userDocRef.collection('pedia'), legacyData);
-            legacyData.reasoningNotes = legacyNotes;
+        // Ensure module did not switch while awaiting chunks
+        if (effectiveModId === getActiveModuleId()) {
+          this._applyRemoteTrackerDataForModule(effectiveModId, remoteData);
+          const localState = this.queueEngine.getStateObject();
+          merged = mergeStates(localState, remoteData);
+          this.queueEngine.applyMergedState(merged);
+        }
+      } else if (effectiveModId === 'pediatrie') {
+        const legacyPediaCollection = userDocRef.collection('pedia');
+        const legacySnap = await legacyPediaCollection.doc('progress').get();
+        if (legacySnap.exists) {
+          const legacyData = legacySnap.data() || {};
+          const legacyNotes = await this.fetchLegacyPediaNotes(legacyPediaCollection, legacyData);
+          legacyData.reasoningNotes = legacyNotes;
+
+          if (effectiveModId === getActiveModuleId()) {
+            this._applyRemoteTrackerDataForModule('pediatrie', legacyData);
             const localState = this.queueEngine.getStateObject();
             merged = mergeStates(localState, legacyData);
             this.queueEngine.applyMergedState(merged);
@@ -5020,11 +6255,13 @@ class FirebaseSyncService {
       const friendly = this.getFriendlyFirestoreError(err);
       this.updateStatus('error', friendly);
       return { success: false, error: friendly };
+    } finally {
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
     }
   }
 
   /**
-   * Push profile state (exam dates, settings, active module, timer, sessions)
+   * Push profile state (exam dates, reading prefs, opt-in Gemini key, active module, timer, sessions & tombstones)
    */
   async pushProfileToFirestore() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -5036,22 +6273,37 @@ class FirebaseSyncService {
       const examDates = typeof getAllExamDates === 'function' ? getAllExamDates() : {};
       const examDatesUpdatedAt = typeof getExamDatesUpdatedAt === 'function' ? getExamDatesUpdatedAt() : 0;
       const clinicalMode = localStorage.getItem('pedia_clinical_case_mode') || 'sequential';
-      const geminiKey = localStorage.getItem('pedia_gemini_key') || '';
       const highlightTranslateEnabled = typeof isHighlightTranslateEnabled === 'function' ? isHighlightTranslateEnabled() : true;
       const highlightTranslateLang = typeof getHighlightTranslateLang === 'function' ? getHighlightTranslateLang() : 'ar';
+      const theme = localStorage.getItem('pedia_theme') || 'dark';
+      const fontSize = localStorage.getItem('pedia_font_size') || 'md';
+      const rawCustomGoal = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+      const customDailyGoal = (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null;
+      const syncGeminiKeys = isSyncGeminiKeysOptedIn();
       const settingsUpdatedAt = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
+
+      const settingsPayload = {
+        clinicalCaseMode: clinicalMode,
+        highlightTranslateEnabled,
+        highlightTranslateLang,
+        theme,
+        fontSize,
+        customDailyGoal,
+        syncGeminiKeys
+      };
+      // Opt-in only: omit geminiApiKey completely when syncGeminiKeys is false so local keys on other devices are untouched
+      if (syncGeminiKeys) {
+        settingsPayload.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
+      }
+
+      const writeId = this._nextClientWriteId();
 
       const profilePayload = sanitizeForFirestore({
         activeModuleId: getActiveModuleId(),
         activeModuleUpdatedAt: this.lastLocalModuleSwitchTimestamp || Date.now(),
         examDates,
         examDatesUpdatedAt: examDatesUpdatedAt || Date.now(),
-        settings: {
-          clinicalCaseMode: clinicalMode,
-          geminiApiKey: geminiKey,
-          highlightTranslateEnabled,
-          highlightTranslateLang
-        },
+        settings: settingsPayload,
         settingsUpdatedAt: settingsUpdatedAt || Date.now(),
         activeLessonTimer: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getActiveTimer === 'function')
           ? lessonTracker.getActiveTimer()
@@ -5062,10 +6314,16 @@ class FirebaseSyncService {
         lessonSessions: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getRawSessions === 'function')
           ? lessonTracker.getRawSessions()
           : [],
+        deletedLessonSessionIds: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getDeletedSessionIds === 'function')
+          ? lessonTracker.getDeletedSessionIds()
+          : [],
         userEmail: this.user.email || '',
         userDisplayName: this.user.displayName || '',
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+
+      // Attach FieldValue sentinel AFTER sanitizeForFirestore
+      profilePayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
       await profileDocRef.set(profilePayload, { merge: true });
     } catch (e) {
@@ -5074,29 +6332,30 @@ class FirebaseSyncService {
   }
 
   /**
-   * Push module state (SRS stats, queue, cursor, studyHistory, firstPassRecords, chunked notes)
+   * Push module state (SRS stats, queue, cursor, flags, personal notes, studyHistory, firstPassRecords, chunked notes)
    */
   async pushModuleToFirestore(moduleId = getActiveModuleId(), explicitState = null) {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
       return { success: false, error: 'Non connecté à Google' };
     }
 
+    const normalizedMod = normalizeModuleId(moduleId);
+
     try {
       const db = window.firebase.firestore();
-      const modDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(moduleId);
+      const modDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(normalizedMod);
 
       const state = explicitState || this.queueEngine.getStateObject();
       const rawNotes = Array.isArray(state.reasoningNotes) ? state.reasoningNotes : [];
       const slimmedNotes = rawNotes.map(n => toSlimNote(n));
 
-      // 1. Chunk reasoning notes into batches of 50 (~60 KB each)
       const CHUNK_SIZE = 50;
       const noteChunks = [];
       for (let i = 0; i < slimmedNotes.length; i += CHUNK_SIZE) {
         noteChunks.push(slimmedNotes.slice(i, i + CHUNK_SIZE));
       }
 
-      // 2. Compact question stats (omit untouched questions)
+      // Compact question stats (omit untouched questions)
       const compactStats = {};
       const rawStats = state.stats || {};
       for (const [uid, st] of Object.entries(rawStats)) {
@@ -5111,39 +6370,43 @@ class FirebaseSyncService {
         }
       }
 
-      // 3. Collect module first-pass discovery records
       const firstPassRecords = (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.getRawFirstPassRecords === 'function')
         ? studyTracker.getRawFirstPassRecords()
         : {};
 
-      // 4. Collect study history
       const studyHistory = (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.getRawHistory === 'function')
         ? studyTracker.getRawHistory()
         : (state.studyHistory || {});
 
-      // 5. Build module progress payload (~25-35 KB, guaranteed far below 1MB)
+      const writeId = this._nextClientWriteId();
+
       const modulePayload = sanitizeForFirestore({
-        moduleId,
+        moduleId: normalizedMod,
         version: 2,
         exportedAt: state.exportedAt || new Date().toISOString(),
         stats: compactStats,
         queue: state.queue || [],
         cursor: state.cursor || 0,
         selectedChapterIds: state.selectedChapterIds || [],
-        selectedChaptersUpdatedAt: state.selectedChaptersUpdatedAt || Date.now(),
+        selectedChaptersUpdatedAt: state.selectedChaptersUpdatedAt || 0,
         totalMistakesCount: state.totalMistakesCount || 0,
         snoozedQuestions: state.snoozedQuestions || {},
+        flaggedQuestions: state.flaggedQuestions || {},
+        personalNotes: state.personalNotes || {},
+        personalNotesUpdatedAt: state.personalNotesUpdatedAt || {},
+        dismissedNoteUids: state.dismissedNoteUids || {},
+        activeDrillMode: state.activeDrillMode || 'all',
         todayTracker: state.todayTracker || null,
         studyHistory,
         firstPassRecords,
         notesCount: slimmedNotes.length,
         notesChunksCount: noteChunks.length,
-        reasoningNotes: [] // Explicitly cleared from main document
+        reasoningNotes: [],
+        lastWriteId: writeId
       });
 
       modulePayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // 6. Atomic batch write for module progress doc and all chunk documents
       const batch = db.batch();
       batch.set(modDocRef, modulePayload, { merge: true });
 
@@ -5152,14 +6415,13 @@ class FirebaseSyncService {
         const chunkData = sanitizeForFirestore({
           chunkIndex: i,
           totalChunks: noteChunks.length,
-          notes: noteChunks[i],
-          updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          notes: noteChunks[i]
         });
+        chunkData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
         batch.set(chunkRef, chunkData);
       }
 
-      // 7. Clean up any excess chunk docs if note count decreased
-      const chunkTrackingKey = `pedia_firebase_chunks_${moduleId}`;
+      const chunkTrackingKey = `pedia_firebase_chunks_${normalizedMod}`;
       const prevChunksCount = Number(localStorage.getItem(chunkTrackingKey) || 0);
       if (prevChunksCount > noteChunks.length) {
         for (let i = noteChunks.length; i < prevChunksCount; i++) {
@@ -5171,13 +6433,13 @@ class FirebaseSyncService {
       await batch.commit();
       return { success: true, notesCount: slimmedNotes.length };
     } catch (err) {
-      console.error(`Push to Firestore error for module ${moduleId}:`, err);
+      console.error(`Push to Firestore error for module ${normalizedMod}:`, err);
       throw err;
     }
   }
 
   /**
-   * Push current state (Profile + Active Module) to Firestore atomically
+   * Push current state (Profile + Active Module) to Firestore with serialized queue protection
    */
   async pushToFirestore(explicitState = null) {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
@@ -5193,13 +6455,16 @@ class FirebaseSyncService {
       return { success: true, skipped: 'Receiving remote snapshot' };
     }
 
+    if (this.isPushing) {
+      this._pendingPush = true;
+      return { success: true, queued: true };
+    }
+
     this.isPushing = true;
     this.updateStatus('syncing', 'Sauvegarde vers Google Cloud...');
 
     try {
       const activeModId = getActiveModuleId();
-
-      // Push profile & active module
       await this.pushProfileToFirestore();
       const res = await this.pushModuleToFirestore(activeModId, explicitState);
 
@@ -5208,19 +6473,23 @@ class FirebaseSyncService {
 
       const notesCount = res?.notesCount || 0;
       this.updateStatus('synced', `Enregistré : Profil & ${notesCount} note${notesCount > 1 ? 's' : ''} sauvegardée${notesCount > 1 ? 's' : ''} sur Google Cloud`);
-      this.isPushing = false;
       return { success: true };
     } catch (err) {
-      this.isPushing = false;
       console.error('Push to Firestore error:', err);
       const friendly = this.getFriendlyFirestoreError(err);
       this.updateStatus('error', friendly);
       return { success: false, error: friendly };
+    } finally {
+      this.isPushing = false;
+      if (this._pendingPush) {
+        this._pendingPush = false;
+        this.pushToFirestore();
+      }
     }
   }
 
   /**
-   * Debounced automatic push: triggered automatically after each answered question or timer change
+   * Debounced automatic push
    */
   triggerAutoPush(immediate = false) {
     if (!this.user || !this.isInitialized) return;
@@ -5237,6 +6506,7 @@ class FirebaseSyncService {
     }
 
     this.autoPushTimer = setTimeout(() => {
+      this.autoPushTimer = null;
       this.pushToFirestore();
     }, 1200);
   }
@@ -5295,13 +6565,40 @@ class FirebaseSyncService {
 
 // --- src/services/updateService.js ---
 // Update Management Service for PédiaDrill
-// Checks GitHub Releases for new APK versions, notifies the user, and triggers direct download.
+// Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.6.9';
+const CURRENT_APP_VERSION = '1.7.0';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
+const UPDATE_FETCH_TIMEOUT_MS = 10000; // 10s network timeout
 const LAST_CHECK_KEY = 'pedia_last_update_check_ts';
+
+const ALLOWED_UPDATE_HOSTS = [
+  'github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com'
+];
+
+function validateUpdateUrl(candidate) {
+  if (!candidate || typeof candidate !== 'string') return '';
+  if (typeof sanitizeUrl === 'function') {
+    return sanitizeUrl(candidate, {
+      allowRelative: false,
+      allowDataImage: false,
+      allowedHosts: ALLOWED_UPDATE_HOSTS
+    });
+  }
+  try {
+    const parsed = new URL(candidate.trim());
+    if (parsed.protocol !== 'https:') return '';
+    const host = parsed.hostname.toLowerCase();
+    const ok = ALLOWED_UPDATE_HOSTS.some(h => host === h || host.endsWith(`.${h}`));
+    return ok ? parsed.toString() : '';
+  } catch {
+    return '';
+  }
+}
 
 class UpdateService {
   constructor() {
@@ -5340,7 +6637,6 @@ class UpdateService {
   async checkForUpdates(manual = false) {
     if (this.isChecking) return;
 
-    // Cooldown check for automatic background check
     const now = Date.now();
     if (!manual) {
       try {
@@ -5356,23 +6652,22 @@ class UpdateService {
     this.isChecking = true;
     this.updateStatusText('Vérification en cours...', true);
 
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), UPDATE_FETCH_TIMEOUT_MS) : null;
+
     try {
       const response = await fetch(GITHUB_API_URL, {
         headers: {
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'PediaDrill-App'
-        }
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        signal: controller ? controller.signal : undefined
       });
 
-      try {
-        localStorage.setItem(LAST_CHECK_KEY, String(now));
-      } catch (e) {}
-
       if (response.status === 404) {
-        // No releases published yet on GitHub
+        try { localStorage.setItem(LAST_CHECK_KEY, String(now)); } catch {}
         this.updateStatusText(`Application à jour (v${this.currentVersion}) - Aucun tag sur GitHub.`);
         if (manual) {
-          this.showToast(`✅ Vous utilisez la version la plus récente (v${this.currentVersion}).`);
+          this.showToast(`✅ Vous utilisez la version la plus récente (v${this.currentVersion}).`, { type: 'success' });
         }
         return;
       }
@@ -5382,6 +6677,7 @@ class UpdateService {
       }
 
       const release = await response.json();
+      try { localStorage.setItem(LAST_CHECK_KEY, String(now)); } catch {}
       this.latestRelease = release;
 
       const remoteTag = release.tag_name || release.name || '';
@@ -5393,64 +6689,79 @@ class UpdateService {
       } else {
         this.updateStatusText(`✅ Version à jour (v${this.currentVersion})`);
         if (manual) {
-          this.showToast(`✅ Vous êtes à jour avec la dernière version (v${this.currentVersion}).`);
+          this.showToast(`✅ Vous êtes à jour avec la dernière version (v${this.currentVersion}).`, { type: 'success' });
         }
       }
     } catch (err) {
+      const isTimeout = err && err.name === 'AbortError';
       console.warn('[UpdateService] Check failed:', err);
-      this.updateStatusText('Impossible de joindre GitHub');
+      this.updateStatusText(isTimeout ? 'Délai dépassé (GitHub)' : 'Impossible de joindre GitHub');
       if (manual) {
-        this.showToast('⚠️ Impossible de vérifier les mises à jour (vérifiez votre connexion Internet).');
+        this.showToast(
+          isTimeout
+            ? '⚠️ Délai dépassé lors de la vérification des mises à jour.'
+            : '⚠️ Impossible de vérifier les mises à jour (vérifiez votre connexion Internet).',
+          { type: 'warning' }
+        );
       }
     } finally {
+      if (timeoutId) clearTimeout(timeoutId);
       this.isChecking = false;
     }
   }
 
   /**
-   * Find direct APK asset download URL or fallback to release webpage
+   * Find validated direct APK asset download URL or fallback to release webpage
    */
   getApkDownloadUrl(release) {
-    if (!release) return `https://github.com/${GITHUB_REPO}/releases/latest`;
+    const fallbackUrl = `https://github.com/${GITHUB_REPO}/releases/latest`;
+    if (!release) return fallbackUrl;
 
     if (Array.isArray(release.assets) && release.assets.length > 0) {
-      // Prioritize PediaDrill.apk or any .apk file
-      const apkAsset = release.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+      const apkAsset = release.assets.find(a => a && a.name && a.name.toLowerCase().endsWith('.apk'));
       if (apkAsset && apkAsset.browser_download_url) {
-        return apkAsset.browser_download_url;
+        const safeApk = validateUpdateUrl(apkAsset.browser_download_url);
+        if (safeApk) return safeApk;
       }
     }
 
-    // Fallback to release page
-    return release.html_url || `https://github.com/${GITHUB_REPO}/releases/latest`;
+    const safeHtml = validateUpdateUrl(release.html_url);
+    return safeHtml || fallbackUrl;
   }
 
   /**
-   * Trigger direct APK download or open in external system browser on Android
+   * Trigger direct APK download or open in external browser safely
    */
   downloadAndInstall(url) {
-    if (!url) return;
+    const safeUrl = validateUpdateUrl(url);
+    if (!safeUrl) {
+      this.showToast('⚠️ Lien de téléchargement invalide ou non autorisé.', { type: 'error' });
+      return false;
+    }
 
     try {
-      // On Android Capacitor native shell, open in system browser to trigger download manager
-      if (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform()) {
-        window.open(url, '_system');
+      if (typeof window !== 'undefined' && window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
       } else {
         const a = document.createElement('a');
-        a.href = url;
+        a.href = safeUrl;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
       }
+      return true;
     } catch (e) {
-      window.location.href = url;
+      if (typeof window !== 'undefined') {
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
+      }
+      return false;
     }
   }
 
   /**
-   * Displays the update modal with release details
+   * Displays the update modal with safely formatted release details
    */
   openUpdateModal(release) {
     const modal = document.getElementById('modal-app-update');
@@ -5468,38 +6779,73 @@ class UpdateService {
 
     if (dateEl && release.published_at) {
       const d = new Date(release.published_at);
-      dateEl.textContent = `Publiée le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      if (!Number.isNaN(d.getTime())) {
+        dateEl.textContent = `Publiée le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      }
     }
 
     if (notesEl) {
       const rawBody = (release.body || 'Mise à jour de maintenance et améliorations de performances.').trim();
-      // Format simple markdown lines (bullet points, bold)
-      const formatted = rawBody
+      const escapedLines = rawBody
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/^[\*\-]\s+(.*)$/gm, '<li>$1</li>')
-        .replace(/\n\n/g, '<br><br>');
+        .split(/\r?\n/);
 
-      notesEl.innerHTML = formatted.includes('<li>') ? `<ul>${formatted}</ul>` : formatted;
+      let html = '';
+      let inList = false;
+      for (const line of escapedLines) {
+        const trimmed = line.trim();
+        const bullet = trimmed.match(/^[\*\-]\s+(.*)$/);
+        if (bullet) {
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+          html += `<li>${bullet[1]}</li>`;
+        } else {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          if (trimmed) {
+            html += `<p>${trimmed}</p>`;
+          }
+        }
+      }
+      if (inList) html += '</ul>';
+      notesEl.innerHTML = html || '<p>Mise à jour de maintenance et améliorations de performances.</p>';
     }
 
     const downloadUrl = this.getApkDownloadUrl(release);
     if (btnDownload) {
       btnDownload.onclick = () => {
-        this.downloadAndInstall(downloadUrl);
-        modal.style.display = 'none';
-        this.showToast('🚀 Téléchargement de l\'APK en cours dans vos notifications Android...');
+        const started = this.downloadAndInstall(downloadUrl);
+        this.closeUpdateModal();
+        if (started) {
+          this.showToast("🚀 Téléchargement de l'APK en cours...", { type: 'success' });
+        }
       };
     }
 
-    modal.style.display = 'flex';
+    if (typeof openModal === 'function') {
+      openModal(modal, { onClose: () => this.closeUpdateModal() });
+    } else {
+      modal.style.display = 'flex';
+    }
   }
 
   closeUpdateModal() {
     const modal = document.getElementById('modal-app-update');
-    if (modal) modal.style.display = 'none';
+    if (!modal) return;
+    if (typeof closeModal === 'function') {
+      closeModal(modal);
+    } else {
+      modal.style.display = 'none';
+    }
   }
 
   updateStatusText(msg, isLoading = false) {
@@ -5512,24 +6858,10 @@ class UpdateService {
     }
   }
 
-  showToast(message) {
-    const existing = document.getElementById('pedia-toast-alert');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.id = 'pedia-toast-alert';
-    toast.className = 'pedia-toast-alert';
-    toast.textContent = message;
-    document.body.appendChild(toast);
-
-    setTimeout(() => {
-      toast.classList.add('show');
-    }, 50);
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 300);
-    }, 4500);
+  showToast(message, options = null) {
+    if (typeof showAppToast === 'function') {
+      showAppToast(message, options);
+    }
   }
 }
 
@@ -5566,6 +6898,66 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|avif);base64,[A-Za-z0-9+/=\s]+$/i;
+const CAMEL_MEDICAL_WHITELIST_RE = /^(?:P[ée]diaDrill|DiGeorge|MacConkey|McBurney|McCune|DeQuervain|DeToni|VonWillebrand|UpToDate|PubMed|MedScape|BioM[ée]rieux|GlaxoSmithKline|JavaScript|TypeScript|GitHub|YouTube|WhatsApp|iPhone|iPad|iKb|Ig[AGMED]|sIgA|HbA1c|NaCl|CaCl2|KCl|MgSO4|NaHCO3|SpO2|PaO2|PaCO2|FiO2|pH|mEq|mOsm|kCal|mRNA|tRNA|cAMP|eGFR|hCG|tPA|vWF)$/i;
+const CAMEL_MEDICAL_PREFIX_RE = /^(?:mc|mac|von|van|anti|auto|post|n[ée]o|neo|hypo|hyper|mono|poly|micro|macro|milli|kilo|nano|pico|immuno|neuro|cardio|h[ée]pato|n[ée]phro|pneumo|gastro|endo|h[ée]mo|h[ée]mato|onco|ortho|rhumato|gyn[ée]co|dermato|ophtalmo|psycho|pharmaco|physio|patho|staphylo|strepto|myco|ent[ée]ro|entero|c[ée]pha|fluoro|hydro|pseudo|intra|extra|sous|trans|inter|p[ée]ri|peri|para|sub|super|ultra|r[ée]tro|retro|m[ée]ta|meta|iso|allo|x[ée]no|p[ée]dia|bio|pub|med|git|you|whats|java|type|upTo)$/i;
+
+function sanitizeUrl(url, { allowRelative = true, allowDataImage = false, allowedHosts = null } = {}) {
+  if (typeof url !== 'string') return '';
+  const cleaned = url.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (!cleaned) return '';
+
+  const lowerCompact = cleaned.replace(/\s+/g, '').toLowerCase();
+
+  // Reject dangerous schemes explicitly
+  if (/^(?:javascript|vbscript|file|blob):/.test(lowerCompact)) {
+    return '';
+  }
+
+  // Handle data: URIs strictly (opt-in raster base64 images only; never SVG/HTML)
+  if (/^data:/i.test(lowerCompact)) {
+    if (allowDataImage && SAFE_DATA_IMAGE_RE.test(cleaned)) {
+      return cleaned;
+    }
+    return '';
+  }
+
+  // Reject protocol-relative URLs (//evil.com)
+  if (cleaned.startsWith('//')) {
+    return '';
+  }
+
+  // Handle relative paths (./, ../, / single-slash)
+  if (cleaned.startsWith('./') || cleaned.startsWith('../') || cleaned.startsWith('/')) {
+    if (!allowRelative) return '';
+    return cleaned;
+  }
+
+  // Absolute HTTP(S) URLs
+  if (/^https?:\/\//i.test(cleaned)) {
+    try {
+      const parsed = new URL(cleaned);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return '';
+      }
+      if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
+        if (parsed.protocol !== 'https:') return '';
+        const host = parsed.hostname.toLowerCase();
+        const isAllowed = allowedHosts.some(h => {
+          const norm = String(h || '').trim().toLowerCase().replace(/^\.+/, '');
+          return norm && (host === norm || host.endsWith('.' + norm));
+        });
+        if (!isAllowed) return '';
+      }
+      return cleaned;
+    } catch {
+      return '';
+    }
+  }
+
+  return '';
+}
+
 function parseMarkdownInline(text) {
   if (!text) return '';
   const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(String(text)) : String(text))
@@ -5588,10 +6980,17 @@ function formatMedicalContent(raw) {
   if (!raw || typeof raw !== 'string') return '';
 
   let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(raw) : raw.trim();
-  text = text.replace(/[\u200B-\u200D\uFEFF]/g, '');
+  text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '');
   text = text.replace(/([^\n\r])\s*([➢⁃•►▶✔✓])\s*/g, '$1\n$2 ');
   text = text.replace(/[\u00a0\s]{3,}([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ0-9<])/g, '\n- $1');
-  text = text.replace(/([a-zàâäéèêëîïôöùûüç]{3,})([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]{2,})/g, '$1.\n\n$2');
+  text = text.replace(/(https?:\/\/\S+)|([A-Za-zÀ-ÖØ-öø-ÿ0-9'-]*[a-zàâäéèêëîïôöùûüç]{3,})([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]{2,})/g, (match, urlPart, leftWord, rightWord) => {
+    if (urlPart) return urlPart;
+    const fullToken = `${leftWord}${rightWord}`;
+    if (CAMEL_MEDICAL_WHITELIST_RE.test(fullToken) || CAMEL_MEDICAL_PREFIX_RE.test(leftWord)) {
+      return match;
+    }
+    return `${leftWord}.\n\n${rightWord}`;
+  });
   text = text.replace(/([a-z0-9\)])\s*\.\s*([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ])/g, '$1. $2');
   text = text.replace(/([a-z0-9\)])\s*\.\s*(Amyotrophie|H[ée]patom[ée]galie|Distension|L[ée]sions|Biologie|An[ée]mie|Troubles?|Signes?|Phase|Aspect|Examens?|Culture|Ponction|Traitement|Diagnostic|Pronostic|Surveillance|Lutte|Am[ée]lioration|Inconv[ée]nient|Lorsque|Elle|Il|Les|La|Le|Des|En|Pour|Dans)\b/g, '$1.\n\n$2');
   text = text.replace(/(^|[^\n\r])\s*([a-eA-E])\s*[-–/:]\s*(?:-?\s*)?(Vrai|Faux|VRAI|FAUX|Fausse|Juste|Perplexe)\b/gi, '$1\n- **$2) $3** : ');
@@ -5722,6 +7121,7 @@ function formatMedicalContent(raw) {
 if (typeof window !== 'undefined') {
   window.cleanLatexMath = cleanLatexMath;
   window.formatMedicalContent = formatMedicalContent;
+  window.sanitizeUrl = sanitizeUrl;
 }
 
 function formatReasoningNote(noteText) {
@@ -6034,12 +7434,32 @@ function formatDigitalClockTime(totalSeconds) {
 
 // --- src/utils/uiDialogs.js ---
 // ============================================================================
-// Utilitaires UI Non-Bloquants (Toasts, Modales de Confirmation, Icônes, Confetti)
+// Utilitaires UI Non-Bloquants (Modales a11y, Toasts empilés, Icônes, Confetti)
 // ============================================================================
+
+const UI_MODAL_FOCUSABLE_SELECTOR = [
+  'button:not([disabled])',
+  '[href]',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])'
+].join(', ');
+
+const UI_TOAST_MAX_VISIBLE = 3;
+const UI_VALID_TOAST_TYPES = new Set(['info', 'success', 'warning', 'error']);
+
+const uiOpenModalsMap = new Map();
+const uiModalStack = [];
 
 function refreshLucide(container = null) {
   if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
-    if (container && (container instanceof Element || container instanceof DocumentFragment)) {
+    const isDomRoot = container && (
+      (typeof Element !== 'undefined' && container instanceof Element) ||
+      (typeof DocumentFragment !== 'undefined' && container instanceof DocumentFragment) ||
+      (typeof container.querySelectorAll === 'function' && container.nodeType)
+    );
+    if (isDomRoot) {
       window.lucide.createIcons({ root: container });
     } else {
       window.lucide.createIcons();
@@ -6048,69 +7468,314 @@ function refreshLucide(container = null) {
 }
 
 function triggerMasteryConfetti() {
-  if (typeof window !== 'undefined' && typeof window.confetti === 'function') {
-    window.confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
+  if (typeof window === 'undefined' || typeof window.confetti !== 'function') return;
+  if (typeof window.matchMedia === 'function') {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+    } catch {}
+  }
+  window.confetti({
+    particleCount: 80,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+}
+
+function uiResolveModalElement(modalOrId) {
+  if (!modalOrId) return null;
+  if (typeof modalOrId === 'string') {
+    return typeof document !== 'undefined' ? document.getElementById(modalOrId) : null;
+  }
+  return modalOrId;
+}
+
+function uiIsElementVisible(el) {
+  if (!el) return false;
+  if (el.style && el.style.display === 'none') return false;
+  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function' && el.nodeType === 1) {
+    try {
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+    } catch {}
+  }
+  return true;
+}
+
+function uiGetModalFocusables(modalEl) {
+  if (!modalEl || typeof modalEl.querySelectorAll !== 'function') return [];
+  const raw = Array.from(modalEl.querySelectorAll(UI_MODAL_FOCUSABLE_SELECTOR) || []);
+  return raw.filter(el => el && !el.disabled && uiIsElementVisible(el));
+}
+
+function isAnyModalOpen() {
+  if (uiModalStack.length > 0) {
+    for (let i = uiModalStack.length - 1; i >= 0; i--) {
+      const el = uiModalStack[i];
+      if (el && el.style && el.style.display !== 'none' && el.style.display !== '') {
+        return true;
+      }
+    }
+  }
+  if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+    const overlays = Array.from(document.querySelectorAll('.modal-overlay') || []);
+    return overlays.some(el => el && el.style && (el.style.display === 'flex' || el.style.display === 'block'));
+  }
+  return false;
+}
+
+function openModal(modalOrId, { initialFocusSelector = null, onClose = null, onKeyDown = null } = {}) {
+  const modalEl = uiResolveModalElement(modalOrId);
+  if (!modalEl) return null;
+
+  // Clean up any existing binding if re-opened without closing
+  if (uiOpenModalsMap.has(modalEl)) {
+    const prevEntry = uiOpenModalsMap.get(modalEl);
+    if (prevEntry && prevEntry.keydownHandler && typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+      document.removeEventListener('keydown', prevEntry.keydownHandler);
+    }
+    const existingIdx = uiModalStack.indexOf(modalEl);
+    if (existingIdx !== -1) uiModalStack.splice(existingIdx, 1);
+  }
+
+  if (typeof modalEl.getAttribute === 'function' && typeof modalEl.setAttribute === 'function') {
+    if (!modalEl.getAttribute('role')) {
+      modalEl.setAttribute('role', 'dialog');
+    }
+    modalEl.setAttribute('aria-modal', 'true');
+  }
+
+  const previousFocus = (typeof document !== 'undefined' && document.activeElement) ? document.activeElement : null;
+
+  modalEl.style.display = 'flex';
+  if (typeof document !== 'undefined' && document.body && document.body.classList) {
+    document.body.classList.add('modal-open');
+  }
+
+  const keydownHandler = (e) => {
+    if (!modalEl || modalEl.style.display === 'none') return;
+    const topModal = uiModalStack[uiModalStack.length - 1];
+    if (topModal !== modalEl) return;
+
+    if (typeof onKeyDown === 'function') {
+      const handled = onKeyDown(e);
+      if (handled) return;
+    }
+
+    if (e.key === 'Escape') {
+      e.preventDefault?.();
+      e.stopPropagation?.();
+      if (typeof onClose === 'function') {
+        onClose();
+      } else {
+        closeModal(modalEl);
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = uiGetModalFocusables(modalEl);
+      if (focusables.length === 0) {
+        e.preventDefault?.();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = typeof document !== 'undefined' ? document.activeElement : null;
+      const isInside = active && (typeof modalEl.contains === 'function' ? modalEl.contains(active) : focusables.includes(active));
+
+      if (e.shiftKey) {
+        if (!isInside || active === first) {
+          e.preventDefault?.();
+          last.focus?.();
+        }
+      } else {
+        if (!isInside || active === last) {
+          e.preventDefault?.();
+          first.focus?.();
+        }
+      }
+    }
+  };
+
+  uiModalStack.push(modalEl);
+  uiOpenModalsMap.set(modalEl, {
+    modalEl,
+    previousFocus,
+    onClose,
+    keydownHandler
+  });
+
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('keydown', keydownHandler);
+  }
+
+  // Focus target element cleanly
+  let focusTarget = null;
+  if (initialFocusSelector && typeof modalEl.querySelector === 'function') {
+    focusTarget = modalEl.querySelector(initialFocusSelector);
+  }
+  if (!focusTarget) {
+    const focusables = uiGetModalFocusables(modalEl);
+    focusTarget = focusables[0] || modalEl;
+  }
+  if (focusTarget && typeof focusTarget.focus === 'function') {
+    try {
+      focusTarget.focus();
+    } catch {}
+  }
+
+  return modalEl;
+}
+
+function closeModal(modalOrId) {
+  const modalEl = uiResolveModalElement(modalOrId);
+  if (!modalEl) return;
+
+  modalEl.style.display = 'none';
+
+  const entry = uiOpenModalsMap.get(modalEl);
+  if (entry) {
+    if (entry.keydownHandler && typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+      document.removeEventListener('keydown', entry.keydownHandler);
+    }
+    uiOpenModalsMap.delete(modalEl);
+  }
+
+  const stackIdx = uiModalStack.indexOf(modalEl);
+  if (stackIdx !== -1) {
+    uiModalStack.splice(stackIdx, 1);
+  }
+
+  if (typeof document !== 'undefined' && document.body && document.body.classList && !isAnyModalOpen()) {
+    document.body.classList.remove('modal-open');
+  }
+
+  if (entry && entry.previousFocus && typeof entry.previousFocus.focus === 'function') {
+    const isConnected = entry.previousFocus.isConnected !== false;
+    if (isConnected) {
+      try {
+        entry.previousFocus.focus();
+      } catch {}
+    }
   }
 }
 
-function showAppToast(message, optionsOrUndo = null, undoLabel = 'Annuler', durationMs = 4500) {
-  if (typeof document === 'undefined' || !document.body) return;
+function uiEnsureToastStack() {
+  if (typeof document === 'undefined' || !document.body) return null;
+  let stack = document.getElementById('pedia-toast-stack');
+  if (stack && stack.parentElement) return stack;
 
-  const existing = document.getElementById('pedia-toast-alert');
-  if (existing) existing.remove();
+  stack = document.createElement('div');
+  stack.id = 'pedia-toast-stack';
+  stack.className = 'pedia-toast-stack';
+  stack.setAttribute?.('role', 'region');
+  stack.setAttribute?.('aria-label', 'Notifications');
+  document.body.appendChild(stack);
+  return stack;
+}
 
-  let onUndo = null;
-  let effectiveUndoLabel = undoLabel;
+function showAppToast(message, typeOrOptions = null, undoLabel = 'Annuler', durationMs = 4500) {
+  if (typeof document === 'undefined' || !document.body) return null;
+
+  let actionCallback = null;
+  let effectiveActionLabel = undoLabel || 'Annuler';
   let effectiveDuration = durationMs;
   let toastType = 'info';
 
-  if (typeof optionsOrUndo === 'function') {
-    onUndo = optionsOrUndo;
-  } else if (optionsOrUndo && typeof optionsOrUndo === 'object') {
-    toastType = optionsOrUndo.type || 'info';
-    if (typeof optionsOrUndo.onUndo === 'function') onUndo = optionsOrUndo.onUndo;
-    if (optionsOrUndo.undoLabel) effectiveUndoLabel = optionsOrUndo.undoLabel;
-    if (typeof optionsOrUndo.durationMs === 'number') effectiveDuration = optionsOrUndo.durationMs;
+  if (typeof typeOrOptions === 'string') {
+    toastType = UI_VALID_TOAST_TYPES.has(typeOrOptions) ? typeOrOptions : 'info';
+  } else if (typeof typeOrOptions === 'function') {
+    actionCallback = typeOrOptions;
+  } else if (typeOrOptions && typeof typeOrOptions === 'object') {
+    if (typeof typeOrOptions.type === 'string' && UI_VALID_TOAST_TYPES.has(typeOrOptions.type)) {
+      toastType = typeOrOptions.type;
+    }
+    if (typeof typeOrOptions.onAction === 'function') {
+      actionCallback = typeOrOptions.onAction;
+    } else if (typeof typeOrOptions.onUndo === 'function') {
+      actionCallback = typeOrOptions.onUndo;
+    }
+    if (typeOrOptions.actionLabel) {
+      effectiveActionLabel = typeOrOptions.actionLabel;
+    } else if (typeOrOptions.undoLabel) {
+      effectiveActionLabel = typeOrOptions.undoLabel;
+    }
+    if (typeof typeOrOptions.duration === 'number') {
+      effectiveDuration = typeOrOptions.duration;
+    } else if (typeof typeOrOptions.durationMs === 'number') {
+      effectiveDuration = typeOrOptions.durationMs;
+    }
+  }
+
+  const stack = uiEnsureToastStack();
+  if (!stack) return null;
+
+  // Keep at most 3 visible toasts in the stack
+  while (stack.children && stack.children.length >= UI_TOAST_MAX_VISIBLE) {
+    const oldest = stack.children[0];
+    if (!oldest) break;
+    if (typeof oldest.remove === 'function') {
+      oldest.remove();
+    } else if (typeof stack.removeChild === 'function') {
+      stack.removeChild(oldest);
+    } else {
+      break;
+    }
   }
 
   const toast = document.createElement('div');
-  toast.id = 'pedia-toast-alert';
-  toast.className = 'pedia-toast-alert';
-  if (toastType && toastType !== 'info') {
-    toast.classList.add(`is-${toastType}`);
-  }
+  toast.className = toastType && toastType !== 'info'
+    ? `pedia-toast-alert is-${toastType}`
+    : 'pedia-toast-alert';
+  toast.setAttribute?.('role', toastType === 'error' ? 'alert' : 'status');
+  toast.setAttribute?.('aria-live', toastType === 'error' ? 'assertive' : 'polite');
+  toast.setAttribute?.('aria-atomic', 'true');
 
   let dismissTimer = null;
+  let dismissed = false;
 
-  if (onUndo) {
+  const dismissToast = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (dismissTimer) {
+      clearTimeout(dismissTimer);
+      dismissTimer = null;
+    }
+    toast.classList.remove('show');
+    setTimeout(() => {
+      if (typeof toast.remove === 'function') {
+        toast.remove();
+      } else if (toast.parentElement && typeof toast.parentElement.removeChild === 'function') {
+        toast.parentElement.removeChild(toast);
+      }
+    }, 260);
+  };
+
+  if (actionCallback) {
     const wrap = document.createElement('div');
     wrap.className = 'toast-content';
 
     const textSpan = document.createElement('span');
-    textSpan.textContent = message;
+    textSpan.textContent = String(message ?? '');
     wrap.appendChild(textSpan);
 
-    const undoBtn = document.createElement('button');
-    undoBtn.type = 'button';
-    undoBtn.className = 'toast-undo-btn';
-    undoBtn.textContent = effectiveUndoLabel;
-    undoBtn.onclick = () => {
-      if (dismissTimer) clearTimeout(dismissTimer);
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 250);
-      onUndo();
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = 'toast-undo-btn';
+    actionBtn.textContent = effectiveActionLabel;
+    actionBtn.onclick = () => {
+      dismissToast();
+      actionCallback();
     };
-    wrap.appendChild(undoBtn);
+    wrap.appendChild(actionBtn);
     toast.appendChild(wrap);
   } else {
-    toast.textContent = message;
+    toast.textContent = String(message ?? '');
   }
 
-  document.body.appendChild(toast);
+  stack.appendChild(toast);
 
   const scheduleFrame = typeof requestAnimationFrame === 'function'
     ? requestAnimationFrame
@@ -6120,17 +7785,27 @@ function showAppToast(message, optionsOrUndo = null, undoLabel = 'Annuler', dura
     toast.classList.add('show');
   });
 
-  dismissTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 300);
-  }, effectiveDuration);
+  if (effectiveDuration > 0) {
+    dismissTimer = setTimeout(dismissToast, effectiveDuration);
+  }
+
+  return toast;
 }
 
 let activeConfirmResolver = null;
+let activeConfirmIsDanger = false;
+
+function isConfirmModalDanger() {
+  return !!activeConfirmIsDanger;
+}
 
 function resolvePendingConfirmModal(accepted = false) {
   const modal = typeof document !== 'undefined' ? document.getElementById('modal-app-confirm') : null;
-  if (modal) modal.style.display = 'none';
+  activeConfirmIsDanger = false;
+  if (modal) {
+    if (modal.dataset) modal.dataset.isDanger = 'false';
+    closeModal(modal);
+  }
   if (typeof activeConfirmResolver === 'function') {
     const resolve = activeConfirmResolver;
     activeConfirmResolver = null;
@@ -6163,13 +7838,39 @@ function showConfirmModal({
     resolvePendingConfirmModal(false);
   }
 
+  activeConfirmIsDanger = !!isDanger;
+  if (modal.dataset) modal.dataset.isDanger = isDanger ? 'true' : 'false';
+
   if (titleEl) titleEl.textContent = title;
   if (msgEl) msgEl.textContent = message;
   okBtn.textContent = confirmLabel;
   cancelBtn.textContent = cancelLabel;
   okBtn.classList.toggle('is-danger', !!isDanger);
 
-  modal.style.display = 'flex';
+  openModal(modal, {
+    initialFocusSelector: isDanger ? '#btn-confirm-modal-cancel' : '#btn-confirm-modal-ok',
+    onClose: () => resolvePendingConfirmModal(false),
+    onKeyDown: (e) => {
+      if (e.key !== 'Enter') return false;
+      const active = typeof document !== 'undefined' ? document.activeElement : null;
+      e.preventDefault?.();
+      e.stopPropagation?.();
+      if (activeConfirmIsDanger) {
+        if (active === okBtn) {
+          resolvePendingConfirmModal(true);
+        } else if (active === cancelBtn) {
+          resolvePendingConfirmModal(false);
+        }
+        return true;
+      }
+      if (active === cancelBtn) {
+        resolvePendingConfirmModal(false);
+      } else {
+        resolvePendingConfirmModal(true);
+      }
+      return true;
+    }
+  });
   refreshLucide(modal);
 
   return new Promise((resolve) => {
@@ -6184,24 +7885,76 @@ function showConfirmModal({
   });
 }
 
+function showAppConfirm(options = {}) {
+  return showConfirmModal(options);
+}
+
 
 // --- src/state/appState.js ---
 // ============================================================================
-// État Global Partagé & Accès aux Jeux de Données
+// État Global Partagé, Préférences de Lecture & Accès aux Jeux de Données
 // ============================================================================
 
+const THEME_STORAGE_KEY = 'pedia_theme';
+const FONT_SIZE_STORAGE_KEY = 'pedia_font_size';
+const CUSTOM_DAILY_GOAL_KEY = 'pedia_custom_daily_goal';
+const SYNC_GEMINI_KEYS_KEY = 'pedia_sync_gemini_keys';
+
+function loadReadingPrefs() {
+  let theme = 'dark';
+  let fontSize = 'md';
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+      const savedSize = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
+      if (savedSize === 'sm' || savedSize === 'md' || savedSize === 'lg') fontSize = savedSize;
+    }
+  } catch {}
+  return { theme, fontSize, zenMode: false };
+}
+
+function loadCustomDailyGoal() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = Number(localStorage.getItem(CUSTOM_DAILY_GOAL_KEY) || 0);
+    return (Number.isFinite(raw) && raw > 0) ? Math.round(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadSyncGeminiKeys() {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    return localStorage.getItem(SYNC_GEMINI_KEYS_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function getDatasetForModule(moduleId) {
-  const modId = moduleId || getActiveModuleId();
-  if ((modId === 'psychiatrie' || modId === 'psychiatrie_5') && typeof window !== 'undefined' && window.PSY_QUESTIONS && window.PSY_CHAPTERS) {
+  const modId = normalizeModuleId(moduleId || getActiveModuleId());
+  if (typeof window !== 'undefined') {
+    if (window.MODULE_DATASETS && window.MODULE_DATASETS[modId]) {
+      const ds = window.MODULE_DATASETS[modId];
+      return {
+        questions: Array.isArray(ds.questions) ? ds.questions : [],
+        chapters: Array.isArray(ds.chapters) ? ds.chapters : []
+      };
+    }
+    if (modId === 'psychiatrie' && window.PSY_QUESTIONS && window.PSY_CHAPTERS) {
+      return {
+        questions: window.PSY_QUESTIONS,
+        chapters: window.PSY_CHAPTERS
+      };
+    }
     return {
-      questions: window.PSY_QUESTIONS,
-      chapters: window.PSY_CHAPTERS
+      questions: window.PEDIA_QUESTIONS || [],
+      chapters: window.PEDIA_CHAPTERS || []
     };
   }
-  return {
-    questions: (typeof window !== 'undefined' && window.PEDIA_QUESTIONS) || [],
-    chapters: (typeof window !== 'undefined' && window.PEDIA_CHAPTERS) || []
-  };
+  return { questions: [], chapters: [] };
 }
 
 const initialDataset = getDatasetForModule(getActiveModuleId());
@@ -6214,6 +7967,7 @@ const appState = {
   chaptersMap: new Map(initialDataset.chapters.map(c => [c.id, c])),
   currentQuestion: null,
   selectedOptionIds: new Set(),
+  eliminatedOptionIds: new Set(),
   isEvaluating: false,
   currentView: 'dashboard',
   answeredHistory: [],
@@ -6222,16 +7976,116 @@ const appState = {
   isClinicalAccordionOpen: false,
   isClinicalRunActive: false,
   clinicalRunState: null,
+  sessionStats: { answered: 0, correct: 0 },
+  readingPrefs: loadReadingPrefs(),
+  customDailyGoal: loadCustomDailyGoal(),
+  syncGeminiKeys: loadSyncGeminiKeys(),
   aiExplanationsCache: {},
   arenaChatHistory: [],
   questionChatHistories: {},
   chatContextQuestionOverride: null,
+  queueEngine: null,
   firebaseSyncService: null,
   switchViewHandler: null,
   switchModuleHandler: null
 };
 
 const queueEngine = new QueueEngine(appState.allQuestions, appState.allChapters);
+appState.queueEngine = queueEngine;
+
+function resetArenaSessionState() {
+  appState.currentQuestion = null;
+  appState.selectedOptionIds.clear();
+  appState.eliminatedOptionIds.clear();
+  appState.isEvaluating = false;
+  appState.answeredHistory = [];
+  appState.historyCursor = -1;
+  appState.isCurrentQuestionAnswered = false;
+  appState.isClinicalAccordionOpen = false;
+  appState.isClinicalRunActive = false;
+  appState.clinicalRunState = null;
+  appState.arenaChatHistory = [];
+  appState.chatContextQuestionOverride = null;
+  appState.sessionStats = { answered: 0, correct: 0 };
+}
+
+function getReadingPrefs() {
+  return { ...appState.readingPrefs };
+}
+
+function applyReadingPrefs() {
+  const { theme, fontSize, zenMode } = appState.readingPrefs || loadReadingPrefs();
+  if (typeof document === 'undefined') return;
+
+  const root = document.documentElement;
+  if (root) {
+    root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+    root.dataset.fontSize = (fontSize === 'sm' || fontSize === 'lg') ? fontSize : 'md';
+  }
+  if (document.body) {
+    document.body.classList.toggle('arena-zen-mode', Boolean(zenMode));
+  }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#070b14');
+  }
+  const themeSelect = document.getElementById('settings-theme-select');
+  if (themeSelect) themeSelect.value = theme === 'light' ? 'light' : 'dark';
+  const fontSelect = document.getElementById('settings-font-size-select');
+  if (fontSelect) fontSelect.value = (fontSize === 'sm' || fontSize === 'lg') ? fontSize : 'md';
+}
+
+function setReadingPrefs(partial = {}) {
+  if (!partial || typeof partial !== 'object') return getReadingPrefs();
+  if (partial.theme === 'light' || partial.theme === 'dark') {
+    appState.readingPrefs.theme = partial.theme;
+    try { localStorage.setItem(THEME_STORAGE_KEY, partial.theme); } catch {}
+  }
+  if (partial.fontSize === 'sm' || partial.fontSize === 'md' || partial.fontSize === 'lg') {
+    appState.readingPrefs.fontSize = partial.fontSize;
+    try { localStorage.setItem(FONT_SIZE_STORAGE_KEY, partial.fontSize); } catch {}
+  }
+  if (typeof partial.zenMode === 'boolean') {
+    appState.readingPrefs.zenMode = partial.zenMode;
+  }
+  applyReadingPrefs();
+  return getReadingPrefs();
+}
+
+function getCustomDailyGoal() {
+  return appState.customDailyGoal;
+}
+
+function setCustomDailyGoal(goal) {
+  const num = Number(goal);
+  const clean = (Number.isFinite(num) && num > 0) ? Math.min(2000, Math.round(num)) : null;
+  appState.customDailyGoal = clean;
+  try {
+    if (clean) {
+      localStorage.setItem(CUSTOM_DAILY_GOAL_KEY, String(clean));
+    } else {
+      localStorage.removeItem(CUSTOM_DAILY_GOAL_KEY);
+    }
+  } catch {}
+  return clean;
+}
+
+function getSyncGeminiKeysPreference() {
+  return Boolean(appState.syncGeminiKeys);
+}
+
+function setSyncGeminiKeysPreference(enabled) {
+  const clean = Boolean(enabled);
+  appState.syncGeminiKeys = clean;
+  try {
+    localStorage.setItem(SYNC_GEMINI_KEYS_KEY, clean ? 'true' : 'false');
+  } catch {}
+  if (typeof document !== 'undefined') {
+    const chk = document.getElementById('settings-sync-gemini-keys');
+    if (chk) chk.checked = clean;
+  }
+  return clean;
+}
 
 function registerViewNavigator(fn) {
   appState.switchViewHandler = typeof fn === 'function' ? fn : null;
@@ -6315,9 +8169,18 @@ function getDomModals() {
     update: document.getElementById('modal-app-update'),
     clinicalSummary: document.getElementById('modal-clinical-case-summary'),
     manualLesson: document.getElementById('modal-manual-lesson-session'),
-    confirm: document.getElementById('modal-app-confirm')
+    confirm: document.getElementById('modal-app-confirm'),
+    searchBank: document.getElementById('modal-search-bank'),
+    examSim: document.getElementById('modal-exam-sim'),
+    shortcuts: document.getElementById('modal-shortcuts')
   };
 }
+
+if (typeof window !== 'undefined') {
+  window.applyReadingPrefs = applyReadingPrefs;
+  window.navigateToView = navigateToView;
+}
+applyReadingPrefs();
 
 
 // --- src/utils/selectionTranslator.js ---
@@ -6330,6 +8193,8 @@ const MEDICAL_CONTENT_SELECTORS = [
   '#view-notebook',
   '#modal-error',
   '#modal-clinical-case-summary',
+  '#modal-search-bank',
+  '#modal-exam-sim',
   '#arena-ai-chatbox'
 ];
 
@@ -6342,11 +8207,12 @@ const EXCLUDED_SELECTION_SELECTORS = [
   '[contenteditable="true"]',
   '.chapter-title-badge.is-blurred',
   '.chatbox-chapter-blurred.is-blurred',
-  '.arena-header',
-  '.arena-footer-actions',
-  '.arena-clinical-actions',
-  '.notebook-toolbar',
-  '.notebook-controls'
+  '.arena-top-bar',
+  '.arena-actions-bar',
+  '.clinical-run-bar',
+  '.clinical-scroll-master-actions',
+  '.modal-header',
+  '.notebook-toolbar'
 ];
 
 let isTranslatorInitialized = false;
@@ -6354,6 +8220,10 @@ let popoverEl = null;
 let activeAbortController = null;
 let selectionDebounceTimer = null;
 let lastPointerUpAt = 0;
+let selTransTranslateReqSeq = 0;
+let selTransAiReqSeq = 0;
+let selTransResizeRafId = null;
+let selTransScrollRafId = null;
 
 const translatorState = {
   isOpen: false,
@@ -6387,9 +8257,19 @@ function isSelectionTranslatePopoverOpen() {
 }
 
 function closeSelectionTranslatePopover() {
+  selTransTranslateReqSeq++;
+  selTransAiReqSeq++;
   if (activeAbortController) {
     try { activeAbortController.abort(); } catch {}
     activeAbortController = null;
+  }
+  if (selTransScrollRafId && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(selTransScrollRafId);
+    selTransScrollRafId = null;
+  }
+  if (selTransResizeRafId && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(selTransResizeRafId);
+    selTransResizeRafId = null;
   }
   translatorState.isOpen = false;
   translatorState.selectedText = '';
@@ -6495,9 +8375,20 @@ function positionPopoverNearRect(rect) {
 
   const spaceAbove = rect.top - margin;
   const spaceBelow = vh - rect.bottom - margin;
+  const isCoarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
   let top;
-  if (spaceAbove >= popHeight + 8 || spaceAbove >= spaceBelow) {
+  if (isCoarsePointer) {
+    // Prefer below selection on touch/Android to avoid colliding with native Copy/Share bar
+    if (spaceBelow >= popHeight + 12 || spaceBelow >= spaceAbove) {
+      top = Math.round(rect.bottom + 14);
+      if (top + popHeight > vh - margin && spaceAbove >= popHeight + 10) {
+        top = Math.round(rect.top - popHeight - 10);
+      }
+    } else {
+      top = Math.round(rect.top - popHeight - 10);
+    }
+  } else if (spaceAbove >= popHeight + 8 || spaceAbove >= spaceBelow) {
     top = Math.round(rect.top - popHeight - 10);
     if (top < margin) top = Math.round(rect.bottom + 10);
   } else {
@@ -6602,7 +8493,10 @@ function renderPopover() {
         <span>🌐</span>
         <span class="translate-direction-badge">${sourceBadge}</span>
       </div>
-      <div class="translate-lang-switcher">${langButtonsHtml}</div>
+      <div class="translate-header-controls">
+        <div class="translate-lang-switcher">${langButtonsHtml}</div>
+        <button type="button" class="translate-close-btn" data-translate-action="close-popover" aria-label="Fermer" title="Fermer (Échap)">&times;</button>
+      </div>
     </div>
     <div class="translate-source-preview" title="${escapeHtml(translatorState.selectedText)}">
       « ${escapeHtml(translatorState.selectedText)} »
@@ -6634,6 +8528,8 @@ async function runGoogleTranslationForCurrentSelection() {
   const targetLang = translatorState.targetLang;
   if (!text) return;
 
+  const reqSeq = ++selTransTranslateReqSeq;
+
   if (activeAbortController) {
     try { activeAbortController.abort(); } catch {}
   }
@@ -6650,7 +8546,7 @@ async function runGoogleTranslationForCurrentSelection() {
     const res = await translateWithGoogle(text, targetLang, {
       signal: activeAbortController ? activeAbortController.signal : undefined
     });
-    if (!translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
       return;
     }
     translatorState.status = 'success';
@@ -6660,7 +8556,7 @@ async function runGoogleTranslationForCurrentSelection() {
     renderPopover();
   } catch (err) {
     if (err && err.code === 'ABORTED') return;
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text) return;
     translatorState.status = 'error';
     translatorState.errorMessage = (err && err.message) ? err.message : 'Traduction Google indisponible.';
     renderPopover();
@@ -6672,20 +8568,24 @@ async function runGeminiTranslationFallback() {
   const targetLang = translatorState.targetLang;
   if (!text) return;
 
+  const reqSeq = ++selTransTranslateReqSeq;
+
   translatorState.status = 'loading';
   translatorState.errorMessage = '';
   renderPopover();
 
   try {
-    const question = typeof getEffectiveArenaQuestion === 'function' ? getEffectiveArenaQuestion() : null;
+    const { question } = resolveQuestionContextForSelection(translatorState.sourceElement, text);
     const res = await geminiService.translateWithGemini(text, targetLang, question);
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+      return;
+    }
     translatorState.status = 'success';
     translatorState.translatedText = res.translatedText;
     translatorState.provider = 'gemini';
     renderPopover();
   } catch (err) {
-    if (!translatorState.isOpen) return;
+    if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen) return;
     translatorState.status = 'error';
     const msg = String(err && err.message || '');
     translatorState.errorMessage = msg.includes('NO_API_KEY_CONFIGURED')
@@ -6700,21 +8600,25 @@ async function runGeminiMedicalExplanation() {
   const targetLang = translatorState.targetLang;
   if (!text || translatorState.aiStatus === 'loading') return;
 
+  const aiSeq = ++selTransAiReqSeq;
+
   translatorState.aiStatus = 'loading';
   translatorState.aiText = '';
   translatorState.aiErrorMessage = '';
   renderPopover();
 
   try {
-    const question = typeof getEffectiveArenaQuestion === 'function' ? getEffectiveArenaQuestion() : null;
+    const { question } = resolveQuestionContextForSelection(translatorState.sourceElement, text);
     const res = await geminiService.explainMedicalTerm(text, targetLang, question);
-    if (!translatorState.isOpen || translatorState.selectedText !== text) return;
+    if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen || translatorState.selectedText !== text || translatorState.targetLang !== targetLang) {
+      return;
+    }
     translatorState.aiStatus = 'success';
     translatorState.aiText = res.explanation;
     translatorState.aiModelUsed = res.modelUsed || 'Gemini Flash';
     renderPopover();
   } catch (err) {
-    if (!translatorState.isOpen) return;
+    if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen) return;
     translatorState.aiStatus = 'error';
     translatorState.aiErrorMessage = String(err && err.message || 'Erreur lors de l’explication IA.');
     renderPopover();
@@ -6740,18 +8644,18 @@ function resolveQuestionByUidLocal(uid) {
 }
 
 function resolveQuestionContextForSelection(sourceEl, selectedText) {
-  const notebookCard = sourceEl && sourceEl.closest
-    ? sourceEl.closest('.grouped-question-card[data-question-uid]')
+  const cardWithUid = sourceEl && sourceEl.closest
+    ? sourceEl.closest('[data-question-uid]')
     : null;
 
-  if (notebookCard) {
-    const uid = notebookCard.getAttribute('data-question-uid') || '';
+  if (cardWithUid) {
+    const uid = cardWithUid.getAttribute('data-question-uid') || '';
     const fullQ = resolveQuestionByUidLocal(uid);
     if (fullQ) {
       return { question: fullQ, isOverride: true };
     }
-    const chapterTitle = notebookCard.querySelector('.note-chapter')?.textContent?.trim() || "Carnet d'erreurs";
-    const questionText = notebookCard.querySelector('.question-collapsed-text')?.textContent?.trim() || selectedText;
+    const chapterTitle = cardWithUid.querySelector?.('.note-chapter')?.textContent?.trim() || "Carnet d'erreurs";
+    const questionText = cardWithUid.querySelector?.('.question-collapsed-text')?.textContent?.trim() || selectedText;
     return {
       question: {
         uid: uid || `notebook_ctx_${Date.now()}`,
@@ -6824,9 +8728,11 @@ function handlePopoverClick(e) {
     const newLang = langBtn.getAttribute('data-translate-lang');
     const cleanLang = setHighlightTranslateLang(newLang);
     if (translatorState.targetLang !== cleanLang || translatorState.status === 'error') {
+      selTransAiReqSeq++;
       translatorState.targetLang = cleanLang;
       translatorState.aiStatus = 'idle';
       translatorState.aiText = '';
+      translatorState.aiErrorMessage = '';
       runGoogleTranslationForCurrentSelection();
     }
     return;
@@ -6836,7 +8742,9 @@ function handlePopoverClick(e) {
   if (!actionBtn) return;
 
   const action = actionBtn.getAttribute('data-translate-action');
-  if (action === 'retry-google') {
+  if (action === 'close-popover') {
+    closeSelectionTranslatePopover();
+  } else if (action === 'retry-google') {
     runGoogleTranslationForCurrentSelection();
   } else if (action === 'fallback-gemini') {
     runGeminiTranslationFallback();
@@ -6883,6 +8791,7 @@ function processCurrentSelection() {
     return;
   }
 
+  selTransAiReqSeq++;
   translatorState.isOpen = true;
   translatorState.selectedText = selectedText;
   translatorState.targetLang = getHighlightTranslateLang();
@@ -6946,11 +8855,44 @@ function initSelectionTranslator() {
     }
   });
 
+  // Reposition or close popover on scroll (ignoring scrolls inside the popover itself)
+  document.addEventListener('scroll', (e) => {
+    if (!isSelectionTranslatePopoverOpen()) return;
+    if (popoverEl && e && e.target && (e.target === popoverEl || (typeof popoverEl.contains === 'function' && popoverEl.contains(e.target)))) {
+      return;
+    }
+    if (selTransScrollRafId) return;
+    const sched = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (cb) => setTimeout(cb, 16);
+    selTransScrollRafId = sched(() => {
+      selTransScrollRafId = null;
+      if (!isSelectionTranslatePopoverOpen()) return;
+      const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null;
+      const rect = sel && !sel.isCollapsed ? getSelectionBoundingRect(sel) : null;
+      const vh = typeof window !== 'undefined' ? (window.innerHeight || 640) : 640;
+      if (!rect || rect.bottom < 0 || rect.top > vh) {
+        closeSelectionTranslatePopover();
+        return;
+      }
+      translatorState.anchorRect = rect;
+      positionPopoverNearRect(rect);
+    });
+  }, true);
+
   if (typeof window !== 'undefined') {
     window.addEventListener('resize', () => {
-      if (isSelectionTranslatePopoverOpen() && translatorState.anchorRect) {
-        positionPopoverNearRect(translatorState.anchorRect);
-      }
+      if (!isSelectionTranslatePopoverOpen() || !translatorState.anchorRect) return;
+      if (selTransResizeRafId) return;
+      const sched = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (cb) => setTimeout(cb, 16);
+      selTransResizeRafId = sched(() => {
+        selTransResizeRafId = null;
+        if (!isSelectionTranslatePopoverOpen()) return;
+        const sel = typeof window.getSelection === 'function' ? window.getSelection() : null;
+        const rect = (sel && !sel.isCollapsed ? getSelectionBoundingRect(sel) : null) || translatorState.anchorRect;
+        if (rect) {
+          translatorState.anchorRect = rect;
+          positionPopoverNearRect(rect);
+        }
+      });
     });
   }
 }
@@ -6960,6 +8902,38 @@ function initSelectionTranslator() {
 // ============================================================================
 // Dashboard, Sélecteur de Modules, Paramètres & Synchronisation Google UI
 // ============================================================================
+
+const DASH_ONBOARDING_DISMISSED_KEY = 'pedia_onboarding_dismissed';
+const DASH_THEME_MODE_KEY = 'pedia_theme_mode';
+
+let dashListenersBound = false;
+
+function resolveSelectedTheme(rawMode) {
+  if (rawMode === 'light' || rawMode === 'dark') {
+    try { localStorage.setItem(DASH_THEME_MODE_KEY, rawMode); } catch {}
+    return rawMode;
+  }
+  if (rawMode === 'system') {
+    try { localStorage.setItem(DASH_THEME_MODE_KEY, 'system'); } catch {}
+    const prefersLight = typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: light)').matches;
+    return prefersLight ? 'light' : 'dark';
+  }
+  return getReadingPrefs().theme || 'dark';
+}
+
+function syncThemeToggleButton() {
+  if (typeof document === 'undefined') return;
+  const btn = document.getElementById('btn-toggle-theme');
+  if (!btn) return;
+  const currentTheme = getReadingPrefs().theme || 'dark';
+  const isLight = currentTheme === 'light';
+  btn.innerHTML = `<i data-lucide="${isLight ? 'moon' : 'sun'}"></i>`;
+  btn.setAttribute('aria-label', isLight ? 'Passer au thème sombre clinique' : 'Passer au thème clair médical');
+  btn.title = isLight ? 'Passer en thème sombre' : 'Passer en thème clair';
+  refreshLucide(btn);
+}
 
 function updateModalLocalSummary() {
   const summaryEl = document.getElementById('sync-local-summary');
@@ -7013,7 +8987,12 @@ function updateGoogleAccountUI(status, detail, user, lastSyncText) {
   }
 
   updateModalLocalSummary();
-  refreshLucide();
+  updateDashboardOnboardingCard();
+
+  const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+  if (headerEl) refreshLucide(headerEl);
+  const syncModalEl = typeof document !== 'undefined' ? document.getElementById('modal-sync') : null;
+  if (syncModalEl) refreshLucide(syncModalEl);
 }
 
 function setupFirebaseService() {
@@ -7048,7 +9027,10 @@ function getExamCountdownMetrics(totalIterationsRequired) {
     }
   }
 
-  const dailyIterationsRequired = Math.ceil(Math.max(0, totalIterationsRequired) / daysLeft);
+  const autoDailyIterations = Math.ceil(Math.max(0, totalIterationsRequired) / daysLeft);
+  const customGoal = typeof getCustomDailyGoal === 'function' ? getCustomDailyGoal() : null;
+  const isCustomGoal = Boolean(customGoal && customGoal > 0);
+  const dailyIterationsRequired = isCustomGoal ? customGoal : autoDailyIterations;
 
   return {
     examDateStr,
@@ -7057,6 +9039,9 @@ function getExamCountdownMetrics(totalIterationsRequired) {
     daysLeft: cd.hasDate ? (cd.isToday ? 0 : cd.daysRemaining) : null,
     effectiveDaysLeft: daysLeft,
     dailyIterationsRequired,
+    autoDailyIterations,
+    customDailyGoal: isCustomGoal ? customGoal : null,
+    isCustomGoal,
     isToday: cd.isToday,
     isExpired: cd.isExpired,
     hasDate: cd.hasDate,
@@ -7070,7 +9055,9 @@ function updateArenaDailyBadge() {
   const metrics = queueEngine.getDashboardMetrics();
   const countdown = getExamCountdownMetrics(metrics.totalIterationsRequired);
   const todayTracker = queueEngine.getTodayTracker();
-  const jText = countdown.hasDate ? (countdown.isToday ? 'Jour J' : `J-${countdown.daysLeft}`) : 'Obj.';
+  const jText = countdown.hasDate
+    ? (countdown.isToday ? 'Jour J' : `J-${countdown.daysLeft}`)
+    : (countdown.isCustomGoal ? 'Fixe' : 'Obj.');
   dailyBadge.innerHTML = `<i data-lucide="target" style="width:12px;height:12px;display:inline;"></i> <span>${todayTracker.count}/${countdown.dailyIterationsRequired} auj. (${jText})</span>`;
   refreshLucide(dailyBadge);
 }
@@ -7088,20 +9075,17 @@ function updateSettingsCountdownPreview(dateStr) {
   const previewText = document.getElementById('settings-countdown-preview-text');
   if (!previewBadge || !previewText) return;
 
-  if (!dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
     previewBadge.className = 'exam-countdown-preview-badge';
     previewText.textContent = 'Date non définie';
     return;
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const parts = dateStr.split('-');
-  const exam = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  exam.setHours(0, 0, 0, 0);
-
-  const diffTime = exam.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const [yr, mo, dy] = dateStr.split('-').map(n => parseInt(n, 10));
+  const examUtc = Date.UTC(yr, mo - 1, dy);
+  const diffDays = Math.round((examUtc - todayUtc) / 86400000);
 
   if (diffDays === 0) {
     previewBadge.className = 'exam-countdown-preview-badge today';
@@ -7133,6 +9117,14 @@ function updateGeminiKeyCounterBadge(rawText = null) {
 function switchActiveModule(moduleId, fromRemote = false) {
   const mod = setActiveModuleId(moduleId);
   const nextDataset = getDatasetForModule(mod.id);
+
+  // Module switch hygiene: reset active Arena/clinical/chat session state cleanly
+  resetArenaSessionState();
+  const arenaChatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+  const arenaAiBtn = typeof document !== 'undefined' ? document.getElementById('btn-arena-ai-chat') : null;
+  if (arenaChatbox) arenaChatbox.style.display = 'none';
+  if (arenaAiBtn) arenaAiBtn.classList.remove('is-active');
+
   appState.activeDataset = nextDataset;
   appState.allQuestions = nextDataset.questions;
   appState.allChapters = nextDataset.chapters;
@@ -7163,7 +9155,7 @@ function switchActiveModule(moduleId, fromRemote = false) {
     appState.aiExplanationsCache = loadAiExplanationsCache();
   }
 
-  const headerSubtitle = document.querySelector('.brand-subtitle');
+  const headerSubtitle = typeof document !== 'undefined' ? document.querySelector?.('.brand-subtitle') : null;
   if (headerSubtitle) {
     headerSubtitle.textContent = `${mod.title} • Répétition Espacée & Raisonnement IA`;
   }
@@ -7212,7 +9204,7 @@ function renderModuleSelectorUI() {
 
     html += `
       <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${y.id}">
-        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}">
+        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
           <div class="year-trigger-left">
             <div class="year-number-badge">${y.year}</div>
             <div>
@@ -7236,7 +9228,7 @@ function renderModuleSelectorUI() {
 
       if (isAvailable) {
         html += `
-          <div class="module-card available ${isActive ? 'active' : ''}" data-module-select="${m.id}" title="Module actif et disponible">
+          <div class="module-card available ${isActive ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${isActive ? 'true' : 'false'}" data-module-select="${escapeHtml(m.id)}" title="Module actif et disponible">
             <div class="module-card-header">
               <span class="module-card-badge available ${isActive ? 'active-badge' : ''}">
                 ${isActive ? '✓ Actif' : 'Disponible'}
@@ -7253,7 +9245,7 @@ function renderModuleSelectorUI() {
         `;
       } else {
         html += `
-          <div class="module-card skeleton-disabled" data-module-locked="${m.id}" data-module-title="${escapeHtml(m.title)}" title="Module en cours de numérisation (QCM à venir)">
+          <div class="module-card skeleton-disabled" role="button" tabindex="0" aria-disabled="true" data-module-locked="${escapeHtml(m.id)}" data-module-title="${escapeHtml(m.title)}" title="Module en cours de numérisation (QCM à venir)">
             <div class="module-card-header">
               <span class="module-card-badge soon">Bientôt</span>
               <i data-lucide="lock" style="width:12px;height:12px;color:var(--text-dim);"></i>
@@ -7282,13 +9274,16 @@ function renderModuleSelectorUI() {
     trigger.onclick = (e) => {
       e.preventDefault();
       const item = trigger.closest('.year-accordion-item');
-      if (item) item.classList.toggle('open');
-      refreshLucide(item);
+      if (item) {
+        const nowOpen = item.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+        refreshLucide(item);
+      }
     };
   });
 
   container.querySelectorAll('[data-module-select]').forEach(card => {
-    card.onclick = (e) => {
+    const activateModule = (e) => {
       e.preventDefault();
       const modId = card.getAttribute('data-module-select');
       try {
@@ -7297,10 +9292,16 @@ function renderModuleSelectorUI() {
         showAppToast(err.message, { type: 'error' });
       }
     };
+    card.onclick = activateModule;
+    card.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        activateModule(e);
+      }
+    };
   });
 
   container.querySelectorAll('[data-module-locked]').forEach(card => {
-    card.onclick = (e) => {
+    const notifyLocked = (e) => {
       e.preventDefault();
       const modTitle = card.getAttribute('data-module-title') || 'Ce module';
       card.classList.remove('module-shake');
@@ -7308,6 +9309,12 @@ function renderModuleSelectorUI() {
       card.classList.add('module-shake');
       const availText = availableModuleNames.length > 0 ? availableModuleNames.join(', ') : 'Pédiatrie';
       showAppToast(`🔒 ${modTitle} : questions en cours de numérisation. Disponibles : ${availText}.`);
+    };
+    card.onclick = notifyLocked;
+    card.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        notifyLocked(e);
+      }
     };
   });
 
@@ -7319,56 +9326,361 @@ function renderDashboardExamBanner(countdown, _metrics) {
   if (!container) return;
 
   const activeMod = getActiveModule();
+  const activeModId = getActiveModuleId();
   const modTitle = activeMod ? activeMod.title : 'Pédiatrie';
   const yearTitle = activeMod ? `${activeMod.yearNumber || 5}ème Année` : '5ème Année';
+
+  const availableModules = getAllYearsWithModules()
+    .flatMap(y => y.modules)
+    .filter(m => m.available);
 
   let dateText = '';
   if (countdown.hasDate) {
     const daysInfo = countdown.isToday ? '• Jour J !' : (countdown.isExpired ? '• Passé' : `• J-${countdown.daysLeft}`);
     dateText = `Date d'examen : <strong>${escapeHtml(countdown.fullFormattedDate)}</strong> <span class="header-date-badge">${daysInfo}</span>`;
+  } else if (countdown.isCustomGoal) {
+    dateText = `Objectif fixe : <strong>${formatNumber(countdown.customDailyGoal)} QCM/j</strong> • <em>Définir la date d'examen</em>`;
   } else {
     dateText = `Aucune date d'examen définie • <em>Cliquer pour fixer la date</em>`;
   }
 
+  const pillsHtml = availableModules.map(m => {
+    const isActive = m.id === activeModId;
+    return `
+      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" title="Activer le module ${escapeHtml(m.title)}">
+        <span>${escapeHtml(m.title)}</span>
+      </button>
+    `;
+  }).join('');
+
   container.innerHTML = `
-    <div class="dashboard-module-header" id="btn-banner-open-settings" role="button" tabindex="0" title="Cliquer pour changer de module ou modifier la date d'examen">
+    <div class="dashboard-module-header is-non-nested">
       <div class="module-header-left">
         <div class="module-header-title-row">
           <i data-lucide="book-open" class="module-header-icon"></i>
           <h2 class="module-header-name">${escapeHtml(modTitle)}</h2>
           <span class="module-header-year-pill">${escapeHtml(yearTitle)}</span>
         </div>
-        <div class="module-header-date-sub">
+        <button type="button" class="module-header-date-sub" id="btn-banner-open-settings" style="background:none;border:none;padding:2px 0;text-align:left;cursor:pointer;font:inherit;color:inherit;" title="Modifier la date d'examen ou l'objectif quotidien">
           <i data-lucide="calendar" style="width:13px;height:13px;color:var(--text-dim);flex-shrink:0;"></i>
           <span class="module-header-date-text">${dateText}</span>
-        </div>
+        </button>
       </div>
       <div class="module-header-right">
-        <button type="button" class="btn-change-module-pill">
+        <div class="dashboard-module-pills" id="dashboard-module-pills" role="group" aria-label="Changer de module actif">
+          ${pillsHtml}
+        </div>
+        <button type="button" class="btn-change-module-pill" id="btn-open-module-catalog" title="Ouvrir le cursus complet (1ère à 6ème année) et les paramètres">
           <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
-          <span>Changer</span>
+          <span>Cursus</span>
         </button>
       </div>
     </div>
   `;
 
-  const headerBtn = document.getElementById('btn-banner-open-settings');
-  if (headerBtn) {
-    headerBtn.onclick = () => {
+  const dateBtn = document.getElementById('btn-banner-open-settings');
+  if (dateBtn) {
+    dateBtn.onclick = () => {
+      openSettingsModal({ focusSelector: '#settings-exam-date' });
+    };
+  }
+
+  const catalogBtn = document.getElementById('btn-open-module-catalog');
+  if (catalogBtn) {
+    catalogBtn.onclick = () => {
       openSettingsModal();
     };
-    headerBtn.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSettingsModal();
-      }
-    };
+  }
+
+  const pillsWrap = document.getElementById('dashboard-module-pills');
+  if (pillsWrap && typeof pillsWrap.querySelectorAll === 'function') {
+    pillsWrap.querySelectorAll('[data-dash-module]').forEach(btn => {
+      btn.onclick = () => {
+        const targetId = btn.getAttribute('data-dash-module');
+        if (!targetId || targetId === getActiveModuleId()) return;
+        try {
+          switchActiveModule(targetId);
+        } catch (err) {
+          showAppToast(err.message || 'Impossible de changer de module.', { type: 'error' });
+        }
+      };
+    });
   }
 
   refreshLucide(container);
 }
 
-function openSettingsModal() {
+function updateDashboardOnboardingCard() {
+  const card = document.getElementById('dashboard-onboarding-card');
+  if (!card) return;
+
+  let dismissed = false;
+  try {
+    dismissed = typeof localStorage !== 'undefined' && localStorage.getItem(DASH_ONBOARDING_DISMISSED_KEY) === '1';
+  } catch {}
+
+  const hasExamDate = Boolean(getExamDate());
+  const hasGeminiKey = Boolean(geminiService && typeof geminiService.getKeyCount === 'function' && geminiService.getKeyCount() > 0);
+  const isGoogleSignedIn = Boolean(appState.firebaseSyncService && appState.firebaseSyncService.user);
+
+  const allComplete = hasExamDate && hasGeminiKey && isGoogleSignedIn;
+  if (dismissed || allComplete) {
+    card.style.display = 'none';
+    return;
+  }
+
+  card.style.display = 'flex';
+
+  const applyStepState = (id, done, doneLabel, todoLabel) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('is-done', done);
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    const span = btn.querySelector?.('span');
+    if (span) {
+      span.textContent = done ? `✓ ${doneLabel}` : todoLabel;
+    }
+  };
+
+  applyStepState('btn-onboard-exam-date', hasExamDate, "Date d'examen configurée", "Fixer la date d'examen");
+  applyStepState('btn-onboard-gemini-key', hasGeminiKey, 'Clé Gemini IA active', 'Ajouter une clé Gemini IA');
+  applyStepState('btn-onboard-sync', isGoogleSignedIn, 'Google Cloud connecté', 'Synchroniser Google Cloud');
+}
+
+function updateDashboardDrillModes(metrics = null) {
+  const container = document.getElementById('dashboard-drill-modes');
+  const counts = typeof queueEngine.getDrillModeCounts === 'function'
+    ? queueEngine.getDrillModeCounts()
+    : { all: metrics?.queueLength || 0, mistakes: 0, flagged: 0, clinical: 0, croq: 0, unseen: 0 };
+  const activeMode = queueEngine.activeDrillMode || 'all';
+
+  if (container && typeof container.querySelectorAll === 'function') {
+    const pills = container.querySelectorAll('.drill-mode-pill[data-mode]');
+    pills.forEach(pill => {
+      const mode = pill.getAttribute('data-mode');
+      const count = counts[mode] || 0;
+      const isActive = mode === activeMode;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      pill.classList.toggle('is-empty', mode !== 'all' && count === 0);
+
+      const countEl = pill.querySelector?.(`[data-mode-count="${mode}"]`) || pill.querySelector?.('.drill-mode-count');
+      if (countEl) {
+        countEl.textContent = formatNumber(count);
+      }
+    });
+  }
+
+  return counts;
+}
+
+function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
+  const ctaBtn = document.getElementById('btn-start-random') || document.getElementById('btn-launch-arena');
+  if (!ctaBtn) return;
+  const labelSpan = ctaBtn.querySelector?.('span');
+  if (!labelSpan) return;
+
+  const m = metrics || queueEngine.getDashboardMetrics();
+  const activeMode = queueEngine.activeDrillMode || 'all';
+  const totalChaps = Array.isArray(appState.allChapters) ? appState.allChapters.length : 0;
+  const isFilteredChaps = m.selectedChaptersCount > 0 && m.selectedChaptersCount < totalChaps;
+  const qCount = Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0);
+  const formattedCount = formatNumber(qCount);
+
+  if (qCount === 0) {
+    if (activeMode !== 'all') {
+      const fallbackTotal = modeCounts ? (modeCounts.all || 0) : m.remainingDistinctQuestions;
+      labelSpan.textContent = fallbackTotal > 0
+        ? `Aucune question dans ce filtre (0 Q)`
+        : `Programme maîtrisé ! (0 Q)`;
+    } else {
+      labelSpan.textContent = `Programme maîtrisé ! (0 Q)`;
+    }
+    return;
+  }
+
+  switch (activeMode) {
+    case 'mistakes':
+      labelSpan.textContent = `Driller mes fautes (${formattedCount} Q)`;
+      break;
+    case 'flagged':
+      labelSpan.textContent = `Réviser mes favoris (${formattedCount} Q)`;
+      break;
+    case 'clinical':
+      labelSpan.textContent = `Cas Cliniques (${formattedCount} Q)`;
+      break;
+    case 'croq':
+      labelSpan.textContent = `Entraînement CROQ (${formattedCount} Q)`;
+      break;
+    case 'unseen':
+      labelSpan.textContent = `Questions inédites (${formattedCount} Q)`;
+      break;
+    case 'custom':
+      labelSpan.textContent = `Driller ma sélection (${formattedCount} Q)`;
+      break;
+    default:
+      labelSpan.textContent = isFilteredChaps
+        ? `Driller ${m.selectedChaptersCount} cours sélectionnés (${formattedCount} Q)`
+        : `Lancer le Grand Mix (${formattedCount} Q)`;
+      break;
+  }
+}
+
+function setupDashboardEventListeners() {
+  if (dashListenersBound || typeof document === 'undefined') return;
+  dashListenersBound = true;
+
+  // 1. Targeted drill mode pills
+  const drillModesEl = document.getElementById('dashboard-drill-modes');
+  if (drillModesEl) {
+    drillModesEl.onclick = (e) => {
+      const pill = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('.drill-mode-pill[data-mode]')
+        : null;
+      if (!pill) return;
+      const mode = pill.getAttribute('data-mode');
+      if (!mode) return;
+
+      const counts = typeof queueEngine.getDrillModeCounts === 'function'
+        ? queueEngine.getDrillModeCounts()
+        : null;
+      if (mode !== 'all' && counts && (counts[mode] || 0) === 0) {
+        const emptyMessages = {
+          mistakes: 'Aucune question en erreur active dans les cours sélectionnés.',
+          flagged: 'Aucune question épinglée (À revoir) dans les cours sélectionnés.',
+          clinical: 'Aucun cas clinique restant dans les cours sélectionnés.',
+          croq: 'Aucune question CROQ restante dans les cours sélectionnés.',
+          unseen: 'Toutes les questions de votre sélection ont déjà été vues !'
+        };
+        showAppToast(emptyMessages[mode] || 'Aucune question disponible pour ce mode.', { type: 'info' });
+        return;
+      }
+
+      queueEngine.initSession(queueEngine.selectedChapterIds, { mode, preserveTimestamp: true });
+      updateDashboardUI();
+      appState.firebaseSyncService?.triggerAutoPush?.();
+    };
+  }
+
+  // 2. Onboarding checklist actions
+  const btnOnboardExam = document.getElementById('btn-onboard-exam-date');
+  if (btnOnboardExam) {
+    btnOnboardExam.onclick = () => openSettingsModal({ focusSelector: '#settings-exam-date' });
+  }
+  const btnOnboardGemini = document.getElementById('btn-onboard-gemini-key');
+  if (btnOnboardGemini) {
+    btnOnboardGemini.onclick = () => openSettingsModal({ focusSelector: '#settings-gemini-key' });
+  }
+  const btnOnboardSync = document.getElementById('btn-onboard-sync');
+  if (btnOnboardSync) {
+    btnOnboardSync.onclick = () => {
+      if (typeof window !== 'undefined' && typeof window.openSyncModal === 'function') {
+        window.openSyncModal();
+      } else {
+        const modals = getDomModals();
+        if (modals.sync) openModal(modals.sync);
+      }
+    };
+  }
+  const btnDismissOnboarding = document.getElementById('btn-dismiss-onboarding');
+  if (btnDismissOnboarding) {
+    btnDismissOnboarding.onclick = () => {
+      try { localStorage.setItem(DASH_ONBOARDING_DISMISSED_KEY, '1'); } catch {}
+      const card = document.getElementById('dashboard-onboarding-card');
+      if (card) card.style.display = 'none';
+    };
+  }
+
+  // 3. Clickable Dashboard Sub-Stats deep links
+  const btnStatMistakes = document.getElementById('btn-dash-stat-mistakes');
+  if (btnStatMistakes) {
+    btnStatMistakes.onclick = () => {
+      if (typeof setNotebookStatusFilter === 'function') {
+        setNotebookStatusFilter('unmastered');
+      }
+      navigateToView('notebook');
+    };
+  }
+  const btnStatMastered = document.getElementById('btn-dash-stat-mastered');
+  if (btnStatMastered) {
+    btnStatMastered.onclick = () => navigateToView('stats');
+  }
+  const btnStatAssimilation = document.getElementById('btn-dash-stat-assimilation');
+  if (btnStatAssimilation) {
+    btnStatAssimilation.onclick = () => navigateToView('stats');
+  }
+
+  // 4. Settings live controls (theme, font-size, daily goal mode, Gemini sync opt-in, reset progress)
+  const themeSelect = document.getElementById('settings-theme-select');
+  if (themeSelect) {
+    themeSelect.onchange = (e) => {
+      const resolved = resolveSelectedTheme(e.target.value);
+      setReadingPrefs({ theme: resolved });
+      syncThemeToggleButton();
+    };
+  }
+
+  const fontSizeSelect = document.getElementById('settings-font-size-select');
+  if (fontSizeSelect) {
+    fontSizeSelect.onchange = (e) => {
+      setReadingPrefs({ fontSize: e.target.value });
+    };
+  }
+
+  const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+  const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+  if (dailyGoalModeSelect) {
+    dailyGoalModeSelect.onchange = (e) => {
+      const isCustom = e.target.value === 'custom';
+      if (dailyGoalValueInput) {
+        dailyGoalValueInput.style.display = isCustom ? 'inline-block' : 'none';
+        if (isCustom && (!dailyGoalValueInput.value || Number(dailyGoalValueInput.value) < 10)) {
+          dailyGoalValueInput.value = String(getCustomDailyGoal() || 60);
+        }
+      }
+    };
+  }
+
+  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+  if (syncGeminiChk) {
+    syncGeminiChk.onchange = (e) => {
+      setSyncGeminiKeysPreference(Boolean(e.target.checked));
+    };
+  }
+
+  const btnResetProgress = document.getElementById('btn-settings-reset-progress');
+  if (btnResetProgress) {
+    btnResetProgress.onclick = async () => {
+      const activeMod = getActiveModule();
+      const modTitle = activeMod ? activeMod.title : 'ce module';
+      const confirmed = await showConfirmModal({
+        title: `Réinitialiser ${modTitle} (2ème tour) ?`,
+        message: `Toutes les progressions de maîtrise, fautes actives et reports du module ${modTitle} seront remis à zéro pour démarrer un 2ème tour complet. Votre Carnet de Raisonnement IA et votre historique d'étude sont conservés.`,
+        confirmLabel: 'Réinitialiser le module',
+        cancelLabel: 'Annuler',
+        isDanger: true
+      });
+      if (!confirmed) return;
+
+      queueEngine.resetSessionProgress();
+      resetArenaSessionState();
+      appState.firebaseSyncService?.triggerAutoPush?.(true);
+      updateDashboardUI();
+      updateArenaDailyBadge();
+      updateModalLocalSummary();
+      if (appState.currentView === 'arena') {
+        loadNextArenaQuestion();
+      } else if (appState.currentView === 'stats') {
+        renderStatsUI();
+      }
+      const modals = getDomModals();
+      if (modals.settings) closeModal(modals.settings);
+      showAppToast(`🔄 Progression de ${modTitle} réinitialisée — bon 2ème tour !`, { type: 'success' });
+    };
+  }
+}
+
+function openSettingsModal(options = {}) {
   const keyField = document.getElementById('settings-gemini-key');
   if (keyField) {
     const savedKeys = geminiService.getApiKey();
@@ -7397,15 +9709,58 @@ function openSettingsModal() {
     if (badgeEl) badgeEl.textContent = curMode === 'scroll' ? 'Déroulant' : 'Séquentiel';
   }
 
+  const prefs = getReadingPrefs();
+  const themeSelect = document.getElementById('settings-theme-select');
+  if (themeSelect) {
+    let savedMode = prefs.theme || 'dark';
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem(DASH_THEME_MODE_KEY) === 'system') {
+        savedMode = 'system';
+      }
+    } catch {}
+    themeSelect.value = savedMode;
+  }
+
+  const fontSizeSelect = document.getElementById('settings-font-size-select');
+  if (fontSizeSelect) {
+    fontSizeSelect.value = prefs.fontSize || 'md';
+  }
+
+  const customGoal = getCustomDailyGoal();
+  const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+  const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+  if (dailyGoalModeSelect) {
+    dailyGoalModeSelect.value = customGoal ? 'custom' : 'auto';
+  }
+  if (dailyGoalValueInput) {
+    dailyGoalValueInput.value = String(customGoal || 60);
+    dailyGoalValueInput.style.display = customGoal ? 'inline-block' : 'none';
+  }
+
+  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+  if (syncGeminiChk) {
+    syncGeminiChk.checked = getSyncGeminiKeysPreference();
+  }
+
   setHighlightTranslateEnabled(isHighlightTranslateEnabled());
   setHighlightTranslateLang(getHighlightTranslateLang());
 
   updateActiveModuleBadge();
   renderModuleSelectorUI();
+
   const modals = getDomModals();
   if (modals.settings) {
-    modals.settings.style.display = 'flex';
+    const focusSelector = options && typeof options.focusSelector === 'string' ? options.focusSelector : null;
+    openModal(modals.settings, { initialFocusSelector: focusSelector });
     refreshLucide(modals.settings);
+    if (focusSelector && typeof modals.settings.querySelector === 'function') {
+      const targetEl = modals.settings.querySelector(focusSelector);
+      if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+        try {
+          targetEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+        } catch {}
+      }
+    }
   }
 }
 
@@ -7435,12 +9790,15 @@ function updateDashboardUI() {
       } else {
         badgeCountdown.textContent = `⏳ J-${countdown.daysLeft} • Examen ${countdown.examDateStr}`;
       }
+    } else if (countdown.isCustomGoal) {
+      badgeCountdown.textContent = `🎯 Objectif fixe : ${formatNumber(countdown.customDailyGoal)}/j`;
     } else {
-      badgeCountdown.textContent = '⏳ Date examen à fixer';
+      badgeCountdown.textContent = '⏳ Estimation par défaut (28 j)';
     }
   }
 
   renderDashboardExamBanner(countdown, metrics);
+  updateDashboardOnboardingCard();
 
   const dailyTargetEl = document.getElementById('stat-daily-target');
   if (dailyTargetEl) {
@@ -7477,18 +9835,30 @@ function updateDashboardUI() {
 
   const iterationsDescEl = document.getElementById('stat-iterations-desc');
   if (iterationsDescEl) {
-    if (countdown.hasDate) {
+    if (countdown.isCustomGoal) {
+      iterationsDescEl.textContent = countdown.hasDate
+        ? `Objectif quotidien personnalisé (${formatNumber(countdown.customDailyGoal)} QCM/j) • Examen prévu le ${countdown.examDateStr}.`
+        : `Objectif quotidien personnalisé (${formatNumber(countdown.customDailyGoal)} QCM/j).`;
+    } else if (countdown.hasDate) {
       iterationsDescEl.textContent = `Réponses justes cumulées pour tout nettoyer (programme complet) avant le ${countdown.examDateStr}.`;
     } else {
-      iterationsDescEl.textContent = `Réponses justes cumulées pour tout nettoyer (programme complet).`;
+      iterationsDescEl.textContent = `Estimation par défaut (28 j) — définissez votre date d'examen dans les paramètres pour une cadence exacte.`;
     }
   }
 
   const cadenceWrapEl = document.getElementById('metric-sub-target-cadence');
   if (cadenceWrapEl) {
-    cadenceWrapEl.title = countdown.hasDate
-      ? `Cadence calculée automatiquement pour éliminer tous les QCM avant le ${countdown.examDateStr}`
-      : `Cadence calculée automatiquement pour éliminer tous les QCM avant l'échéance`;
+    const subLabel = cadenceWrapEl.querySelector?.('.sub-target-label');
+    if (subLabel) {
+      subLabel.textContent = countdown.isCustomGoal ? 'OBJECTIF FIXE / JOUR' : 'À FAIRE PAR JOUR';
+    }
+    if (countdown.isCustomGoal) {
+      cadenceWrapEl.title = `Objectif quotidien fixe défini dans les paramètres (${countdown.customDailyGoal} QCM/jour)`;
+    } else if (countdown.hasDate) {
+      cadenceWrapEl.title = `Cadence calculée automatiquement pour éliminer tous les QCM avant le ${countdown.examDateStr}`;
+    } else {
+      cadenceWrapEl.title = `Estimation par défaut sur 28 jours — définissez votre date d'examen dans les paramètres`;
+    }
   }
 
   const chaptersBtnLabel = document.getElementById('btn-chapters-label');
@@ -7499,6 +9869,9 @@ function updateDashboardUI() {
       chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionnés (${metrics.queueLength} QCM en file)`;
     }
   }
+
+  const modeCounts = updateDashboardDrillModes(metrics);
+  updateDashboardPrimaryCta(metrics, modeCounts);
 
   const snoozedCount = queueEngine.getSnoozedCountToday();
   const snoozedAlert = document.getElementById('dashboard-snoozed-alert');
@@ -7524,6 +9897,132 @@ function updateDashboardUI() {
 // ============================================================================
 // Cas Cliniques & Moteur de Résolution Complète (Séquentiel & Déroulant)
 // ============================================================================
+
+let clinicalDelegatedListenersBound = false;
+let clinicalSummaryCounter = 0;
+
+function clinicalEnsureDelegatedListeners() {
+  if (clinicalDelegatedListenersBound || typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+    return;
+  }
+  clinicalDelegatedListenersBound = true;
+
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    const elimBtn = target.closest('[data-clinical-eliminate="true"]');
+    if (elimBtn) {
+      e.stopPropagation();
+      const qIdx = parseInt(elimBtn.getAttribute('data-q-idx'), 10);
+      const letter = elimBtn.getAttribute('data-letter');
+      if (Number.isFinite(qIdx) && letter) {
+        toggleClinicalScrollOptionElimination(qIdx, letter);
+      }
+      return;
+    }
+
+    const optEl = target.closest('[data-clinical-opt="true"]');
+    if (optEl) {
+      if (hasActiveTextSelection()) return;
+      const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
+      const letter = optEl.getAttribute('data-letter');
+      if (Number.isFinite(qIdx) && letter) {
+        window.toggleClinicalScrollOption(qIdx, letter);
+      }
+      return;
+    }
+
+    const actionEl = target.closest('[data-clinical-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.getAttribute('data-clinical-action');
+    if (action === 'seq-step') {
+      const delta = parseInt(actionEl.getAttribute('data-delta'), 10) || 0;
+      window.navClinicalSequentialStep(delta);
+    } else if (action === 'gen-subq-ai') {
+      const force = actionEl.getAttribute('data-force') === 'true';
+      window.requestClinicalSubQuestionAiExplanation(force);
+    } else if (action === 'gen-card-ai') {
+      const qIdx = parseInt(actionEl.getAttribute('data-q-idx'), 10);
+      const force = actionEl.getAttribute('data-force') === 'true';
+      if (Number.isFinite(qIdx)) window.requestClinicalCardAiExplanation(qIdx, force);
+    } else if (action === 'validate-card') {
+      const qIdx = parseInt(actionEl.getAttribute('data-q-idx'), 10);
+      if (Number.isFinite(qIdx)) window.validateClinicalCardSubQuestion(qIdx);
+    } else if (action === 'validate-all') {
+      window.validateAllClinicalSubQuestions();
+    }
+  });
+
+  document.addEventListener('contextmenu', (e) => {
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const optEl = target.closest('[data-clinical-opt="true"]');
+    if (!optEl) return;
+    e.preventDefault();
+    const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
+    const letter = optEl.getAttribute('data-letter');
+    if (Number.isFinite(qIdx) && letter) {
+      toggleClinicalScrollOptionElimination(qIdx, letter);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    if (target.closest('[data-clinical-eliminate="true"]')) return;
+    const optEl = target.closest('[data-clinical-opt="true"]');
+    if (optEl) {
+      e.preventDefault();
+      const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
+      const letter = optEl.getAttribute('data-letter');
+      if (Number.isFinite(qIdx) && letter) {
+        window.toggleClinicalScrollOption(qIdx, letter);
+      }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const target = e.target;
+    if (!target || typeof target.getAttribute !== 'function') return;
+    const idxAttr = target.getAttribute('data-clinical-croq-idx');
+    if (idxAttr !== null && idxAttr !== '') {
+      const qIdx = parseInt(idxAttr, 10);
+      if (Number.isFinite(qIdx)) {
+        window.onClinicalScrollCroqInput(qIdx, target.value || '');
+      }
+    }
+  });
+}
+
+function toggleClinicalScrollOptionElimination(qIdx, letter) {
+  const runState = appState.clinicalRunState;
+  if (!appState.isClinicalRunActive || !runState) return;
+  const subQ = runState.subQuestions[qIdx];
+  if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+
+  if (!runState.eliminatedOptions) runState.eliminatedOptions = {};
+  if (!Array.isArray(runState.eliminatedOptions[subQ.uid])) {
+    runState.eliminatedOptions[subQ.uid] = [];
+  }
+
+  const list = runState.eliminatedOptions[subQ.uid];
+  const idx = list.indexOf(letter);
+  if (idx === -1) {
+    list.push(letter);
+    // Eliminating a selected option deselects it cleanly
+    const ans = runState.userAnswers[subQ.uid];
+    if (ans && Array.isArray(ans.selectedLetters)) {
+      const selIdx = ans.selectedLetters.indexOf(letter);
+      if (selIdx !== -1) ans.selectedLetters.splice(selIdx, 1);
+    }
+  } else {
+    list.splice(idx, 1);
+  }
+  renderClinicalScrollView();
+}
 
 function getClinicalCaseSubQuestions(question) {
   if (!question || !question.clinical_case || !question.clinical_case.trim()) {
@@ -7669,6 +10168,7 @@ function updateClinicalUncleanedBadge(qOrSubQuestions) {
 }
 
 function updateClinicalCaseUI(q) {
+  clinicalEnsureDelegatedListeners();
   const clinicalBox = document.getElementById('arena-clinical-case');
   const clinicalText = document.getElementById('arena-clinical-case-text');
   const subBadge = document.getElementById('arena-subquestion-badge');
@@ -7821,18 +10321,12 @@ window.toggleClinicalQuestionsAccordion = function() {
   }
 };
 
-/**
- * Return canonical official answer string for a sub-question.
- */
 function getOfficialCorrectText(sq) {
   if (!sq) return '';
   if (sq.is_croq) return sq.croq_answer || '';
   return (sq.options || []).filter(o => o.is_correct).map(o => o.letter).join(', ');
 }
 
-/**
- * Check whether a sub-question has a user-entered answer.
- */
 function isSubQuestionAnswered(sq, ans) {
   if (!ans || !sq) return false;
   if (sq.is_croq) return Boolean(ans.croqText);
@@ -7901,7 +10395,7 @@ function updateClinicalRunBarUI() {
     const pct = targetCount > 0 ? Math.round((answeredTargetCount / targetCount) * 100) : 100;
     if (fill) fill.style.width = `${pct}%`;
   } else {
-    const answeredCount = Object.keys(runState.userAnswers).length;
+    const answeredCount = runState.subQuestions.filter(sq => isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])).length;
     if (counterText) counterText.textContent = `${answeredCount} / ${total} répondue(s)`;
     const pct = Math.round((answeredCount / total) * 100);
     if (fill) fill.style.width = `${pct}%`;
@@ -7910,10 +10404,8 @@ function updateClinicalRunBarUI() {
   refreshLucide(bar);
 }
 
-/**
- * Shared launcher for full clinical case runs and filtered uncleaned-only runs.
- */
 function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
+  clinicalEnsureDelegatedListeners();
   const currentQ = getEffectiveArenaQuestion();
   if (!currentQ || !currentQ.clinical_case) return;
 
@@ -7980,6 +10472,7 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
     targetUids,
     cleanedUids,
     userAnswers: {},
+    eliminatedOptions: {},
     cardEvaluations,
     startTime: Date.now()
   };
@@ -8088,14 +10581,14 @@ function updateSequentialActionButtons(curNum, total) {
   const isLast = curNum === total;
 
   stepperBar.innerHTML = `
-    <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} onclick="window.navClinicalSequentialStep(-1)">
+    <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
       <i data-lucide="chevron-left" style="width:14px;height:14px;"></i>
       <span>Précédente</span>
     </button>
     <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
       ${curNum} / ${total}
     </div>
-    <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} onclick="window.navClinicalSequentialStep(1)">
+    <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
       <span>Suivante</span>
       <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
     </button>
@@ -8226,15 +10719,12 @@ function renderClinicalExplanationArea(subQ, isCorrect, correctLettersStr = '') 
   }
 
   let croqExtraHtml = '';
-  if (subQ.is_croq) {
-    const evalData = appState.clinicalRunState?.cardEvaluations ? appState.clinicalRunState.cardEvaluations[subQ.uid] : null;
-    if (evalData) {
-      if (evalData.feedback) {
-        croqExtraHtml += `<div style="margin: 8px 0; padding: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; font-size: 0.88rem; border-left: 3px solid var(--purple);"><strong>Feedback IA :</strong> ${escapeHtml(evalData.feedback)}</div>`;
-      }
-      if (subQ.croq_answer) {
-        croqExtraHtml += `<div style="margin: 8px 0; font-size: 0.88rem; color: var(--text-muted);"><strong>Réponse attendue :</strong> ${escapeHtml(subQ.croq_answer)}</div>`;
-      }
+  if (subQ.is_croq && evalData) {
+    if (evalData.feedback) {
+      croqExtraHtml += `<div style="margin: 8px 0; padding: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; font-size: 0.88rem; border-left: 3px solid var(--purple);"><strong>Feedback IA :</strong> ${escapeHtml(evalData.feedback)}</div>`;
+    }
+    if (subQ.croq_answer) {
+      croqExtraHtml += `<div style="margin: 8px 0; font-size: 0.88rem; color: var(--text-muted);"><strong>Réponse attendue :</strong> ${escapeHtml(subQ.croq_answer)}</div>`;
     }
   }
 
@@ -8247,7 +10737,7 @@ function renderClinicalExplanationArea(subQ, isCorrect, correctLettersStr = '') 
           <i data-lucide="sparkles" style="width:14px;height:14px;color:var(--cyan);"></i>
           <span>${hasOfficial ? "Besoin d'un raisonnement plus poussé ?" : 'Explication détaillée manquante :'}</span>
         </div>
-        <button type="button" class="btn-ask-arena-ai" id="btn-gen-clinical-subq-ai" onclick="window.requestClinicalSubQuestionAiExplanation()" style="padding:8px 16px;font-size:0.82rem;gap:6px;background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(147,51,234,0.22));border:1px solid var(--cyan);border-radius:8px;color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;font-weight:700;">
+        <button type="button" class="btn-ask-arena-ai" id="btn-gen-clinical-subq-ai" data-clinical-action="gen-subq-ai" data-force="false" style="padding:8px 16px;font-size:0.82rem;gap:6px;background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(147,51,234,0.22));border:1px solid var(--cyan);border-radius:8px;color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;font-weight:700;">
           <i data-lucide="sparkles" style="width:13px;height:13px;color:var(--cyan);"></i>
           <span>${hasOfficial ? "Approfondir avec l'explication IA (Gemini Flash)" : "Générer l'explication IA (Gemini Flash)"}</span>
         </button>
@@ -8259,7 +10749,7 @@ function renderClinicalExplanationArea(subQ, isCorrect, correctLettersStr = '') 
         <span style="display:flex;align-items:center;gap:6px;">
           <i data-lucide="check-check" style="width:14px;height:14px;"></i> Explication IA complète disponible ci-dessous
         </span>
-        <button type="button" onclick="window.requestClinicalSubQuestionAiExplanation(true)" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.75rem;display:flex;align-items:center;gap:4px;">
+        <button type="button" data-clinical-action="gen-subq-ai" data-force="true" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.75rem;display:flex;align-items:center;gap:4px;">
           <i data-lucide="rotate-cw" style="width:12px;height:12px;"></i> Régénérer
         </button>
       </div>
@@ -8354,7 +10844,7 @@ window.requestClinicalSubQuestionAiExplanation = async function(forceRegen = fal
         <div style="color:var(--rose);padding:12px;font-size:0.85rem;">
           ⚠️ Erreur de génération : ${escapeHtml(err.message || 'Problème de connexion')}
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn-ask-arena-ai" onclick="window.requestClinicalSubQuestionAiExplanation(true)">Réessayer</button>
+            <button type="button" class="btn-ask-arena-ai" data-clinical-action="gen-subq-ai" data-force="true">Réessayer</button>
           </div>
         </div>
       `;
@@ -8454,8 +10944,13 @@ function verifySequentialSubQuestion(subQ) {
     el.classList.remove('selected');
     if (isSelected && !isCor) {
       el.classList.add('wrong-highlight');
+      applyOptionStatusBadge(el, false, '✗ Votre choix');
     } else if (isCor) {
       el.classList.add('correct-highlight');
+      applyOptionStatusBadge(el, true, '✓ VRAIE');
+    } else {
+      const elimBtn = el.querySelector?.('.btn-option-eliminate');
+      if (elimBtn) elimBtn.style.display = 'none';
     }
   });
 
@@ -8467,7 +10962,8 @@ function verifySequentialSubQuestion(subQ) {
   const total = runState.subQuestions.length;
   const curNum = runState.currentIndex + 1;
   updateSequentialActionButtons(curNum, total);
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 async function verifySequentialCroqSubQuestion(subQ) {
@@ -8529,10 +11025,12 @@ async function verifySequentialCroqSubQuestion(subQ) {
   const total = runState.subQuestions.length;
   const curNum = runState.currentIndex + 1;
   updateSequentialActionButtons(curNum, total);
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 function renderClinicalSequentialView() {
+  clinicalEnsureDelegatedListeners();
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
 
@@ -8560,6 +11058,7 @@ function renderClinicalSequentialView() {
   if (!subQ) return;
 
   appState.currentQuestion = subQ;
+  updateArenaFlagButtonUI(subQ);
 
   const total = runState.subQuestions.length;
   const curNum = runState.currentIndex + 1;
@@ -8642,8 +11141,13 @@ function renderClinicalSequentialView() {
         el.classList.remove('selected');
         if (isSelected && !isCor) {
           el.classList.add('wrong-highlight');
+          applyOptionStatusBadge(el, false, '✗ Votre choix');
         } else if (isCor) {
           el.classList.add('correct-highlight');
+          applyOptionStatusBadge(el, true, '✓ VRAIE');
+        } else {
+          const elimBtn = el.querySelector?.('.btn-option-eliminate');
+          if (elimBtn) elimBtn.style.display = 'none';
         }
       });
 
@@ -8653,6 +11157,7 @@ function renderClinicalSequentialView() {
         if (savedAns.selectedLetters.includes(el.dataset.letter)) {
           appState.selectedOptionIds.add(el.dataset.optId);
           el.classList.add('selected');
+          el.setAttribute?.('aria-checked', 'true');
         }
       });
     }
@@ -8660,10 +11165,12 @@ function renderClinicalSequentialView() {
 
   updateSequentialActionButtons(curNum, total);
   updateClinicalRunBarUI();
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 function renderClinicalScrollView() {
+  clinicalEnsureDelegatedListeners();
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
 
@@ -8677,7 +11184,8 @@ function renderClinicalScrollView() {
     'arena-explanation-box',
     'arena-ai-explanation-box',
     'arena-subquestion-badge',
-    'arena-clinical-sequential-stepper'
+    'arena-clinical-sequential-stepper',
+    'arena-personal-note-box'
   ];
   hideIds.forEach(id => {
     const el = document.getElementById(id);
@@ -8696,6 +11204,7 @@ function renderClinicalScrollView() {
     const savedAns = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
     const evalData = runState.cardEvaluations[sq.uid] || null;
     const isPreCleaned = !!evalData?.isPreCleaned;
+    const eliminatedList = runState.eliminatedOptions?.[sq.uid] || [];
 
     let statusBadgeClass = 'unanswered';
     let statusBadgeText = 'Non répondue';
@@ -8733,7 +11242,7 @@ function renderClinicalScrollView() {
       const croqDisplayText = isPreCleaned ? (sq.croq_answer || 'Question déjà nettoyée') : (savedAns.croqText || '');
       bodyHtml = `
         <div class="croq-container" style="display:flex;">
-          <textarea class="croq-textarea" id="clinical-scroll-croq-${idx}" placeholder="Saisissez votre réponse pour cette question..." ${isPreCleaned ? 'disabled' : `oninput="window.onClinicalScrollCroqInput(${idx}, this.value)"`}>${escapeHtml(croqDisplayText)}</textarea>
+          <textarea class="croq-textarea" id="clinical-scroll-croq-${idx}" placeholder="Saisissez votre réponse pour cette question..." ${isPreCleaned ? 'disabled' : `data-clinical-croq-idx="${idx}"`}>${escapeHtml(croqDisplayText)}</textarea>
         </div>
       `;
     } else {
@@ -8743,18 +11252,36 @@ function renderClinicalScrollView() {
           ${opts.map((opt, oIdx) => {
             const letter = opt.letter || String.fromCharCode(65 + oIdx);
             const isSelected = !isPreCleaned && savedAns.selectedLetters && savedAns.selectedLetters.includes(letter);
+            const isEliminated = !isPreCleaned && !evalData && eliminatedList.includes(letter);
             let optClass = 'clinical-card-opt-item';
             if (isSelected) optClass += ' selected';
+            if (isEliminated) optClass += ' is-eliminated';
+
+            let statusTag = '';
             if (evalData) {
-              if (opt.is_correct) optClass += ' correct-revealed';
-              else if (isSelected && !opt.is_correct) optClass += ' wrong-revealed';
+              if (opt.is_correct) {
+                optClass += ' correct-revealed';
+                statusTag = '<span class="option-status-badge is-correct">✓ VRAIE</span>';
+              } else if (isSelected && !opt.is_correct) {
+                optClass += ' wrong-revealed';
+                statusTag = '<span class="option-status-badge is-wrong">✗ Faux</span>';
+              }
             }
 
-            const clickAttr = isPreCleaned ? '' : ` onclick="window.toggleClinicalScrollOption(${idx}, '${escapeHtml(letter)}')"`;
+            const elimBtnHtml = (!isPreCleaned && !evalData)
+              ? `<button type="button" class="btn-option-eliminate" data-clinical-eliminate="true" data-q-idx="${idx}" data-letter="${escapeHtml(letter)}" aria-label="Éliminer la proposition ${escapeHtml(letter)}" aria-pressed="${isEliminated ? 'true' : 'false'}" title="Éliminer / rétablir (clic droit)">✕</button>`
+              : '';
+
+            const interactiveAttrs = isPreCleaned
+              ? 'aria-disabled="true"'
+              : `data-clinical-opt="true" data-q-idx="${idx}" data-letter="${escapeHtml(letter)}" tabindex="0" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}"`;
+
             return `
-              <div class="${optClass}"${clickAttr}>
+              <div class="${optClass}" ${interactiveAttrs}>
                 <span class="clinical-card-opt-letter">${escapeHtml(letter)}</span>
                 <span class="clinical-card-opt-text">${parseMarkdownInline(opt.text || '')}</span>
+                ${statusTag}
+                ${elimBtnHtml}
               </div>
             `;
           }).join('')}
@@ -8790,7 +11317,7 @@ function renderClinicalScrollView() {
               <span class="clinical-card-ai-title">
                 <i data-lucide="sparkles" style="width:13px;height:13px;color:var(--cyan);"></i> Explication IA complète (${escapeHtml(savedAi.modelUsed || 'Gemini Flash')})
               </span>
-              <button type="button" class="btn-card-regen-ai" onclick="window.requestClinicalCardAiExplanation(${idx}, true)" title="Régénérer l'explication IA">
+              <button type="button" class="btn-card-regen-ai" data-clinical-action="gen-card-ai" data-q-idx="${idx}" data-force="true" title="Régénérer l'explication IA" aria-label="Régénérer l'explication IA">
                 <i data-lucide="rotate-cw" style="width:12px;height:12px;"></i>
               </button>
             </div>
@@ -8802,7 +11329,7 @@ function renderClinicalScrollView() {
       } else {
         aiNoteHtml = `
           <div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.1);display:flex;justify-content:flex-end;">
-            <button type="button" class="btn-card-gen-ai-exp" id="btn-card-ai-exp-${idx}" onclick="window.requestClinicalCardAiExplanation(${idx})">
+            <button type="button" class="btn-card-gen-ai-exp" id="btn-card-ai-exp-${idx}" data-clinical-action="gen-card-ai" data-q-idx="${idx}" data-force="false">
               <i data-lucide="sparkles" style="width:12px;height:12px;"></i>
               <span>${hasOfficial ? "Approfondir avec l'explication IA (Flash)" : "Générer l'explication IA (Flash)"}</span>
             </button>
@@ -8829,14 +11356,14 @@ function renderClinicalScrollView() {
 
     const cardActionsHtml = isPreCleaned ? '' : `
         <div class="clinical-card-actions">
-          <button type="button" class="btn-clinical-card-validate" onclick="window.validateClinicalCardSubQuestion(${idx})">
+          <button type="button" class="btn-clinical-card-validate" data-clinical-action="validate-card" data-q-idx="${idx}">
             <i data-lucide="check" style="width:13px;height:13px;"></i>
             <span>Vérifier cette question</span>
           </button>
         </div>`;
 
     cardsHtml += `
-      <div class="clinical-card ${cardExtraClass}" id="clinical-card-${idx}">
+      <div class="clinical-card ${cardExtraClass}" id="clinical-card-${idx}" data-question-uid="${escapeHtml(sq.uid || '')}">
         <div class="clinical-card-header">
           <div class="clinical-card-qnum">
             <i data-lucide="help-circle" style="width:14px;height:14px;"></i>
@@ -8869,7 +11396,7 @@ function renderClinicalScrollView() {
     masterInfoHtml = `<strong>${answeredTargetCount}/${targetCount}</strong> question(s) à nettoyer renseignée(s) <span style="opacity:0.75;">(${cleanedCount} déjà nettoyée(s))</span>`;
     masterBtnText = `Valider les ${targetCount} question(s) à nettoyer & Voir le Bilan`;
   } else {
-    const answeredCount = Object.keys(runState.userAnswers).length;
+    const answeredCount = runState.subQuestions.filter(sq => isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])).length;
     masterInfoHtml = `<strong>${answeredCount}/${total}</strong> question(s) renseignée(s)`;
     masterBtnText = 'Valider tout le cas clinique & Voir le Bilan';
   }
@@ -8880,7 +11407,7 @@ function renderClinicalScrollView() {
         <i data-lucide="target" style="width:16px;height:16px;color:var(--cyan);"></i>
         <span>${masterInfoHtml}</span>
       </div>
-      <button type="button" class="btn-master-validate-case" id="btn-master-validate-case" onclick="window.validateAllClinicalSubQuestions()">
+      <button type="button" class="btn-master-validate-case" id="btn-master-validate-case" data-clinical-action="validate-all">
         <i data-lucide="check-check" style="width:18px;height:18px;"></i>
         <span>${masterBtnText}</span>
       </button>
@@ -8901,6 +11428,13 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: false, croqText: '' };
+  }
+
+  // Selecting an eliminated option un-eliminates it
+  const elimList = runState.eliminatedOptions?.[subQ.uid];
+  if (Array.isArray(elimList)) {
+    const eIdx = elimList.indexOf(letter);
+    if (eIdx !== -1) elimList.splice(eIdx, 1);
   }
 
   const ans = runState.userAnswers[subQ.uid];
@@ -8985,169 +11519,187 @@ window.validateClinicalCardSubQuestion = async function(qIdx) {
 
 window.validateAllClinicalSubQuestions = async function() {
   const runState = appState.clinicalRunState;
-  if (!appState.isClinicalRunActive || !runState) return;
+  if (!appState.isClinicalRunActive || !runState || appState.isValidatingCase) return;
 
-  if (runState.mode === 'sequential') {
-    saveSequentialCurrentQuestionState();
-  }
+  appState.isValidatingCase = true;
 
-  const isOnlyUncleaned = !!(runState.onlyUncleaned && Array.isArray(runState.targetUids));
-  const targetUidSet = isOnlyUncleaned ? new Set(runState.targetUids) : null;
-  const targetEntries = runState.subQuestions
-    .map((sq, idx) => ({ sq, displayNum: idx + 1 }))
-    .filter(entry => !isOnlyUncleaned || targetUidSet.has(entry.sq.uid));
-  const total = targetEntries.length;
+  try {
+    if (runState.mode === 'sequential') {
+      saveSequentialCurrentQuestionState();
+    }
 
-  const unansweredCount = targetEntries.filter(({ sq }) => !isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])).length;
+    const isOnlyUncleaned = !!(runState.onlyUncleaned && Array.isArray(runState.targetUids));
+    const targetUidSet = isOnlyUncleaned ? new Set(runState.targetUids) : null;
+    const targetEntries = runState.subQuestions
+      .map((sq, idx) => ({ sq, displayNum: idx + 1 }))
+      .filter(entry => !isOnlyUncleaned || targetUidSet.has(entry.sq.uid));
+    const total = targetEntries.length;
 
-  if (unansweredCount > 0) {
-    const scopeLabel = isOnlyUncleaned ? 'parmi les questions à nettoyer' : 'dans ce cas clinique';
-    const proceed = await showConfirmModal({
-      title: 'Valider le cas clinique ?',
-      message: `Il reste ${unansweredCount} question(s) sans réponse ${scopeLabel}. Les questions non répondues seront considérées comme fausses.\n\nSouhaitez-vous valider maintenant ?`,
-      confirmLabel: isOnlyUncleaned ? 'Valider ces questions' : 'Valider le cas',
-      isDanger: true
-    });
-    if (!proceed) return;
-  }
+    const unansweredCount = targetEntries.filter(({ sq }) => !isSubQuestionAnswered(sq, runState.userAnswers[sq.uid])).length;
 
-  const masterBtn = document.getElementById('btn-master-validate-case');
-  if (masterBtn) {
-    masterBtn.disabled = true;
-    masterBtn.innerHTML = `<i data-lucide="loader" class="spin"></i> <span>Évaluation du cas clinique en cours...</span>`;
-    refreshLucide(masterBtn);
-  }
+    if (unansweredCount > 0) {
+      const scopeLabel = isOnlyUncleaned ? 'parmi les questions à nettoyer' : 'dans ce cas clinique';
+      const proceed = await showConfirmModal({
+        title: 'Valider le cas clinique ?',
+        message: `Il reste ${unansweredCount} question(s) sans réponse ${scopeLabel}. Les questions non répondues seront considérées comme fausses.\n\nSouhaitez-vous valider maintenant ?`,
+        confirmLabel: isOnlyUncleaned ? 'Valider ces questions' : 'Valider le cas',
+        isDanger: true
+      });
+      if (!proceed) return;
+    }
 
-  const results = [];
-  const failedUids = [];
-  const targetCaseUids = targetEntries.map(entry => entry.sq.uid);
-  const preCleanedCount = isOnlyUncleaned ? (runState.cleanedUids?.length || 0) : 0;
+    const masterBtn = document.getElementById('btn-master-validate-case');
+    if (masterBtn) {
+      masterBtn.disabled = true;
+      masterBtn.innerHTML = `<i data-lucide="loader" class="spin"></i> <span>Évaluation du cas clinique en cours...</span>`;
+      refreshLucide(masterBtn);
+    }
 
-  for (let i = 0; i < total; i++) {
-    const { sq, displayNum } = targetEntries[i];
-    const ans = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
-    let evalData = runState.cardEvaluations[sq.uid];
+    const results = [];
+    const failedUids = [];
+    const targetCaseUids = targetEntries.map(entry => entry.sq.uid);
+    const preCleanedCount = isOnlyUncleaned ? (runState.cleanedUids?.length || 0) : 0;
 
-    if (!evalData) {
-      let isCorrect = false;
-      let score = null;
-      let feedback = '';
+    for (let i = 0; i < total; i++) {
+      const { sq, displayNum } = targetEntries[i];
+      const ans = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
+      let evalData = runState.cardEvaluations[sq.uid];
 
-      if (sq.is_croq) {
-        if (ans.croqText) {
-          try {
-            const evalResult = await geminiService.evaluateCroq(
-              sq.question || sq.statement,
-              runState.caseStatement,
-              sq.croq_answer,
-              ans.croqText,
-              sq
-            );
-            score = evalResult.score;
-            feedback = evalResult.feedback;
-            isCorrect = evalResult.isValid && score >= 75;
-          } catch {
+      if (!evalData) {
+        let isCorrect = false;
+        let score = null;
+        let feedback = '';
+
+        if (sq.is_croq) {
+          if (ans.croqText) {
+            try {
+              const evalResult = await geminiService.evaluateCroq(
+                sq.question || sq.statement,
+                runState.caseStatement,
+                sq.croq_answer,
+                ans.croqText,
+                sq
+              );
+              score = evalResult.score;
+              feedback = evalResult.feedback;
+              isCorrect = evalResult.isValid && score >= 75;
+            } catch {
+              isCorrect = false;
+            }
+          } else {
             isCorrect = false;
           }
         } else {
-          isCorrect = false;
-        }
-      } else {
-        const correctOptions = (sq.options || []).filter(o => o.is_correct);
-        const correctLetters = correctOptions.map(o => o.letter).sort();
-        const userLetters = (ans.selectedLetters || []).slice().sort();
+          const correctOptions = (sq.options || []).filter(o => o.is_correct);
+          const correctLetters = correctOptions.map(o => o.letter).sort();
+          const userLetters = (ans.selectedLetters || []).slice().sort();
 
-        isCorrect = userLetters.length > 0 &&
-          correctLetters.length === userLetters.length &&
-          correctLetters.every((l, idx) => l === userLetters[idx]);
+          isCorrect = userLetters.length > 0 &&
+            correctLetters.length === userLetters.length &&
+            correctLetters.every((l, idx) => l === userLetters[idx]);
+        }
+
+        evalData = {
+          isEvaluated: true,
+          isCorrect,
+          score,
+          feedback,
+          userText: sq.is_croq ? (ans.croqText || 'Aucune réponse') : (ans.selectedLetters.join(', ') || 'Aucune'),
+          correctText: getOfficialCorrectText(sq)
+        };
+        runState.cardEvaluations[sq.uid] = evalData;
       }
 
-      evalData = {
-        isEvaluated: true,
-        isCorrect,
-        score,
-        feedback,
-        userText: sq.is_croq ? (ans.croqText || 'Aucune réponse') : (ans.selectedLetters.join(', ') || 'Aucune'),
-        correctText: getOfficialCorrectText(sq)
-      };
-      runState.cardEvaluations[sq.uid] = evalData;
+      results.push({
+        question: sq,
+        displayNum,
+        isCorrect: evalData.isCorrect,
+        score: evalData.score,
+        userAnswer: evalData.userText,
+        correctAnswer: evalData.correctText
+      });
+
+      if (!evalData.isCorrect) {
+        failedUids.push(sq.uid);
+      }
     }
 
-    results.push({
-      question: sq,
-      displayNum,
-      isCorrect: evalData.isCorrect,
-      score: evalData.score,
-      userAnswer: evalData.userText,
-      correctAnswer: evalData.correctText
-    });
+    const isAllCorrect = failedUids.length === 0;
+    const correctCount = results.filter(r => r.isCorrect).length;
 
-    if (!evalData.isCorrect) {
-      failedUids.push(sq.uid);
-    }
-  }
-
-  const isAllCorrect = failedUids.length === 0;
-  const correctCount = results.filter(r => r.isCorrect).length;
-
-  let activeCreditedCount = 0;
-  let alreadyMasteredCount = 0;
-  const alreadyCleanedUids = [];
-
-  targetCaseUids.forEach(uid => {
-    const st = queueEngine.getQuestionStats(uid);
-    if (st && st.done) {
-      alreadyCleanedUids.push(uid);
-    }
-  });
-
-  if (isAllCorrect) {
-    const successResult = queueEngine.handleClinicalCaseSuccess(targetCaseUids);
-    activeCreditedCount = successResult.activeCreditedCount || 0;
-    alreadyMasteredCount = successResult.alreadyMasteredCount || 0;
-
-    if (activeCreditedCount > 0) {
-      queueEngine.incrementTodayCount(activeCreditedCount);
-    }
+    let activeCreditedCount = 0;
+    let alreadyMasteredCount = 0;
+    const alreadyCleanedUids = [];
 
     targetCaseUids.forEach(uid => {
-      studyTracker.recordAnswer(true, runState.chapterId, uid);
+      const st = queueEngine.getQuestionStats(uid);
+      if (st && st.done) {
+        alreadyCleanedUids.push(uid);
+      }
     });
 
-    triggerMasteryConfetti();
-  } else {
-    queueEngine.handleClinicalCaseFailure(targetCaseUids, failedUids);
+    if (isAllCorrect) {
+      const successResult = queueEngine.handleClinicalCaseSuccess(targetCaseUids);
+      activeCreditedCount = successResult.activeCreditedCount || 0;
+      alreadyMasteredCount = successResult.alreadyMasteredCount || 0;
 
-    failedUids.forEach(uid => {
-      studyTracker.recordAnswer(false, runState.chapterId, uid);
+      if (activeCreditedCount > 0) {
+        queueEngine.incrementTodayCount(activeCreditedCount);
+      }
+
+      triggerMasteryConfetti();
+    } else {
+      queueEngine.handleClinicalCaseFailure(targetCaseUids, failedUids);
+    }
+
+    // Distribute elapsed case time across evaluated sub-questions and record ALL outcomes (true & false)
+    const elapsedTotalSec = Math.max(1, Math.round((Date.now() - (runState.startTime || Date.now())) / 1000));
+    const perQuestionSec = Math.max(1, Math.round(elapsedTotalSec / Math.max(1, total)));
+    results.forEach(r => {
+      studyTracker.recordAnswer(
+        Boolean(r.isCorrect),
+        runState.chapterId || r.question?.chapterId || null,
+        r.question?.uid || null,
+        perQuestionSec
+      );
     });
+
+    if (!appState.sessionStats) appState.sessionStats = { answered: 0, correct: 0 };
+    appState.sessionStats.answered += total;
+    appState.sessionStats.correct += correctCount;
+    updateArenaSessionHud();
+
+    updateArenaDailyBadge();
+    if (appState.currentView === 'stats') renderStatsUI();
+    appState.firebaseSyncService?.triggerAutoPush();
+
+    showClinicalCaseSummaryModal({
+      isAllCorrect,
+      totalCount: total,
+      correctCount,
+      failedUids,
+      subQuestions: targetEntries.map(e => e.sq),
+      results,
+      casePrefix: runState.casePrefix,
+      caseStatement: runState.caseStatement,
+      chapterTitle: runState.chapterTitle,
+      activeCreditedCount,
+      alreadyMasteredCount,
+      alreadyCleanedUids,
+      onlyUncleaned: isOnlyUncleaned,
+      preCleanedCount
+    });
+  } finally {
+    appState.isValidatingCase = false;
   }
-
-  updateArenaDailyBadge();
-  if (appState.currentView === 'stats') renderStatsUI();
-  appState.firebaseSyncService?.triggerAutoPush();
-
-  showClinicalCaseSummaryModal({
-    isAllCorrect,
-    totalCount: total,
-    correctCount,
-    failedUids,
-    subQuestions: targetEntries.map(e => e.sq),
-    results,
-    casePrefix: runState.casePrefix,
-    caseStatement: runState.caseStatement,
-    chapterTitle: runState.chapterTitle,
-    activeCreditedCount,
-    alreadyMasteredCount,
-    alreadyCleanedUids,
-    onlyUncleaned: isOnlyUncleaned,
-    preCleanedCount
-  });
 };
 
 async function showClinicalCaseSummaryModal(summaryData) {
   const modal = document.getElementById('modal-clinical-case-summary');
   if (!modal) return;
+
+  const summaryToken = String(++clinicalSummaryCounter);
+  modal.dataset.summaryToken = summaryToken;
 
   const verdictBanner = document.getElementById('clinical-verdict-banner');
   const verdictIcon = document.getElementById('clinical-verdict-icon');
@@ -9253,9 +11805,6 @@ async function showClinicalCaseSummaryModal(summaryData) {
         results,
         chapterTitle
       ).then(synthesisObj => {
-        aiNote.innerHTML = formatReasoningNote(synthesisObj.note);
-        if (aiModelTag) aiModelTag.textContent = synthesisObj.modelUsed;
-
         const targetQ = subQuestions[0] || {};
         saveAiExplanationForQuestion(
           targetQ.uid || `case_${casePrefix}`,
@@ -9263,10 +11812,16 @@ async function showClinicalCaseSummaryModal(summaryData) {
           synthesisObj.modelUsed,
           targetQ
         );
-        refreshLucide(aiBox);
+        if (modal.style.display !== 'none' && modal.dataset.summaryToken === summaryToken) {
+          aiNote.innerHTML = formatReasoningNote(synthesisObj.note);
+          if (aiModelTag) aiModelTag.textContent = synthesisObj.modelUsed;
+          refreshLucide(aiBox);
+        }
       }).catch(err => {
         console.warn('AI synthesis failed:', err);
-        aiNote.innerHTML = `<div style="color:var(--rose);font-size:0.84rem;">⚠️ ${escapeHtml(err.message || 'Synthèse IA indisponible')}</div>`;
+        if (modal.style.display !== 'none' && modal.dataset.summaryToken === summaryToken) {
+          aiNote.innerHTML = `<div style="color:var(--rose);font-size:0.84rem;">⚠️ ${escapeHtml(err.message || 'Synthèse IA indisponible')}</div>`;
+        }
       });
     }
   }
@@ -9305,7 +11860,10 @@ async function showClinicalCaseSummaryModal(summaryData) {
   });
 
   if (itemsList) itemsList.innerHTML = itemsHtml;
-  modal.style.display = 'flex';
+  openModal(modal, {
+    initialFocusSelector: '#btn-continue-after-clinical-summary',
+    onClose: () => window.closeClinicalCaseSummaryModal()
+  });
   refreshLucide(modal);
 }
 
@@ -9313,6 +11871,7 @@ function teardownClinicalRunView() {
   appState.isClinicalRunActive = false;
   appState.clinicalRunState = null;
   appState.isEvaluating = false;
+  appState.isValidatingCase = false;
   updateClinicalRunBarUI();
 
   const stepperBar = document.getElementById('arena-clinical-sequential-stepper');
@@ -9338,7 +11897,10 @@ function teardownClinicalRunView() {
 
 window.closeClinicalCaseSummaryModal = function() {
   const modal = document.getElementById('modal-clinical-case-summary');
-  if (modal) modal.style.display = 'none';
+  if (modal && modal.style.display === 'none' && !appState.isClinicalRunActive) return;
+  if (modal) {
+    closeModal(modal);
+  }
   teardownClinicalRunView();
 };
 
@@ -9357,11 +11919,140 @@ window.quitClinicalCaseRun = async function() {
 
 // --- src/views/arenaView.js ---
 // ============================================================================
-// Quiz Arena : Affichage QCM/CROQ, Médias, Historique, Snooze & Tuteur IA
+// Quiz Arena : Affichage QCM/CROQ, Médias Sécurisés, Historique, Snooze,
+// Élimination de Distracteurs, Favoris, Zen, Mémo Personnel & Tuteur IA
 // ============================================================================
+
+let arenaDelegatedListenersBound = false;
+let arenaPersonalNoteBound = false;
+let arenaToolsBound = false;
+let arenaDebouncedSavePersonalNote = null;
+
+function arenaSanitizeMediaUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  if (typeof sanitizeUrl === 'function') {
+    return sanitizeUrl(url, { allowRelative: true, allowDataImage: true });
+  }
+  const trimmed = url.trim();
+  if (/^(https?:\/\/|\.\/|\.\.\/|\/(?!\/))/i.test(trimmed)) return trimmed;
+  return '';
+}
+
+function arenaEnsureDelegatedListeners() {
+  if (arenaDelegatedListenersBound || typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+    return;
+  }
+  arenaDelegatedListenersBound = true;
+
+  const handleMediaAction = (target, event) => {
+    const actionEl = target && typeof target.closest === 'function' ? target.closest('[data-media-action]') : null;
+    if (!actionEl) return false;
+
+    const action = actionEl.getAttribute('data-media-action');
+    if (action === 'toggle') {
+      const card = actionEl.closest('.medical-media-card');
+      window.toggleMedicalMedia(card, event);
+      return true;
+    }
+    if (action === 'close') {
+      const card = actionEl.closest('.medical-media-card');
+      window.toggleMedicalMedia(card, event);
+      return true;
+    }
+    if (action === 'zoom') {
+      const url = actionEl.getAttribute('data-media-url') || actionEl.closest('.medical-media-card')?.getAttribute('data-media-url') || '';
+      window.openMediaLightbox(url, event);
+      return true;
+    }
+    if (action === 'expand-all') {
+      const section = actionEl.closest('.medical-media-section');
+      window.toggleAllMedicalMedia(true, event, section);
+      return true;
+    }
+    if (action === 'collapse-all') {
+      const section = actionEl.closest('.medical-media-section');
+      window.toggleAllMedicalMedia(false, event, section);
+      return true;
+    }
+    return false;
+  };
+
+  const handleArenaAction = (target, event) => {
+    const actionEl = target && typeof target.closest === 'function' ? target.closest('[data-arena-action]') : null;
+    if (!actionEl) return false;
+
+    const action = actionEl.getAttribute('data-arena-action');
+    if (action === 'toggle-chapter') {
+      event?.stopPropagation?.();
+      window.toggleArenaChapterTitle();
+      return true;
+    }
+    if (action === 'open-settings') {
+      event?.stopPropagation?.();
+      if (typeof window !== 'undefined') {
+        if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
+        else if (typeof window.openSettingsFromAi === 'function') window.openSettingsFromAi();
+      }
+      return true;
+    }
+    if (action === 'gen-arena-ai') {
+      event?.stopPropagation?.();
+      window.requestArenaAiExplanation(false);
+      return true;
+    }
+    if (action === 'retry-arena-ai') {
+      event?.stopPropagation?.();
+      window.requestArenaAiExplanation(true);
+      return true;
+    }
+    return false;
+  };
+
+  document.addEventListener('click', (e) => {
+    if (handleMediaAction(e.target, e)) return;
+    handleArenaAction(e.target, e);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target;
+    if (!target || target.tagName === 'BUTTON' || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+    if (typeof target.closest === 'function') {
+      const mediaTarget = target.closest('[data-media-action="toggle"]');
+      if (mediaTarget) {
+        e.preventDefault();
+        handleMediaAction(mediaTarget, e);
+        return;
+      }
+      const chapTarget = target.closest('[data-arena-action="toggle-chapter"]');
+      if (chapTarget) {
+        e.preventDefault();
+        handleArenaAction(chapTarget, e);
+      }
+    }
+  });
+}
+
+function arenaBindToolsControls() {
+  if (arenaToolsBound || typeof document === 'undefined') return;
+  const flagBtn = document.getElementById('btn-flag-question');
+  const zenBtn = document.getElementById('btn-toggle-zen');
+  if (flagBtn) {
+    flagBtn.onclick = () => toggleCurrentQuestionFlag();
+  }
+  if (zenBtn) {
+    zenBtn.onclick = () => toggleArenaZenMode();
+  }
+  if (flagBtn || zenBtn) {
+    arenaToolsBound = true;
+  }
+}
 
 function findQuestionAcrossDatasets(uid) {
   if (!uid) return null;
+  if (typeof findQuestionGlobally === 'function') {
+    return findQuestionGlobally(uid, appState.questionsMap);
+  }
   let q = appState.questionsMap.get(uid) || null;
   if (!q && typeof window !== 'undefined') {
     if (uid.startsWith('psy_') && Array.isArray(window.PSY_QUESTIONS)) {
@@ -9374,21 +12065,164 @@ function findQuestionAcrossDatasets(uid) {
 }
 
 // ============================================================================
-// MEDICAL MEDIA (PHOTOS) - SPOILER / RETRACTED & BLURRED BY DEFAULT
+// ARENA LIVE SESSION HUD, FLAG / BOOKMARK, ZEN MODE & PERSONAL NOTE
+// ============================================================================
+function updateArenaSessionHud() {
+  const hudEl = document.getElementById('arena-session-hud');
+  if (!hudEl) return;
+
+  const metricsWrap = hudEl.querySelector('.session-hud-metrics');
+  const answered = appState.sessionStats?.answered || 0;
+  const correct = appState.sessionStats?.correct || 0;
+  const remaining = queueEngine?.queue?.length || 0;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+  if (metricsWrap) {
+    if (answered === 0) {
+      metricsWrap.innerHTML = `
+        <span class="session-hud-item">
+          <i data-lucide="activity" style="width:13px;height:13px;color:var(--cyan);"></i>
+          <span>Session prête</span>
+        </span>
+        <span class="session-hud-item">
+          <strong>${remaining}</strong> QCM en file
+        </span>
+      `;
+    } else {
+      metricsWrap.innerHTML = `
+        <span class="session-hud-item">
+          <i data-lucide="activity" style="width:13px;height:13px;color:var(--cyan);"></i>
+          <span><strong>${correct}/${answered}</strong> • <strong>${pct}%</strong></span>
+        </span>
+        <span class="session-hud-item">
+          <strong>${remaining}</strong> en file
+        </span>
+      `;
+    }
+    refreshLucide(metricsWrap);
+  }
+
+  arenaSyncZenButtonUI();
+}
+
+function arenaSyncZenButtonUI() {
+  const zenBtn = document.getElementById('btn-toggle-zen');
+  if (!zenBtn) return;
+  const isZen = Boolean(getReadingPrefs().zenMode);
+  zenBtn.classList.toggle('is-active', isZen);
+  zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
+  zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
+  const label = zenBtn.querySelector('span');
+  if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+}
+
+function toggleArenaZenMode() {
+  const current = getReadingPrefs();
+  const nextZen = !current.zenMode;
+  setReadingPrefs({ zenMode: nextZen });
+  arenaSyncZenButtonUI();
+  showAppToast(
+    nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
+    { type: 'info', durationMs: 2000 }
+  );
+  return nextZen;
+}
+
+function updateArenaFlagButtonUI(question = null) {
+  const flagBtn = document.getElementById('btn-flag-question');
+  if (!flagBtn) return;
+  const q = question || getEffectiveArenaQuestion();
+  if (!q || !q.uid) {
+    flagBtn.classList.remove('is-flagged');
+    flagBtn.setAttribute('aria-pressed', 'false');
+    flagBtn.disabled = true;
+    return;
+  }
+  flagBtn.disabled = false;
+  const flagged = queueEngine.isQuestionFlagged(q.uid);
+  flagBtn.classList.toggle('is-flagged', flagged);
+  flagBtn.setAttribute('aria-pressed', flagged ? 'true' : 'false');
+  flagBtn.title = flagged ? 'Retirer des questions à revoir (F)' : 'Marquer cette question à revoir (F)';
+  const label = flagBtn.querySelector('span');
+  if (label) label.textContent = flagged ? 'Marquée' : 'À revoir';
+}
+
+function toggleCurrentQuestionFlag() {
+  const q = getEffectiveArenaQuestion();
+  if (!q || !q.uid) return false;
+  const flagged = queueEngine.toggleFlagQuestion(q.uid);
+  updateArenaFlagButtonUI(q);
+  appState.firebaseSyncService?.triggerAutoPush();
+  showAppToast(
+    flagged ? '🔖 Question ajoutée à « À revoir »' : '🔖 Marque-page retiré',
+    { type: flagged ? 'success' : 'info', durationMs: 2000 }
+  );
+  return flagged;
+}
+
+function renderPersonalNoteBox(question, visible = false) {
+  const box = document.getElementById('arena-personal-note-box');
+  const input = document.getElementById('arena-personal-note-input');
+  const statusEl = document.getElementById('arena-personal-note-status');
+  if (!box || !input) return;
+
+  if (!visible || !question || !question.uid) {
+    box.style.display = 'none';
+    input.dataset.questionUid = '';
+    return;
+  }
+
+  const uid = question.uid;
+  input.dataset.questionUid = uid;
+  input.value = queueEngine.getPersonalNote(uid);
+  if (statusEl) {
+    statusEl.textContent = input.value ? 'Enregistré' : 'Enregistrement auto';
+  }
+  box.style.display = 'flex';
+  refreshLucide(box);
+
+  if (!arenaPersonalNoteBound) {
+    arenaPersonalNoteBound = true;
+    const persistNote = () => {
+      const targetUid = input.dataset.questionUid;
+      if (!targetUid) return;
+      queueEngine.setPersonalNote(targetUid, input.value);
+      appState.firebaseSyncService?.triggerAutoPush();
+      const stEl = document.getElementById('arena-personal-note-status');
+      if (stEl) stEl.textContent = input.value.trim() ? '✓ Enregistré' : 'Supprimé';
+    };
+    arenaDebouncedSavePersonalNote = debounce(persistNote, 400);
+    input.addEventListener('input', () => {
+      const stEl = document.getElementById('arena-personal-note-status');
+      if (stEl) stEl.textContent = 'Enregistrement...';
+      arenaDebouncedSavePersonalNote();
+    });
+    input.addEventListener('blur', persistNote);
+  }
+}
+
+// ============================================================================
+// MEDICAL MEDIA (PHOTOS) - SANITIZED, SPOILER-BLURRED & DELEGATED (0 INLINE XSS)
 // ============================================================================
 function renderQuestionMedia(mediaUrls) {
+  arenaEnsureDelegatedListeners();
   if (!mediaUrls || !Array.isArray(mediaUrls) || mediaUrls.length === 0) {
     return '';
   }
 
-  const count = mediaUrls.length;
-  const cardsHtml = mediaUrls.map((url, idx) => {
-    const escapedUrl = escapeHtml(url);
+  const safeUrls = mediaUrls
+    .map(u => arenaSanitizeMediaUrl(u))
+    .filter(Boolean);
+  if (safeUrls.length === 0) return '';
+
+  const count = safeUrls.length;
+  const cardsHtml = safeUrls.map((safeUrl, idx) => {
+    const escapedUrl = escapeHtml(safeUrl);
     const numLabel = count > 1 ? ` #${idx + 1}` : '';
     return `
       <div class="medical-media-card is-collapsed" data-media-url="${escapedUrl}">
-        <div class="medical-media-inner" onclick="window.toggleMedicalMedia(this.parentElement, event)" title="Toucher pour afficher clairement">
-          <button type="button" class="btn-media-card-close" onclick="window.toggleMedicalMedia(this.closest('.medical-media-card'), event)" title="Fermer / Masquer la photo">
+        <div class="medical-media-inner" data-media-action="toggle" tabindex="0" role="button" aria-label="Afficher ou masquer l'iconographie médicale${numLabel}" title="Toucher pour afficher clairement">
+          <button type="button" class="btn-media-card-close" data-media-action="close" title="Fermer / Masquer la photo" aria-label="Masquer la photo${numLabel}">
             <i data-lucide="x" style="width:13px;height:13px;"></i>
           </button>
           <img src="${escapedUrl}" class="medical-media-img" alt="Iconographie médicale${numLabel}" loading="lazy">
@@ -9401,11 +12235,11 @@ function renderQuestionMedia(mediaUrls) {
           </div>
         </div>
         <div class="medical-media-actions">
-          <button type="button" class="btn-media-zoom" onclick="window.openMediaLightbox('${escapedUrl}', event)">
+          <button type="button" class="btn-media-zoom" data-media-action="zoom" data-media-url="${escapedUrl}" aria-label="Afficher l'image${numLabel} en plein écran HD">
             <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
             <span>Plein écran HD</span>
           </button>
-          <button type="button" class="btn-media-close" onclick="window.toggleMedicalMedia(this.closest('.medical-media-card'), event)" title="Masquer et reflouter la photo">
+          <button type="button" class="btn-media-close" data-media-action="close" title="Masquer et reflouter la photo">
             <i data-lucide="x" style="width:12px;height:12px;"></i>
             <span>Fermer la photo</span>
           </button>
@@ -9422,11 +12256,11 @@ function renderQuestionMedia(mediaUrls) {
           <span>Iconographie médicale (${count} photo${count > 1 ? 's' : ''})</span>
         </div>
         <div class="medical-media-header-actions">
-          <button type="button" class="btn-media-bulk btn-media-expand-all" onclick="window.toggleAllMedicalMedia(true, event)" title="Afficher toutes les photos de la question">
+          <button type="button" class="btn-media-bulk btn-media-expand-all" data-media-action="expand-all" title="Afficher toutes les photos de la question">
             <i data-lucide="eye" style="width:12px;height:12px;"></i>
             <span>Tout afficher</span>
           </button>
-          <button type="button" class="btn-media-bulk btn-media-collapse-all" onclick="window.toggleAllMedicalMedia(false, event)" title="Fermer et reflouter toutes les photos">
+          <button type="button" class="btn-media-bulk btn-media-collapse-all" data-media-action="collapse-all" title="Fermer et reflouter toutes les photos">
             <i data-lucide="eye-off" style="width:12px;height:12px;"></i>
             <span>Tout fermer</span>
           </button>
@@ -9453,11 +12287,18 @@ window.toggleMedicalMedia = function(cardEl, event) {
   refreshLucide(cardEl);
 };
 
-window.toggleAllMedicalMedia = function(forceExpand = null, event = null) {
+window.toggleAllMedicalMedia = function(forceExpand = null, event = null, rootSection = null) {
   if (event) event.stopPropagation();
-  const wrap = document.getElementById('arena-media-wrap');
-  if (!wrap) return;
-  const cards = wrap.querySelectorAll('.medical-media-card');
+  let scopeEl = rootSection;
+  if (!scopeEl) {
+    if (appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'scroll') {
+      scopeEl = document.getElementById('arena-clinical-scroll-container');
+    } else {
+      scopeEl = document.getElementById('arena-media-wrap');
+    }
+  }
+  if (!scopeEl) return;
+  const cards = scopeEl.querySelectorAll('.medical-media-card');
   if (!cards || cards.length === 0) return;
 
   const expand = typeof forceExpand === 'boolean'
@@ -9469,8 +12310,12 @@ window.toggleAllMedicalMedia = function(forceExpand = null, event = null) {
     card.classList.toggle('is-collapsed', !expand);
   });
 
-  refreshLucide(wrap);
+  refreshLucide(scopeEl);
 };
+
+function toggleArenaMediaSpoiler(forceExpand = null) {
+  window.toggleAllMedicalMedia(forceExpand, null, null);
+}
 
 window.toggleArenaChapterTitle = function(forceRevealed = null) {
   const badge = document.getElementById('arena-chapter-title');
@@ -9504,6 +12349,7 @@ window.toggleArenaChapterTitle = function(forceRevealed = null) {
         hint.innerHTML = `<i data-lucide="eye" style="width:11px;height:11px;"></i> Cours masqué`;
       }
     }
+    refreshLucide(badge);
   }
 
   chatBlurredEls.forEach(el => {
@@ -9517,12 +12363,20 @@ window.toggleArenaChapterTitle = function(forceRevealed = null) {
       el.title = "Cours masqué jusqu'à ce que vous répondiez (Cliquer pour afficher)";
     }
   });
-
-  refreshLucide();
 };
+
+function toggleArenaChapterSpoiler(forceRevealed = null) {
+  window.toggleArenaChapterTitle(forceRevealed);
+}
 
 window.openMediaLightbox = function(url, event) {
   if (event) event.stopPropagation();
+  const safeUrl = arenaSanitizeMediaUrl(url);
+  if (!safeUrl) {
+    showAppToast('⚠️ URL de média invalide ou non autorisée.', { type: 'warning' });
+    return;
+  }
+
   let modal = document.getElementById('media-lightbox-modal');
   let img = document.getElementById('media-lightbox-img');
   const modCtx = resolveAiModuleContext(getEffectiveArenaQuestion());
@@ -9531,32 +12385,39 @@ window.openMediaLightbox = function(url, event) {
     modal = document.createElement('div');
     modal.className = 'media-lightbox-overlay';
     modal.id = 'media-lightbox-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', "Visionneuse d'iconographie médicale plein écran");
     modal.style.display = 'none';
     modal.innerHTML = `
-      <div class="media-lightbox-backdrop" onclick="window.closeMediaLightbox()"></div>
+      <div class="media-lightbox-backdrop" id="media-lightbox-backdrop"></div>
       <div class="media-lightbox-content">
-        <button class="media-lightbox-close" onclick="window.closeMediaLightbox()" title="Fermer (Échap)">
+        <button type="button" class="media-lightbox-close" id="btn-media-lightbox-close" title="Fermer (Échap)" aria-label="Fermer la visionneuse">
           <i data-lucide="x"></i>
         </button>
         <img id="media-lightbox-img" src="" alt="Iconographie ${escapeHtml(modCtx.moduleName)} HD">
       </div>
     `;
     document.body.appendChild(modal);
+    const backdrop = modal.querySelector('#media-lightbox-backdrop');
+    const closeBtn = modal.querySelector('#btn-media-lightbox-close');
+    if (backdrop) backdrop.onclick = () => window.closeMediaLightbox();
+    if (closeBtn) closeBtn.onclick = () => window.closeMediaLightbox();
     img = document.getElementById('media-lightbox-img');
   }
 
   if (img) {
-    img.src = url;
+    img.src = safeUrl;
     img.alt = `Iconographie ${modCtx.moduleName} HD`;
   }
-  modal.style.display = 'flex';
+  openModal(modal, { onClose: () => window.closeMediaLightbox() });
   refreshLucide(modal);
 };
 
 window.closeMediaLightbox = function() {
   const modal = document.getElementById('media-lightbox-modal');
   if (modal) {
-    modal.style.display = 'none';
+    closeModal(modal);
   }
 };
 
@@ -9586,8 +12447,9 @@ function formatQuestionMistakeRecap(question, userSelectedLetters, isCroq = fals
   let optionsOrCroqHtml = '';
 
   if (effectiveIsCroq) {
-    const scoreBadge = (score !== null && score !== undefined)
-      ? `<span class="answer-badge ${score >= 75 ? 'badge-success' : 'badge-failure'}">Score : ${score}%</span>`
+    const numScore = (score !== null && score !== undefined && Number.isFinite(Number(score))) ? Number(score) : null;
+    const scoreBadge = numScore !== null
+      ? `<span class="answer-badge ${numScore >= 75 ? 'badge-success' : 'badge-failure'}">Score : ${escapeHtml(String(numScore))}%</span>`
       : '';
     optionsOrCroqHtml = `
       <div class="answer-comparison-grid">
@@ -9720,143 +12582,41 @@ function loadAiExplanationsCache() {
 }
 
 function isExplanationMatchingQuestion(noteText, question) {
-  if (!noteText || typeof noteText !== 'string' || !question) return false;
-
-  const noteLower = noteText.toLowerCase();
-
-  const themeMatch = noteText.match(/Thème clé\s*:\s*\*?([^\n\*\r\<\>]+)\*?/i);
-  if (themeMatch && question.chapterTitle) {
-    const noteTheme = themeMatch[1].trim().toLowerCase();
-    const qChapter = question.chapterTitle.trim().toLowerCase();
-    const cleanWords = (s) => (s || '').replace(/[^a-z0-9à-öø-ÿ]/gi, ' ').split(/\s+/).filter(w => w.length >= 4);
-    const themeWords = cleanWords(noteTheme);
-    const chapterWords = cleanWords(qChapter);
-    const hasCommonWord = themeWords.some(tw => chapterWords.some(cw => tw.includes(cw) || cw.includes(tw)));
-    if (!hasCommonWord && themeWords.length > 0 && chapterWords.length > 0) {
-      return false;
-    }
-  }
-
-  const stopWords = new Set(['dans', 'pour', 'avec', 'sans', 'chez', 'cette', 'sont', 'peut', 'tous', 'tout', 'faire', 'plus', 'leur', 'leurs', 'etre', 'avoir', 'donnez', 'quel', 'quelle', 'quelles', 'quels']);
-  const getWords = (str) => (str || '').toLowerCase().replace(/[^a-z0-9à-öø-ÿ]/gi, ' ').split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w));
-
-  if (Array.isArray(question.options) && question.options.length >= 2) {
-    const optionKeywords = question.options.flatMap(o => getWords(o.text));
-    const uniqueKeywords = Array.from(new Set(optionKeywords));
-    const matchingKeywords = uniqueKeywords.filter(k => noteLower.includes(k));
-    if (uniqueKeywords.length >= 3 && matchingKeywords.length < 2) {
-      return false;
-    }
-  } else {
-    const qKeywords = getWords(question.question || question.statement);
-    const ansKeywords = getWords(question.croq_answer || '');
-    const combined = Array.from(new Set([...qKeywords, ...ansKeywords]));
-    const matching = combined.filter(k => noteLower.includes(k));
-    if (combined.length >= 2 && matching.length === 0) {
-      return false;
-    }
-  }
-
-  return true;
+  return Boolean(noteText && typeof noteText === 'string' && noteText.trim() && question);
 }
 
+/**
+ * Non-destructive no-op kept for backward compatibility (never deletes valid AI notes on startup).
+ */
 function scrubCorruptedAiExplanations() {
-  try {
-    let purgedCacheCount = 0;
-    for (const [uid, item] of Object.entries(appState.aiExplanationsCache)) {
-      if (!item || !item.note) continue;
-      const q = findQuestionAcrossDatasets(uid);
-      if (!q) continue;
-      if (!isExplanationMatchingQuestion(item.note, q)) {
-        delete appState.aiExplanationsCache[uid];
-        purgedCacheCount++;
-      }
-    }
-    if (purgedCacheCount > 0) {
-      localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
-      console.log(`[Diagnostic IA] Purged ${purgedCacheCount} mismatched AI explanation(s) from local cache.`);
-    }
-
-    const rawNotes = queueEngine.getRawReasoningNotes();
-    let purgedNotesCount = 0;
-    const cleanedNotes = rawNotes.filter(n => {
-      if (!n || !n.questionUid || !n.reasoningNote) return true;
-      const q = findQuestionAcrossDatasets(n.questionUid);
-      if (!q) return true;
-      if (!isExplanationMatchingQuestion(n.reasoningNote, q)) {
-        purgedNotesCount++;
-        return false;
-      }
-      return true;
-    });
-
-    if (purgedNotesCount > 0) {
-      const reasoningKey = resolveStorageKey('reasoning_notes');
-      localStorage.setItem(reasoningKey, JSON.stringify(cleanedNotes));
-      console.log(`[Diagnostic IA] Purged ${purgedNotesCount} mismatched AI reasoning note(s) from Notebook.`);
-      appState.firebaseSyncService?.triggerAutoPush();
-    }
-  } catch (err) {
-    console.warn('[Diagnostic IA] Error while scrubbing explanations:', err);
-  }
+  // Intentionally non-destructive: valid AI explanations using medical synonyms must never be purged.
 }
 
 function getSavedAiExplanation(questionUid, question = null) {
   if (!questionUid) return null;
 
-  const targetQ = question || findQuestionAcrossDatasets(questionUid);
-
-  const checkAndClean = (entry, source) => {
-    if (!entry || !entry.note) return null;
-    if (targetQ && !isExplanationMatchingQuestion(entry.note, targetQ)) {
-      console.warn(`[AI Explanation] Mismatched note detected from ${source} for ${questionUid}. Purging corrupted entry.`);
-      if (source === 'cache') {
-        delete appState.aiExplanationsCache[questionUid];
-        try {
-          localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
-        } catch {}
-      }
-      return null;
-    }
-    return entry;
-  };
-
-  if (appState.aiExplanationsCache[questionUid]) {
-    const valid = checkAndClean(appState.aiExplanationsCache[questionUid], 'cache');
-    if (valid) return valid;
+  if (appState.aiExplanationsCache[questionUid] && appState.aiExplanationsCache[questionUid].note) {
+    return appState.aiExplanationsCache[questionUid];
   }
 
   const histItem = appState.answeredHistory.find(h => h.question && h.question.uid === questionUid && h.aiReasoning);
   if (histItem) {
-    const entry = { note: histItem.aiReasoning, modelUsed: histItem.modelUsed || 'Gemini Flash' };
-    const valid = checkAndClean(entry, 'history');
-    if (valid) return valid;
-    histItem.aiReasoning = null;
-    histItem.modelUsed = null;
+    return { note: histItem.aiReasoning, modelUsed: histItem.modelUsed || 'Gemini Flash' };
   }
 
   const rawNotes = queueEngine.getRawReasoningNotes();
   const rawNote = rawNotes.find(n => n.questionUid === questionUid && n.reasoningNote);
   if (rawNote) {
     const note = hydrateNote(rawNote, appState.questionsMap);
-    const entry = { note: note.reasoningNote, modelUsed: note.modelUsed || 'Gemini Flash' };
-    const valid = checkAndClean(entry, 'notebook');
-    if (valid) return valid;
-    if (note.id) {
-      queueEngine.deleteReasoningNote(note.id);
-    }
+    return { note: note.reasoningNote, modelUsed: note.modelUsed || 'Gemini Flash' };
   }
   return null;
 }
 
-function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini Flash', question = null) {
+function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini Flash', question = null, options = {}) {
   if (!questionUid || !noteText) return;
 
   const targetQ = question || findQuestionAcrossDatasets(questionUid);
-  if (targetQ && !isExplanationMatchingQuestion(noteText, targetQ)) {
-    console.warn(`[AI Explanation] Refusing to save mismatched note for ${questionUid}`);
-    return;
-  }
 
   appState.aiExplanationsCache[questionUid] = {
     note: noteText,
@@ -9877,6 +12637,10 @@ function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini
       item.modelUsed = modelUsed;
     }
   });
+
+  if (options && options.skipNotebookSave) {
+    return;
+  }
 
   const existingNotes = queueEngine.getRawReasoningNotes();
   const alreadySaved = existingNotes.some(n => n.questionUid === questionUid);
@@ -9904,13 +12668,14 @@ function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini
     };
     queueEngine.saveReasoningNote(noteRecord);
     appState.firebaseSyncService?.triggerAutoPush();
-    const notesCount = queueEngine.getRawReasoningNotes().length;
+    const notesCount = queueEngine.getModuleNoteCount();
     const badgeEl = document.getElementById('notebook-count-badge');
     if (badgeEl) badgeEl.textContent = notesCount;
   }
 }
 
 function renderArenaAiExplanation(question) {
+  arenaEnsureDelegatedListeners();
   const box = document.getElementById('arena-ai-explanation-box');
   const textEl = document.getElementById('arena-ai-explanation-text');
   const modelTag = document.getElementById('arena-ai-model-tag');
@@ -9933,7 +12698,7 @@ function renderArenaAiExplanation(question) {
           <i data-lucide="sparkles" style="color:var(--cyan);width:16px;height:16px;flex-shrink:0;"></i>
           <span>Aucune explication IA générée pour ce QCM. Obtenez l'analyse clinique complète proposition par proposition.</span>
         </div>
-        <button type="button" class="btn-ask-arena-ai" onclick="window.requestArenaAiExplanation()" id="btn-arena-ai-generate">
+        <button type="button" class="btn-ask-arena-ai" data-arena-action="gen-arena-ai" id="btn-arena-ai-generate">
           <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
           <span>Générer l'explication clinique IA (Gemini Flash)</span>
         </button>
@@ -10011,11 +12776,16 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
   } catch (err) {
     const currentEffQ = getEffectiveArenaQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
+      const isNoKey = String(err?.message || '').includes('NO_API_KEY_CONFIGURED');
       textEl.innerHTML = `
         <div style="color:var(--rose);padding:12px;font-size:0.85rem;">
-          ⚠️ Impossible de générer l'explication IA : ${escapeHtml(err.message || 'Erreur réseau')}
-          <div style="margin-top:8px;">
-            <button type="button" class="btn-ask-arena-ai" onclick="window.requestArenaAiExplanation(true)">Réessayer</button>
+          ${isNoKey
+            ? '🔑 Configurez une clé API Google Gemini dans les Paramètres pour générer les analyses IA.'
+            : `⚠️ Impossible de générer l'explication IA : ${escapeHtml(err?.message || 'Erreur réseau')}`}
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            ${isNoKey
+              ? '<button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings">Ouvrir Paramètres</button>'
+              : '<button type="button" class="btn-ask-arena-ai" data-arena-action="retry-arena-ai">Réessayer</button>'}
           </div>
         </div>
       `;
@@ -10114,8 +12884,11 @@ function renderHistoryQuestion(historyEntry) {
 
   const successBanner = document.getElementById('arena-success-banner');
   if (successBanner) successBanner.style.display = 'none';
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  if (secondPassBar) secondPassBar.style.display = 'none';
 
   updateHistoryNavUI();
+  updateArenaFlagButtonUI(q);
 
   const chapterBadge = document.getElementById('arena-chapter-title');
   if (chapterBadge) {
@@ -10132,8 +12905,9 @@ function renderHistoryQuestion(historyEntry) {
 
   const typePill = document.getElementById('arena-type-pill');
   if (typePill) {
+    const cleanType = String(q.type || 'QCM').replace(/[^a-z0-9_-]/gi, '');
     typePill.textContent = q.type || 'QCM';
-    typePill.className = `tag-pill tag-${(q.type || 'QCM').toLowerCase()}`;
+    typePill.className = `tag-pill tag-${cleanType.toLowerCase() || 'qcm'}`;
   }
 
   const progressPill = document.getElementById('arena-progress-pill');
@@ -10181,6 +12955,7 @@ function renderHistoryQuestion(historyEntry) {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) {
       optionsContainer.style.display = 'flex';
+      optionsContainer.style.pointerEvents = 'auto';
       optionsContainer.innerHTML = '';
 
       (q.options || []).forEach((opt, idx) => {
@@ -10200,8 +12975,8 @@ function renderHistoryQuestion(historyEntry) {
         }
 
         const statusBadge = isCorrectOpt
-          ? '<span style="color:var(--emerald);font-weight:700;font-size:0.75rem;margin-left:auto;">✓ VRAIE</span>'
-          : (userPicked ? '<span style="color:var(--rose);font-weight:700;font-size:0.75rem;margin-left:auto;">✗ Votre choix</span>' : '');
+          ? '<span class="option-status-badge is-correct">✓ VRAIE</span>'
+          : (userPicked ? '<span class="option-status-badge is-wrong">✗ Votre choix</span>' : '');
 
         item.innerHTML = `
           <div class="option-letter">${escapeHtml(letter)}</div>
@@ -10225,7 +13000,9 @@ function renderHistoryQuestion(historyEntry) {
   }
 
   renderArenaAiExplanation(q);
-  refreshLucide();
+  renderPersonalNoteBox(q, true);
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 window.navigateHistoryPrev = function() {
@@ -10283,7 +13060,8 @@ window.snoozeCurrentQuestionForToday = function() {
   loadNextArenaQuestion();
   updateArenaSnoozePill();
   updateDashboardUI();
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 };
 
 window.undoSnoozeQuestion = function(uid) {
@@ -10297,7 +13075,8 @@ window.undoSnoozeQuestion = function(uid) {
     }
     updateArenaSnoozePill();
     updateDashboardUI();
-    refreshLucide();
+    const views = getDomViews();
+    refreshLucide(views.arena);
   }
 };
 
@@ -10327,14 +13106,67 @@ window.unsnoozeAllSnoozedQuestions = function() {
     if (!appState.currentQuestion) {
       loadNextArenaQuestion();
     }
-    refreshLucide();
+    const views = getDomViews();
+    refreshLucide(views.arena);
   }
 };
+
+// ============================================================================
+// OPTION ELIMINATION (STRIKE-THROUGH) & STATUS BADGES
+// ============================================================================
+function applyOptionStatusBadge(itemElement, isCorrect, labelText) {
+  if (!itemElement) return;
+  const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+  if (elimBtn) elimBtn.style.display = 'none';
+  const existing = itemElement.querySelector?.('.option-status-badge');
+  if (existing && typeof existing.remove === 'function') existing.remove();
+
+  const badge = document.createElement('span');
+  badge.className = `option-status-badge ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+  badge.textContent = labelText;
+  itemElement.appendChild(badge);
+}
+
+function toggleOptionElimination(itemElement) {
+  if (!itemElement || appState.isCurrentQuestionAnswered) return;
+  const optId = itemElement.dataset.optId;
+  if (optId === undefined) return;
+
+  if (!appState.eliminatedOptionIds) {
+    appState.eliminatedOptionIds = new Set();
+  }
+
+  const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+  if (appState.eliminatedOptionIds.has(optId)) {
+    appState.eliminatedOptionIds.delete(optId);
+    itemElement.classList.remove('is-eliminated');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  } else {
+    appState.eliminatedOptionIds.add(optId);
+    itemElement.classList.add('is-eliminated');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'true');
+
+    // Eliminating a selected option deselects it cleanly
+    if (appState.selectedOptionIds.has(optId)) {
+      appState.selectedOptionIds.delete(optId);
+      itemElement.classList.remove('selected');
+      itemElement.setAttribute?.('aria-checked', 'false');
+      const btnSubmit = document.getElementById('btn-submit-answer');
+      if (btnSubmit) btnSubmit.disabled = appState.selectedOptionIds.size === 0;
+      const btnClinicalSave = document.getElementById('btn-clinical-save-next');
+      if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'sequential') {
+        btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
+      }
+    }
+  }
+}
 
 // ============================================================================
 // QUIZ ARENA (QUESTION DISPLAY & SUBMISSION)
 // ============================================================================
 function loadNextArenaQuestion() {
+  arenaEnsureDelegatedListeners();
+  arenaBindToolsControls();
   closeSelectionTranslatePopover();
   appState.isCurrentQuestionAnswered = false;
   appState.historyCursor = -1;
@@ -10344,6 +13176,9 @@ function loadNextArenaQuestion() {
   if (croqInput) {
     croqInput.disabled = false;
   }
+
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  if (secondPassBar) secondPassBar.style.display = 'none';
 
   if (!appState.isClinicalRunActive) {
     updateClinicalRunBarUI();
@@ -10357,6 +13192,7 @@ function loadNextArenaQuestion() {
 
   appState.currentQuestion = queueEngine.getCurrentQuestion();
   appState.selectedOptionIds.clear();
+  appState.eliminatedOptionIds?.clear();
   appState.isEvaluating = false;
 
   if (appState.currentQuestion) {
@@ -10376,14 +13212,17 @@ function loadNextArenaQuestion() {
   if (arenaExpBox) arenaExpBox.style.display = 'none';
   const arenaAiBox = document.getElementById('arena-ai-explanation-box');
   if (arenaAiBox) arenaAiBox.style.display = 'none';
-  document.querySelectorAll('.option-item').forEach(el => el.classList.remove('correct-highlight', 'wrong-highlight'));
+  renderPersonalNoteBox(null, false);
+  document.querySelectorAll('.option-item').forEach(el => el.classList.remove('correct-highlight', 'wrong-highlight', 'is-eliminated'));
   const defaultActions = document.getElementById('arena-default-actions');
   if (defaultActions) defaultActions.style.display = 'flex';
   const btnSnooze = document.getElementById('btn-snooze-question');
   if (btnSnooze) btnSnooze.style.display = 'inline-flex';
   updateArenaSnoozePill();
+  updateArenaSessionHud();
 
   if (!appState.currentQuestion) {
+    updateArenaFlagButtonUI(null);
     showVictoryScreen();
     return;
   }
@@ -10391,6 +13230,8 @@ function loadNextArenaQuestion() {
   const curQ = appState.currentQuestion;
   const modCtx = resolveAiModuleContext(curQ);
   const stats = queueEngine.getQuestionStats(curQ.uid);
+
+  updateArenaFlagButtonUI(curQ);
 
   const chapterBadge = document.getElementById('arena-chapter-title');
   if (chapterBadge) {
@@ -10408,8 +13249,9 @@ function loadNextArenaQuestion() {
 
   const typePill = document.getElementById('arena-type-pill');
   if (typePill) {
-    typePill.textContent = curQ.type;
-    typePill.className = `tag-pill tag-${(curQ.type || 'QCM').toLowerCase()}`;
+    const cleanType = String(curQ.type || 'QCM').replace(/[^a-z0-9_-]/gi, '');
+    typePill.textContent = curQ.type || 'QCM';
+    typePill.className = `tag-pill tag-${cleanType.toLowerCase() || 'qcm'}`;
   }
 
   const progressPill = document.getElementById('arena-progress-pill');
@@ -10463,7 +13305,7 @@ function loadNextArenaQuestion() {
       if (croqSpan) croqSpan.textContent = 'Évaluer par IA (Gemini)';
       btnSubmitCroq.disabled = false;
     }
-    if (shortcutHint) shortcutHint.textContent = 'Mode CROQ : Évaluation IA sémantique';
+    if (shortcutHint) shortcutHint.textContent = 'Mode CROQ : Ctrl+Entrée pour évaluer • [?] aide';
   } else {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) optionsContainer.style.display = 'flex';
@@ -10474,34 +13316,66 @@ function loadNextArenaQuestion() {
       if (ansSpan) ansSpan.textContent = 'Valider la réponse';
     }
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] pour cocher, [Entrée] pour valider';
+    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
 
     renderOptionsList(curQ.options || []);
   }
 
-  refreshLucide();
+  const views = getDomViews();
+  refreshLucide(views.arena);
 }
 
 function renderOptionsList(options) {
   const container = document.getElementById('arena-options-container');
   if (!container) return;
   container.innerHTML = '';
+  appState.eliminatedOptionIds?.clear();
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
     item.className = 'option-item';
-    item.dataset.optId = opt.id || idx;
+    item.dataset.optId = String(opt.id !== undefined ? opt.id : idx);
     const letter = opt.letter || String.fromCharCode(65 + idx);
     item.dataset.letter = letter;
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'checkbox');
+    item.setAttribute('aria-checked', 'false');
 
     item.innerHTML = `
       <div class="option-letter">${escapeHtml(letter)}</div>
       <div class="option-text">${parseMarkdownInline(opt.text)}</div>
+      <button type="button" class="btn-option-eliminate" title="Éliminer / rétablir cette proposition (clic droit)" aria-label="Éliminer la proposition ${escapeHtml(letter)}" aria-pressed="false">✕</button>
     `;
 
-    item.addEventListener('click', () => {
+    const elimBtn = item.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) {
+      elimBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOptionElimination(item);
+      });
+    }
+
+    item.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      toggleOptionElimination(item);
+    });
+
+    item.addEventListener('click', (e) => {
+      if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
+        return;
+      }
       if (hasActiveTextSelection()) return;
       toggleOptionSelection(item);
+    });
+
+    item.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
+          return;
+        }
+        e.preventDefault();
+        toggleOptionSelection(item);
+      }
     });
 
     container.appendChild(item);
@@ -10509,14 +13383,25 @@ function renderOptionsList(options) {
 }
 
 function toggleOptionSelection(itemElement) {
+  if (!itemElement) return;
   const optId = itemElement.dataset.optId;
+
+  // Selecting an eliminated option un-eliminates it smoothly
+  if (appState.eliminatedOptionIds?.has(optId)) {
+    appState.eliminatedOptionIds.delete(optId);
+    itemElement.classList.remove('is-eliminated');
+    const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  }
 
   if (appState.selectedOptionIds.has(optId)) {
     appState.selectedOptionIds.delete(optId);
     itemElement.classList.remove('selected');
+    itemElement.setAttribute?.('aria-checked', 'false');
   } else {
     appState.selectedOptionIds.add(optId);
     itemElement.classList.add('selected');
+    itemElement.setAttribute?.('aria-checked', 'true');
   }
 
   const btnSubmit = document.getElementById('btn-submit-answer');
@@ -10531,7 +13416,7 @@ function toggleOptionSelection(itemElement) {
 }
 
 function selectOptionByIndex(index) {
-  if (!appState.currentQuestion || appState.currentQuestion.is_croq) return;
+  if (!appState.currentQuestion || appState.currentQuestion.is_croq || appState.isCurrentQuestionAnswered) return;
   const options = document.querySelectorAll('.option-item');
   if (options[index]) {
     toggleOptionSelection(options[index]);
@@ -10676,6 +13561,12 @@ function handleAnswerSuccess(score = null, _feedback = null, customLetters = nul
   const result = queueEngine.handleSuccess(curQ.uid);
   queueEngine.incrementTodayCount();
   studyTracker.recordAnswer(true, curQ.chapterId || null, curQ.uid || null);
+
+  if (!appState.sessionStats) appState.sessionStats = { answered: 0, correct: 0 };
+  appState.sessionStats.answered += 1;
+  appState.sessionStats.correct += 1;
+  updateArenaSessionHud();
+
   updateArenaDailyBadge();
   if (appState.currentView === 'stats') renderStatsUI();
   appState.firebaseSyncService?.triggerAutoPush();
@@ -10708,12 +13599,19 @@ function handleAnswerSuccess(score = null, _feedback = null, customLetters = nul
   const btnSnoozeSuccess = document.getElementById('btn-snooze-question');
   if (btnSnoozeSuccess) btnSnoozeSuccess.style.display = 'none';
 
+  const optionsContainer = document.getElementById('arena-options-container');
+  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+
   if (curQ.options) {
     document.querySelectorAll('.option-item').forEach(el => {
       const letter = el.dataset.letter;
       const isCor = (curQ.options || []).some(o => o.letter === letter && o.is_correct);
       if (isCor) {
         el.classList.add('correct-highlight');
+        applyOptionStatusBadge(el, true, '✓ VRAIE');
+      } else {
+        const elimBtn = el.querySelector?.('.btn-option-eliminate');
+        if (elimBtn) elimBtn.style.display = 'none';
       }
     });
   }
@@ -10730,6 +13628,7 @@ function handleAnswerSuccess(score = null, _feedback = null, customLetters = nul
   }
 
   renderArenaAiExplanation(curQ);
+  renderPersonalNoteBox(curQ, true);
 
   appState.isCurrentQuestionAnswered = true;
   window.toggleArenaChapterTitle(true);
@@ -10747,6 +13646,11 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
 
   const result = queueEngine.handleFailure(targetUid);
   studyTracker.recordAnswer(false, targetQuestion.chapterId || null, targetUid);
+
+  if (!appState.sessionStats) appState.sessionStats = { answered: 0, correct: 0 };
+  appState.sessionStats.answered += 1;
+  updateArenaSessionHud();
+
   updateArenaDailyBadge();
   if (appState.currentView === 'stats') renderStatsUI();
   appState.firebaseSyncService?.triggerAutoPush();
@@ -10786,6 +13690,9 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
     comparisonContainer.outerHTML = `<div id="error-modal-comparison-container">${recapHtml}</div>`;
   }
 
+  const optionsContainer = document.getElementById('arena-options-container');
+  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+
   if (targetQuestion.options) {
     document.querySelectorAll('.option-item').forEach(el => {
       const letter = el.dataset.letter;
@@ -10794,16 +13701,30 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
 
       if (isSelected && !isCor) {
         el.classList.add('wrong-highlight');
+        applyOptionStatusBadge(el, false, '✗ Votre choix');
       } else if (isCor) {
         el.classList.add('correct-highlight');
+        applyOptionStatusBadge(el, true, '✓ VRAIE');
+      } else {
+        const elimBtn = el.querySelector?.('.btn-option-eliminate');
+        if (elimBtn) elimBtn.style.display = 'none';
       }
     });
   }
 
+  renderPersonalNoteBox(targetQuestion, true);
+
   const aiNoteContainer = document.getElementById('error-modal-ai-note');
   if (modals.error) {
     modals.error.dataset.questionUid = targetUid;
-    modals.error.style.display = 'flex';
+    const modalContent = modals.error.querySelector?.('.modal-content');
+    if (modalContent && typeof modalContent.setAttribute === 'function' && !modalContent.getAttribute?.('tabindex')) {
+      modalContent.setAttribute('tabindex', '-1');
+    }
+    openModal(modals.error, {
+      initialFocusSelector: '.modal-content',
+      onClose: closeErrorModalAndContinue
+    });
   }
   if (aiNoteContainer) {
     aiNoteContainer.innerHTML = `
@@ -10830,7 +13751,8 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
     };
   }
 
-  saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, targetQuestion);
+  // Skip auto-creating a fake "Consultation & Révision" notebook note: the actual mistake note is saved right below
+  saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, targetQuestion, { skipNotebookSave: true });
 
   if (modals.error && modals.error.style.display === 'flex' && modals.error.dataset.questionUid === targetUid) {
     if (aiNoteContainer) aiNoteContainer.innerHTML = formatReasoningNote(reasoningObj.note);
@@ -10860,7 +13782,7 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
   queueEngine.saveReasoningNote(noteRecord);
   appState.firebaseSyncService?.triggerAutoPush();
 
-  const notesCount = queueEngine.getRawReasoningNotes().length;
+  const notesCount = queueEngine.getModuleNoteCount();
   const badgeEl = document.getElementById('notebook-count-badge');
   if (badgeEl) badgeEl.textContent = notesCount;
 
@@ -10869,7 +13791,9 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
 
 function closeErrorModalAndContinue() {
   const modals = getDomModals();
-  if (modals.error) modals.error.style.display = 'none';
+  if (modals.error) {
+    closeModal(modals.error);
+  }
   loadNextArenaQuestion();
 }
 
@@ -10878,9 +13802,13 @@ function showVictoryScreen() {
   const btnSnooze = document.getElementById('btn-snooze-question');
   if (btnSnooze) btnSnooze.style.display = 'none';
 
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  const secondPassBtn = document.getElementById('btn-victory-second-pass');
+
   const qTextEl = document.getElementById('arena-question-text');
   if (qTextEl) {
     if (snoozedCount > 0) {
+      if (secondPassBar) secondPassBar.style.display = 'none';
       qTextEl.innerHTML = `
         <div style="text-align:center;padding:30px 10px;">
           <div style="font-size:3rem;margin-bottom:12px;">🌙</div>
@@ -10891,10 +13819,10 @@ function showVictoryScreen() {
             Toutes les questions actives ont été travaillées. Vous avez <strong>${snoozedCount} question${snoozedCount > 1 ? 's' : ''} reportée${snoozedCount > 1 ? 's' : ''} à demain</strong>.
           </p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn-primary-large" id="btn-victory-unsnooze" style="margin:0;">
+            <button type="button" class="btn-primary-large" id="btn-victory-unsnooze" style="margin:0;">
               <span>Réintégrer les questions reportées</span>
             </button>
-            <button class="btn-secondary" id="btn-victory-home" style="margin:0;">
+            <button type="button" class="btn-secondary" id="btn-victory-home" style="margin:0;">
               <span>Retour au Dashboard</span>
             </button>
           </div>
@@ -10912,11 +13840,32 @@ function showVictoryScreen() {
           <p style="color:var(--text-muted);font-size:1rem;max-width:500px;margin:0 auto 20px;">
             Toutes les questions sélectionnées ont été nettoyées et validées jusqu'à leur seuil de maîtrise.
           </p>
-          <button class="btn-primary-large" id="btn-victory-home" style="margin:0 auto;">
+          <button type="button" class="btn-primary-large" id="btn-victory-home" style="margin:0 auto;">
             Retour au Dashboard
           </button>
         </div>
       `;
+      if (secondPassBar) {
+        secondPassBar.style.display = 'flex';
+        refreshLucide(secondPassBar);
+      }
+      if (secondPassBtn) {
+        secondPassBtn.onclick = async () => {
+          const ok = await showConfirmModal({
+            title: 'Démarrer un 2ème tour complet ?',
+            message: 'La progression SRS des questions de ce module sera réinitialisée pour recommencer un tour complet. Votre Carnet IA, vos favoris et votre historique d\'étude restent intacts.',
+            confirmLabel: 'Lancer le 2ème tour',
+            isDanger: true
+          });
+          if (ok) {
+            queueEngine.resetSessionProgress();
+            appState.firebaseSyncService?.triggerAutoPush();
+            updateDashboardUI();
+            loadNextArenaQuestion();
+            showAppToast('🔄 2ème tour lancé ! Bon courage !', { type: 'success' });
+          }
+        };
+      }
       triggerMasteryConfetti();
     }
   }
@@ -10935,6 +13884,20 @@ function showVictoryScreen() {
 // ============================================================================
 // ARENA AI TUTOR CHAT CONTROLLER
 // ============================================================================
+function isAiChatboxOpen() {
+  const chatbox = document.getElementById('arena-ai-chatbox');
+  const disp = chatbox?.style?.display;
+  return Boolean(disp && disp !== 'none');
+}
+
+function closeAiChatbox() {
+  window.toggleArenaChat?.(false);
+}
+
+function toggleAiChatbox(forceOpen = null) {
+  window.toggleArenaChat?.(forceOpen);
+}
+
 function renderExistingChatMessages() {
   const listEl = document.getElementById('chatbox-messages-list');
   if (!listEl) return;
@@ -10956,11 +13919,12 @@ function renderExistingChatMessages() {
 }
 
 window.toggleArenaChat = function(forceOpen = null) {
+  arenaEnsureDelegatedListeners();
   const chatbox = document.getElementById('arena-ai-chatbox');
   const btn = document.getElementById('btn-arena-ai-chat');
   if (!chatbox) return;
 
-  const isOpen = (forceOpen !== null) ? !forceOpen : (chatbox.style.display !== 'none');
+  const isOpen = (forceOpen !== null) ? !forceOpen : (chatbox.style.display !== 'none' && chatbox.style.display !== '');
   if (isOpen) {
     chatbox.style.display = 'none';
     if (btn) btn.classList.remove('is-active');
@@ -11009,6 +13973,7 @@ window.handleChatSubmit = function(event) {
 };
 
 function updateArenaChatContext() {
+  arenaEnsureDelegatedListeners();
   const qTextEl = document.getElementById('chatbox-q-statement');
   const ctxEl = document.getElementById('chatbox-current-context');
   const effQ = getActiveChatQuestion();
@@ -11022,7 +13987,7 @@ function updateArenaChatContext() {
   if (effQ) {
     appState.arenaChatHistory = appState.questionChatHistories[effQ.uid] ? [...appState.questionChatHistories[effQ.uid]] : [];
     const chatbox = document.getElementById('arena-ai-chatbox');
-    if (chatbox && chatbox.style.display !== 'none') {
+    if (chatbox && chatbox.style.display !== 'none' && chatbox.style.display !== '') {
       if (appState.arenaChatHistory.length > 0) {
         renderExistingChatMessages();
       } else {
@@ -11054,13 +14019,14 @@ function updateArenaChatContext() {
           : "Cours masqué jusqu'à ce que vous répondiez (Cliquer pour afficher)";
         const histSuffix = isHistory ? ` (QCM -${appState.historyCursor + 1})` : '';
 
-        ctxEl.innerHTML = `${escapeHtml(modCtx.moduleName)} — <span class="chatbox-chapter-blurred ${blurClass}" onclick="window.toggleArenaChapterTitle()" title="${blurTitle}">${escapeHtml(effQ.chapterTitle || 'Général')}</span>${histSuffix}`;
+        ctxEl.innerHTML = `${escapeHtml(modCtx.moduleName)} — <span class="chatbox-chapter-blurred ${blurClass}" data-arena-action="toggle-chapter" tabindex="0" role="button" title="${blurTitle}">${escapeHtml(effQ.chapterTitle || 'Général')}</span>${histSuffix}`;
       }
     }
   }
 }
 
 function renderChatWelcome() {
+  arenaEnsureDelegatedListeners();
   const listEl = document.getElementById('chatbox-messages-list');
   if (!listEl) return;
   const effQ = getActiveChatQuestion();
@@ -11090,13 +14056,35 @@ function renderChatWelcome() {
     listEl.innerHTML = `
       <div class="chat-bubble bubble-ai">
         <p>👋 Bonjour ! Je suis votre <strong>${escapeHtml(modCtx.tutorTitle)}</strong>.</p>
-        <p>Je connais par cœur l'énoncé, le cas clinique, les propositions et la justification officielle de ce QCM ${isHistory ? '<strong>en cours de consultation</strong>' : ''} en <strong class="chatbox-chapter-blurred ${blurClass}" onclick="window.toggleArenaChapterTitle()" title="${blurTitle}">${escapeHtml(chapTitle)}</strong>.</p>
+        <p>Je connais par cœur l'énoncé, le cas clinique, les propositions et la justification officielle de ce QCM ${isHistory ? '<strong>en cours de consultation</strong>' : ''} en <strong class="chatbox-chapter-blurred ${blurClass}" data-arena-action="toggle-chapter" tabindex="0" role="button" title="${blurTitle}">${escapeHtml(chapTitle)}</strong>.</p>
         <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">
           Posez-moi votre question directement ou cliquez sur une suggestion rapide :
         </p>
       </div>
     `;
   }
+}
+
+function buildMissingKeyChatHtml(effQ) {
+  const correctOptions = (effQ?.options || []).filter(o => o.is_correct);
+  const correctLetters = correctOptions.map(o => o.letter).join(', ');
+  const corrStr = correctLetters || effQ?.croq_answer || 'Réponse officielle';
+  return `
+    <div class="ai-no-key-notice">
+      <p><strong>🔑 Clé API Gemini non configurée</strong></p>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0;">
+        Ajoutez gratuitement votre clé API Google AI Studio dans les Paramètres pour discuter avec le Tuteur IA.
+      </p>
+      <button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings" style="margin:6px 0 10px;">
+        <i data-lucide="settings" style="width:13px;height:13px;"></i>
+        <span>Ouvrir Paramètres</span>
+      </button>
+      <div style="font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
+        <strong>Rappel hors-ligne :</strong> ${escapeHtml(corrStr)}
+        ${effQ?.explanation ? `<div style="margin-top:4px;color:var(--text-muted);">${parseMarkdownInline(effQ.explanation)}</div>` : ''}
+      </div>
+    </div>
+  `;
 }
 
 async function executeSendMessage(userText) {
@@ -11116,6 +14104,16 @@ async function executeSendMessage(userText) {
   userBubble.textContent = userText;
   listEl.appendChild(userBubble);
   listEl.scrollTop = listEl.scrollHeight;
+
+  if (!geminiService.hasApiKeys()) {
+    const noticeBubble = document.createElement('div');
+    noticeBubble.className = 'chat-bubble bubble-ai';
+    noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+    listEl.appendChild(noticeBubble);
+    listEl.scrollTop = listEl.scrollHeight;
+    refreshLucide(noticeBubble);
+    return;
+  }
 
   const loadingBubble = document.createElement('div');
   loadingBubble.className = 'chat-bubble bubble-ai is-loading';
@@ -11167,7 +14165,11 @@ async function executeSendMessage(userText) {
 
       const errBubble = document.createElement('div');
       errBubble.className = 'chat-bubble bubble-ai';
-      errBubble.innerHTML = `⚠️ ${escapeHtml(err.message || 'Erreur de réponse IA')}`;
+      if (String(err?.message || '').includes('NO_API_KEY_CONFIGURED')) {
+        errBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+      } else {
+        errBubble.innerHTML = `⚠️ ${escapeHtml(err?.message || 'Erreur de réponse IA')}`;
+      }
       listEl.appendChild(errBubble);
     }
   } finally {
@@ -11184,24 +14186,82 @@ async function executeSendMessage(userText) {
 
 // --- src/views/notebookView.js ---
 // ============================================================================
-// Carnet de Raisonnement IA & Sélection des Chapitres
+// Carnet de Raisonnement IA & Sélection Intelligente des Chapitres
 // ============================================================================
 
 const NOTEBOOK_PAGE_SIZE = 30;
+
+const NOTEBOOK_VALID_STATUSES = new Set(['all', 'unmastered', 'mastered', 'no-ai', 'flagged']);
 
 let notebookSelectedChapter = '';
 let notebookSortBy = 'date'; // 'date' | 'mistakes' | 'chapter' | 'score'
 let notebookSortOrder = 'desc'; // 'desc' | 'asc'
 let notebookViewMode = 'chapter'; // 'chapter' | 'flat'
+let notebookStatusFilter = 'all'; // 'all' | 'unmastered' | 'mastered' | 'no-ai' | 'flagged'
 let notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+let notebookUiBound = false;
+let notebookChaptersModalBound = false;
+
+function notebookFindQuestion(uid) {
+  if (!uid) return null;
+  if (typeof queueEngine.findQuestionGlobally === 'function') {
+    return queueEngine.findQuestionGlobally(uid, appState.questionsMap);
+  }
+  return findQuestionGlobally(uid, appState.questionsMap);
+}
+
+function notebookNavigateToArena() {
+  if (typeof window !== 'undefined' && typeof window.switchView === 'function') {
+    window.switchView('arena');
+  } else if (typeof navigateToView === 'function') {
+    navigateToView('arena');
+  }
+}
+
+function notebookIsAiGeneratedAttempt(attempt) {
+  if (!attempt || !attempt.modelUsed) return false;
+  const model = String(attempt.modelUsed).toLowerCase();
+  if (!model.trim()) return false;
+  if (
+    model.includes('auto-raisonnement') ||
+    model.includes('hors-ligne') ||
+    model.includes('base officielle') ||
+    model.includes('examen blanc') ||
+    model.includes('locale')
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function notebookSyncStatusFilterUI() {
+  const filterWrap = document.getElementById('notebook-status-filter');
+  if (!filterWrap) return;
+  filterWrap.querySelectorAll('[data-status]').forEach(btn => {
+    const isActive = btn.getAttribute('data-status') === notebookStatusFilter;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function notebookSyncClearSearchBtn() {
+  const searchInput = document.getElementById('notebook-search-input');
+  const clearBtn = document.getElementById('btn-clear-notebook-search');
+  if (clearBtn && searchInput) {
+    clearBtn.style.display = (searchInput.value || '').trim().length > 0 ? 'inline-flex' : 'none';
+  }
+}
 
 function resetNotebookViewFilters() {
   notebookSelectedChapter = '';
+  notebookStatusFilter = 'all';
   notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
   const chapFilterSelect = document.getElementById('notebook-chapter-filter');
   if (chapFilterSelect) chapFilterSelect.value = '';
   const notebookSearch = document.getElementById('notebook-search-input');
   if (notebookSearch) notebookSearch.value = '';
+  notebookSyncClearSearchBtn();
+  notebookSyncStatusFilterUI();
 }
 
 function setNotebookSortBy(sortBy) {
@@ -11223,6 +14283,12 @@ function setNotebookViewMode(mode) {
 function setNotebookSelectedChapter(chapterTitle) {
   notebookSelectedChapter = chapterTitle || '';
   notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+}
+
+function setNotebookStatusFilter(status = 'all') {
+  notebookStatusFilter = NOTEBOOK_VALID_STATUSES.has(status) ? status : 'all';
+  notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+  notebookSyncStatusFilterUI();
 }
 
 function compareQuestions(qA, qB, sortBy, sortOrder) {
@@ -11257,7 +14323,7 @@ function compareQuestions(qA, qB, sortBy, sortOrder) {
 }
 
 function getSortSummaryLabel() {
-  const dirText = notebookSortOrder === 'desc' ? 'Décroissant ⬇' : 'Croissant ⬆';
+  const dirText = notebookSortOrder === 'desc' ? 'Décroissant' : 'Croissant';
   let critText = 'Date de faute';
   if (notebookSortBy === 'mistakes') critText = "Nombre d'erreurs";
   else if (notebookSortBy === 'chapter') critText = 'Ordre alphabétique des cours';
@@ -11272,14 +14338,14 @@ function updateSortOrderButtonUI() {
   if (!btn || !label) return;
 
   if (notebookSortOrder === 'desc') {
-    label.textContent = 'Décroissant ⬇';
+    label.textContent = 'Décroissant';
     btn.setAttribute('data-order', 'desc');
-    btn.title = 'Ordre actuel : Décroissant (Max ➔ Min). Cliquer pour passer en Croissant.';
+    btn.title = 'Ordre actuel : Décroissant (Max vers Min). Cliquer pour passer en Croissant.';
     if (icon) icon.setAttribute('data-lucide', 'arrow-down-wide-narrow');
   } else {
-    label.textContent = 'Croissant ⬆';
+    label.textContent = 'Croissant';
     btn.setAttribute('data-order', 'asc');
-    btn.title = 'Ordre actuel : Croissant (Min ➔ Max). Cliquer pour passer en Décroissant.';
+    btn.title = 'Ordre actuel : Croissant (Min vers Max). Cliquer pour passer en Décroissant.';
     if (icon) icon.setAttribute('data-lucide', 'arrow-up-narrow-wide');
   }
   refreshLucide(btn);
@@ -11288,8 +14354,14 @@ function updateSortOrderButtonUI() {
 function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
   const qDomId = `qcard_${gIdx}_${qIdx}`;
   const latestAttempt = q.attempts[0];
+  const safeUid = escapeHtml(q.questionUid || '');
+  const safeNoteId = escapeHtml(latestAttempt.id || '');
   const latestDateStr = latestAttempt.timestamp
     ? new Date(latestAttempt.timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : '';
+  const hasRealAi = notebookIsAiGeneratedAttempt(latestAttempt);
+  const personalNoteText = typeof queueEngine.getPersonalNote === 'function'
+    ? queueEngine.getPersonalNote(q.questionUid)
     : '';
 
   let switcherHtml = '';
@@ -11301,9 +14373,9 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
             ? new Date(att.timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
             : `Tentative ${q.attempts.length - attIdx}`;
           const scoreBadge = (att.score !== null && att.score !== undefined) ? `<span class="badge-pill-micro">${att.score}%</span>` : '';
-          const label = (attIdx === 0) ? `✨ Dernière analyse (#${q.attempts.length})` : `Tentative #${q.attempts.length - attIdx}`;
+          const label = (attIdx === 0) ? `Dernière analyse (#${q.attempts.length})` : `Tentative #${q.attempts.length - attIdx}`;
           return `
-            <button class="attempt-tab-btn ${attIdx === 0 ? 'active' : ''}" onclick="window.switchAttemptTab('${qDomId}', ${attIdx}, this)">
+            <button type="button" class="attempt-tab-btn ${attIdx === 0 ? 'active' : ''}" data-notebook-action="switch-attempt" data-card-id="${qDomId}" data-att-idx="${attIdx}">
               <span>${label}</span>
               <span class="badge-pill-micro">${timeStr}</span>
               ${scoreBadge}
@@ -11315,7 +14387,7 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
   }
 
   const panelsHtml = q.attempts.map((att, attIdx) => {
-    let fullQ = findQuestionAcrossDatasets(att.questionUid);
+    let fullQ = notebookFindQuestion(att.questionUid);
     if (!fullQ) {
       fullQ = {
         uid: att.questionUid,
@@ -11324,11 +14396,12 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
         chapterTitle: att.chapterTitle || q.chapterTitle,
         options: att.options || [],
         explanation: att.officialExplanation || '',
-        croq_answer: att.correctAnswer || ''
+        croq_answer: att.correctAnswer || '',
+        is_croq: q.isCroq
       };
     }
     if (!fullQ.media_urls && att.media_urls) {
-      fullQ.media_urls = att.media_urls;
+      fullQ = { ...fullQ, media_urls: att.media_urls };
     }
     const letters = att.userAnswerLetters || (att.userAnswer ? att.userAnswer.split(',').map(s => s.trim().toUpperCase()) : []);
     const recapHtml = formatQuestionMistakeRecap(fullQ, letters, q.isCroq, att.userAnswer, att.score);
@@ -11340,7 +14413,7 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
         <div class="notebook-reasoning-section">
           <div class="notebook-reasoning-title">
             <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--cyan);"></i>
-            <span>Méthode &amp; Analyse Clinique Approfondie (IA Flash)</span>
+            <span>Méthode &amp; Analyse Clinique Approfondie (${escapeHtml(att.modelUsed || 'IA Flash')})</span>
           </div>
           ${reasHtml}
         </div>
@@ -11367,11 +14440,25 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
     </span>
   ` : '';
 
+  const masteryBadgeHtml = q.isMastered ? `
+    <span class="note-stat-badge stat-score" title="Question maîtrisée dans le SRS">
+      <i data-lucide="check-circle" style="width:11px;height:11px;"></i>
+      Maîtrisée
+    </span>
+  ` : '';
+
+  const flaggedBadgeHtml = q.isFlagged ? `
+    <span class="note-stat-badge stat-rank" title="Question marquée à revoir">
+      <i data-lucide="bookmark" style="width:11px;height:11px;"></i>
+      À revoir
+    </span>
+  ` : '';
+
   const questionPreview = q.questionText ? escapeHtml(q.questionText) : 'Question médicale';
 
   return `
-    <div class="note-card grouped-question-card" id="${qDomId}" data-question-uid="${escapeHtml(q.questionUid || '')}">
-      <div class="note-card-header clickable-question-header" onclick="window.toggleQuestionCard('${qDomId}', event)" title="Cliquer pour replier ou déplier cette question">
+    <div class="note-card grouped-question-card" id="${qDomId}" data-question-uid="${safeUid}">
+      <div class="note-card-header clickable-question-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-card" data-card-id="${qDomId}" title="Cliquer pour replier ou déplier cette question">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <i data-lucide="chevron-down" class="question-chevron"></i>
           ${rankBadgeHtml}
@@ -11381,6 +14468,8 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
           </span>
           ${mistakesBadgeHtml}
           ${scoreBadgeHtml}
+          ${masteryBadgeHtml}
+          ${flaggedBadgeHtml}
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           ${q.attemptsCount > 1 ? `
@@ -11389,16 +14478,46 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
               ${q.attemptsCount} tentatives
             </span>
           ` : ''}
-          <span class="note-date"><i data-lucide="calendar" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:2px;"></i>${latestDateStr}</span>
+          <span class="note-date"><i data-lucide="calendar" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:2px;"></i>${escapeHtml(latestDateStr)}</span>
         </div>
       </div>
-      <div class="question-collapsed-preview" onclick="window.toggleQuestionCard('${qDomId}', event)" title="Cliquer pour déplier l'analyse complète de la question">
+      <div class="question-collapsed-preview" role="button" tabindex="0" aria-expanded="false" data-notebook-action="toggle-card" data-card-id="${qDomId}" title="Cliquer pour déplier l'analyse complète de la question">
         <i data-lucide="file-text" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;"></i>
         <span class="question-collapsed-text">${questionPreview}</span>
       </div>
       ${switcherHtml}
       <div class="attempt-content-container">
         ${panelsHtml}
+        <div class="arena-personal-note-box notebook-personal-note-box">
+          <div class="personal-note-header">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:0.78rem;color:var(--amber);">
+              <i data-lucide="pen-line" style="width:13px;height:13px;"></i>
+              <span>Mémo personnel concours</span>
+            </span>
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="personal-note-status" data-personal-status-uid="${safeUid}">${personalNoteText ? 'Enregistré' : ''}</span>
+              <button type="button" class="btn-note-action" data-notebook-action="save-personal-note" data-uid="${safeUid}">
+                <i data-lucide="save" style="width:12px;height:12px;"></i>
+                <span>Enregistrer</span>
+              </button>
+            </div>
+          </div>
+          <textarea class="personal-note-textarea" rows="2" data-personal-note-uid="${safeUid}" placeholder="Ajoutez votre mémo personnel, moyen mnémotechnique ou référence de cours...">${escapeHtml(personalNoteText)}</textarea>
+        </div>
+        <div class="notebook-card-actions">
+          <button type="button" class="btn-note-action" data-notebook-action="ai-analyze" data-uid="${safeUid}" data-note-id="${safeNoteId}">
+            <i data-lucide="sparkles" style="width:13px;height:13px;color:var(--cyan);"></i>
+            <span>${hasRealAi ? "Régénérer l'analyse IA" : 'Analyser par IA (Gemini Flash)'}</span>
+          </button>
+          <button type="button" class="btn-note-action" data-notebook-action="drill-question" data-uid="${safeUid}">
+            <i data-lucide="target" style="width:13px;height:13px;color:var(--emerald);"></i>
+            <span>Driller cette question</span>
+          </button>
+          <button type="button" class="btn-note-action is-danger" data-notebook-action="delete-note" data-uid="${safeUid}" data-note-id="${safeNoteId}">
+            <i data-lucide="trash-2" style="width:13px;height:13px;"></i>
+            <span>Supprimer la fiche</span>
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -11411,15 +14530,25 @@ function resolveDefaultChapterForModule() {
 
 function groupNotesByChapterAndQuestion(notes) {
   const chapterMap = new Map();
+  const chapterIdByTitle = new Map();
   const defaultGeneralChap = resolveDefaultChapterForModule();
 
+  (appState.allChapters || []).forEach(ch => {
+    if (ch && ch.title && ch.id) {
+      chapterIdByTitle.set(ch.title, ch.id);
+    }
+  });
+
   notes.forEach(note => {
-    const fullQ = findQuestionAcrossDatasets(note.questionUid);
+    const fullQ = notebookFindQuestion(note.questionUid);
     const noteCtx = note.questionUid && note.questionUid.startsWith('psy_')
       ? resolveAiModuleContext({ uid: note.questionUid })
       : null;
     const noteChapFallback = noteCtx ? noteCtx.defaultChapter : defaultGeneralChap;
     const chap = (fullQ && fullQ.chapterTitle) || (note.chapterTitle && note.chapterTitle.trim()) || noteChapFallback;
+    if (fullQ && fullQ.chapterId && !chapterIdByTitle.has(chap)) {
+      chapterIdByTitle.set(chap, fullQ.chapterId);
+    }
     const qKey = note.questionUid || (fullQ && fullQ.question) || note.questionText || note.id;
 
     if (!chapterMap.has(chap)) {
@@ -11440,18 +14569,34 @@ function groupNotesByChapterAndQuestion(notes) {
       attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
       const primary = attempts[0];
-      const isCroq = primary.isCroq || (primary.correctAnswer && primary.correctAnswer.length > 50) || (primary.userAnswer && primary.userAnswer.length > 30);
+      const fullQ = notebookFindQuestion(primary.questionUid);
+      const isCroq = Boolean(primary.isCroq || fullQ?.is_croq);
       const stats = (queueEngine.stats && queueEngine.stats[primary.questionUid]) || null;
       const totalMistakes = Math.max(attempts.length, (stats ? stats.mistakes : 0));
       const latestTimestamp = attempts[0]?.timestamp || 0;
       const latestScore = (attempts[0]?.score !== null && attempts[0]?.score !== undefined) ? attempts[0].score : (isCroq ? 0 : null);
+      const isMastered = Boolean(stats && stats.done);
+      const isFlagged = typeof queueEngine.isQuestionFlagged === 'function'
+        ? queueEngine.isQuestionFlagged(primary.questionUid)
+        : Boolean(queueEngine.flaggedQuestions && queueEngine.flaggedQuestions[primary.questionUid]);
+      const hasRealAi = notebookIsAiGeneratedAttempt(primary);
+
+      // Apply active status filter at question level
+      if (notebookStatusFilter === 'unmastered' && isMastered) continue;
+      if (notebookStatusFilter === 'mastered' && !isMastered) continue;
+      if (notebookStatusFilter === 'no-ai' && hasRealAi) continue;
+      if (notebookStatusFilter === 'flagged' && !isFlagged) continue;
 
       questions.push({
         questionKey: qKey,
         questionUid: primary.questionUid,
-        questionText: primary.questionText,
+        questionText: primary.questionText || fullQ?.question || fullQ?.statement || '',
         chapterTitle: chapTitle,
-        isCroq: !!isCroq,
+        chapterId: fullQ?.chapterId || chapterIdByTitle.get(chapTitle) || '',
+        isCroq,
+        isMastered,
+        isFlagged,
+        hasRealAi,
         attemptsCount: attempts.length,
         totalMistakes,
         latestTimestamp,
@@ -11460,6 +14605,8 @@ function groupNotesByChapterAndQuestion(notes) {
       });
     }
 
+    if (questions.length === 0) continue;
+
     questions.sort((a, b) => compareQuestions(a, b, notebookSortBy, notebookSortOrder));
 
     const chapterLatestTimestamp = Math.max(...questions.map(q => q.latestTimestamp || 0), 0);
@@ -11467,6 +14614,7 @@ function groupNotesByChapterAndQuestion(notes) {
 
     result.push({
       chapterTitle: chapTitle,
+      chapterId: chapterIdByTitle.get(chapTitle) || questions[0]?.chapterId || '',
       totalQuestions: questions.length,
       totalNotes: questions.reduce((sum, q) => sum + q.attemptsCount, 0),
       chapterLatestTimestamp,
@@ -11501,8 +14649,15 @@ function groupNotesByChapterAndQuestion(notes) {
   return result;
 }
 
+function notebookUpdateHeaderExpandedAttr(el, isExpanded) {
+  if (!el || typeof el.setAttribute !== 'function') return;
+  el.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+}
+
 window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
-  const parentBar = clickedBtn.closest('.attempts-switcher-bar');
+  const parentBar = clickedBtn && typeof clickedBtn.closest === 'function'
+    ? clickedBtn.closest('.attempts-switcher-bar')
+    : null;
   if (parentBar) {
     parentBar.querySelectorAll('.attempt-tab-btn').forEach(b => b.classList.remove('active'));
     clickedBtn.classList.add('active');
@@ -11517,19 +14672,23 @@ window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
 
 window.toggleChapterGroup = function(groupId) {
   const el = document.getElementById(groupId);
-  if (el) {
-    el.classList.toggle('collapsed');
-  }
+  if (!el) return;
+  const isNowCollapsed = el.classList.toggle('collapsed');
+  const header = el.querySelector?.('.notebook-chapter-header');
+  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
 };
 
 window.toggleQuestionCard = function(cardId, e) {
-  if (e && (e.target.closest('.attempt-tab-btn') || e.target.closest('button') || e.target.closest('a'))) {
+  if (e && e.target && typeof e.target.closest === 'function' && (e.target.closest('.attempt-tab-btn') || e.target.closest('button') || e.target.closest('a') || e.target.closest('textarea'))) {
     return;
   }
   const card = document.getElementById(cardId);
-  if (card) {
-    card.classList.toggle('collapsed');
-  }
+  if (!card) return;
+  const isNowCollapsed = card.classList.toggle('collapsed');
+  const header = card.querySelector?.('.clickable-question-header');
+  const preview = card.querySelector?.('.question-collapsed-preview');
+  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
+  notebookUpdateHeaderExpandedAttr(preview, !isNowCollapsed);
 };
 
 window.toggleAllChapters = function() {
@@ -11540,8 +14699,15 @@ window.toggleAllChapters = function() {
   const hasExpandedCards = Array.from(allCards).some(c => !c.classList.contains('collapsed'));
   const shouldCollapse = hasExpandedGroups || (allGroups.length === 0 && hasExpandedCards);
 
-  allGroups.forEach(g => g.classList.toggle('collapsed', shouldCollapse));
-  allCards.forEach(c => c.classList.toggle('collapsed', shouldCollapse));
+  allGroups.forEach(g => {
+    g.classList.toggle('collapsed', shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(g.querySelector?.('.notebook-chapter-header'), !shouldCollapse);
+  });
+  allCards.forEach(c => {
+    c.classList.toggle('collapsed', shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(c.querySelector?.('.clickable-question-header'), !shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(c.querySelector?.('.question-collapsed-preview'), !shouldCollapse);
+  });
 
   const btnText = document.getElementById('btn-toggle-all-chapters-text');
   if (btnText) {
@@ -11555,20 +14721,339 @@ window.loadMoreNotebookNotes = function() {
   renderNotebookUI(searchVal, { preserveLimit: true });
 };
 
-function appendNotebookPaginationButton(container, renderedCount, totalQuestions) {
-  if (!container || renderedCount >= totalQuestions) return;
+async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
+  if (!uid) return;
+
+  if (!geminiService || !geminiService.hasApiKeys()) {
+    showAppToast(
+      'Ajoutez une clé API Google Gemini dans les Paramètres pour générer une analyse IA approfondie.',
+      {
+        type: 'warning',
+        durationMs: 6000,
+        actionLabel: 'Ouvrir Paramètres',
+        onAction: () => {
+          if (typeof window !== 'undefined') {
+            (window.openSettingsModal || window.openSettingsFromAi)?.();
+          }
+        }
+      }
+    );
+    return;
+  }
+
+  const fullQ = notebookFindQuestion(uid);
+  if (!fullQ) {
+    showAppToast('Question introuvable dans la banque active.', 'error');
+    return;
+  }
+
+  const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Analyse IA en cours...</span>';
+    refreshLucide(triggerBtn);
+  }
+
+  try {
+    const existingNotes = queueEngine.getRawReasoningNotes();
+    const targetNote = existingNotes.find(n => n && ((noteId && n.id === noteId) || n.questionUid === uid)) || null;
+    const isCroq = Boolean(fullQ.is_croq || targetNote?.isCroq);
+    const userLetters = Array.isArray(targetNote?.userAnswerLetters) ? targetNote.userAnswerLetters : [];
+    const studentCroq = isCroq ? (targetNote?.userAnswer || '') : '';
+
+    const reasoningObj = await geminiService.generateReasoningNote(
+      fullQ,
+      userLetters,
+      isCroq,
+      studentCroq
+    );
+
+    const correctLetters = isCroq
+      ? []
+      : (fullQ.options || []).filter(o => o.is_correct).map(o => o.letter);
+    const correctText = isCroq
+      ? (fullQ.croq_answer || '')
+      : (fullQ.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
+
+    // Replace auto-healed placeholder note cleanly if present
+    if (targetNote && targetNote.id && String(targetNote.id).startsWith('note_auto_')) {
+      queueEngine.deleteReasoningNote(targetNote.id);
+    }
+
+    queueEngine.saveReasoningNote({
+      id: (targetNote && !String(targetNote.id || '').startsWith('note_auto_')) ? targetNote.id : `note_${Date.now()}`,
+      questionUid: uid,
+      questionText: fullQ.question || fullQ.statement || '',
+      clinicalCase: fullQ.clinical_case || null,
+      chapterTitle: fullQ.chapterTitle || resolveDefaultChapterForModule(),
+      options: fullQ.options || [],
+      media_urls: fullQ.media_urls || [],
+      userAnswer: targetNote?.userAnswer || (isCroq ? 'Révision Carnet' : userLetters.join(', ')),
+      userAnswerLetters: userLetters,
+      correctAnswer: correctText,
+      officialExplanation: fullQ.explanation || '',
+      isCroq,
+      score: targetNote?.score ?? null,
+      reasoningNote: reasoningObj.note,
+      modelUsed: reasoningObj.modelUsed,
+      timestamp: Date.now()
+    });
+
+    if (appState && appState.aiExplanationsCache) {
+      appState.aiExplanationsCache[uid] = {
+        note: reasoningObj.note,
+        modelUsed: reasoningObj.modelUsed,
+        questionText: fullQ.question || fullQ.statement || '',
+        chapterTitle: fullQ.chapterTitle || '',
+        timestamp: Date.now()
+      };
+      try {
+        localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
+      } catch {}
+    }
+
+    appState.firebaseSyncService?.triggerAutoPush?.();
+    showAppToast(`Analyse clinique générée (${reasoningObj.modelUsed}) !`, 'success');
+    const searchVal = document.getElementById('notebook-search-input')?.value || '';
+    renderNotebookUI(searchVal, { preserveLimit: true });
+  } catch (err) {
+    const msg = String(err?.message || 'Erreur lors de la génération IA');
+    if (msg.includes('NO_API_KEY_CONFIGURED')) {
+      showAppToast('Clé API Gemini requise dans Paramètres.', {
+        type: 'warning',
+        actionLabel: 'Ouvrir Paramètres',
+        onAction: () => (window.openSettingsModal || window.openSettingsFromAi)?.()
+      });
+    } else {
+      showAppToast(`Échec de l'analyse IA : ${msg}`, 'error');
+    }
+    if (triggerBtn) {
+      triggerBtn.disabled = false;
+      triggerBtn.innerHTML = originalHtml;
+      refreshLucide(triggerBtn);
+    }
+  }
+}
+
+async function notebookDeleteCard(uid, noteId) {
+  const confirmed = await showConfirmModal({
+    title: 'Supprimer cette fiche ?',
+    message: 'Cette fiche sera retirée de votre Carnet de Raisonnement IA. Votre progression SRS reste intacte.',
+    confirmLabel: 'Supprimer',
+    cancelLabel: 'Annuler',
+    isDanger: true
+  });
+  if (!confirmed) return;
+
+  if (uid && typeof queueEngine.deleteReasoningNotesByQuestionUid === 'function') {
+    queueEngine.deleteReasoningNotesByQuestionUid(uid);
+  } else if (noteId && typeof queueEngine.deleteReasoningNote === 'function') {
+    queueEngine.deleteReasoningNote(noteId);
+  }
+
+  appState.firebaseSyncService?.triggerAutoPush?.();
+  updateDashboardUI();
+  const searchVal = document.getElementById('notebook-search-input')?.value || '';
+  renderNotebookUI(searchVal, { preserveLimit: true });
+  showAppToast('Fiche supprimée du Carnet.', 'info');
+}
+
+async function notebookLaunchSingleQuestionDrill(uid) {
+  if (!uid) return;
+  if (typeof queueEngine.isQuestionSnoozed === 'function' && queueEngine.isQuestionSnoozed(uid)) {
+    queueEngine.unsnoozeQuestion?.(uid);
+  }
+  let res = queueEngine.initSession(null, { customUids: [uid] });
+  if (res && res.queueLength === 0) {
+    const st = typeof queueEngine.getQuestionStats === 'function' ? queueEngine.getQuestionStats(uid) : null;
+    if (st && st.done) {
+      const reopen = await showConfirmModal({
+        title: 'Question déjà maîtrisée',
+        message: 'Cette question est déjà validée comme maîtrisée. Voulez-vous la remettre en révision (1 validation restante) pour la driller maintenant ?',
+        confirmLabel: 'Driller maintenant',
+        cancelLabel: 'Annuler',
+        isDanger: false
+      });
+      if (!reopen) return;
+      st.done = false;
+      st.current = Math.max(0, (st.target || 3) - 1);
+      res = queueEngine.initSession(null, { customUids: [uid] });
+      appState.firebaseSyncService?.triggerAutoPush?.();
+    }
+  }
+  updateDashboardUI();
+  if (res && res.queueLength === 0) {
+    showAppToast('Impossible de charger cette question dans la file active.', 'warning');
+    return;
+  }
+  notebookNavigateToArena();
+  showAppToast('Question chargée dans l’Arène.', 'success');
+}
+
+function notebookSavePersonalNoteFromTextarea(textareaEl, notifyToast = false) {
+  if (!textareaEl) return;
+  const uid = textareaEl.getAttribute('data-personal-note-uid');
+  if (!uid || typeof queueEngine.setPersonalNote !== 'function') return;
+
+  const currentSaved = typeof queueEngine.getPersonalNote === 'function'
+    ? queueEngine.getPersonalNote(uid)
+    : '';
+  const nextVal = String(textareaEl.value || '').trim();
+  if (nextVal === currentSaved && !notifyToast) return;
+
+  queueEngine.setPersonalNote(uid, nextVal);
+  appState.firebaseSyncService?.triggerAutoPush?.();
+
+  const card = textareaEl.closest?.('.grouped-question-card');
+  const statusEl = card?.querySelector?.(`[data-personal-status-uid="${uid}"]`)
+    || document.querySelector?.(`[data-personal-status-uid="${uid}"]`);
+  if (statusEl) {
+    statusEl.textContent = nextVal ? 'Enregistré ✓' : 'Effacé';
+  }
+  if (notifyToast) {
+    showAppToast(nextVal ? 'Mémo personnel enregistré !' : 'Mémo personnel effacé.', 'success');
+  }
+}
+
+function notebookBindDelegatedEvents() {
+  if (notebookUiBound || typeof document === 'undefined') return;
+  notebookUiBound = true;
+
+  const statusFilterEl = document.getElementById('notebook-status-filter');
+  if (statusFilterEl) {
+    statusFilterEl.addEventListener('click', (e) => {
+      const btn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-status]')
+        : null;
+      if (!btn) return;
+      setNotebookStatusFilter(btn.getAttribute('data-status') || 'all');
+      const searchVal = document.getElementById('notebook-search-input')?.value || '';
+      renderNotebookUI(searchVal);
+    });
+  }
+
+  const searchInput = document.getElementById('notebook-search-input');
+  const clearSearchBtn = document.getElementById('btn-clear-notebook-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', notebookSyncClearSearchBtn);
+  }
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      notebookSyncClearSearchBtn();
+      renderNotebookUI('');
+      searchInput.focus?.();
+    });
+  }
+
+  const listEl = document.getElementById('notebook-notes-list');
+  if (listEl) {
+    listEl.addEventListener('click', (e) => {
+      const target = e.target;
+      const actionEl = target && typeof target.closest === 'function'
+        ? target.closest('[data-notebook-action]')
+        : null;
+      if (!actionEl) return;
+
+      const action = actionEl.getAttribute('data-notebook-action');
+
+      if (action === 'toggle-chapter') {
+        if (target.closest('[data-notebook-action="drill-chapter"]')) return;
+        const groupId = actionEl.getAttribute('data-group-id');
+        if (groupId) window.toggleChapterGroup(groupId);
+      } else if (action === 'toggle-card') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        if (cardId) window.toggleQuestionCard(cardId, e);
+      } else if (action === 'switch-attempt') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        const attIdx = parseInt(actionEl.getAttribute('data-att-idx'), 10) || 0;
+        if (cardId) window.switchAttemptTab(cardId, attIdx, actionEl);
+      } else if (action === 'load-more') {
+        window.loadMoreNotebookNotes();
+      } else if (action === 'ai-analyze') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const noteId = actionEl.getAttribute('data-note-id') || '';
+        notebookRunAiAnalysis(uid, noteId, actionEl);
+      } else if (action === 'drill-question') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        if (uid) {
+          notebookLaunchSingleQuestionDrill(uid);
+        }
+      } else if (action === 'drill-chapter') {
+        e.stopPropagation();
+        const chId = actionEl.getAttribute('data-chapter-id') || '';
+        const chTitle = actionEl.getAttribute('data-chapter-title') || 'ce cours';
+        const fallbackUids = (actionEl.getAttribute('data-chapter-uids') || '').split(',').filter(Boolean);
+        let res = null;
+        if (chId) {
+          res = queueEngine.initSession([chId]);
+        } else if (fallbackUids.length > 0) {
+          res = queueEngine.initSession(null, { customUids: fallbackUids });
+        } else {
+          return;
+        }
+        updateDashboardUI();
+        if (res && res.queueLength === 0) {
+          showAppToast(`Toutes les questions de « ${chTitle} » sont déjà maîtrisées ou reportées aujourd'hui.`, 'info');
+          return;
+        }
+        notebookNavigateToArena();
+        showAppToast(`Drill lancé : ${chTitle}`, 'success');
+      } else if (action === 'delete-note') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const noteId = actionEl.getAttribute('data-note-id') || '';
+        notebookDeleteCard(uid, noteId);
+      } else if (action === 'save-personal-note') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const card = actionEl.closest?.('.grouped-question-card');
+        const textarea = card?.querySelector?.(`[data-personal-note-uid="${uid}"]`);
+        notebookSavePersonalNoteFromTextarea(textarea, true);
+      }
+    });
+
+    listEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const target = e.target;
+      if (!target || target.tagName === 'TEXTAREA' || target.tagName === 'INPUT') return;
+      const actionEl = typeof target.closest === 'function'
+        ? target.closest('[data-notebook-action="toggle-chapter"], [data-notebook-action="toggle-card"]')
+        : null;
+      if (!actionEl || target !== actionEl) return;
+
+      e.preventDefault();
+      const action = actionEl.getAttribute('data-notebook-action');
+      if (action === 'toggle-chapter') {
+        const groupId = actionEl.getAttribute('data-group-id');
+        if (groupId) window.toggleChapterGroup(groupId);
+      } else if (action === 'toggle-card') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        if (cardId) window.toggleQuestionCard(cardId, null);
+      }
+    });
+
+    listEl.addEventListener('focusout', (e) => {
+      const target = e.target;
+      if (target && target.matches && target.matches('textarea[data-personal-note-uid]')) {
+        notebookSavePersonalNoteFromTextarea(target, false);
+      }
+    });
+  }
+}
+
+function appendNotebookPaginationButton(parentTarget, renderedCount, totalQuestions) {
+  if (!parentTarget || renderedCount >= totalQuestions) return;
   const remaining = totalQuestions - renderedCount;
   const nextCount = Math.min(NOTEBOOK_PAGE_SIZE, remaining);
 
   const wrap = document.createElement('div');
   wrap.className = 'notebook-pagination-wrap';
   wrap.innerHTML = `
-    <button type="button" class="btn-notebook-load-more" onclick="window.loadMoreNotebookNotes()">
+    <button type="button" class="btn-notebook-load-more" data-notebook-action="load-more">
       <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
       <span>Charger les ${nextCount} fiche${nextCount > 1 ? 's' : ''} suivante${nextCount > 1 ? 's' : ''} (${renderedCount}/${totalQuestions} affichées)</span>
     </button>
   `;
-  container.appendChild(wrap);
+  parentTarget.appendChild(wrap);
 }
 
 function renderNotebookModuleNav() {
@@ -11585,7 +15070,9 @@ function renderNotebookModuleNav() {
 
   const pillsHtml = availableModules.map(mod => {
     const isActive = mod.id === activeModId;
-    const modNotesCount = queueEngine.getRawReasoningNotes(mod.id).length;
+    const modNotesCount = typeof queueEngine.getModuleNoteCount === 'function'
+      ? queueEngine.getModuleNoteCount(mod.id)
+      : queueEngine.getRawReasoningNotes(mod.id).length;
     const modMistakesCount = queueEngine.getModuleMistakesCount(mod.id);
     const titleTooltip = `${mod.title} : ${modNotesCount} note${modNotesCount > 1 ? 's' : ''}, ${modMistakesCount} faute${modMistakesCount > 1 ? 's' : ''}`;
     return `
@@ -11641,6 +15128,10 @@ function renderNotebookModuleNav() {
 }
 
 function renderNotebookUI(filterText = '', options = {}) {
+  notebookBindDelegatedEvents();
+  notebookSyncClearSearchBtn();
+  notebookSyncStatusFilterUI();
+
   if (!options || !options.preserveLimit) {
     notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
   }
@@ -11693,14 +15184,16 @@ function renderNotebookUI(filterText = '', options = {}) {
     }
     if (!filterText) return true;
     const q = filterText.toLowerCase();
-    const fullQ = findQuestionAcrossDatasets(n.questionUid);
+    const fullQ = notebookFindQuestion(n.questionUid);
     const optionsText = fullQ && fullQ.options ? fullQ.options.map(o => o.text).join(' ').toLowerCase() : '';
     const explanationText = (fullQ && fullQ.explanation ? fullQ.explanation.toLowerCase() : '') || (n.officialExplanation ? n.officialExplanation.toLowerCase() : '');
     const qText = (fullQ && fullQ.question ? fullQ.question.toLowerCase() : '') || (n.questionText ? n.questionText.toLowerCase() : '');
     const chapText = (fullQ && fullQ.chapterTitle ? fullQ.chapterTitle.toLowerCase() : '') || (n.chapterTitle ? n.chapterTitle.toLowerCase() : '');
+    const personalNote = (typeof queueEngine.getPersonalNote === 'function' ? queueEngine.getPersonalNote(n.questionUid) : '').toLowerCase();
 
     return qText.includes(q) ||
       chapText.includes(q) ||
+      personalNote.includes(q) ||
       (n.reasoningNote && n.reasoningNote.toLowerCase().includes(q)) ||
       (n.userAnswer && n.userAnswer.toLowerCase().includes(q)) ||
       optionsText.includes(q) ||
@@ -11709,21 +15202,23 @@ function renderNotebookUI(filterText = '', options = {}) {
 
   const views = getDomViews();
   const summaryBar = document.getElementById('notebook-summary-bar');
-  if (filtered.length === 0) {
+  const groupedChapters = groupNotesByChapterAndQuestion(filtered);
+
+  if (groupedChapters.length === 0) {
     if (summaryBar) summaryBar.style.display = 'none';
+    const hasFilterActive = Boolean(filterText || notebookSelectedChapter || notebookStatusFilter !== 'all');
     container.innerHTML = `
       <div style="text-align:center;padding:40px;color:var(--text-dim);">
         <i data-lucide="book-marked" style="width:36px;height:36px;margin:0 auto 10px;display:block;"></i>
-        ${filterText || notebookSelectedChapter
+        ${hasFilterActive
           ? `Aucune note ne correspond à vos filtres actuels dans le module <strong>${escapeHtml(activeModShort)}</strong>.`
           : `Aucune note ni faute enregistrée pour le module <strong>${escapeHtml(activeModTitle)}</strong> pour le moment. Vos futures erreurs dans ce module seront automatiquement analysées et regroupées ici !`}
       </div>
     `;
-    refreshLucide(views.notebook);
+    refreshLucide(views.notebook || container);
     return;
   }
 
-  const groupedChapters = groupNotesByChapterAndQuestion(filtered);
   const totalQuestions = groupedChapters.reduce((sum, g) => sum + g.totalQuestions, 0);
   const totalNotes = groupedChapters.reduce((sum, g) => sum + g.totalNotes, 0);
   const totalMistakesSum = groupedChapters.reduce((sum, g) => sum + g.chapterTotalMistakes, 0);
@@ -11733,16 +15228,25 @@ function renderNotebookUI(filterText = '', options = {}) {
     summaryBar.innerHTML = `
       <span class="notebook-stat-summary">
         <span class="notebook-active-mod-badge">${escapeHtml(activeModShort)}</span>
-        <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''} (${totalNotes} analyse${totalNotes > 1 ? 's' : ''} • <strong class="text-rose-soft">${totalMistakesSum}</strong> faute${totalMistakesSum > 1 ? 's' : ''}) • Tri : <strong class="text-cyan">${getSortSummaryLabel()}</strong>
+        <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''} (${totalNotes} analyse${totalNotes > 1 ? 's' : ''} • <strong class="text-rose-soft">${totalMistakesSum}</strong> faute${totalMistakesSum > 1 ? 's' : ''}) • Tri : <strong class="text-cyan">${escapeHtml(getSortSummaryLabel())}</strong>
       </span>
-      <button class="notebook-toggle-all-btn" onclick="window.toggleAllChapters()" title="Tout replier ou tout déplier">
+      <button type="button" class="notebook-toggle-all-btn" id="btn-notebook-toggle-all" title="Tout replier ou tout déplier">
         <i data-lucide="chevrons-up-down" style="width:14px;height:14px;"></i>
         <span id="btn-toggle-all-chapters-text">Tout replier</span>
       </button>
     `;
+    const toggleAllBtn = document.getElementById('btn-notebook-toggle-all');
+    if (toggleAllBtn) {
+      toggleAllBtn.onclick = () => window.toggleAllChapters();
+    }
+    refreshLucide(summaryBar);
   }
 
   container.innerHTML = '';
+  const useFragment = typeof document !== 'undefined' &&
+    typeof document.createDocumentFragment === 'function' &&
+    typeof DocumentFragment !== 'undefined';
+  const batchTarget = useFragment ? document.createDocumentFragment() : container;
   let renderedQuestionsCount = 0;
 
   if (notebookViewMode === 'flat') {
@@ -11757,7 +15261,7 @@ function renderNotebookUI(filterText = '', options = {}) {
       const cardHtml = renderQuestionCard(q, 'flat', qIdx, qIdx + 1);
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = cardHtml;
-      if (tempDiv.firstElementChild) container.appendChild(tempDiv.firstElementChild);
+      if (tempDiv.firstElementChild) batchTarget.appendChild(tempDiv.firstElementChild);
     });
     renderedQuestionsCount = visibleFlat.length;
   } else {
@@ -11783,7 +15287,7 @@ function renderNotebookUI(filterText = '', options = {}) {
 
       const mistakesCountBadge = g.chapterTotalMistakes > 0 ? `
         <span class="chapter-count-badge" style="background:rgba(239, 68, 68, 0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4);" title="Total des fautes dans ce cours">
-          ⚠️ ${g.chapterTotalMistakes} faute${g.chapterTotalMistakes > 1 ? 's' : ''}
+          ${g.chapterTotalMistakes} faute${g.chapterTotalMistakes > 1 ? 's' : ''}
         </span>
       ` : '';
 
@@ -11791,8 +15295,10 @@ function renderNotebookUI(filterText = '', options = {}) {
         ? `${visibleChapQuestions.length}/${g.totalQuestions}`
         : `${g.totalQuestions}`;
 
+      const chapUidsAttr = escapeHtml(g.questions.map(q => q.questionUid).filter(Boolean).join(','));
+
       chapterGroupEl.innerHTML = `
-        <div class="notebook-chapter-header" onclick="window.toggleChapterGroup('${chapterGroupId}')">
+        <div class="notebook-chapter-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
           <div class="notebook-chapter-title-wrap">
             <i data-lucide="folder-open" class="chapter-folder-icon"></i>
             <span class="notebook-chapter-title">${escapeHtml(g.chapterTitle)}</span>
@@ -11802,44 +15308,187 @@ function renderNotebookUI(filterText = '', options = {}) {
             </span>
             ${mistakesCountBadge}
           </div>
-          <i data-lucide="chevron-down" class="chapter-chevron"></i>
+          <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button type="button" class="btn-note-action" data-notebook-action="drill-chapter" data-chapter-id="${escapeHtml(g.chapterId || '')}" data-chapter-title="${escapeHtml(g.chapterTitle)}" data-chapter-uids="${chapUidsAttr}" title="Lancer un drill ciblé sur ce cours">
+              <i data-lucide="target" style="width:12px;height:12px;color:var(--emerald);"></i>
+              <span>Driller ce cours</span>
+            </button>
+            <i data-lucide="chevron-down" class="chapter-chevron"></i>
+          </div>
         </div>
         <div class="notebook-chapter-body notebook-chapter-questions">
           ${questionsHtml}
         </div>
       `;
 
-      container.appendChild(chapterGroupEl);
+      batchTarget.appendChild(chapterGroupEl);
     }
   }
 
-  appendNotebookPaginationButton(container, renderedQuestionsCount, totalQuestions);
-  refreshLucide(views.notebook);
+  appendNotebookPaginationButton(batchTarget, renderedQuestionsCount, totalQuestions);
+  if (useFragment) {
+    container.appendChild(batchTarget);
+  }
+  refreshLucide(views.notebook || container);
 }
 
 // ============================================================================
-// CHAPTER SELECTION MODAL
+// SMART CHAPTER SELECTION MODAL
 // ============================================================================
+function computeChapterProgressMap() {
+  const map = new Map();
+  const questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  const stats = queueEngine.stats || {};
+
+  for (let i = 0; i < questions.length; i++) {
+    const q = questions[i];
+    if (!q || !q.chapterId) continue;
+    let entry = map.get(q.chapterId);
+    if (!entry) {
+      entry = { total: 0, mastered: 0, mistakes: 0 };
+      map.set(q.chapterId, entry);
+    }
+    entry.total += 1;
+    const st = stats[q.uid];
+    if (st) {
+      if (st.done) entry.mastered += 1;
+      if (st.mistakes > 0) entry.mistakes += st.mistakes;
+    }
+  }
+  return map;
+}
+
+function bindChaptersModalControls() {
+  if (notebookChaptersModalBound || typeof document === 'undefined') return;
+  notebookChaptersModalBound = true;
+
+  const searchInput = document.getElementById('chapters-search-input');
+  const clearBtn = document.getElementById('btn-clear-chapters-search');
+  const presetUnfinishedBtn = document.getElementById('btn-chapters-preset-unfinished');
+  const presetMistakesBtn = document.getElementById('btn-chapters-preset-mistakes');
+
+  const syncChaptersClearBtn = () => {
+    if (clearBtn && searchInput) {
+      clearBtn.style.display = (searchInput.value || '').trim().length > 0 ? 'inline-flex' : 'none';
+    }
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener('input', syncChaptersClearBtn);
+  }
+
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      syncChaptersClearBtn();
+      document.querySelectorAll('.chapter-select-item').forEach(item => {
+        item.style.display = 'flex';
+      });
+      searchInput.focus?.();
+    });
+  }
+
+  if (presetUnfinishedBtn) {
+    presetUnfinishedBtn.addEventListener('click', () => {
+      const items = document.querySelectorAll('.chapter-select-item');
+      let count = 0;
+      items.forEach(item => {
+        const shouldSelect = item.dataset.unfinished === '1';
+        const cb = item.querySelector?.('input');
+        if (cb) cb.checked = shouldSelect;
+        item.classList.toggle('checked', shouldSelect);
+        if (shouldSelect) count++;
+      });
+      showAppToast(
+        count > 0
+          ? `${count} chapitre${count > 1 ? 's' : ''} non terminé${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''}.`
+          : 'Tous les chapitres sont déjà terminés !',
+        count > 0 ? 'info' : 'success'
+      );
+    });
+  }
+
+  if (presetMistakesBtn) {
+    presetMistakesBtn.addEventListener('click', () => {
+      const items = document.querySelectorAll('.chapter-select-item');
+      let count = 0;
+      items.forEach(item => {
+        const shouldSelect = item.dataset.hasMistakes === '1';
+        const cb = item.querySelector?.('input');
+        if (cb) cb.checked = shouldSelect;
+        item.classList.toggle('checked', shouldSelect);
+        if (shouldSelect) count++;
+      });
+      showAppToast(
+        count > 0
+          ? `${count} chapitre${count > 1 ? 's' : ''} avec fautes sélectionné${count > 1 ? 's' : ''}.`
+          : 'Aucun chapitre avec fautes enregistrées dans ce module.',
+        count > 0 ? 'info' : 'warning'
+      );
+    });
+  }
+}
+
+function closeChaptersModal() {
+  const modals = getDomModals();
+  if (modals.chapters) {
+    closeModal(modals.chapters);
+  }
+}
+
 function openChaptersModal() {
+  bindChaptersModalControls();
   const container = document.getElementById('chapters-checkboxes-container');
   const modals = getDomModals();
   if (!container || !modals.chapters) return;
   container.innerHTML = '';
 
+  const searchInput = document.getElementById('chapters-search-input');
+  const clearBtn = document.getElementById('btn-clear-chapters-search');
+  if (searchInput) searchInput.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+
   const selectedSet = new Set(queueEngine.selectedChapterIds);
+  const progressMap = computeChapterProgressMap();
+
+  const useFragment = typeof document !== 'undefined' &&
+    typeof document.createDocumentFragment === 'function' &&
+    typeof DocumentFragment !== 'undefined';
+  const batchTarget = useFragment ? document.createDocumentFragment() : container;
 
   appState.allChapters.forEach(chap => {
     const item = document.createElement('div');
     const isChecked = selectedSet.has(chap.id);
+    const prog = progressMap.get(chap.id) || { total: chap.count || 0, mastered: 0, mistakes: 0 };
+    const totalQ = prog.total || chap.count || 0;
+    const masteredQ = prog.mastered || 0;
+    const mistakesQ = prog.mistakes || 0;
+    const pct = totalQ > 0 ? Math.round((masteredQ / totalQ) * 100) : 0;
+
     item.className = `chapter-select-item ${isChecked ? 'checked' : ''}`;
     item.dataset.chapId = chap.id;
+    item.dataset.unfinished = masteredQ < totalQ ? '1' : '0';
+    item.dataset.hasMistakes = mistakesQ > 0 ? '1' : '0';
+
+    const mistakePill = mistakesQ > 0
+      ? `<span class="chapter-count-badge" style="background:rgba(239,68,68,0.16);color:var(--rose);border-color:rgba(239,68,68,0.35);font-size:0.68rem;padding:1px 6px;">${mistakesQ} faute${mistakesQ > 1 ? 's' : ''}</span>`
+      : '';
 
     item.innerHTML = `
-      <div class="chapter-checkbox-wrap">
-        <input type="checkbox" ${isChecked ? 'checked' : ''} style="accent-color:var(--cyan);width:16px;height:16px;">
-        <span style="font-size:0.88rem;font-weight:600;">${escapeHtml(chap.title)}</span>
+      <div class="chapter-checkbox-wrap" style="flex:1;min-width:0;">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} style="accent-color:var(--cyan);width:16px;height:16px;flex-shrink:0;">
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
+          <span style="font-size:0.88rem;font-weight:600;">${escapeHtml(chap.title)}</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-muted);">
+            <span>${masteredQ}/${totalQ} maîtrisées (${pct}%)</span>
+            <div style="width:68px;height:4px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:${pct >= 100 ? 'var(--emerald)' : 'var(--cyan)'};"></div>
+            </div>
+            ${mistakePill}
+          </div>
+        </div>
       </div>
-      <span class="chapter-item-count">${chap.count} QCM</span>
+      <span class="chapter-item-count">${totalQ} QCM</span>
     `;
 
     const checkbox = item.querySelector('input');
@@ -11848,10 +15497,17 @@ function openChaptersModal() {
       item.classList.toggle('checked', checkbox.checked);
     };
 
-    container.appendChild(item);
+    batchTarget.appendChild(item);
   });
 
-  modals.chapters.style.display = 'flex';
+  if (useFragment) {
+    container.appendChild(batchTarget);
+  }
+
+  openModal(modals.chapters, {
+    initialFocusSelector: '#chapters-search-input',
+    onClose: closeChaptersModal
+  });
   refreshLucide(modals.chapters);
 }
 
@@ -11866,10 +15522,9 @@ function applyChapterSelection() {
 
   queueEngine.selectedChaptersUpdatedAt = Date.now();
   queueEngine.initSession(selected);
-  const modals = getDomModals();
-  if (modals.chapters) modals.chapters.style.display = 'none';
+  closeChaptersModal();
   updateDashboardUI();
-  appState.firebaseSyncService?.triggerAutoPush();
+  appState.firebaseSyncService?.triggerAutoPush?.();
 }
 
 
@@ -11884,8 +15539,108 @@ let customStatsEnd = '';
 let selectedDayOffset = 0;
 let courseTrackerMode = 'period'; // 'period' | 'global'
 let courseTrackerSearchQuery = '';
+let statsChapterSort = 'weakest'; // 'weakest' | 'mistakes' | 'mastered' | 'alpha'
 let lastRenderedChapterTotals = {};
 let lastRenderedPeriodLabel = '';
+let statsReadoutOverride = null;
+
+function getStatsViewRoot() {
+  return typeof document !== 'undefined' ? document.getElementById('view-stats') : null;
+}
+
+function getStatsQcmRoot() {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById('stats-subpage-qcm') || document.getElementById('view-stats');
+}
+
+function readStudyDayRecord(dateStr) {
+  if (studyTracker && typeof studyTracker.getDayRecord === 'function') {
+    return studyTracker.getDayRecord(dateStr);
+  }
+  if (studyTracker && studyTracker.history && studyTracker.history[dateStr]) {
+    return studyTracker.history[dateStr];
+  }
+  return {
+    dateStr,
+    totalQuestions: 0,
+    correctAnswers: 0,
+    wrongAnswers: 0,
+    totalTimeSeconds: 0,
+    sessionsCount: 0,
+    avgTimePerQuestion: 0,
+    chapterBreakdown: {}
+  };
+}
+
+function updateStatsChartReadout(messageText, isHighlighted = false) {
+  const readoutEl = typeof document !== 'undefined' ? document.getElementById('stats-chart-readout') : null;
+  if (!readoutEl) return;
+  readoutEl.textContent = messageText || 'Touchez une barre ou une case du calendrier pour afficher le détail du jour.';
+  readoutEl.style.color = isHighlighted ? 'var(--text-main)' : 'var(--text-muted)';
+  readoutEl.style.borderColor = isHighlighted ? 'rgba(0, 212, 255, 0.45)' : 'var(--border-subtle)';
+}
+
+function formatDayReadoutSummary(dayData, dateStr) {
+  const label = formatDateFr(dateStr);
+  const total = dayData ? (dayData.totalQuestions || 0) : 0;
+  if (total === 0) {
+    return `📅 ${label} : Aucun QCM enregistré ce jour-là.`;
+  }
+  const cor = dayData.correctAnswers || 0;
+  const wr = dayData.wrongAnswers || 0;
+  const acc = Math.round((cor / total) * 100);
+  const speed = dayData.avgTimePerQuestion > 0 ? `${dayData.avgTimePerQuestion}s/QCM` : '--s/QCM';
+  const dur = formatDuration(dayData.totalTimeSeconds || 0);
+  const goalPart = (typeof dayData.dailyGoal === 'number' && dayData.dailyGoal > 0)
+    ? ` • Objectif ${Math.round((total / dayData.dailyGoal) * 100)}% (${total}/${dayData.dailyGoal})`
+    : '';
+  return `📅 ${label} : ${total} QCM (${cor} justes, ${wr} fautes • ${acc}%) • ⚡ ${speed} • ⏱️ ${dur}${goalPart}`;
+}
+
+function syncCourseSearchClearBtn() {
+  const input = typeof document !== 'undefined' ? document.getElementById('course-tracker-search') : null;
+  const clearBtn = typeof document !== 'undefined' ? document.getElementById('btn-clear-lesson-search') : null;
+  if (!clearBtn) return;
+  const hasVal = Boolean(input && input.value && input.value.length > 0);
+  clearBtn.style.display = hasVal ? 'inline-flex' : 'none';
+}
+
+function launchStatsChapterDrill(chapterId, chapterTitle, mode = 'all') {
+  if (!chapterId) return;
+  const prevChapters = Array.isArray(queueEngine.selectedChapterIds) ? [...queueEngine.selectedChapterIds] : [];
+  const prevMode = queueEngine.activeDrillMode || 'all';
+  const prevQueue = Array.isArray(queueEngine.queue) ? [...queueEngine.queue] : [];
+  const prevCursor = queueEngine.cursor || 0;
+
+  queueEngine.initSession([chapterId], { mode });
+
+  if (!queueEngine.queue || queueEngine.queue.length === 0) {
+    // Restore previous queue cleanly so user isn't left stranded on an empty session
+    queueEngine.selectedChapterIds = prevChapters;
+    queueEngine.activeDrillMode = prevMode;
+    queueEngine.queue = prevQueue;
+    queueEngine.cursor = prevCursor;
+    queueEngine.saveState();
+
+    const emptyMsg = mode === 'mistakes'
+      ? `✅ Toutes les fautes du cours « ${chapterTitle} » sont déjà nettoyées ou reportées aujourd'hui !`
+      : `🏆 Toutes les questions du cours « ${chapterTitle} » sont déjà maîtrisées ou reportées aujourd'hui !`;
+    showAppToast(emptyMsg, { type: 'info' });
+    return;
+  }
+
+  const count = queueEngine.queue.length;
+  const toastText = mode === 'mistakes'
+    ? `⚠️ Drill ciblé fautes : « ${chapterTitle} » (${count} QCM)`
+    : `🎯 Drill ciblé : « ${chapterTitle} » (${count} QCM)`;
+  showAppToast(toastText, { type: 'success', durationMs: 2600 });
+
+  if (typeof window !== 'undefined' && typeof window.switchView === 'function') {
+    window.switchView('arena');
+  } else {
+    navigateToView('arena');
+  }
+}
 
 function setupStatsEventListeners() {
   const rangeToggle = document.getElementById('stats-range-toggle');
@@ -11900,11 +15655,11 @@ function setupStatsEventListeners() {
       e.stopPropagation();
       selectedDayOffset--;
       currentStatsRange = 'today';
+      statsReadoutOverride = null;
       rangeToggle?.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('btn-range-day')?.classList.add('active');
       if (customPicker) customPicker.style.display = 'none';
       renderStatsUI();
-      refreshLucide();
     };
   }
 
@@ -11915,11 +15670,11 @@ function setupStatsEventListeners() {
       if (selectedDayOffset < 0) {
         selectedDayOffset++;
         currentStatsRange = 'today';
+        statsReadoutOverride = null;
         rangeToggle?.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('btn-range-day')?.classList.add('active');
         if (customPicker) customPicker.style.display = 'none';
         renderStatsUI();
-        refreshLucide();
       }
     };
   }
@@ -11930,6 +15685,7 @@ function setupStatsEventListeners() {
         rangeToggle.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const r = btn.dataset.range || 'today';
+        statsReadoutOverride = null;
 
         if (r === 'today') {
           if (currentStatsRange === 'today' && selectedDayOffset !== 0) {
@@ -11957,7 +15713,6 @@ function setupStatsEventListeners() {
           if (customPicker) customPicker.style.display = 'none';
           renderStatsUI();
         }
-        refreshLucide();
       };
     });
   }
@@ -11986,8 +15741,8 @@ function setupStatsEventListeners() {
         showAppToast('Veuillez sélectionner une date de début et une date de fin.', { type: 'warning' });
         return;
       }
+      statsReadoutOverride = null;
       renderStatsUI();
-      refreshLucide();
     };
   }
 
@@ -11999,7 +15754,7 @@ function setupStatsEventListeners() {
         btn.classList.add('active');
         courseTrackerMode = btn.dataset.cmode || 'period';
         renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
-        refreshLucide();
+        refreshLucide(document.getElementById('stats-course-tracker-box') || getStatsQcmRoot());
       };
     });
   }
@@ -12008,21 +15763,46 @@ function setupStatsEventListeners() {
   if (courseSearchInput) {
     courseSearchInput.oninput = (e) => {
       courseTrackerSearchQuery = e.target.value;
+      syncCourseSearchClearBtn();
       renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
-      refreshLucide();
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
+    };
+  }
+
+  const btnClearCourseSearch = document.getElementById('btn-clear-lesson-search');
+  if (btnClearCourseSearch) {
+    btnClearCourseSearch.onclick = () => {
+      courseTrackerSearchQuery = '';
+      if (courseSearchInput) {
+        courseSearchInput.value = '';
+        courseSearchInput.focus();
+      }
+      syncCourseSearchClearBtn();
+      renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
+    };
+  }
+
+  const chapterSortSelect = document.getElementById('stats-chapter-sort');
+  if (chapterSortSelect) {
+    chapterSortSelect.value = statsChapterSort;
+    chapterSortSelect.onchange = (e) => {
+      statsChapterSort = e.target.value || 'weakest';
+      renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
     };
   }
 }
 
 function renderStatsUI() {
   const todayStr = studyTracker.getTodayDateStr();
-  const todayRecord = studyTracker.getOrCreateDayRecord(todayStr);
+  const todayRecord = readStudyDayRecord(todayStr);
 
   let rangeDays;
   let rangeLabel = "Aujourd'hui";
   if (currentStatsRange === 'today') {
     const targetDateStr = getDateStrWithOffset(selectedDayOffset);
-    const targetRecord = studyTracker.getOrCreateDayRecord(targetDateStr);
+    const targetRecord = readStudyDayRecord(targetDateStr);
     rangeDays = [targetRecord];
     rangeLabel = getDayLabelForOffset(selectedDayOffset);
   } else if (currentStatsRange === 'custom') {
@@ -12038,7 +15818,7 @@ function renderStatsUI() {
     rangeLabel = `${currentStatsRange} jours`;
   } else {
     const targetDateStr = getDateStrWithOffset(selectedDayOffset);
-    const targetRecord = studyTracker.getOrCreateDayRecord(targetDateStr);
+    const targetRecord = readStudyDayRecord(targetDateStr);
     rangeDays = [targetRecord];
     rangeLabel = getDayLabelForOffset(selectedDayOffset);
   }
@@ -12058,6 +15838,8 @@ function renderStatsUI() {
       btn.classList.toggle('active', btn.dataset.range === currentStatsRange);
     });
   }
+
+  syncCourseSearchClearBtn();
 
   const periodAnalytics = (currentStatsRange === 'all')
     ? studyTracker.getGlobalAnalytics()
@@ -12084,7 +15866,7 @@ function renderStatsUI() {
   const qTotalEl = document.getElementById('kpi-total-questions');
   const qSubEl = document.getElementById('kpi-questions-sub');
   if (qLabelEl) {
-    if (currentStatsRange === 'today') qLabelEl.textContent = "Questions (Aujourd'hui)";
+    if (currentStatsRange === 'today') qLabelEl.textContent = `Questions (${rangeLabel})`;
     else if (currentStatsRange === 'all') qLabelEl.textContent = 'Total Questions Faites';
     else qLabelEl.textContent = `Questions (${rangeLabel})`;
   }
@@ -12103,7 +15885,7 @@ function renderStatsUI() {
   const accEl = document.getElementById('kpi-accuracy-pct');
   const accSubEl = document.getElementById('kpi-accuracy-sub');
   if (accLabelEl) {
-    if (currentStatsRange === 'today') accLabelEl.textContent = "Précision (Aujourd'hui)";
+    if (currentStatsRange === 'today') accLabelEl.textContent = `Précision (${rangeLabel})`;
     else if (currentStatsRange === 'all') accLabelEl.textContent = 'Précision Globale';
     else accLabelEl.textContent = `Précision (${rangeLabel})`;
   }
@@ -12141,7 +15923,7 @@ function renderStatsUI() {
   const timeEl = document.getElementById('kpi-total-time');
   const sessSubEl = document.getElementById('kpi-sessions-sub');
   if (timeLabelEl) {
-    if (currentStatsRange === 'today') timeLabelEl.textContent = "Temps (Aujourd'hui)";
+    if (currentStatsRange === 'today') timeLabelEl.textContent = `Temps (${rangeLabel})`;
     else if (currentStatsRange === 'all') timeLabelEl.textContent = "Temps Total d'Étude";
     else timeLabelEl.textContent = `Temps d'Étude (${rangeLabel})`;
   }
@@ -12154,7 +15936,7 @@ function renderStatsUI() {
   const speedEl = document.getElementById('kpi-avg-speed');
   const speedSubEl = document.getElementById('kpi-speed-sub');
   if (speedLabelEl) {
-    if (currentStatsRange === 'today') speedLabelEl.textContent = "Vitesse (Aujourd'hui)";
+    if (currentStatsRange === 'today') speedLabelEl.textContent = `Vitesse (${rangeLabel})`;
     else if (currentStatsRange === 'all') speedLabelEl.textContent = 'Vitesse Moyenne Globale';
     else speedLabelEl.textContent = `Vitesse Moyenne (${rangeLabel})`;
   }
@@ -12202,10 +15984,10 @@ function renderStatsUI() {
         if (remainingToday === 0) {
           finishValEl.innerHTML = `<span style="color:var(--emerald);font-weight:700;">0 min</span> <small style="font-size:0.8rem;font-weight:600;color:var(--emerald);">✓ Terminé</small>`;
           if (finishSubEl) {
-            finishSubEl.innerHTML = `<span style="color:var(--emerald);">✓ Objectif atteint (${todayTrackerObj.count}/${countdown.dailyIterationsRequired} QCM auj.)</span>`;
+            finishSubEl.innerHTML = `<span style="color:var(--emerald);">✓ Objectif atteint (${escapeHtml(String(todayTrackerObj.count))}/${escapeHtml(String(countdown.dailyIterationsRequired))} QCM auj.)</span>`;
           }
         } else {
-          finishValEl.innerHTML = `<span>${formatDuration(totalSecNeededToday)}</span>`;
+          finishValEl.innerHTML = `<span>${escapeHtml(formatDuration(totalSecNeededToday))}</span>`;
           if (finishSubEl) {
             finishSubEl.textContent = `~${remainingToday} QCM restants auj. • ${speedSec}s/QCM`;
           }
@@ -12214,7 +15996,7 @@ function renderStatsUI() {
         if (finishLabelEl) finishLabelEl.textContent = `Bilan du Jour (${rangeLabel})`;
         const dayTimeSec = periodAnalytics.totalTimeSeconds || 0;
         const dayQCount = periodAnalytics.totalQuestions || 0;
-        finishValEl.innerHTML = `<span style="font-weight:700;">${formatDuration(dayTimeSec)}</span>`;
+        finishValEl.innerHTML = `<span style="font-weight:700;">${escapeHtml(formatDuration(dayTimeSec))}</span>`;
         if (finishSubEl) {
           finishSubEl.textContent = dayQCount > 0
             ? `${dayQCount} QCM réalisés ce jour-là (${periodAnalytics.totalCorrect} justes)`
@@ -12240,7 +16022,7 @@ function renderStatsUI() {
           finishSubEl.textContent = 'Toutes les questions maîtrisées (100%)';
         }
       } else {
-        finishValEl.innerHTML = `<span style="font-weight:700;">${formattedDailyTime}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">/j</small> • <span style="font-weight:700;">${formattedTotalTime}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"> total</small>`;
+        finishValEl.innerHTML = `<span style="font-weight:700;">${escapeHtml(formattedDailyTime)}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">/j</small> • <span style="font-weight:700;">${escapeHtml(formattedTotalTime)}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"> total</small>`;
         if (finishSubEl) {
           finishSubEl.textContent = `Total : ${formattedTotalTime} (${formatNumber(totalIterationsRemaining)} QCM • ${countdown.hasDate ? 'J-' + countdown.daysLeft : 'échéance libre'})`;
         }
@@ -12255,22 +16037,23 @@ function renderStatsUI() {
     chartDays = [];
     for (let i = 6; i >= 0; i--) {
       const dStr = getDateStrWithOffset(selectedDayOffset - i);
-      const rec = (studyTracker.history && studyTracker.history[dStr]) ? studyTracker.history[dStr] : {
-        dateStr: dStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0
-      };
-      chartDays.push(rec);
+      chartDays.push(readStudyDayRecord(dStr));
     }
   } else {
     chartDays = rangeDays;
   }
 
   renderStatsActivityChart(chartDays);
+  if (statsReadoutOverride) {
+    updateStatsChartReadout(statsReadoutOverride, true);
+  } else if (currentStatsRange === 'today') {
+    const activeDateStr = getDateStrWithOffset(selectedDayOffset);
+    const activeDayRec = readStudyDayRecord(activeDateStr);
+    updateStatsChartReadout(formatDayReadoutSummary(activeDayRec, activeDateStr), activeDayRec.totalQuestions > 0);
+  } else {
+    updateStatsChartReadout('Touchez une barre du graphique ou une case du calendrier pour afficher le détail du jour.', false);
+  }
+
   renderStatsVelocityAndProjection(periodAnalytics, rangeLabel);
 
   lastRenderedChapterTotals = periodAnalytics.chapterTotals || {};
@@ -12280,7 +16063,7 @@ function renderStatsUI() {
   renderStatsTimeline(rangeDays);
   renderLessonTrackerUI();
   switchStatsSubpage(getCurrentStatsSubpage(), false);
-  refreshLucide();
+  refreshLucide(getStatsViewRoot());
 }
 
 function renderStatsHeatmap(history) {
@@ -12288,8 +16071,8 @@ function renderStatsHeatmap(history) {
   if (!container) return;
 
   const now = new Date();
-  const cellWidth = 14;
-  const cellHeight = 14;
+  const cellWidth = 15;
+  const cellHeight = 15;
   const gap = 4;
   const leftMargin = 34;
   const topMargin = 22;
@@ -12299,18 +16082,32 @@ function renderStatsHeatmap(history) {
 
   const todayDayOfWeek = (now.getDay() + 6) % 7;
   const startMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (8 * 7 + todayDayOfWeek));
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const activeSelectedDateStr = getDateStrWithOffset(selectedDayOffset);
 
-  let svgContent = `<svg class="heatmap-svg" viewBox="0 0 ${width} ${height}" style="max-width:100%;height:auto;">`;
+  const monthNamesShort = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+  let svgContent = `<svg class="heatmap-svg" viewBox="0 0 ${width} ${height}" role="grid" aria-label="Calendrier d'assiduité sur 9 semaines" style="max-width:100%;height:auto;display:block;">`;
+
+  // Month abbreviations along the top margin (avoiding blank unlabelled space)
+  let lastMonthLabeled = -1;
+  for (let col = 0; col < 9; col++) {
+    const colDate = new Date(startMonday.getFullYear(), startMonday.getMonth(), startMonday.getDate() + (col * 7));
+    const mIdx = colDate.getMonth();
+    if (mIdx !== lastMonthLabeled) {
+      const xMonth = leftMargin + col * (cellWidth + gap);
+      svgContent += `<text x="${xMonth}" y="13" fill="#94a3b8" font-size="9" font-weight="600" font-family="var(--font-body)">${escapeHtml(monthNamesShort[mIdx])}</text>`;
+      lastMonthLabeled = mIdx;
+    }
+  }
 
   const dayNames = ['Lun', '', 'Mer', '', 'Ven', '', 'Dim'];
   dayNames.forEach((name, idx) => {
     if (name) {
       const y = topMargin + idx * (cellHeight + gap) + 11;
-      svgContent += `<text x="4" y="${y}" fill="#64748b" font-size="9" font-family="var(--font-body)">${name}</text>`;
+      svgContent += `<text x="4" y="${y}" fill="#94a3b8" font-size="9" font-family="var(--font-body)">${name}</text>`;
     }
   });
-
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 
   for (let col = 0; col < 9; col++) {
     for (let row = 0; row < 7; row++) {
@@ -12328,6 +16125,7 @@ function renderStatsHeatmap(history) {
       const month = String(cellDate.getMonth() + 1).padStart(2, '0');
       const day = String(cellDate.getDate()).padStart(2, '0');
       const dateStr = `${year}-${month}-${day}`;
+      const dayOffset = Math.round((cellMidnight - todayMidnight) / 86400000);
       const dayData = history[dateStr] || null;
 
       const total = dayData ? (dayData.totalQuestions || 0) : 0;
@@ -12336,7 +16134,8 @@ function renderStatsHeatmap(history) {
       const timeSec = dayData ? (dayData.totalTimeSeconds || 0) : 0;
 
       let color = '#121d33';
-      let stroke = 'rgba(255,255,255,0.06)';
+      let stroke = 'rgba(255,255,255,0.08)';
+      let strokeWidth = '1';
       const dateLabel = cellDate.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
       let tooltipText;
 
@@ -12368,9 +16167,20 @@ function renderStatsHeatmap(history) {
           : `${dateLabel} : Aucun entraînement`;
       }
 
+      const isSelectedCell = (currentStatsRange === 'today' && dateStr === activeSelectedDateStr);
+      if (isSelectedCell) {
+        stroke = '#ffffff';
+        strokeWidth = '1.8';
+      }
+
       svgContent += `
-        <rect class="heatmap-day-cell" x="${x}" y="${y}" width="${cellWidth}" height="${cellHeight}" rx="3" ry="3"
-              fill="${color}" stroke="${stroke}" stroke-width="1">
+        <rect class="heatmap-day-cell${isSelectedCell ? ' is-selected' : ''}"
+              x="${x}" y="${y}" width="${cellWidth}" height="${cellHeight}" rx="3" ry="3"
+              fill="${color}" stroke="${stroke}" stroke-width="${strokeWidth}"
+              tabindex="0" role="button"
+              data-date="${escapeHtml(dateStr)}"
+              data-offset="${dayOffset}"
+              aria-label="${escapeHtml(tooltipText)}">
           <title>${escapeHtml(tooltipText)}</title>
         </rect>
       `;
@@ -12379,6 +16189,32 @@ function renderStatsHeatmap(history) {
 
   svgContent += '</svg>';
   container.innerHTML = svgContent;
+
+  const activateHeatmapCell = (cell) => {
+    const dateStr = cell.getAttribute('data-date');
+    const offset = parseInt(cell.getAttribute('data-offset'), 10);
+    if (!dateStr || Number.isNaN(offset)) return;
+    const dayData = readStudyDayRecord(dateStr);
+    const summary = formatDayReadoutSummary(dayData, dateStr);
+    statsReadoutOverride = summary;
+    updateStatsChartReadout(summary, true);
+
+    selectedDayOffset = Math.min(0, offset);
+    currentStatsRange = 'today';
+    const customPicker = document.getElementById('custom-range-picker');
+    if (customPicker) customPicker.style.display = 'none';
+    renderStatsUI();
+  };
+
+  container.querySelectorAll('.heatmap-day-cell').forEach(cell => {
+    cell.addEventListener('click', () => activateHeatmapCell(cell));
+    cell.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateHeatmapCell(cell);
+      }
+    });
+  });
 }
 
 function renderStatsActivityChart(rangeDays) {
@@ -12423,7 +16259,8 @@ function renderStatsActivityChart(rangeDays) {
   const maxQ = Math.max(10, ...rangeDays.map(d => d.totalQuestions || 0));
   const maxVel = Math.max(60, ...rangeDays.map(d => d.avgTimePerQuestion || 0));
 
-  let svg = `<svg class="chart-svg" viewBox="0 0 ${svgWidth} ${svgHeight}" preserveAspectRatio="none">`;
+  // Proportional viewBox so text & bars stay crisp on mobile without distortion
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Graphique combiné d'activité journalière" style="width:100%;height:auto;display:block;">`;
 
   const gridSteps = 4;
   for (let s = 0; s <= gridSteps; s++) {
@@ -12431,17 +16268,18 @@ function renderStatsActivityChart(rangeDays) {
     const qValue = Math.round(maxQ - (maxQ / gridSteps) * s);
     const velValue = Math.round(maxVel - (maxVel / gridSteps) * s);
 
-    svg += `<line x1="${padLeft}" y1="${yVal}" x2="${svgWidth - padRight}" y2="${yVal}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />`;
-    svg += `<text x="${padLeft - 8}" y="${yVal + 4}" fill="#64748b" font-size="9" text-anchor="end" font-family="var(--font-body)">${qValue}</text>`;
+    svg += `<line x1="${padLeft}" y1="${yVal}" x2="${svgWidth - padRight}" y2="${yVal}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3,3" />`;
+    svg += `<text x="${padLeft - 8}" y="${yVal + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="var(--font-body)">${qValue}</text>`;
     if (s < gridSteps) {
-      svg += `<text x="${svgWidth - padRight + 8}" y="${yVal + 4}" fill="#f59e0b" font-size="9" text-anchor="start" font-family="var(--font-body)">${velValue}s</text>`;
+      svg += `<text x="${svgWidth - padRight + 8}" y="${yVal + 4}" fill="#f59e0b" font-size="10" text-anchor="start" font-family="var(--font-body)">${velValue}s</text>`;
     }
   }
 
   const N = rangeDays.length;
   const colWidth = plotW / N;
-  const barWidth = Math.max(6, Math.min(36, colWidth * 0.65));
+  const barWidth = Math.max(8, Math.min(36, colWidth * 0.65));
   const velocityPoints = [];
+  const dayDataByIndex = [];
 
   rangeDays.forEach((d, i) => {
     const xCenter = padLeft + (i + 0.5) * colWidth;
@@ -12458,45 +16296,48 @@ function renderStatsActivityChart(rangeDays) {
     const yCor = padTop + plotH - hCor;
     const yWr = yCor - hWr;
 
-    const tooltip = `${formatDateFr(d.dateStr)} : ${total} QCM (${cor} justes, ${wr} fautes) • Vitesse : ${speed || '--'}s/QCM`;
+    const summaryText = formatDayReadoutSummary(d, d.dateStr);
+    dayDataByIndex.push({ dateStr: d.dateStr, summaryText });
 
-    svg += `<rect class="chart-col-bg" x="${xBar - 2}" y="${padTop}" width="${barWidth + 4}" height="${plotH}" rx="4" fill="rgba(255,255,255,0.02)" />`;
+    svg += `<g class="chart-day-group" data-day-index="${i}" tabindex="0" role="button" aria-label="${escapeHtml(summaryText)}" style="cursor:pointer;">`;
+    svg += `<rect class="chart-col-bg" x="${xBar - 3}" y="${padTop}" width="${barWidth + 6}" height="${plotH}" rx="4" fill="rgba(255,255,255,0.025)"><title>${escapeHtml(summaryText)}</title></rect>`;
 
     if (total > 0) {
       if (cor > 0) {
         svg += `
           <rect class="chart-bar-rect" x="${xBar}" y="${yCor}" width="${barWidth}" height="${Math.max(2, hCor)}" rx="2" fill="var(--emerald)">
-            <title>${escapeHtml(tooltip)}</title>
+            <title>${escapeHtml(summaryText)}</title>
           </rect>
         `;
       }
       if (wr > 0) {
         svg += `
           <rect class="chart-bar-rect" x="${xBar}" y="${yWr}" width="${barWidth}" height="${Math.max(2, hWr)}" rx="2" fill="var(--rose)">
-            <title>${escapeHtml(tooltip)}</title>
+            <title>${escapeHtml(summaryText)}</title>
           </rect>
         `;
       }
       if (barWidth >= 16 || N <= 10) {
         const yTopBar = (cor > 0 && wr > 0) ? yWr : (cor > 0 ? yCor : yWr);
         svg += `
-          <text x="${xCenter}" y="${yTopBar - 6}" fill="#00d4ff" font-size="${barWidth < 20 ? 9 : 10}" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${total}</text>
+          <text x="${xCenter}" y="${yTopBar - 6}" fill="#00d4ff" font-size="${barWidth < 20 ? 10 : 11}" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${total}</text>
         `;
       }
     } else {
       svg += `
         <rect class="chart-bar-rect" x="${xBar}" y="${padTop + plotH - 5}" width="${barWidth}" height="5" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1">
-          <title>${escapeHtml(formatDateFr(d.dateStr))} : Aucun entraînement (0 QCM)</title>
+          <title>${escapeHtml(summaryText)}</title>
         </rect>
       `;
       if (N <= 10) {
-        svg += `<text x="${xCenter}" y="${padTop + plotH - 9}" fill="#64748b" font-size="9" text-anchor="middle" font-family="var(--font-body)">0</text>`;
+        svg += `<text x="${xCenter}" y="${padTop + plotH - 9}" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="var(--font-body)">0</text>`;
       }
     }
+    svg += '</g>';
 
     if (speed > 0) {
       const yVel = padTop + plotH - (speed / maxVel) * plotH;
-      velocityPoints.push({ x: xCenter, y: yVel, speed, dateStr: d.dateStr });
+      velocityPoints.push({ x: xCenter, y: yVel, speed, dateStr: d.dateStr, dayIndex: i, summaryText });
     }
 
     const shouldShowLabel = (N <= 10) || (N <= 31 && i % 3 === 0) || (i === N - 1);
@@ -12526,31 +16367,60 @@ function renderStatsActivityChart(rangeDays) {
       }
       const labelColor = isSelectedDay ? '#00d4ff' : '#94a3b8';
       const labelWeight = isSelectedDay ? '700' : '500';
-      svg += `<text x="${xCenter}" y="${svgHeight - padBottom + 16}" fill="${labelColor}" font-size="${N > 25 ? 9 : 10}" font-weight="${labelWeight}" text-anchor="middle" font-family="var(--font-body)">${labelText}</text>`;
+      svg += `<text x="${xCenter}" y="${svgHeight - padBottom + 18}" fill="${labelColor}" font-size="${N > 25 ? 10 : 11}" font-weight="${labelWeight}" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(labelText)}</text>`;
     }
   });
 
   if (velocityPoints.length > 1) {
     const pointsStr = velocityPoints.map(p => `${p.x},${p.y}`).join(' ');
-    svg += `<polyline points="${pointsStr}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+    svg += `<polyline points="${pointsStr}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;" />`;
     velocityPoints.forEach(p => {
       svg += `
-        <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5">
-          <title>${escapeHtml(formatDateFr(p.dateStr))} • Vitesse : ${p.speed} s/QCM</title>
+        <circle class="chart-vel-point" data-day-index="${p.dayIndex}" cx="${p.x}" cy="${p.y}" r="5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5" style="cursor:pointer;">
+          <title>${escapeHtml(p.summaryText)}</title>
         </circle>
       `;
     });
   } else if (velocityPoints.length === 1) {
     const p = velocityPoints[0];
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4" fill="#f59e0b" stroke="#070b14" stroke-width="1.5">
-        <title>${escapeHtml(formatDateFr(p.dateStr))} • Vitesse : ${p.speed} s/QCM</title>
+      <circle class="chart-vel-point" data-day-index="${p.dayIndex}" cx="${p.x}" cy="${p.y}" r="5.5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5" style="cursor:pointer;">
+        <title>${escapeHtml(p.summaryText)}</title>
       </circle>
     `;
   }
 
   svg += '</svg>';
   container.innerHTML = svg;
+
+  const selectChartDay = (idx) => {
+    const entry = dayDataByIndex[idx];
+    if (!entry) return;
+    statsReadoutOverride = entry.summaryText;
+    updateStatsChartReadout(entry.summaryText, true);
+    container.querySelectorAll('.chart-col-bg').forEach((rect, rIdx) => {
+      rect.setAttribute('fill', rIdx === idx ? 'rgba(0, 212, 255, 0.14)' : 'rgba(255,255,255,0.025)');
+    });
+  };
+
+  container.querySelectorAll('.chart-day-group').forEach(group => {
+    const idx = parseInt(group.getAttribute('data-day-index'), 10);
+    group.addEventListener('click', () => selectChartDay(idx));
+    group.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectChartDay(idx);
+      }
+    });
+  });
+
+  container.querySelectorAll('.chart-vel-point').forEach(pt => {
+    const idx = parseInt(pt.getAttribute('data-day-index'), 10);
+    pt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectChartDay(idx);
+    });
+  });
 }
 
 function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
@@ -12568,7 +16438,7 @@ function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
     if (analytics.totalQuestions === 0) {
       cadenceEl.textContent = '0 QCM sur la période';
     } else if (currentStatsRange === 'today') {
-      cadenceEl.textContent = `${analytics.totalQuestions} QCM aujourd'hui`;
+      cadenceEl.textContent = `${analytics.totalQuestions} QCM (${periodLabel || "aujourd'hui"})`;
     } else {
       cadenceEl.textContent = `${observedCadence} QCM / jour actif (${analytics.totalDaysActive} j)`;
     }
@@ -12590,22 +16460,72 @@ function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
     }
   }
 
+  const safeCadenceNote = escapeHtml(cadenceNote);
+
   if (effectiveCadence > 0) {
     const daysNeeded = Math.ceil(iterationsRemaining / effectiveCadence);
     const estDate = new Date();
     estDate.setDate(estDate.getDate() + daysNeeded);
-    const estDateStr = estDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const estDateStr = escapeHtml(estDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
 
-    const targetDeadlineText = countdown.hasDate ? `avant le ${countdown.examDateStr} (J-${countdown.daysLeft})` : "avant l'échéance de l'examen";
+    const targetDeadlineText = escapeHtml(
+      countdown.hasDate ? `avant le ${countdown.examDateStr} (J-${countdown.daysLeft})` : "avant l'échéance de l'examen"
+    );
     if (daysNeeded <= (countdown.daysLeft || 999)) {
-      projTextEl.innerHTML = `<strong>🏆 Cadence excellente !</strong> Au rythme (${cadenceNote}) de <strong>${effectiveCadence} QCM/jour</strong>, vous aurez validé l'intégralité du programme en <strong>${daysNeeded} jours</strong> (vers le ${estDateStr}), soit ${targetDeadlineText} !`;
+      projTextEl.innerHTML = `<strong>🏆 Cadence excellente !</strong> Au rythme (${safeCadenceNote}) de <strong>${effectiveCadence} QCM/jour</strong>, vous aurez validé l'intégralité du programme en <strong>${daysNeeded} jours</strong> (vers le ${estDateStr}), soit ${targetDeadlineText} !`;
     } else {
-      projTextEl.innerHTML = `<strong>⚠️ Recommandation Concours :</strong> Au rythme (${cadenceNote}) de ${effectiveCadence} QCM/j, il faudrait ${daysNeeded} jours pour tout nettoyer. Pour franchir la ligne d'arrivée ${targetDeadlineText}, maintenez la cadence cible de <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.`;
+      projTextEl.innerHTML = `<strong>⚠️ Recommandation Concours :</strong> Au rythme (${safeCadenceNote}) de ${effectiveCadence} QCM/j, il faudrait ${daysNeeded} jours pour tout nettoyer. Pour franchir la ligne d'arrivée ${targetDeadlineText}, maintenez la cadence cible de <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.`;
     }
   } else {
-    const targetExamLabel = countdown.hasDate ? `vers l'examen du ${countdown.fullFormattedDate}` : 'vers votre examen';
+    const targetExamLabel = escapeHtml(
+      countdown.hasDate ? `vers l'examen du ${countdown.fullFormattedDate}` : 'vers votre examen'
+    );
     projTextEl.innerHTML = `<em>Répondez à vos premiers QCM pour activer la projection personnalisée ${targetExamLabel}. Cadence cible recommandée : <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.</em>`;
   }
+}
+
+function renderChapterActionButtonsHtml(chapterId, chapterTitle, mistakesCount) {
+  const safeId = escapeHtml(chapterId);
+  const safeTitle = escapeHtml(chapterTitle);
+  const drillBtn = `
+    <button type="button"
+      class="btn-stats-drill-chapter"
+      data-chapter-id="${safeId}"
+      data-chapter-title="${safeTitle}"
+      title="Lancer un drill ciblé sur ce cours"
+      style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;min-height:32px;border-radius:9999px;border:1px solid rgba(0,212,255,0.4);background:rgba(0,212,255,0.12);color:var(--cyan);font-size:0.74rem;font-weight:700;cursor:pointer;">
+      <i data-lucide="play" style="width:12px;height:12px;"></i>
+      <span>Driller</span>
+    </button>
+  `;
+  const mistakesBtn = mistakesCount > 0 ? `
+    <button type="button"
+      class="btn-stats-drill-mistakes"
+      data-chapter-id="${safeId}"
+      data-chapter-title="${safeTitle}"
+      title="Driller uniquement les fautes de ce cours"
+      style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;min-height:32px;border-radius:9999px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.12);color:var(--rose);font-size:0.74rem;font-weight:700;cursor:pointer;">
+      <i data-lucide="alert-triangle" style="width:12px;height:12px;"></i>
+      <span>Fautes (${mistakesCount})</span>
+    </button>
+  ` : '';
+  return `<div class="stats-chapter-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">${drillBtn}${mistakesBtn}</div>`;
+}
+
+function bindChapterDrillButtons(container) {
+  if (!container) return;
+  container.querySelectorAll('.btn-stats-drill-chapter').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      launchStatsChapterDrill(btn.dataset.chapterId, btn.dataset.chapterTitle || btn.dataset.chapterId, 'all');
+    };
+  });
+  container.querySelectorAll('.btn-stats-drill-mistakes').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      launchStatsChapterDrill(btn.dataset.chapterId, btn.dataset.chapterTitle || btn.dataset.chapterId, 'mistakes');
+    };
+  });
 }
 
 function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
@@ -12624,6 +16544,24 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     btnCmodeGlobal.title = `Progression globale sur l'ensemble des ${chTotalCount} cours`;
   }
 
+  const sortSelect = document.getElementById('stats-chapter-sort');
+  if (sortSelect && sortSelect.value !== statsChapterSort) {
+    sortSelect.value = statsChapterSort;
+  }
+
+  // Group questions by chapterId once (O(N) instead of O(C * N))
+  const questionsByChapter = new Map();
+  for (let i = 0; i < appState.allQuestions.length; i++) {
+    const q = appState.allQuestions[i];
+    if (!q || !q.chapterId) continue;
+    let bucket = questionsByChapter.get(q.chapterId);
+    if (!bucket) {
+      bucket = [];
+      questionsByChapter.set(q.chapterId, bucket);
+    }
+    bucket.push(q);
+  }
+
   const query = (courseTrackerSearchQuery || '').trim().toLowerCase();
 
   if (courseTrackerMode === 'global') {
@@ -12631,19 +16569,21 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     let totalMasteredAll = 0;
 
     let list = appState.allChapters.map(ch => {
-      const chQuestions = appState.allQuestions.filter(q => q.chapterId === ch.id);
+      const chQuestions = questionsByChapter.get(ch.id) || [];
       const totalQ = chQuestions.length > 0 ? chQuestions.length : (ch.count || 0);
 
       let masteredCount = 0;
       let attemptedCount = 0;
       let totalMistakes = 0;
+      let uncleanedMistakes = 0;
 
       chQuestions.forEach(q => {
         const st = queueEngine.stats[q.uid];
         if (st) {
-          if (st.current >= st.target && st.target > 0) masteredCount++;
+          if (st.done || (st.current >= st.target && st.target > 0)) masteredCount++;
           if (st.current > 0 || st.mistakes > 0) attemptedCount++;
           totalMistakes += (st.mistakes || 0);
+          if ((st.mistakes || 0) > 0 && !st.done) uncleanedMistakes++;
         }
       });
 
@@ -12661,6 +16601,7 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
         untouchedCount: Math.max(0, totalQ - attemptedCount),
         inProgressCount: Math.max(0, attemptedCount - masteredCount),
         totalMistakes,
+        uncleanedMistakes,
         masteredPct,
         attemptedPct
       };
@@ -12670,7 +16611,16 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       list = list.filter(item => item.title.toLowerCase().includes(query));
     }
 
-    list.sort((a, b) => b.masteredCount - a.masteredCount || b.attemptedCount - a.attemptedCount || a.title.localeCompare(b.title));
+    if (statsChapterSort === 'mistakes') {
+      list.sort((a, b) => b.totalMistakes - a.totalMistakes || a.masteredPct - b.masteredPct || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'mastered') {
+      list.sort((a, b) => b.masteredPct - a.masteredPct || b.masteredCount - a.masteredCount || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'alpha') {
+      list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    } else {
+      // 'weakest' (default): lowest mastery % / unstarted first, breaking ties by most mistakes then volume
+      list.sort((a, b) => a.masteredPct - b.masteredPct || b.totalMistakes - a.totalMistakes || b.totalQ - a.totalQ || a.title.localeCompare(b.title, 'fr'));
+    }
 
     if (badgeEl) {
       badgeEl.textContent = `${list.length}/${chTotalCount} cours • ${totalMasteredAll}/${appState.allQuestions.length} maîtrisés`;
@@ -12688,6 +16638,7 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     let html = '';
     list.forEach(item => {
       const pctColor = item.masteredPct >= 75 ? 'var(--emerald)' : (item.masteredPct >= 30 ? 'var(--cyan)' : (item.masteredPct > 0 ? 'var(--amber)' : 'var(--text-muted)'));
+      const mistakesForAction = item.uncleanedMistakes > 0 ? item.uncleanedMistakes : item.totalMistakes;
       html += `
         <div class="chapter-stat-item course-tracking-card global-card">
           <div class="chapter-stat-header">
@@ -12711,21 +16662,29 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
             <span class="course-sub-detail text-muted">⚪ ${item.untouchedCount} restants</span>
             ${item.totalMistakes > 0 ? `<span class="course-sub-detail text-rose">⚠️ ${item.totalMistakes} faute${item.totalMistakes > 1 ? 's' : ''}</span>` : ''}
           </div>
+          ${renderChapterActionButtonsHtml(item.id, item.title, mistakesForAction)}
         </div>
       `;
     });
     container.innerHTML = html;
+    bindChapterDrillButtons(container);
   } else {
     if (titleEl) titleEl.textContent = `Suivi des Questions (${periodLabel || 'Période'})`;
     const entries = Object.entries(chapterTotals).filter(([_, st]) => (st.correct + st.wrong) > 0);
 
     let list = entries.map(([chId, st]) => {
       const ch = appState.chaptersMap.get(chId) || { title: chId, count: 0 };
-      const chQuestions = appState.allQuestions.filter(q => q.chapterId === chId);
+      const chQuestions = questionsByChapter.get(chId) || [];
       const totalInChapter = chQuestions.length > 0 ? chQuestions.length : (ch.count || 0);
       const totalDone = (st.correct || 0) + (st.wrong || 0);
       const pct = totalDone > 0 ? Math.round((st.correct / totalDone) * 100) : 0;
       const avgSpeed = (st.timeSeconds > 0 && totalDone > 0) ? Math.round((st.timeSeconds / totalDone) * 10) / 10 : 0;
+
+      let chapterMistakes = 0;
+      chQuestions.forEach(q => {
+        const qSt = queueEngine.stats[q.uid];
+        if (qSt && (qSt.mistakes || 0) > 0 && !qSt.done) chapterMistakes++;
+      });
 
       return {
         id: chId,
@@ -12733,6 +16692,7 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
         totalDone,
         correct: st.correct || 0,
         wrong: st.wrong || 0,
+        chapterMistakes: Math.max(chapterMistakes, st.wrong || 0),
         pct,
         avgSpeed,
         totalInChapter
@@ -12743,7 +16703,16 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       list = list.filter(item => item.title.toLowerCase().includes(query));
     }
 
-    list.sort((a, b) => b.totalDone - a.totalDone || b.pct - a.pct);
+    if (statsChapterSort === 'mistakes') {
+      list.sort((a, b) => b.wrong - a.wrong || a.pct - b.pct || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'mastered') {
+      list.sort((a, b) => b.pct - a.pct || b.totalDone - a.totalDone || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'alpha') {
+      list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    } else {
+      // 'weakest' (default): lowest accuracy first, then most wrong answers
+      list.sort((a, b) => a.pct - b.pct || b.wrong - a.wrong || b.totalDone - a.totalDone || a.title.localeCompare(b.title, 'fr'));
+    }
 
     const totalQPeriod = list.reduce((sum, item) => sum + item.totalDone, 0);
 
@@ -12767,10 +16736,10 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       if (trigBtn) {
         trigBtn.onclick = () => {
           courseTrackerMode = 'global';
-          document.querySelectorAll('.course-pill-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#course-tracker-mode-toggle .course-pill-btn').forEach(b => b.classList.remove('active'));
           document.getElementById('btn-cmode-global')?.classList.add('active');
           renderStatsChapters(chapterTotals, periodLabel);
-          refreshLucide();
+          refreshLucide(document.getElementById('stats-course-tracker-box') || getStatsQcmRoot());
         };
       }
       return;
@@ -12802,11 +16771,13 @@ function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
             ${item.avgSpeed > 0 ? `<span class="course-sub-detail text-cyan">⚡ ${item.avgSpeed}s/QCM</span>` : ''}
             <span class="course-sub-detail text-muted">(${item.totalInChapter} QCM au total dans ce cours)</span>
           </div>
+          ${renderChapterActionButtonsHtml(item.id, item.title, item.chapterMistakes)}
         </div>
       `;
     });
 
     container.innerHTML = html;
+    bindChapterDrillButtons(container);
   }
 }
 
@@ -12821,7 +16792,8 @@ function renderStatsTimeline(days = []) {
 
   if (countBadge) {
     if (currentStatsRange === 'today') {
-      countBadge.textContent = activeDays.length > 0 ? "Aujourd'hui (1 jour actif)" : "Aujourd'hui (0 session)";
+      const label = getDayLabelForOffset(selectedDayOffset);
+      countBadge.textContent = activeDays.length > 0 ? `${label} (1 jour actif)` : `${label} (0 session)`;
     } else {
       countBadge.textContent = `${activeDays.length} jour${activeDays.length > 1 ? 's' : ''} actif${activeDays.length > 1 ? 's' : ''} sur la période`;
     }
@@ -12859,7 +16831,7 @@ function renderStatsTimeline(days = []) {
             <span class="timeline-pill pill-count"><i data-lucide="check-square" style="width:12px;height:12px;"></i> ${d.totalQuestions} QCM</span>
             <span class="timeline-pill pill-correct">✓ ${d.correctAnswers} justes (${accuracy}%)</span>
             <span class="timeline-pill pill-wrong">✗ ${d.wrongAnswers} fautes</span>
-            <span class="timeline-pill pill-time"><i data-lucide="clock" style="width:12px;height:12px;"></i> ${formatDuration(d.totalTimeSeconds)}</span>
+            <span class="timeline-pill pill-time"><i data-lucide="clock" style="width:12px;height:12px;"></i> ${escapeHtml(formatDuration(d.totalTimeSeconds))}</span>
             <span class="timeline-pill pill-sessions"><i data-lucide="zap" style="width:12px;height:12px;"></i> ${d.sessionsCount || 1} sess.</span>
             <span class="timeline-pill pill-speed">${d.avgTimePerQuestion || '--'}s/QCM</span>
           </div>
@@ -12884,6 +16856,7 @@ let currentLessonSelected = {
 let lessonTimerInterval = null;
 let currentStatsSubpage = 'qcm'; // 'qcm' | 'lessons'
 let isLessonOutsideClickBound = false;
+let isLessonVisibilityBound = false;
 
 let currentLessonStatsRange = 'today'; // 'today' | '7' | '14' | '21' | '28' | '30' | 'all' | 'custom'
 let selectedLessonDayOffset = 0;
@@ -12895,6 +16868,26 @@ let lessonDistModuleFilter = getActiveModuleId();
 let lessonMatrixModuleFilter = getActiveModuleId();
 let lessonSummaryModuleFilter = getActiveModuleId();
 let lessonRecentModuleFilter = getActiveModuleId();
+
+function getLessonSubpageRoot() {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById('stats-subpage-lessons') || document.getElementById('view-stats');
+}
+
+function syncLessonTimerInterval() {
+  const active = lessonTracker ? lessonTracker.activeTimer : null;
+  const isPageVisible = (typeof document === 'undefined') ? true : !document.hidden;
+  const shouldTick = Boolean(active && active.isRunning && !active.isPaused && isPageVisible);
+
+  if (shouldTick) {
+    if (!lessonTimerInterval) {
+      lessonTimerInterval = setInterval(updateLessonTimerTick, 1000);
+    }
+  } else if (lessonTimerInterval) {
+    clearInterval(lessonTimerInterval);
+    lessonTimerInterval = null;
+  }
+}
 
 function getCurrentStatsSubpage() {
   return currentStatsSubpage;
@@ -12931,6 +16924,54 @@ function getModuleDisplayMeta(modId) {
   return { title, shortTitle: title.slice(0, 6), pillClass: 'mod-pedia' };
 }
 
+function readLessonModuleStats(modId) {
+  const activeModId = getActiveModuleId();
+  if (modId === activeModId) {
+    return queueEngine ? (queueEngine.stats || {}) : {};
+  }
+  if (typeof localStorage === 'undefined') return {};
+  try {
+    const key = resolveStorageKey('drill_state', modId);
+    const raw = localStorage.getItem(key);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return (parsed && parsed.stats && typeof parsed.stats === 'object') ? parsed.stats : {};
+  } catch {
+    return {};
+  }
+}
+
+function buildLessonQcmMasteryMap(modId) {
+  const masteryMap = new Map();
+  const activeModId = getActiveModuleId();
+  let questions = [];
+  if (modId === activeModId) {
+    questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  } else if (typeof window !== 'undefined') {
+    questions = (modId === 'psychiatrie' || modId === 'psychiatrie_5')
+      ? (window.PSY_QUESTIONS || [])
+      : (window.PEDIA_QUESTIONS || []);
+  }
+  const statsObj = readLessonModuleStats(modId);
+
+  for (let i = 0; i < questions.length; i++) {
+    const q = questions[i];
+    if (!q || !q.chapterId) continue;
+    let rec = masteryMap.get(q.chapterId);
+    if (!rec) {
+      rec = { total: 0, mastered: 0, attempted: 0 };
+      masteryMap.set(q.chapterId, rec);
+    }
+    rec.total++;
+    const st = statsObj[q.uid];
+    if (st) {
+      if (st.done || (st.target > 0 && st.current >= st.target)) rec.mastered++;
+      if ((st.current || 0) > 0 || (st.mistakes || 0) > 0) rec.attempted++;
+    }
+  }
+  return masteryMap;
+}
+
 function switchStatsSubpage(subtab, animate = true) {
   currentStatsSubpage = subtab;
   const btnQcm = document.getElementById('btn-subnav-qcm');
@@ -12957,6 +16998,8 @@ function switchStatsSubpage(subtab, animate = true) {
 
     if (rangeWrapQcm) rangeWrapQcm.style.display = 'flex';
     if (rangeWrapLessons) rangeWrapLessons.style.display = 'none';
+    refreshLucide(pageQcm);
+    if (rangeWrapQcm) refreshLucide(rangeWrapQcm);
   } else {
     if (btnLessons) btnLessons.classList.add('active');
     if (btnQcm) btnQcm.classList.remove('active');
@@ -12973,8 +17016,8 @@ function switchStatsSubpage(subtab, animate = true) {
     if (rangeWrapQcm) rangeWrapQcm.style.display = 'none';
     if (rangeWrapLessons) rangeWrapLessons.style.display = 'flex';
     renderLessonTrackerUI();
+    if (rangeWrapLessons) refreshLucide(rangeWrapLessons);
   }
-  refreshLucide();
 }
 
 function getLessonFilteredSessions(range = currentLessonStatsRange, offset = selectedLessonDayOffset, customStart = customLessonStatsStart, customEnd = customLessonStatsEnd) {
@@ -13145,6 +17188,8 @@ function updateLessonTimerTick() {
         : 'Prêt à démarrer';
     }
   }
+
+  syncLessonTimerInterval();
 }
 
 function renderLessonAnalytics(rangeStr = currentLessonStatsRange) {
@@ -13309,7 +17354,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
     const yPos = padTop + chartH - (yRatio * chartH);
     svgHtml += `
       <line x1="${padLeft}" y1="${yPos}" x2="${svgWidth - padRight}" y2="${yPos}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
-      <text x="${padLeft - 8}" y="${yPos + 4}" fill="#64748b" font-size="10" text-anchor="end" font-family="var(--font-body)">${hVal % 1 === 0 ? hVal : hVal.toFixed(1)}h</text>
+      <text x="${padLeft - 8}" y="${yPos + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="var(--font-body)">${hVal % 1 === 0 ? hVal : hVal.toFixed(1)}h</text>
     `;
   });
 
@@ -13345,10 +17390,10 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
       const label = hrs > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}` : `${mins} min`;
       svgHtml += `<text x="${xCenter}" y="${y - 8}" fill="#00d4ff" font-size="12" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${label}</text>`;
     } else {
-      svgHtml += `<text x="${xCenter}" y="${padTop + chartH / 2}" fill="#64748b" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session enregistrée ce jour-là</text>`;
+      svgHtml += `<text x="${xCenter}" y="${padTop + chartH / 2}" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session enregistrée ce jour-là</text>`;
     }
 
-    svgHtml += `<text x="${xCenter}" y="${padTop + chartH + 20}" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(item.dayLabel)} (${formatDateFr(item.dateStr)})</text>`;
+    svgHtml += `<text x="${xCenter}" y="${padTop + chartH + 20}" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(item.dayLabel)} (${escapeHtml(formatDateFr(item.dateStr))})</text>`;
   } else {
     const colStep = chartW / daysCount;
     const barWidth = Math.min(36, Math.max(6, Math.floor(colStep * 0.65)));
@@ -13389,7 +17434,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
           </rect>
         `;
         if (daysCount <= 10) {
-          svgHtml += `<text x="${xCenter}" y="${padTop + chartH - 9}" fill="#64748b" font-size="9" text-anchor="middle" font-family="var(--font-body)">—</text>`;
+          svgHtml += `<text x="${xCenter}" y="${padTop + chartH - 9}" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="var(--font-body)">—</text>`;
         }
       }
 
@@ -13403,7 +17448,7 @@ function renderLessonDailyChart(_rangeStr, dailyData) {
     });
 
     if (totalPeriodSeconds === 0) {
-      svgHtml += `<text x="${padLeft + chartW / 2}" y="${padTop + chartH / 2}" fill="#64748b" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session de cours chronométrée sur cette période</text>`;
+      svgHtml += `<text x="${padLeft + chartW / 2}" y="${padTop + chartH / 2}" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="var(--font-body)">Aucune session de cours chronométrée sur cette période</text>`;
     }
   }
 
@@ -13453,7 +17498,7 @@ function renderLessonDistribution(filterMod = lessonDistModuleFilter) {
             ${escapeHtml(s.lessonName)}
             ${modTag}
           </span>
-          <span class="lesson-dist-time">${formatDuration(s.totalDurationSeconds)}</span>
+          <span class="lesson-dist-time">${escapeHtml(formatDuration(s.totalDurationSeconds))}</span>
         </div>
         <div class="lesson-dist-bar-wrap">
           <div class="lesson-dist-bar-fill" style="width: ${pct}%;"></div>
@@ -13463,6 +17508,7 @@ function renderLessonDistribution(filterMod = lessonDistModuleFilter) {
   });
 
   container.innerHTML = html;
+  refreshLucide(container);
 }
 
 function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
@@ -13496,6 +17542,25 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
 
   const summaries = lessonTracker ? lessonTracker.getLessonSummaries(filterMod) : [];
 
+  // Precompute QCM mastery per module once (O(N) fast)
+  const masteryByModule = new Map();
+  const getChapterQcmInfo = (ch) => {
+    const mId = ch.moduleId || 'pediatrie';
+    if (!masteryByModule.has(mId)) {
+      masteryByModule.set(mId, buildLessonQcmMasteryMap(mId));
+    }
+    const rec = masteryByModule.get(mId).get(ch.id);
+    if (!rec || rec.total === 0) {
+      return { total: ch.count || 0, mastered: 0, attempted: 0, pct: 0 };
+    }
+    return {
+      total: rec.total,
+      mastered: rec.mastered,
+      attempted: rec.attempted,
+      pct: Math.round((rec.mastered / rec.total) * 100)
+    };
+  };
+
   function renderChapterBadge(ch, idx) {
     const chSum = summaries.find(s => (s.chapterId && s.chapterId === ch.id) || (s.lessonName && s.lessonName.trim().toLowerCase() === ch.title.trim().toLowerCase()));
     const durationSec = chSum ? chSum.totalDurationSeconds : 0;
@@ -13507,20 +17572,38 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
     else if (durationSec > 0) levelClass = 'level-1';
 
     const durationText = durationSec > 0 ? formatDuration(durationSec) : '0 min';
+    const qcmInfo = getChapterQcmInfo(ch);
+    const needsQcmPractice = durationSec > 0 && qcmInfo.attempted === 0;
     const modMeta = getModuleDisplayMeta(ch.moduleId);
     const modTag = (filterMod === 'all')
       ? `<span class="session-module-pill ${modMeta.pillClass}" style="font-size:0.58rem;padding:1px 4px;margin-left:auto;">${escapeHtml(modMeta.shortTitle)}</span>`
       : '';
 
+    const qcmMetaHtml = needsQcmPractice
+      ? `<span class="matrix-badge-qcm-hint" style="display:inline-block;margin-top:2px;font-size:0.64rem;font-weight:700;color:var(--amber);background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);border-radius:9999px;padding:1px 6px;">Cours vu • 0% QCM</span>`
+      : `<span class="matrix-badge-qcm" style="font-size:0.66rem;font-weight:600;color:${qcmInfo.pct >= 75 ? 'var(--emerald)' : (qcmInfo.pct > 0 ? 'var(--cyan)' : 'var(--text-dim)')};">QCM ${qcmInfo.pct}%</span>`;
+
+    const fullLabel = `${ch.title} — Cours : ${durationText} • QCM : ${qcmInfo.pct}%${needsQcmPractice ? ' (Cours vu, 0% QCM)' : ''}`;
+
     return `
-      <div class="chapter-matrix-badge ${levelClass}" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-module="${escapeHtml(ch.moduleId || 'pediatrie')}" title="${escapeHtml(ch.title)} (${durationText})">
+      <button type="button"
+        class="chapter-matrix-badge ${levelClass}"
+        data-chapter-id="${escapeHtml(ch.id)}"
+        data-chapter-title="${escapeHtml(ch.title)}"
+        data-chapter-module="${escapeHtml(ch.moduleId || 'pediatrie')}"
+        title="${escapeHtml(fullLabel)}"
+        aria-label="${escapeHtml(fullLabel)}"
+        style="text-align:left;font:inherit;color:inherit;">
         <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
           <span class="matrix-badge-num">#${idx + 1}</span>
           ${modTag}
         </div>
         <span class="matrix-badge-title">${escapeHtml(ch.title)}</span>
-        <span class="matrix-badge-duration">${durationText}</span>
-      </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:wrap;">
+          <span class="matrix-badge-duration">${escapeHtml(durationText)}</span>
+          ${qcmMetaHtml}
+        </div>
+      </button>
     `;
   }
 
@@ -13562,6 +17645,8 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
       currentLessonSelected.moduleId = chMod;
       const searchInput = document.getElementById('lesson-search-input');
       if (searchInput) searchInput.value = chTitle;
+      const clearBtn = document.getElementById('btn-clear-lesson-input');
+      if (clearBtn) clearBtn.style.display = chTitle ? 'block' : 'none';
       const activeNameEl = document.getElementById('active-lesson-name');
       if (activeNameEl) activeNameEl.textContent = chTitle;
       const timerCard = document.querySelector('.lesson-timer-card');
@@ -13581,9 +17666,19 @@ function initLessonTracker() {
 
   setupLessonTrackerEventListeners();
 
-  if (!lessonTimerInterval) {
-    lessonTimerInterval = setInterval(updateLessonTimerTick, 1000);
+  // Pause 1-second timer DOM polling while tab/app is hidden; resync immediately on return
+  if (!isLessonVisibilityBound && typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    isLessonVisibilityBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        syncLessonTimerInterval();
+      } else {
+        updateLessonTimerTick();
+      }
+    });
   }
+
+  // Perform a single initial sync; interval starts ONLY if timer is actively running & unpaused
   updateLessonTimerTick();
 }
 
@@ -13694,7 +17789,7 @@ function renderLessonTrackerUI() {
             </td>
             ${isAll ? `<td>${modPill}</td>` : ''}
             <td>
-              <span class="table-time-pill">${formatDuration(s.totalDurationSeconds)}</span>
+              <span class="table-time-pill">${escapeHtml(formatDuration(s.totalDurationSeconds))}</span>
             </td>
             <td>
               <span class="table-sessions-badge">${s.sessionsCount} session${s.sessionsCount > 1 ? 's' : ''}</span>
@@ -13746,11 +17841,11 @@ function renderLessonTrackerUI() {
                 <span class="session-module-pill ${modMeta.pillClass}">${escapeHtml(modMeta.title)}</span>
                 <span class="session-lesson-title">${escapeHtml(sess.lessonName)}</span>
               </div>
-              <span class="session-date-time">${escapeHtml(dateFormatted)}${timeStr ? ' à ' + timeStr : ''}</span>
+              <span class="session-date-time">${escapeHtml(dateFormatted)}${timeStr ? ' à ' + escapeHtml(timeStr) : ''}</span>
             </div>
             <div class="session-right-actions">
-              <span class="session-duration-tag">${formatDuration(sess.durationSeconds)}</span>
-              <button type="button" class="btn-delete-session" data-session-id="${escapeHtml(sess.id)}" title="Supprimer cette session">
+              <span class="session-duration-tag">${escapeHtml(formatDuration(sess.durationSeconds))}</span>
+              <button type="button" class="btn-delete-session" data-session-id="${escapeHtml(sess.id)}" title="Supprimer cette session" aria-label="Supprimer cette session">
                 <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
               </button>
             </div>
@@ -13811,17 +17906,18 @@ function renderLessonTrackerUI() {
 
   renderLessonAnalytics(currentLessonStatsRange);
   updateLessonTimerTick();
-  refreshLucide();
+  refreshLucide(getLessonSubpageRoot());
 }
 
-function bindModuleFilterPills(selector, onSelect) {
+function bindModuleFilterPills(selector, onSelect, lucideContainerId = null) {
   const pills = document.querySelectorAll(selector);
   pills.forEach(btn => {
     btn.onclick = () => {
       pills.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       onSelect(btn.dataset.mod || 'all');
-      refreshLucide();
+      const target = lucideContainerId ? document.getElementById(lucideContainerId) : getLessonSubpageRoot();
+      refreshLucide(target || getLessonSubpageRoot());
     };
   });
 }
@@ -13843,10 +17939,10 @@ function setupLessonTrackerEventListeners() {
     let itemsHtml = '';
     matches.forEach(ch => {
       itemsHtml += `
-        <div class="lesson-dropdown-item" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}">
+        <button type="button" class="lesson-dropdown-item" data-chapter-id="${escapeHtml(ch.id)}" data-chapter-title="${escapeHtml(ch.title)}" style="width:100%;background:transparent;border:none;text-align:left;font:inherit;">
           <span>${escapeHtml(ch.title)}</span>
           <span class="item-badge">${ch.count || 0} QCM</span>
-        </div>
+        </button>
       `;
     });
 
@@ -13854,10 +17950,10 @@ function setupLessonTrackerEventListeners() {
       const trimmed = (filterText || '').trim();
       if (trimmed) {
         itemsHtml = `
-          <div class="lesson-dropdown-item custom-choice" data-chapter-id="" data-chapter-title="${escapeHtml(trimmed)}">
+          <button type="button" class="lesson-dropdown-item custom-choice" data-chapter-id="" data-chapter-title="${escapeHtml(trimmed)}" style="width:100%;border:none;text-align:left;font:inherit;">
             <span>✏️ Utiliser « <strong>${escapeHtml(trimmed)}</strong> »</span>
             <span class="item-badge">Nom libre</span>
-          </div>
+          </button>
         ` + itemsHtml;
       }
     }
@@ -13974,7 +18070,6 @@ function setupLessonTrackerEventListeners() {
       document.getElementById('btn-lesson-range-day')?.classList.add('active');
       if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
       renderLessonTrackerUI();
-      refreshLucide();
     };
   }
 
@@ -13989,7 +18084,6 @@ function setupLessonTrackerEventListeners() {
         document.getElementById('btn-lesson-range-day')?.classList.add('active');
         if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
         renderLessonTrackerUI();
-        refreshLucide();
       }
     };
   }
@@ -14027,7 +18121,6 @@ function setupLessonTrackerEventListeners() {
           if (lessonCustomPicker) lessonCustomPicker.style.display = 'none';
           renderLessonTrackerUI();
         }
-        refreshLucide();
       };
     });
   }
@@ -14057,7 +18150,6 @@ function setupLessonTrackerEventListeners() {
         return;
       }
       renderLessonTrackerUI();
-      refreshLucide();
     };
   }
 
@@ -14072,6 +18164,12 @@ function setupLessonTrackerEventListeners() {
   const manualDropdown = document.getElementById('manual-lesson-dropdown');
   const manualDropdownItems = document.getElementById('manual-dropdown-items');
 
+  function closeManualSessionModal() {
+    if (!modalManual) return;
+    if (manualDropdown) manualDropdown.style.display = 'none';
+    closeModal(modalManual);
+  }
+
   function openManualSessionModal() {
     if (!modalManual) return;
     if (manualDateInput) manualDateInput.value = lessonTracker.getTodayDateStr();
@@ -14079,14 +18177,11 @@ function setupLessonTrackerEventListeners() {
       manualLessonInput.value = currentLessonSelected.name || '';
       if (manualClearBtn) manualClearBtn.style.display = manualLessonInput.value ? 'block' : 'none';
     }
-    modalManual.style.display = 'flex';
+    openModal(modalManual, {
+      initialFocusSelector: '#manual-lesson-input',
+      onClose: closeManualSessionModal
+    });
     refreshLucide(modalManual);
-  }
-
-  function closeManualSessionModal() {
-    if (!modalManual) return;
-    modalManual.style.display = 'none';
-    if (manualDropdown) manualDropdown.style.display = 'none';
   }
 
   if (btnOpenManual) btnOpenManual.onclick = openManualSessionModal;
@@ -14118,9 +18213,9 @@ function setupLessonTrackerEventListeners() {
       let itemsHtml = '';
       matches.slice(0, 15).forEach(ch => {
         itemsHtml += `
-          <div class="lesson-dropdown-item manual-item" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-id="${escapeHtml(ch.id)}">
+          <button type="button" class="lesson-dropdown-item manual-item" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-id="${escapeHtml(ch.id)}" style="width:100%;background:transparent;border:none;text-align:left;font:inherit;">
             <span>${escapeHtml(ch.title)}</span>
-          </div>
+          </button>
         `;
       });
       manualDropdownItems.innerHTML = itemsHtml;
@@ -14184,7 +18279,6 @@ function setupLessonTrackerEventListeners() {
       if (session) {
         closeManualSessionModal();
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
         showAppToast(`✅ Session de cours enregistrée : ${formatDuration(durationSeconds)} sur « ${lessonName} » !`, { type: 'success' });
       }
@@ -14215,7 +18309,6 @@ function setupLessonTrackerEventListeners() {
       if (customWrap) customWrap.style.display = 'none';
 
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -14225,7 +18318,6 @@ function setupLessonTrackerEventListeners() {
     btnPause.onclick = () => {
       lessonTracker.pauseTimer();
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -14235,7 +18327,6 @@ function setupLessonTrackerEventListeners() {
     btnResume.onclick = () => {
       lessonTracker.resumeTimer();
       renderLessonTrackerUI();
-      updateLessonTimerTick();
       appState.firebaseSyncService?.triggerAutoPush(true);
     };
   }
@@ -14246,13 +18337,11 @@ function setupLessonTrackerEventListeners() {
       const session = lessonTracker.stopAndSaveSession();
       if (session) {
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
         showAppToast(`✅ Session enregistrée : ${formatDuration(session.durationSeconds)} !`, { type: 'success' });
       } else {
         showAppToast('Session trop courte (moins de 1 seconde) : non enregistrée.', { type: 'warning' });
         renderLessonTrackerUI();
-        updateLessonTimerTick();
       }
     };
   }
@@ -14269,7 +18358,6 @@ function setupLessonTrackerEventListeners() {
       if (ok) {
         lessonTracker.cancelTimer();
         renderLessonTrackerUI();
-        updateLessonTimerTick();
         appState.firebaseSyncService?.triggerAutoPush(true);
       }
     };
@@ -14278,22 +18366,22 @@ function setupLessonTrackerEventListeners() {
   bindModuleFilterPills('#lesson-dist-module-filter .course-pill-btn', (mod) => {
     lessonDistModuleFilter = mod;
     renderLessonDistribution(lessonDistModuleFilter);
-  });
+  }, 'lesson-distribution-container');
 
   bindModuleFilterPills('#lesson-matrix-module-filter .course-pill-btn', (mod) => {
     lessonMatrixModuleFilter = mod;
     renderLessonChaptersMatrix(lessonMatrixModuleFilter);
-  });
+  }, 'lesson-chapters-matrix');
 
   bindModuleFilterPills('#lesson-summary-module-filter .course-pill-btn', (mod) => {
     lessonSummaryModuleFilter = mod;
     renderLessonTrackerUI();
-  });
+  }, 'lesson-summary-table-container');
 
   bindModuleFilterPills('#lesson-recent-module-filter .course-pill-btn', (mod) => {
     lessonRecentModuleFilter = mod;
     renderLessonTrackerUI();
-  });
+  }, 'lesson-sessions-list');
 
   const btnSubnavQcm = document.getElementById('btn-subnav-qcm');
   if (btnSubnavQcm) {
@@ -14315,10 +18403,1387 @@ function setupLessonTrackerEventListeners() {
 }
 
 
+// --- src/views/searchBankView.js ---
+// ============================================================================
+// Recherche Globale & Explorateur d'Annales (Banque de QCM — Ctrl+K)
+// ============================================================================
+
+const SEARCH_BANK_PAGE_SIZE = 40;
+
+const searchBankIndexCache = new WeakMap();
+const searchBankRevealedUids = new Set();
+
+let searchBankInitialized = false;
+let searchBankCallbacks = {};
+let searchBankVisibleLimit = SEARCH_BANK_PAGE_SIZE;
+let searchBankLastMatched = [];
+let searchBankLastChapterListRef = null;
+
+function searchBankGetQueueEngine() {
+  return (appState && appState.queueEngine) || queueEngine || null;
+}
+
+function searchBankNormalize(str) {
+  if (!str) return '';
+  return String(str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function searchBankGetIndexedText(q) {
+  if (!q || typeof q !== 'object') return '';
+  if (searchBankIndexCache.has(q)) {
+    return searchBankIndexCache.get(q);
+  }
+  const optsText = Array.isArray(q.options)
+    ? q.options.map(o => `${o.letter || ''} ${o.text || ''}`).join(' ')
+    : '';
+  const sessionText = extractQuestionDateOrSession(q);
+  const rawCombined = [
+    q.chapterTitle || '',
+    q.question || q.statement || '',
+    q.clinical_case || '',
+    optsText,
+    q.croq_answer || '',
+    q.explanation || '',
+    sessionText,
+    q.type || '',
+    q.id !== undefined ? String(q.id) : ''
+  ].join(' ');
+  const normalized = searchBankNormalize(rawCombined);
+  searchBankIndexCache.set(q, normalized);
+  return normalized;
+}
+
+function searchBankIsQuestionFlagged(uid) {
+  const qe = searchBankGetQueueEngine();
+  if (!qe || !uid) return false;
+  if (typeof qe.isQuestionFlagged === 'function') {
+    return !!qe.isQuestionFlagged(uid);
+  }
+  return Boolean(qe.flaggedQuestions && qe.flaggedQuestions[uid]);
+}
+
+function searchBankPopulateChaptersSelect() {
+  const selectEl = document.getElementById('search-bank-chapter');
+  if (!selectEl) return;
+
+  const chapters = Array.isArray(appState.allChapters) ? appState.allChapters : [];
+  if (searchBankLastChapterListRef === chapters && selectEl.options && selectEl.options.length > 1) {
+    return;
+  }
+  searchBankLastChapterListRef = chapters;
+
+  const currentVal = selectEl.value || '';
+  const sorted = [...chapters].sort((a, b) => (a.title || '').localeCompare(b.title || '', 'fr'));
+  const totalCount = Array.isArray(appState.allQuestions) ? appState.allQuestions.length : 0;
+
+  let html = `<option value="">Tous les cours (${totalCount} QCM)</option>`;
+  sorted.forEach(ch => {
+    const selectedAttr = ch.id === currentVal ? ' selected' : '';
+    const cnt = ch.count || ch.questionCount || 0;
+    html += `<option value="${escapeHtml(ch.id)}"${selectedAttr}>${escapeHtml(ch.title)} (${cnt})</option>`;
+  });
+  selectEl.innerHTML = html;
+}
+
+function searchBankFilterQuestions() {
+  const questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  const qe = searchBankGetQueueEngine();
+
+  const rawQuery = document.getElementById('search-bank-input')?.value || '';
+  const chapterFilter = document.getElementById('search-bank-chapter')?.value || '';
+  const typeFilter = document.getElementById('search-bank-type')?.value || 'all';
+  const statusFilter = document.getElementById('search-bank-status')?.value || 'all';
+
+  const tokens = searchBankNormalize(rawQuery).split(/\s+/).filter(Boolean);
+
+  return questions.filter(q => {
+    if (!q) return false;
+
+    if (chapterFilter && q.chapterId !== chapterFilter) {
+      return false;
+    }
+
+    if (typeFilter === 'croq' && !q.is_croq) return false;
+    if (typeFilter === 'clinical' && !(q.clinical_case && q.clinical_case.trim())) return false;
+    if (typeFilter === 'qcm' && q.is_croq) return false;
+
+    if (statusFilter !== 'all') {
+      const st = (qe && qe.stats && qe.stats[q.uid]) || null;
+      const isMastered = Boolean(st && st.done);
+      const hasMistakes = Boolean(st && (st.mistakes || 0) > 0);
+      const isUnseen = !st || ((st.current || 0) === 0 && (st.mistakes || 0) === 0 && !st.done);
+      const isFlagged = searchBankIsQuestionFlagged(q.uid);
+
+      if (statusFilter === 'unseen' && !isUnseen) return false;
+      if (statusFilter === 'mistakes' && !hasMistakes) return false;
+      if (statusFilter === 'mastered' && !isMastered) return false;
+      if (statusFilter === 'flagged' && !isFlagged) return false;
+    }
+
+    if (tokens.length > 0) {
+      const haystack = searchBankGetIndexedText(q);
+      for (let i = 0; i < tokens.length; i++) {
+        if (!haystack.includes(tokens[i])) return false;
+      }
+    }
+
+    return true;
+  });
+}
+
+function searchBankRenderCard(q) {
+  const qe = searchBankGetQueueEngine();
+  const st = (qe && qe.stats && qe.stats[q.uid]) || null;
+  const isRevealed = searchBankRevealedUids.has(q.uid);
+  const isFlagged = searchBankIsQuestionFlagged(q.uid);
+  const isCroq = !!q.is_croq;
+  const sessionBadge = extractQuestionDateOrSession(q);
+  const safeUid = escapeHtml(q.uid || '');
+
+  let statusHtml = '<span class="search-bank-badge badge-unseen">Inédite</span>';
+  if (st && st.done) {
+    statusHtml = '<span class="search-bank-badge badge-mastered">Maîtrisée</span>';
+  } else if (st && st.mistakes > 0) {
+    statusHtml = `<span class="search-bank-badge badge-mistakes">${st.mistakes} faute${st.mistakes > 1 ? 's' : ''} (${st.current || 0}/${st.target || 3})</span>`;
+  } else if (st && st.current > 0) {
+    statusHtml = `<span class="search-bank-badge badge-progress">En cours (${st.current}/${st.target || 3})</span>`;
+  }
+
+  let clinicalHtml = '';
+  if (q.clinical_case && q.clinical_case.trim()) {
+    const rawCase = q.clinical_case.trim();
+    const previewCase = !isRevealed && rawCase.length > 260 ? `${rawCase.slice(0, 260)}…` : rawCase;
+    clinicalHtml = `
+      <div class="search-bank-clinical-preview">
+        <i data-lucide="stethoscope" style="width:13px;height:13px;flex-shrink:0;"></i>
+        <span>${escapeHtml(previewCase)}</span>
+      </div>
+    `;
+  }
+
+  let optionsOrCroqHtml = '';
+  if (isCroq) {
+    optionsOrCroqHtml = isRevealed
+      ? `<div class="search-bank-answer-reveal">
+           <div class="search-bank-answer-label">Réponse type officielle :</div>
+           ${formatCroqAnswer(q.croq_answer || '')}
+         </div>`
+      : `<div class="search-bank-croq-hint">Question ouverte (CROQ) — cliquez sur « Voir la réponse » pour afficher la référence officielle.</div>`;
+  } else if (Array.isArray(q.options) && q.options.length > 0) {
+    optionsOrCroqHtml = `
+      <div class="search-bank-options">
+        ${q.options.map((opt, idx) => {
+          const letter = opt.letter || String.fromCharCode(65 + idx);
+          const isCorrect = isRevealed && !!opt.is_correct;
+          return `
+            <div class="search-bank-option ${isCorrect ? 'is-correct-answer' : ''}">
+              <span class="search-bank-opt-letter">${escapeHtml(letter)}</span>
+              <span class="search-bank-opt-text">${parseMarkdownInline(opt.text || '')}</span>
+              ${isCorrect ? '<span class="search-bank-opt-check" aria-label="Bonne réponse">✓</span>' : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  let revealExtraHtml = '';
+  if (isRevealed) {
+    const mediaUrls = Array.isArray(q.media_urls)
+      ? q.media_urls.map(u => sanitizeUrl(u)).filter(Boolean)
+      : [];
+    const mediaHtml = mediaUrls.length > 0
+      ? `<div class="search-bank-media-row">
+          ${mediaUrls.map(u => `<img src="${escapeHtml(u)}" class="search-bank-media-thumb" alt="Iconographie médicale" loading="lazy">`).join('')}
+        </div>`
+      : '';
+    const expHtml = (q.explanation && q.explanation.trim())
+      ? `<div class="search-bank-explanation">
+           <div class="search-bank-explanation-title"><i data-lucide="book-open" style="width:13px;height:13px;"></i> Explication officielle</div>
+           ${formatMedicalContent(q.explanation.trim())}
+         </div>`
+      : '';
+    revealExtraHtml = mediaHtml + expHtml;
+  }
+
+  return `
+    <article class="search-bank-card ${isRevealed ? 'is-answer-revealed' : ''}" data-question-uid="${safeUid}">
+      <div class="search-bank-card-header">
+        <div class="search-bank-card-tags">
+          <span class="search-bank-chapter-tag">${escapeHtml(q.chapterTitle || 'Général')}</span>
+          <span class="tag-pill tag-${escapeHtml((q.type || (isCroq ? 'croq' : 'qcm')).toLowerCase())}">${escapeHtml(q.type || (isCroq ? 'CROQ' : 'QCM'))}</span>
+          ${sessionBadge ? `<span class="question-date-pill"><i data-lucide="calendar" style="width:10px;height:10px;"></i> ${escapeHtml(sessionBadge)}</span>` : ''}
+          ${statusHtml}
+        </div>
+        <div class="search-bank-card-header-actions">
+          <button type="button" class="btn-search-flag ${isFlagged ? 'is-flagged' : ''}" data-search-action="flag" data-uid="${safeUid}" aria-label="${isFlagged ? 'Retirer des favoris' : 'Épingler cette question'}" aria-pressed="${isFlagged ? 'true' : 'false'}" title="${isFlagged ? 'Retirer des favoris' : 'Épingler cette question'}">
+            <i data-lucide="bookmark" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      </div>
+      ${clinicalHtml}
+      <div class="search-bank-question-text">${parseMarkdownInline(q.question || q.statement || '')}</div>
+      ${optionsOrCroqHtml}
+      ${revealExtraHtml}
+      <div class="search-bank-card-footer">
+        <button type="button" class="btn-search-reveal" data-search-action="reveal" data-uid="${safeUid}" aria-expanded="${isRevealed ? 'true' : 'false'}">
+          <i data-lucide="${isRevealed ? 'eye-off' : 'eye'}" style="width:13px;height:13px;"></i>
+          <span>${isRevealed ? 'Masquer la réponse' : 'Voir la réponse'}</span>
+        </button>
+        <button type="button" class="btn-search-drill-one" data-search-action="drill-one" data-uid="${safeUid}">
+          <i data-lucide="play" style="width:13px;height:13px;"></i>
+          <span>Driller</span>
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function searchBankRenderResults({ preserveLimit = false } = {}) {
+  const modalEl = document.getElementById('modal-search-bank');
+  const resultsEl = document.getElementById('search-bank-results');
+  const metaEl = document.getElementById('search-bank-meta');
+  const drillBtn = document.getElementById('btn-drill-search-results');
+  const clearBtn = document.getElementById('btn-clear-search-bank');
+  const inputEl = document.getElementById('search-bank-input');
+
+  if (!resultsEl) return;
+
+  if (clearBtn && inputEl) {
+    clearBtn.style.display = inputEl.value.trim().length > 0 ? 'inline-flex' : 'none';
+  }
+
+  if (!preserveLimit) {
+    searchBankVisibleLimit = SEARCH_BANK_PAGE_SIZE;
+  }
+
+  const matched = searchBankFilterQuestions();
+  searchBankLastMatched = matched;
+  const total = matched.length;
+  const bankTotal = Array.isArray(appState.allQuestions) ? appState.allQuestions.length : 0;
+
+  if (metaEl) {
+    metaEl.textContent = `${total} résultat${total > 1 ? 's' : ''} sur ${bankTotal} questions`;
+  }
+
+  if (drillBtn) {
+    drillBtn.disabled = total === 0;
+    const span = drillBtn.querySelector?.('span');
+    const labelText = total > 0
+      ? `Driller ces ${total} résultat${total > 1 ? 's' : ''}`
+      : 'Aucun résultat à driller';
+    if (span) {
+      span.textContent = labelText;
+    } else {
+      drillBtn.textContent = labelText;
+    }
+  }
+
+  if (total === 0) {
+    resultsEl.innerHTML = `
+      <div class="search-bank-empty">
+        <i data-lucide="search-x" style="width:32px;height:32px;color:var(--text-dim);"></i>
+        <div class="search-bank-empty-title">Aucune question trouvée</div>
+        <div class="search-bank-empty-sub">Essayez un autre mot-clé clinique, une année d'annale (ex. 2022) ou élargissez vos filtres.</div>
+      </div>
+    `;
+    refreshLucide(modalEl || resultsEl);
+    return;
+  }
+
+  const visibleSlice = matched.slice(0, searchBankVisibleLimit);
+  let html = visibleSlice.map(q => searchBankRenderCard(q)).join('');
+
+  if (visibleSlice.length < total) {
+    const remaining = total - visibleSlice.length;
+    const nextBatch = Math.min(SEARCH_BANK_PAGE_SIZE, remaining);
+    html += `
+      <div class="search-bank-load-more-wrap">
+        <button type="button" class="btn-notebook-load-more" data-search-action="load-more">
+          <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
+          <span>Afficher les ${nextBatch} résultat${nextBatch > 1 ? 's' : ''} suivant${nextBatch > 1 ? 's' : ''} (${visibleSlice.length}/${total})</span>
+        </button>
+      </div>
+    `;
+  }
+
+  resultsEl.innerHTML = html;
+  refreshLucide(modalEl || resultsEl);
+}
+
+function searchBankLaunchDrill(uids, toastMessage) {
+  if (!Array.isArray(uids) || uids.length === 0) {
+    showAppToast('Aucune question à lancer.', 'warning');
+    return;
+  }
+  const qe = searchBankGetQueueEngine();
+  if (!qe || typeof qe.initSession !== 'function') {
+    showAppToast('Moteur de quiz indisponible.', 'error');
+    return;
+  }
+
+  qe.initSession(null, { customUids: uids });
+  closeSearchBankModal();
+
+  if (typeof searchBankCallbacks.renderDashboard === 'function') {
+    searchBankCallbacks.renderDashboard();
+  }
+  if (typeof searchBankCallbacks.onDrillStarted === 'function') {
+    searchBankCallbacks.onDrillStarted(uids);
+  }
+
+  const navFn = typeof searchBankCallbacks.navigateToView === 'function'
+    ? searchBankCallbacks.navigateToView
+    : (typeof window !== 'undefined' && typeof window.navigateToView === 'function'
+      ? window.navigateToView
+      : navigateToView);
+  if (typeof navFn === 'function') {
+    navFn('arena');
+  }
+
+  showAppToast(toastMessage || `Drill ciblé lancé (${uids.length} question${uids.length > 1 ? 's' : ''}).`, 'success');
+}
+
+function openSearchBankModal(initialQuery = '') {
+  if (!searchBankInitialized) {
+    initSearchBankView(searchBankCallbacks);
+  }
+  const modalEl = document.getElementById('modal-search-bank');
+  if (!modalEl) return;
+
+  searchBankPopulateChaptersSelect();
+  const inputEl = document.getElementById('search-bank-input');
+  if (inputEl && typeof initialQuery === 'string' && initialQuery.length > 0) {
+    inputEl.value = initialQuery;
+  }
+
+  openModal(modalEl, {
+    initialFocusSelector: '#search-bank-input',
+    onClose: () => closeSearchBankModal()
+  });
+
+  searchBankRenderResults({ preserveLimit: false });
+}
+
+function closeSearchBankModal() {
+  const modalEl = document.getElementById('modal-search-bank');
+  if (modalEl) {
+    closeModal(modalEl);
+  }
+}
+
+function initSearchBankView(callbacks = {}) {
+  searchBankCallbacks = { ...searchBankCallbacks, ...(callbacks || {}) };
+  if (searchBankInitialized || typeof document === 'undefined') return;
+  searchBankInitialized = true;
+
+  const modalEl = document.getElementById('modal-search-bank');
+  const inputEl = document.getElementById('search-bank-input');
+  const clearBtn = document.getElementById('btn-clear-search-bank');
+  const chapterEl = document.getElementById('search-bank-chapter');
+  const typeEl = document.getElementById('search-bank-type');
+  const statusEl = document.getElementById('search-bank-status');
+  const drillBtn = document.getElementById('btn-drill-search-results');
+  const resultsEl = document.getElementById('search-bank-results');
+  const closeBtn = document.getElementById('btn-close-search-bank');
+
+  const debouncedRender = debounce(() => {
+    searchBankRenderResults({ preserveLimit: false });
+  }, 180);
+
+  if (inputEl) {
+    inputEl.addEventListener('input', () => {
+      if (clearBtn) {
+        clearBtn.style.display = inputEl.value.trim().length > 0 ? 'inline-flex' : 'none';
+      }
+      debouncedRender();
+    });
+  }
+
+  if (clearBtn && inputEl) {
+    clearBtn.addEventListener('click', () => {
+      inputEl.value = '';
+      clearBtn.style.display = 'none';
+      searchBankRenderResults({ preserveLimit: false });
+      inputEl.focus?.();
+    });
+  }
+
+  [chapterEl, typeEl, statusEl].forEach(sel => {
+    if (sel) {
+      sel.addEventListener('change', () => {
+        searchBankRenderResults({ preserveLimit: false });
+      });
+    }
+  });
+
+  if (drillBtn) {
+    drillBtn.addEventListener('click', () => {
+      const uids = searchBankLastMatched.map(q => q.uid).filter(Boolean);
+      searchBankLaunchDrill(uids, `Session ciblée lancée : ${uids.length} question${uids.length > 1 ? 's' : ''} issue${uids.length > 1 ? 's' : ''} de votre recherche.`);
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => closeSearchBankModal());
+  }
+
+  if (modalEl) {
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) {
+        closeSearchBankModal();
+      }
+    });
+  }
+
+  if (resultsEl) {
+    resultsEl.addEventListener('click', (e) => {
+      const actionEl = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-search-action]')
+        : null;
+      if (!actionEl) return;
+
+      const action = actionEl.getAttribute('data-search-action');
+      const uid = actionEl.getAttribute('data-uid') || '';
+
+      if (action === 'load-more') {
+        searchBankVisibleLimit += SEARCH_BANK_PAGE_SIZE;
+        searchBankRenderResults({ preserveLimit: true });
+      } else if (action === 'reveal' && uid) {
+        if (searchBankRevealedUids.has(uid)) {
+          searchBankRevealedUids.delete(uid);
+        } else {
+          searchBankRevealedUids.add(uid);
+        }
+        searchBankRenderResults({ preserveLimit: true });
+      } else if (action === 'flag' && uid) {
+        const qe = searchBankGetQueueEngine();
+        if (qe && typeof qe.toggleFlagQuestion === 'function') {
+          const flagged = qe.toggleFlagQuestion(uid);
+          appState.firebaseSyncService?.triggerAutoPush?.();
+          showAppToast(flagged ? 'Question épinglée aux favoris.' : 'Question retirée des favoris.', 'info');
+          searchBankRenderResults({ preserveLimit: true });
+        } else if (qe) {
+          if (!qe.flaggedQuestions) qe.flaggedQuestions = {};
+          const next = !qe.flaggedQuestions[uid];
+          if (next) qe.flaggedQuestions[uid] = true;
+          else delete qe.flaggedQuestions[uid];
+          qe.saveState?.();
+          appState.firebaseSyncService?.triggerAutoPush?.();
+          searchBankRenderResults({ preserveLimit: true });
+        }
+      } else if (action === 'drill-one' && uid) {
+        searchBankLaunchDrill([uid], 'Question chargée dans l’Arène.');
+      }
+    });
+  }
+}
+
+
+// --- src/views/examSimView.js ---
+// ============================================================================
+// Mode Examen Blanc Chronométré (Concours Blanc — Simulation & Correction /20)
+// ============================================================================
+
+let examSimInitialized = false;
+let examSimCallbacks = {};
+let examSimTimerInterval = null;
+
+const examSimState = {
+  phase: 'setup', // 'setup' | 'active' | 'results'
+  questions: [],
+  currentIndex: 0,
+  answers: {},      // index -> { selectedLetters: string[], croqText: string }
+  eliminated: {},   // index -> Set<string>
+  flagged: new Set(),
+  durationMinutes: 20,
+  startTimeMs: 0,
+  endTimeMs: 0,
+  elapsedSeconds: 0,
+  results: null,
+  showAllReview: false,
+  errorsPushed: false
+};
+
+function examSimGetQueueEngine() {
+  return (appState && appState.queueEngine) || queueEngine || null;
+}
+
+function examSimStopTimer() {
+  if (examSimTimerInterval) {
+    clearInterval(examSimTimerInterval);
+    examSimTimerInterval = null;
+  }
+}
+
+function examSimShuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function examSimResetState() {
+  examSimStopTimer();
+  examSimState.phase = 'setup';
+  examSimState.questions = [];
+  examSimState.currentIndex = 0;
+  examSimState.answers = {};
+  examSimState.eliminated = {};
+  examSimState.flagged = new Set();
+  examSimState.startTimeMs = 0;
+  examSimState.endTimeMs = 0;
+  examSimState.elapsedSeconds = 0;
+  examSimState.results = null;
+  examSimState.showAllReview = false;
+  examSimState.errorsPushed = false;
+}
+
+function examSimShowPhase(phase) {
+  examSimState.phase = phase;
+  const setupEl = document.getElementById('exam-sim-setup');
+  const activeEl = document.getElementById('exam-sim-active');
+  const resultsEl = document.getElementById('exam-sim-results');
+
+  if (setupEl) setupEl.style.display = phase === 'setup' ? 'flex' : 'none';
+  if (activeEl) activeEl.style.display = phase === 'active' ? 'flex' : 'none';
+  if (resultsEl) resultsEl.style.display = phase === 'results' ? 'flex' : 'none';
+}
+
+function examSimIsAnswered(idx) {
+  const q = examSimState.questions[idx];
+  const ans = examSimState.answers[idx];
+  if (!q || !ans) return false;
+  if (q.is_croq) {
+    return Boolean(ans.croqText && ans.croqText.trim().length > 0);
+  }
+  return Array.isArray(ans.selectedLetters) && ans.selectedLetters.length > 0;
+}
+
+function examSimFormatTimerClock(seconds) {
+  const clamped = Math.max(0, Math.floor(seconds));
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function examSimUpdateTimerDisplay() {
+  const timerEl = document.getElementById('exam-sim-timer');
+  if (!timerEl || examSimState.phase !== 'active') return;
+
+  const remainingSec = Math.max(0, Math.ceil((examSimState.endTimeMs - Date.now()) / 1000));
+  timerEl.textContent = examSimFormatTimerClock(remainingSec);
+  timerEl.classList.toggle('is-warning', remainingSec <= 300 && remainingSec > 120);
+  timerEl.classList.toggle('is-danger', remainingSec <= 120);
+
+  if (remainingSec <= 0) {
+    examSimStopTimer();
+    showAppToast('Temps écoulé ! Correction automatique de votre examen blanc.', 'warning');
+    examSimFinalizeAndGrade();
+  }
+}
+
+function examSimRenderNavGrid() {
+  const gridEl = document.getElementById('exam-sim-nav-grid');
+  const progressEl = document.getElementById('exam-sim-progress');
+  const total = examSimState.questions.length;
+
+  let answeredCount = 0;
+  for (let i = 0; i < total; i++) {
+    if (examSimIsAnswered(i)) answeredCount++;
+  }
+
+  if (progressEl) {
+    progressEl.textContent = `Question ${examSimState.currentIndex + 1} / ${total} • ${answeredCount}/${total} répondue${answeredCount > 1 ? 's' : ''}`;
+  }
+
+  if (!gridEl) return;
+
+  let html = '';
+  for (let i = 0; i < total; i++) {
+    const isCurrent = i === examSimState.currentIndex;
+    const isAns = examSimIsAnswered(i);
+    const isFlag = examSimState.flagged.has(i);
+    const cls = [
+      'exam-sim-nav-btn',
+      isCurrent ? 'is-current' : '',
+      isAns ? 'is-answered' : '',
+      isFlag ? 'is-flagged' : ''
+    ].filter(Boolean).join(' ');
+
+    const ariaParts = [`Question ${i + 1}`];
+    if (isAns) ariaParts.push('répondue');
+    if (isFlag) ariaParts.push('marquée à revoir');
+
+    html += `
+      <button type="button" class="${cls}" data-exam-jump="${i}" aria-label="${escapeHtml(ariaParts.join(', '))}"${isCurrent ? ' aria-current="step"' : ''}>
+        ${i + 1}
+      </button>
+    `;
+  }
+  gridEl.innerHTML = html;
+}
+
+function examSimRenderCurrentQuestion() {
+  const areaEl = document.getElementById('exam-sim-question-area');
+  const prevBtn = document.getElementById('btn-exam-prev');
+  const nextBtn = document.getElementById('btn-exam-next');
+  const flagBtn = document.getElementById('btn-exam-flag');
+  const modalEl = document.getElementById('modal-exam-sim');
+
+  const idx = examSimState.currentIndex;
+  const q = examSimState.questions[idx];
+  const total = examSimState.questions.length;
+
+  if (!areaEl || !q) return;
+
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= total - 1;
+
+  const isFlagged = examSimState.flagged.has(idx);
+  if (flagBtn) {
+    flagBtn.classList.toggle('is-flagged', isFlagged);
+    flagBtn.setAttribute('aria-pressed', isFlagged ? 'true' : 'false');
+    const span = flagBtn.querySelector?.('span');
+    if (span) span.textContent = isFlagged ? 'Marquée à revoir' : 'À revoir';
+  }
+
+  const ans = examSimState.answers[idx] || { selectedLetters: [], croqText: '' };
+  const elimSet = examSimState.eliminated[idx] || new Set();
+  const isCroq = !!q.is_croq;
+  const safeUid = escapeHtml(q.uid || '');
+
+  let clinicalHtml = '';
+  if (q.clinical_case && q.clinical_case.trim()) {
+    clinicalHtml = `
+      <div class="clinical-case-box exam-sim-clinical-box">
+        <div class="clinical-case-title">
+          <i data-lucide="stethoscope" style="width:13px;height:13px;"></i>
+          <span>Cas Clinique</span>
+        </div>
+        <div>${formatMedicalContent(q.clinical_case.trim())}</div>
+      </div>
+    `;
+  }
+
+  const safeMediaUrls = Array.isArray(q.media_urls)
+    ? q.media_urls.map(u => sanitizeUrl(u)).filter(Boolean)
+    : [];
+  const mediaHtml = safeMediaUrls.length > 0
+    ? `<div class="exam-sim-media-row">
+         ${safeMediaUrls.map((u, mIdx) => `
+           <button type="button" class="exam-sim-media-btn" data-exam-action="lightbox" data-media-url="${escapeHtml(u)}" title="Agrandir l'iconographie #${mIdx + 1}">
+             <img src="${escapeHtml(u)}" class="exam-sim-media-img" alt="Iconographie médicale #${mIdx + 1}" loading="lazy">
+           </button>
+         `).join('')}
+       </div>`
+    : '';
+
+  let inputHtml = '';
+  if (isCroq) {
+    inputHtml = `
+      <div class="croq-container" style="display:flex;">
+        <textarea class="croq-textarea exam-sim-croq-input" id="exam-sim-croq-textarea" placeholder="Rédigez votre réponse clinique (mots-clés, diagnostic, CAT, posologie)...">${escapeHtml(ans.croqText || '')}</textarea>
+      </div>
+    `;
+  } else {
+    const opts = Array.isArray(q.options) ? q.options : [];
+    inputHtml = `
+      <div class="options-list exam-sim-options-list">
+        ${opts.map((opt, oIdx) => {
+          const letter = opt.letter || String.fromCharCode(65 + oIdx);
+          const safeLetter = escapeHtml(letter);
+          const isSelected = ans.selectedLetters.includes(letter);
+          const isElim = elimSet.has(letter);
+          const rowCls = [
+            'option-item exam-sim-option-item',
+            isSelected ? 'selected' : '',
+            isElim ? 'is-eliminated' : ''
+          ].filter(Boolean).join(' ');
+          return `
+            <div class="${rowCls}" data-exam-action="toggle-opt" data-letter="${safeLetter}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">
+              <div class="option-letter">${safeLetter}</div>
+              <div class="option-text">${parseMarkdownInline(opt.text || '')}</div>
+              <button type="button" class="btn-option-eliminate" data-exam-action="eliminate-opt" data-letter="${safeLetter}" title="${isElim ? 'Restaurer cette proposition' : 'Rayer / éliminer cette proposition (clic droit)'}" aria-label="${isElim ? 'Restaurer proposition ' + safeLetter : 'Éliminer proposition ' + safeLetter}" aria-pressed="${isElim ? 'true' : 'false'}">
+                <i data-lucide="${isElim ? 'rotate-ccw' : 'x'}" style="width:13px;height:13px;"></i>
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  areaEl.innerHTML = `
+    <div class="exam-sim-question-card" data-question-uid="${safeUid}">
+      <div class="exam-sim-q-meta">
+        <span class="tag-pill tag-${escapeHtml((q.type || (isCroq ? 'croq' : 'qcm')).toLowerCase())}">${escapeHtml(q.type || (isCroq ? 'CROQ' : 'QCM'))}</span>
+        <span class="exam-sim-q-index">Question ${idx + 1} sur ${total}</span>
+        ${!isCroq ? '<span class="exam-sim-hint">Clic droit ou ✕ pour rayer un distracteur</span>' : ''}
+      </div>
+      ${clinicalHtml}
+      <div class="question-text exam-sim-statement">${formatMedicalContent(q.question || q.statement || '')}</div>
+      ${mediaHtml}
+      ${inputHtml}
+    </div>
+  `;
+
+  if (isCroq) {
+    const textarea = document.getElementById('exam-sim-croq-textarea');
+    if (textarea) {
+      textarea.addEventListener('input', () => {
+        if (!examSimState.answers[idx]) {
+          examSimState.answers[idx] = { selectedLetters: [], croqText: '' };
+        }
+        examSimState.answers[idx].croqText = textarea.value;
+        examSimRenderNavGrid();
+      });
+    }
+  }
+
+  examSimRenderNavGrid();
+  refreshLucide(modalEl || areaEl);
+}
+
+function examSimToggleOption(letter) {
+  if (examSimState.phase !== 'active' || !letter) return;
+  const idx = examSimState.currentIndex;
+  if (!examSimState.answers[idx]) {
+    examSimState.answers[idx] = { selectedLetters: [], croqText: '' };
+  }
+  const list = examSimState.answers[idx].selectedLetters;
+  const pos = list.indexOf(letter);
+  if (pos === -1) {
+    list.push(letter);
+    list.sort();
+    // Selecting an option un-strikes it automatically
+    if (examSimState.eliminated[idx]) {
+      examSimState.eliminated[idx].delete(letter);
+    }
+  } else {
+    list.splice(pos, 1);
+  }
+  examSimRenderCurrentQuestion();
+}
+
+function examSimToggleEliminate(letter) {
+  if (examSimState.phase !== 'active' || !letter) return;
+  const idx = examSimState.currentIndex;
+  if (!examSimState.eliminated[idx]) {
+    examSimState.eliminated[idx] = new Set();
+  }
+  const elimSet = examSimState.eliminated[idx];
+  if (elimSet.has(letter)) {
+    elimSet.delete(letter);
+  } else {
+    elimSet.add(letter);
+    // Striking an option deselects it if selected
+    if (examSimState.answers[idx]) {
+      const pos = examSimState.answers[idx].selectedLetters.indexOf(letter);
+      if (pos !== -1) examSimState.answers[idx].selectedLetters.splice(pos, 1);
+    }
+  }
+  examSimRenderCurrentQuestion();
+}
+
+function examSimGradeQuestion(q, ans) {
+  const safeAns = ans || { selectedLetters: [], croqText: '' };
+  if (q.is_croq) {
+    const userText = (safeAns.croqText || '').trim();
+    let evalRes;
+    if (geminiService && typeof geminiService.localEvaluateCroq === 'function') {
+      evalRes = geminiService.localEvaluateCroq(q.croq_answer || '', userText);
+    } else {
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const matched = userText.length > 0 && norm(q.croq_answer).includes(norm(userText));
+      evalRes = { score: matched ? 100 : 0, isValid: matched, feedback: '' };
+    }
+    return {
+      isCorrect: Boolean(evalRes.isValid && evalRes.score >= 75),
+      score: evalRes.score,
+      feedback: evalRes.feedback || '',
+      userDisplay: userText || 'Aucune réponse',
+      expectedDisplay: q.croq_answer || 'Réponse officielle'
+    };
+  }
+
+  const correctLetters = (q.options || [])
+    .filter(o => o.is_correct)
+    .map(o => o.letter)
+    .sort();
+  const userLetters = Array.isArray(safeAns.selectedLetters)
+    ? [...safeAns.selectedLetters].sort()
+    : [];
+  const isCorrect = userLetters.length > 0 &&
+    correctLetters.length === userLetters.length &&
+    correctLetters.every((l, i) => l === userLetters[i]);
+
+  return {
+    isCorrect,
+    score: isCorrect ? 100 : 0,
+    feedback: '',
+    userDisplay: userLetters.length > 0 ? userLetters.join(', ') : 'Aucune réponse',
+    expectedDisplay: correctLetters.join(', '),
+    userLetters,
+    correctLetters
+  };
+}
+
+function examSimRenderResultsView() {
+  const res = examSimState.results;
+  const scoreEl = document.getElementById('exam-sim-score-20');
+  const breakdownEl = document.getElementById('exam-sim-breakdown');
+  const pushBtn = document.getElementById('btn-exam-push-errors');
+  const modalEl = document.getElementById('modal-exam-sim');
+
+  if (!res || !breakdownEl) return;
+
+  const scoreClass = res.scoreOutOf20 >= 14
+    ? 'score-excellent'
+    : (res.scoreOutOf20 >= 10 ? 'score-pass' : 'score-weak');
+  const mentionLabel = res.scoreOutOf20 >= 16
+    ? 'Excellent — Niveau Top 100'
+    : (res.scoreOutOf20 >= 14
+      ? 'Très Bien — Très solide'
+      : (res.scoreOutOf20 >= 10 ? 'Passable — À consolider' : 'Insuffisant — Révision prioritaire'));
+
+  if (scoreEl) {
+    scoreEl.innerHTML = `
+      <div class="exam-sim-score-hero ${scoreClass}">
+        <div class="exam-sim-score-big">${res.scoreOutOf20.toFixed(1).replace('.0', '')} <small>/ 20</small></div>
+        <div class="exam-sim-score-meta">
+          <div class="exam-sim-score-mention">${escapeHtml(mentionLabel)}</div>
+          <div class="exam-sim-score-stats">
+            <span><strong>${res.correctCount}/${res.total}</strong> justes (${res.accuracyPct}%)</span>
+            <span>•</span>
+            <span><strong>${res.wrongItems.length}</strong> erreur${res.wrongItems.length > 1 ? 's' : ''}</span>
+            <span>•</span>
+            <span>⏱️ ${escapeHtml(formatDuration(res.elapsedSeconds))} (${res.avgSecPerQ}s/QCM)</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (pushBtn) {
+    if (res.wrongItems.length === 0) {
+      pushBtn.style.display = 'none';
+    } else {
+      pushBtn.style.display = 'inline-flex';
+      pushBtn.disabled = examSimState.errorsPushed;
+      const span = pushBtn.querySelector?.('span');
+      const label = examSimState.errorsPushed
+        ? `${res.wrongItems.length} erreur${res.wrongItems.length > 1 ? 's' : ''} ajoutée${res.wrongItems.length > 1 ? 's' : ''} au Carnet & SRS`
+        : `Ajouter les ${res.wrongItems.length} erreur${res.wrongItems.length > 1 ? 's' : ''} au Carnet & à la file SRS`;
+      if (span) span.textContent = label;
+      else pushBtn.textContent = label;
+    }
+  }
+
+  // 1) Per-chapter score breakdown (weakest first)
+  const chapterRowsHtml = res.chapterBreakdown.map(ch => {
+    const color = ch.pct >= 75 ? 'var(--emerald)' : (ch.pct >= 50 ? 'var(--amber)' : 'var(--rose)');
+    return `
+      <div class="exam-sim-chapter-row">
+        <div class="exam-sim-chapter-row-top">
+          <span class="exam-sim-chapter-name">${escapeHtml(ch.title)}</span>
+          <span class="exam-sim-chapter-score" style="color:${color};">${ch.correct}/${ch.total} (${ch.pct}%)</span>
+        </div>
+        <div class="exam-sim-chapter-track">
+          <div class="exam-sim-chapter-fill" style="width:${ch.pct}%;background:${color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 2) Missed / All questions review
+  const reviewItems = examSimState.showAllReview ? res.items : res.wrongItems;
+  let reviewHtml = '';
+
+  if (res.wrongItems.length === 0 && !examSimState.showAllReview) {
+    reviewHtml = `
+      <div class="exam-sim-perfect-box">
+        <i data-lucide="trophy" style="width:28px;height:28px;color:var(--emerald);"></i>
+        <div>
+          <div style="font-weight:800;color:var(--emerald);">Sans-faute intégral !</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">Toutes les questions de cet examen blanc ont été réussies.</div>
+        </div>
+      </div>
+    `;
+  } else {
+    reviewHtml = reviewItems.map(item => {
+      const q = item.question;
+      const statusCls = item.isCorrect ? 'is-correct' : 'is-wrong';
+      const statusLabel = item.isCorrect ? 'Juste' : 'Faux';
+      const expectedBlock = q.is_croq
+        ? formatCroqAnswer(item.expectedDisplay)
+        : `<strong>${escapeHtml(item.expectedDisplay)}</strong>`;
+      const expBlock = (q.explanation && q.explanation.trim())
+        ? `<div class="exam-sim-review-exp">${formatMedicalContent(q.explanation.trim())}</div>`
+        : '';
+
+      return `
+        <div class="exam-sim-review-card ${statusCls}" data-question-uid="${escapeHtml(q.uid || '')}">
+          <div class="exam-sim-review-head">
+            <span class="exam-sim-review-qnum">Q${item.index + 1} • ${escapeHtml(q.chapterTitle || 'Général')}</span>
+            <span class="exam-sim-review-status ${statusCls}">${statusLabel}</span>
+          </div>
+          <div class="exam-sim-review-statement">${parseMarkdownInline(q.question || q.statement || '')}</div>
+          <div class="exam-sim-review-compare">
+            <div><span class="exam-sim-compare-label">Votre réponse :</span> <span class="${item.isCorrect ? 'text-emerald' : 'text-rose'}">${escapeHtml(item.userDisplay)}</span></div>
+            <div><span class="exam-sim-compare-label">Attendue :</span> <span class="text-emerald">${expectedBlock}</span></div>
+          </div>
+          ${expBlock}
+        </div>
+      `;
+    }).join('');
+  }
+
+  breakdownEl.innerHTML = `
+    <div class="exam-sim-section">
+      <div class="exam-sim-section-title">
+        <i data-lucide="bar-chart-2" style="width:15px;height:15px;color:var(--cyan);"></i>
+        <span>Bilan par cours (du plus faible au plus fort)</span>
+      </div>
+      <div class="exam-sim-chapter-list">${chapterRowsHtml}</div>
+    </div>
+    <div class="exam-sim-section">
+      <div class="exam-sim-section-header">
+        <div class="exam-sim-section-title">
+          <i data-lucide="clipboard-check" style="width:15px;height:15px;color:var(--amber);"></i>
+          <span>${examSimState.showAllReview ? `Correction complète (${res.total})` : `Correction des erreurs (${res.wrongItems.length})`}</span>
+        </div>
+        <button type="button" class="btn-secondary exam-sim-toggle-review" data-exam-action="toggle-review-filter">
+          <span>${examSimState.showAllReview ? 'Afficher uniquement les erreurs' : `Tout afficher (${res.total})`}</span>
+        </button>
+      </div>
+      <div class="exam-sim-review-list">${reviewHtml}</div>
+    </div>
+  `;
+
+  refreshLucide(modalEl || breakdownEl);
+}
+
+function examSimFinalizeAndGrade() {
+  examSimStopTimer();
+  const now = Date.now();
+  const elapsedSeconds = Math.max(1, Math.round((now - examSimState.startTimeMs) / 1000));
+  examSimState.elapsedSeconds = elapsedSeconds;
+
+  const items = [];
+  const wrongItems = [];
+  const chapterMap = new Map();
+
+  examSimState.questions.forEach((q, idx) => {
+    const graded = examSimGradeQuestion(q, examSimState.answers[idx]);
+    const item = {
+      index: idx,
+      question: q,
+      ...graded
+    };
+    items.push(item);
+    if (!graded.isCorrect) wrongItems.push(item);
+
+    const chKey = q.chapterId || q.chapterTitle || 'general';
+    const chTitle = q.chapterTitle || 'Général';
+    if (!chapterMap.has(chKey)) {
+      chapterMap.set(chKey, { id: chKey, title: chTitle, total: 0, correct: 0 });
+    }
+    const chEntry = chapterMap.get(chKey);
+    chEntry.total += 1;
+    if (graded.isCorrect) chEntry.correct += 1;
+  });
+
+  const total = items.length;
+  const correctCount = total - wrongItems.length;
+  const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  const scoreOutOf20 = total > 0 ? Math.round((correctCount / total) * 200) / 10 : 0;
+  const avgSecPerQ = total > 0 ? Math.round((elapsedSeconds / total) * 10) / 10 : 0;
+
+  const chapterBreakdown = Array.from(chapterMap.values())
+    .map(ch => ({
+      ...ch,
+      pct: ch.total > 0 ? Math.round((ch.correct / ch.total) * 100) : 0
+    }))
+    .sort((a, b) => a.pct - b.pct || b.total - a.total);
+
+  examSimState.results = {
+    total,
+    correctCount,
+    accuracyPct,
+    scoreOutOf20,
+    elapsedSeconds,
+    avgSecPerQ,
+    items,
+    wrongItems,
+    chapterBreakdown
+  };
+  examSimState.showAllReview = false;
+  examSimState.errorsPushed = false;
+
+  examSimShowPhase('results');
+  examSimRenderResultsView();
+
+  if (scoreOutOf20 >= 16 || (total > 0 && wrongItems.length === 0)) {
+    triggerMasteryConfetti();
+  }
+}
+
+function examSimPushErrorsToSrsAndNotebook() {
+  const res = examSimState.results;
+  if (!res || res.wrongItems.length === 0 || examSimState.errorsPushed) return;
+
+  const qe = examSimGetQueueEngine();
+  if (!qe) {
+    showAppToast('Moteur SRS indisponible.', 'error');
+    return;
+  }
+
+  let pushedCount = 0;
+  const now = Date.now();
+
+  res.wrongItems.forEach((item, idx) => {
+    const q = item.question;
+    if (!q || !q.uid) return;
+
+    const st = typeof qe.getQuestionStats === 'function'
+      ? qe.getQuestionStats(q.uid)
+      : (qe.stats[q.uid] || (qe.stats[q.uid] = { target: 3, current: 0, mistakes: 0, done: false }));
+
+    st.mistakes = (st.mistakes || 0) + 1;
+    st.done = false;
+    if ((st.target || 3) >= 10) {
+      st.target = 10;
+      if ((st.current || 0) > 0) st.current -= 1;
+    } else {
+      st.target = Math.min(10, 3 + st.mistakes);
+    }
+    qe.totalMistakesCount = (qe.totalMistakesCount || 0) + 1;
+
+    // Ensure failed question is placed near the front of active queue without duplicating
+    if (Array.isArray(qe.queue)) {
+      const existingIdx = qe.queue.indexOf(q.uid);
+      if (existingIdx !== -1) {
+        qe.queue.splice(existingIdx, 1);
+        if (existingIdx < qe.cursor && qe.cursor > 0) {
+          qe.cursor--;
+        }
+      }
+      const insertAt = Math.min(qe.queue.length, (qe.cursor || 0) + idx);
+      qe.queue.splice(insertAt, 0, q.uid);
+    }
+
+    if (typeof qe.saveReasoningNote === 'function') {
+      const expText = (q.explanation && q.explanation.trim())
+        ? q.explanation.trim()
+        : `Réponse attendue : ${item.expectedDisplay}`;
+      qe.saveReasoningNote({
+        id: `note_exam_${now}_${idx}_${q.uid}`,
+        questionUid: q.uid,
+        questionText: q.question || q.statement || '',
+        clinicalCase: q.clinical_case || null,
+        chapterTitle: q.chapterTitle || 'Général',
+        options: q.options || [],
+        userAnswer: item.userDisplay,
+        userAnswerLetters: item.userLetters || [],
+        correctAnswer: item.expectedDisplay,
+        officialExplanation: q.explanation || '',
+        isCroq: !!q.is_croq,
+        score: q.is_croq ? item.score : null,
+        reasoningNote: `### 1. 🎯 PIÈGE CLINIQUE & ANALYSE DE L'ERREUR :\n* **Contexte :** Erreur commise lors de l'Examen Blanc Chronométré (${res.scoreOutOf20}/20).\n* **Votre réponse :** ${item.userDisplay}\n* **Réponse officielle :** ${item.expectedDisplay}\n\n### 2. 📋 JUSTIFICATION OFFICIELLE :\n${expText}`,
+        modelUsed: 'Examen Blanc (Correction Officielle)',
+        timestamp: now - idx
+      });
+    }
+    pushedCount++;
+  });
+
+  qe.saveState?.();
+  appState.firebaseSyncService?.triggerAutoPush?.();
+  examSimState.errorsPushed = true;
+
+  if (typeof examSimCallbacks.renderDashboard === 'function') examSimCallbacks.renderDashboard();
+  if (typeof examSimCallbacks.renderNotebook === 'function') examSimCallbacks.renderNotebook();
+  if (typeof examSimCallbacks.renderStats === 'function') examSimCallbacks.renderStats();
+
+  examSimRenderResultsView();
+  showAppToast(`${pushedCount} erreur${pushedCount > 1 ? 's' : ''} ajoutée${pushedCount > 1 ? 's' : ''} au Carnet et priorisée${pushedCount > 1 ? 's' : ''} dans le SRS !`, 'success');
+}
+
+function examSimStartFromSetup() {
+  const countEl = document.getElementById('exam-sim-count');
+  const durationEl = document.getElementById('exam-sim-duration');
+  const scopeEl = document.getElementById('exam-sim-scope');
+
+  const requestedCount = Math.max(1, parseInt(countEl?.value, 10) || 20);
+  const durationMin = Math.max(1, parseInt(durationEl?.value, 10) || 20);
+  const scope = scopeEl?.value || 'all';
+
+  const qe = examSimGetQueueEngine();
+  const allQuestions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  let pool = allQuestions;
+
+  if (scope === 'selected' && qe && Array.isArray(qe.selectedChapterIds) && qe.selectedChapterIds.length > 0) {
+    const chapSet = new Set(qe.selectedChapterIds);
+    pool = allQuestions.filter(q => q && chapSet.has(q.chapterId));
+  } else if (scope === 'mistakes' && qe && qe.stats) {
+    pool = allQuestions.filter(q => q && qe.stats[q.uid] && (qe.stats[q.uid].mistakes || 0) > 0);
+  }
+
+  if (pool.length === 0) {
+    const msg = scope === 'mistakes'
+      ? 'Aucune question avec erreur enregistrée dans ce module pour le moment.'
+      : 'Aucune question disponible dans ce périmètre.';
+    showAppToast(msg, 'warning');
+    return;
+  }
+
+  const sampled = examSimShuffle(pool).slice(0, Math.min(requestedCount, pool.length));
+  if (sampled.length < requestedCount) {
+    showAppToast(`Périmètre ajusté : ${sampled.length} question${sampled.length > 1 ? 's' : ''} disponible${sampled.length > 1 ? 's' : ''}.`, 'info');
+  }
+
+  examSimResetState();
+  examSimState.questions = sampled;
+  examSimState.durationMinutes = durationMin;
+  examSimState.startTimeMs = Date.now();
+  examSimState.endTimeMs = examSimState.startTimeMs + (durationMin * 60 * 1000);
+
+  examSimShowPhase('active');
+  examSimUpdateTimerDisplay();
+  examSimRenderCurrentQuestion();
+
+  examSimTimerInterval = setInterval(examSimUpdateTimerDisplay, 1000);
+}
+
+async function examSimRequestFinish() {
+  if (examSimState.phase !== 'active') return;
+  const total = examSimState.questions.length;
+  let unanswered = 0;
+  for (let i = 0; i < total; i++) {
+    if (!examSimIsAnswered(i)) unanswered++;
+  }
+
+  if (unanswered > 0) {
+    const ok = await showAppConfirm({
+      title: 'Terminer l’examen blanc ?',
+      message: `Il reste ${unanswered} question${unanswered > 1 ? 's' : ''} sans réponse sur ${total}. Les questions vides seront comptées fausses.\n\nSouhaitez-vous rendre votre copie maintenant ?`,
+      confirmLabel: 'Rendre la copie',
+      cancelLabel: 'Continuer',
+      isDanger: false
+    });
+    if (!ok) return;
+  }
+
+  examSimFinalizeAndGrade();
+}
+
+async function examSimRequestClose() {
+  if (examSimState.phase === 'active') {
+    const ok = await showAppConfirm({
+      title: 'Quitter l’examen blanc ?',
+      message: 'Un examen chronométré est en cours. Si vous quittez maintenant, vos réponses de cette simulation seront perdues.',
+      confirmLabel: 'Quitter l’examen',
+      cancelLabel: 'Reprendre',
+      isDanger: true
+    });
+    if (!ok) return;
+  }
+  closeExamSimModal();
+}
+
+function isExamSimActive() {
+  return examSimState.phase === 'active';
+}
+
+function openExamSimModal() {
+  if (!examSimInitialized) {
+    initExamSimView(examSimCallbacks);
+  }
+  const modalEl = document.getElementById('modal-exam-sim');
+  if (!modalEl) return;
+
+  if (examSimState.phase !== 'active') {
+    examSimResetState();
+    examSimShowPhase('setup');
+  }
+
+  openModal(modalEl, {
+    initialFocusSelector: examSimState.phase === 'setup' ? '#btn-start-exam-sim' : '#btn-exam-next',
+    onClose: () => {
+      examSimRequestClose();
+    }
+  });
+  refreshLucide(modalEl);
+}
+
+function closeExamSimModal() {
+  examSimResetState();
+  examSimShowPhase('setup');
+  const modalEl = document.getElementById('modal-exam-sim');
+  if (modalEl) {
+    closeModal(modalEl);
+  }
+}
+
+function initExamSimView(callbacks = {}) {
+  examSimCallbacks = { ...examSimCallbacks, ...(callbacks || {}) };
+  if (examSimInitialized || typeof document === 'undefined') return;
+  examSimInitialized = true;
+
+  const modalEl = document.getElementById('modal-exam-sim');
+  const startBtn = document.getElementById('btn-start-exam-sim');
+  const prevBtn = document.getElementById('btn-exam-prev');
+  const nextBtn = document.getElementById('btn-exam-next');
+  const flagBtn = document.getElementById('btn-exam-flag');
+  const finishBtn = document.getElementById('btn-exam-finish');
+  const pushErrorsBtn = document.getElementById('btn-exam-push-errors');
+  const closeResultsBtn = document.getElementById('btn-exam-close-results');
+  const closeBtn = document.getElementById('btn-close-exam-sim');
+  const navGridEl = document.getElementById('exam-sim-nav-grid');
+  const questionAreaEl = document.getElementById('exam-sim-question-area');
+  const breakdownEl = document.getElementById('exam-sim-breakdown');
+
+  if (startBtn) startBtn.addEventListener('click', examSimStartFromSetup);
+  if (closeBtn) closeBtn.addEventListener('click', () => examSimRequestClose());
+  if (closeResultsBtn) closeResultsBtn.addEventListener('click', () => closeExamSimModal());
+  if (finishBtn) finishBtn.addEventListener('click', () => examSimRequestFinish());
+  if (pushErrorsBtn) pushErrorsBtn.addEventListener('click', () => examSimPushErrorsToSrsAndNotebook());
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (examSimState.phase === 'active' && examSimState.currentIndex > 0) {
+        examSimState.currentIndex--;
+        examSimRenderCurrentQuestion();
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (examSimState.phase === 'active' && examSimState.currentIndex < examSimState.questions.length - 1) {
+        examSimState.currentIndex++;
+        examSimRenderCurrentQuestion();
+      }
+    });
+  }
+
+  if (flagBtn) {
+    flagBtn.addEventListener('click', () => {
+      if (examSimState.phase !== 'active') return;
+      const idx = examSimState.currentIndex;
+      if (examSimState.flagged.has(idx)) {
+        examSimState.flagged.delete(idx);
+      } else {
+        examSimState.flagged.add(idx);
+      }
+      examSimRenderCurrentQuestion();
+    });
+  }
+
+  if (navGridEl) {
+    navGridEl.addEventListener('click', (e) => {
+      const btn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-jump]')
+        : null;
+      if (!btn || examSimState.phase !== 'active') return;
+      const targetIdx = parseInt(btn.getAttribute('data-exam-jump'), 10);
+      if (!Number.isNaN(targetIdx) && targetIdx >= 0 && targetIdx < examSimState.questions.length) {
+        examSimState.currentIndex = targetIdx;
+        examSimRenderCurrentQuestion();
+      }
+    });
+  }
+
+  if (questionAreaEl) {
+    questionAreaEl.addEventListener('click', (e) => {
+      if (hasActiveTextSelection()) return;
+      const elimBtn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="eliminate-opt"]')
+        : null;
+      if (elimBtn) {
+        e.stopPropagation();
+        examSimToggleEliminate(elimBtn.getAttribute('data-letter'));
+        return;
+      }
+
+      const mediaBtn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="lightbox"]')
+        : null;
+      if (mediaBtn) {
+        const url = mediaBtn.getAttribute('data-media-url');
+        if (url && typeof window !== 'undefined' && typeof window.openMediaLightbox === 'function') {
+          window.openMediaLightbox(url, e);
+        }
+        return;
+      }
+
+      const optEl = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="toggle-opt"]')
+        : null;
+      if (optEl) {
+        examSimToggleOption(optEl.getAttribute('data-letter'));
+      }
+    });
+
+    questionAreaEl.addEventListener('contextmenu', (e) => {
+      const optEl = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="toggle-opt"]')
+        : null;
+      if (optEl) {
+        e.preventDefault();
+        examSimToggleEliminate(optEl.getAttribute('data-letter'));
+      }
+    });
+
+    questionAreaEl.addEventListener('keydown', (e) => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      const optEl = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="toggle-opt"]')
+        : null;
+      if (optEl && e.target === optEl) {
+        e.preventDefault();
+        examSimToggleOption(optEl.getAttribute('data-letter'));
+      }
+    });
+  }
+
+  if (breakdownEl) {
+    breakdownEl.addEventListener('click', (e) => {
+      const toggleBtn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-action="toggle-review-filter"]')
+        : null;
+      if (toggleBtn) {
+        examSimState.showAllReview = !examSimState.showAllReview;
+        examSimRenderResultsView();
+      }
+    });
+  }
+
+  if (modalEl) {
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) {
+        examSimRequestClose();
+      }
+    });
+  }
+}
+
+
 // --- src/app.js ---
 // ============================================================================
 // PédiaDrill - Application Controller & Orchestration
 // ============================================================================
+
+let _appGlobalListenersBound = false;
+let _appVisibilityListenerBound = false;
+let _appSwRegistered = false;
+let _appSwUpdateToastShown = false;
 
 // Instantiate cloud sync service & register globally on appState
 const firebaseSyncService = new FirebaseSyncService(
@@ -14327,6 +19792,8 @@ const firebaseSyncService = new FirebaseSyncService(
     updateGoogleAccountUI(status, detail, user, lastSyncText);
   },
   (_mergedState) => {
+    applyReadingPrefs();
+    syncThemeToggleButton();
     updateDashboardUI();
     if (appState.currentView === 'notebook') renderNotebookUI();
     if (appState.currentView === 'stats') renderStatsUI();
@@ -14334,7 +19801,13 @@ const firebaseSyncService = new FirebaseSyncService(
     updateModalLocalSummary();
     renderLessonTrackerUI();
     updateLessonTimerTick();
-    refreshLucide();
+
+    const views = getDomViews();
+    if (views[appState.currentView]) {
+      refreshLucide(views[appState.currentView]);
+    }
+    const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+    if (headerEl) refreshLucide(headerEl);
   },
   (newRemoteModuleId) => {
     if (!newRemoteModuleId || newRemoteModuleId === getActiveModuleId()) return;
@@ -14348,10 +19821,112 @@ const firebaseSyncService = new FirebaseSyncService(
 appState.firebaseSyncService = firebaseSyncService;
 
 // ============================================================================
+// MODAL HELPERS (SYNC & SHORTCUTS)
+// ============================================================================
+function openSyncModal() {
+  updateModalLocalSummary();
+  const currentUser = firebaseSyncService.user;
+  updateGoogleAccountUI(
+    firebaseSyncService.status,
+    '',
+    currentUser,
+    currentUser ? firebaseSyncService.getLastSyncedText() : 'Non connecté'
+  );
+  const modals = getDomModals();
+  if (modals.sync) {
+    openModal(modals.sync);
+    refreshLucide(modals.sync);
+  }
+}
+
+function openShortcutsModal() {
+  const modals = getDomModals();
+  if (modals.shortcuts) {
+    openModal(modals.shortcuts);
+    refreshLucide(modals.shortcuts);
+  }
+}
+
+function appToggleZenMode() {
+  const prefs = getReadingPrefs();
+  const nextZen = !prefs.zenMode;
+  setReadingPrefs({ zenMode: nextZen });
+  const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
+  if (zenBtn) {
+    zenBtn.classList.toggle('is-active', nextZen);
+    zenBtn.setAttribute('aria-pressed', nextZen ? 'true' : 'false');
+  }
+  showAppToast(
+    nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
+    { type: 'info', durationMs: 2000 }
+  );
+}
+
+function appCheckAiChatboxOpen() {
+  const chatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+  if (!chatbox || !chatbox.style) return false;
+  const disp = chatbox.style.display;
+  if (!disp || disp === 'none') return false;
+  if (typeof isAiChatboxOpen === 'function') {
+    return Boolean(isAiChatboxOpen());
+  }
+  return disp === 'flex' || disp === 'block';
+}
+
+function appCloseAiChatbox() {
+  if (typeof closeAiChatbox === 'function') {
+    closeAiChatbox();
+  } else if (typeof window !== 'undefined' && typeof window.toggleArenaChat === 'function') {
+    window.toggleArenaChat(false);
+  } else {
+    const chatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+    if (chatbox) chatbox.style.display = 'none';
+  }
+}
+
+function appToggleAiChatbox() {
+  if (typeof toggleAiChatbox === 'function') {
+    toggleAiChatbox();
+  } else if (typeof window !== 'undefined' && typeof window.toggleArenaChat === 'function') {
+    window.toggleArenaChat();
+  }
+}
+
+// ============================================================================
 // VIEW NAVIGATION
 // ============================================================================
-function switchView(viewName) {
+function switchView(viewName, options = {}) {
+  const force = Boolean(options && options.force);
+
+  // Guard leaving an active clinical run so unsubmitted progress isn't silently lost
+  if (!force && viewName !== 'arena' && appState.currentView === 'arena' && appState.isClinicalRunActive) {
+    showConfirmModal({
+      title: 'Quitter le cas clinique en cours ?',
+      message: 'Un cas clinique est actuellement ouvert. Vos réponses non validées sur ce cas seront réinitialisées si vous quittez l\'Arène.',
+      confirmLabel: 'Quitter le cas',
+      cancelLabel: 'Continuer le cas',
+      isDanger: true
+    }).then((confirmed) => {
+      if (confirmed) {
+        resetArenaSessionState();
+        switchView(viewName, { force: true });
+      }
+    });
+    return;
+  }
+
   closeSelectionTranslatePopover();
+
+  // Always exit Zen focus mode when leaving Arena so navigation header is restored
+  if (viewName !== 'arena' && getReadingPrefs().zenMode) {
+    setReadingPrefs({ zenMode: false });
+    const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
+    if (zenBtn) {
+      zenBtn.classList.remove('is-active');
+      zenBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
   appState.currentView = viewName;
   const views = getDomViews();
   Object.keys(views).forEach(v => {
@@ -14384,7 +19959,88 @@ function switchView(viewName) {
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
-  refreshLucide();
+  if (views[viewName]) {
+    refreshLucide(views[viewName]);
+  }
+}
+
+// ============================================================================
+// FULL MULTI-MODULE v3 LOCAL BACKUP & RESTORE
+// ============================================================================
+function appExportFullBackupFile() {
+  try {
+    const backupObj = typeof queueEngine.exportFullBackup === 'function'
+      ? queueEngine.exportFullBackup()
+      : JSON.parse(queueEngine.exportState());
+    const jsonString = JSON.stringify(backupObj, null, 2);
+
+    const now = new Date();
+    const dateStamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const filename = `pediadrill_backup_${dateStamp}.json`;
+
+    let href = '';
+    let objectUrl = null;
+    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+      objectUrl = URL.createObjectURL(blob);
+      href = objectUrl;
+    } else {
+      href = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonString);
+    }
+
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute('href', href);
+    downloadAnchor.setAttribute('download', filename);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+
+    if (objectUrl && typeof URL.revokeObjectURL === 'function') {
+      setTimeout(() => {
+        try { URL.revokeObjectURL(objectUrl); } catch {}
+      }, 1500);
+    }
+
+    showAppToast(`💾 Sauvegarde complète exportée (${filename}).`, { type: 'success' });
+  } catch (err) {
+    console.error('Export backup failed:', err);
+    showAppToast('❌ Échec de l\'export de la sauvegarde.', { type: 'error' });
+  }
+}
+
+function appBuildBackupPreviewMessage(parsed) {
+  let dateLabel = '';
+  if (parsed.exportedAt) {
+    const dt = new Date(parsed.exportedAt);
+    if (!Number.isNaN(dt.getTime())) {
+      dateLabel = ` du ${dt.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+    }
+  }
+
+  if (parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object') {
+    const modEntries = Object.entries(parsed.modules);
+    let totalTracked = 0;
+    let totalNotes = 0;
+    let totalSessions = 0;
+    const modNames = [];
+    for (const [modId, bundle] of modEntries) {
+      if (!bundle || typeof bundle !== 'object') continue;
+      const statsCount = bundle.drillState && bundle.drillState.stats ? Object.keys(bundle.drillState.stats).length : 0;
+      const notesCount = Array.isArray(bundle.reasoningNotes) ? bundle.reasoningNotes.length : 0;
+      const sessCount = Array.isArray(bundle.lessonSessions) ? bundle.lessonSessions.length : 0;
+      if (statsCount > 0 || notesCount > 0 || sessCount > 0) {
+        modNames.push(modId);
+        totalTracked += statsCount;
+        totalNotes += notesCount;
+        totalSessions += sessCount;
+      }
+    }
+    return `Sauvegarde complète v3${dateLabel} détectée (${modNames.length || modEntries.length} module(s), ${totalTracked} QCM suivis, ${totalNotes} fiche(s) IA, ${totalSessions} session(s) de cours). Vos données actuelles seront fusionnées sans perte.`;
+  }
+
+  const statsCount = parsed.stats && typeof parsed.stats === 'object' ? Object.keys(parsed.stats).length : 0;
+  const notesCount = Array.isArray(parsed.reasoningNotes) ? parsed.reasoningNotes.length : 0;
+  return `Sauvegarde classique${dateLabel} détectée (${statsCount} QCM suivis, ${notesCount} fiche(s) IA) pour le module actif. Souhaitez-vous restaurer ces données ?`;
 }
 
 // ============================================================================
@@ -14416,9 +20072,8 @@ function setupNativeCapacitorBackButton() {
       return;
     }
 
-    const chatbox = document.getElementById('arena-ai-chatbox');
-    if (chatbox && chatbox.style.display === 'flex') {
-      window.toggleArenaChat?.(false);
+    if (appCheckAiChatboxOpen()) {
+      appCloseAiChatbox();
       return;
     }
 
@@ -14433,10 +20088,43 @@ function setupNativeCapacitorBackButton() {
       return;
     }
 
-    const closeableModals = [modals.chapters, modals.sync, modals.settings, modals.update, modals.manualLesson];
-    const openModal = closeableModals.find(m => m && m.style.display === 'flex');
-    if (openModal) {
-      openModal.style.display = 'none';
+    if ((modals.examSim && modals.examSim.style.display === 'flex') || (typeof isExamSimActive === 'function' && isExamSimActive())) {
+      if (typeof closeExamSimModal === 'function') {
+        closeExamSimModal();
+      } else if (modals.examSim) {
+        closeModal(modals.examSim);
+      }
+      return;
+    }
+
+    if (modals.searchBank && modals.searchBank.style.display === 'flex') {
+      if (typeof closeSearchBankModal === 'function') {
+        closeSearchBankModal();
+      } else {
+        closeModal(modals.searchBank);
+      }
+      return;
+    }
+
+    if (modals.update && modals.update.style.display === 'flex') {
+      if (updateService && typeof updateService.closeUpdateModal === 'function') {
+        updateService.closeUpdateModal();
+      } else {
+        closeModal(modals.update);
+      }
+      return;
+    }
+
+    const closeableModals = [
+      modals.chapters,
+      modals.sync,
+      modals.settings,
+      modals.shortcuts,
+      modals.manualLesson
+    ];
+    const activeModalEl = closeableModals.find(m => m && m.style.display === 'flex');
+    if (activeModalEl) {
+      closeModal(activeModalEl);
       return;
     }
 
@@ -14455,36 +20143,97 @@ function setupNativeCapacitorBackButton() {
 // INITIALIZATION
 // ============================================================================
 function initApp() {
+  // Apply persisted reading preferences (theme + font size) immediately on boot
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('pedia_theme_mode') === 'system') {
+      setReadingPrefs({ theme: resolveSelectedTheme('system') });
+    } else {
+      applyReadingPrefs();
+    }
+  } catch {
+    applyReadingPrefs();
+  }
+  syncThemeToggleButton();
+
   registerViewNavigator(switchView);
   registerModuleSwitcher(switchActiveModule);
-  window.openSettingsFromAi = openSettingsModal;
+
+  if (typeof window !== 'undefined') {
+    window.switchView = switchView;
+    window.openSettingsModal = openSettingsModal;
+    window.openSettingsFromAi = (opts) => openSettingsModal(opts || { focusSelector: '#settings-gemini-key' });
+    window.openSyncModal = openSyncModal;
+    window.openShortcutsModal = openShortcutsModal;
+  }
 
   queueEngine.setQuestions(appState.allQuestions, appState.allChapters);
   appState.aiExplanationsCache = loadAiExplanationsCache();
   scrubCorruptedAiExplanations();
+
   studyTracker.setDailyGoalProvider(() => {
     const metrics = queueEngine.getDashboardMetrics();
     return getExamCountdownMetrics(metrics.totalIterationsRequired).dailyIterationsRequired;
   });
   studyTracker.seedFirstPassFromExistingStats(queueEngine.stats, queueEngine.getRawReasoningNotes());
+
+  if (typeof initSearchBankView === 'function') {
+    initSearchBankView({
+      navigateToView: switchView,
+      renderDashboard: updateDashboardUI
+    });
+  }
+  if (typeof initExamSimView === 'function') {
+    initExamSimView({
+      navigateToView: switchView,
+      renderDashboard: updateDashboardUI,
+      renderNotebook: renderNotebookUI,
+      renderStats: renderStatsUI
+    });
+  }
+
   updateDashboardUI();
+  setupDashboardEventListeners();
   setupEventListeners();
   setupKeyboardShortcuts();
   setupNativeCapacitorBackButton();
   initSelectionTranslator();
   setupFirebaseService();
   initLessonTracker();
-  refreshLucide();
 
-  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+  if (headerEl) refreshLucide(headerEl);
+  const views = getDomViews();
+  if (views.dashboard) refreshLucide(views.dashboard);
+
+  // Register Service Worker on Web/PWA only (skip inside Capacitor native Android WebView)
+  const isCapacitorNative = Boolean(
+    typeof window !== 'undefined' &&
+    window.Capacitor &&
+    typeof window.Capacitor.isNativePlatform === 'function' &&
+    window.Capacitor.isNativePlatform()
+  );
+
+  if (!_appSwRegistered && !isCapacitorNative && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    _appSwRegistered = true;
+
+    const notifySwUpdateReady = () => {
+      if (_appSwUpdateToastShown) return;
+      _appSwUpdateToastShown = true;
+      showAppToast('Mise à jour prête !', {
+        type: 'info',
+        duration: 0,
+        actionLabel: 'Recharger',
+        onAction: () => window.location.reload()
+      });
+    };
+
     navigator.serviceWorker.register('./sw.js').then((reg) => {
       reg.addEventListener('updatefound', () => {
         const installingWorker = reg.installing;
         if (installingWorker) {
           installingWorker.addEventListener('statechange', () => {
             if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              console.log('[PediaDrill] Nouvelle mise à jour SW prête, rechargement...');
-              window.location.reload();
+              notifySwUpdateReady();
             }
           });
         }
@@ -14493,12 +20242,8 @@ function initApp() {
       console.warn('SW registration:', err);
     });
 
-    let swRefreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!swRefreshing) {
-        swRefreshing = true;
-        window.location.reload();
-      }
+      notifySwUpdateReady();
     });
   }
 
@@ -14530,19 +20275,66 @@ function setupEventListeners() {
   bindClick('btn-open-stats', () => switchView('stats'));
   bindClick('btn-open-stats-icon', () => switchView('stats'));
 
-  setupStatsEventListeners();
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      studyTracker.pauseTimer();
-    } else {
-      studyTracker.resumeTimer();
-    }
+  // Header & Dashboard v2.0 controls
+  bindClick('btn-open-search-bank', () => {
+    if (typeof openSearchBankModal === 'function') openSearchBankModal();
   });
 
+  bindClick('btn-toggle-theme', () => {
+    const current = getReadingPrefs().theme || 'dark';
+    const nextTheme = current === 'light' ? 'dark' : 'light';
+    resolveSelectedTheme(nextTheme);
+    setReadingPrefs({ theme: nextTheme });
+    syncThemeToggleButton();
+    const themeSel = document.getElementById('settings-theme-select');
+    if (themeSel) themeSel.value = nextTheme;
+    try {
+      localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+    } catch {}
+    firebaseSyncService.pushProfileToFirestore();
+    showAppToast(
+      nextTheme === 'light' ? '☀️ Thème clair médical activé.' : '🌙 Thème sombre clinique activé.',
+      { type: 'info', durationMs: 2000 }
+    );
+  });
+
+  bindClick('btn-open-shortcuts', openShortcutsModal);
+  bindClick('btn-close-shortcuts', () => {
+    if (modals.shortcuts) closeModal(modals.shortcuts);
+  });
+
+  bindClick('btn-launch-exam-sim', () => {
+    if (typeof openExamSimModal === 'function') openExamSimModal();
+  });
+
+  setupStatsEventListeners();
+
+  if (!_appVisibilityListenerBound && typeof document !== 'undefined') {
+    _appVisibilityListenerBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        studyTracker.pauseTimer();
+      } else {
+        studyTracker.resumeTimer();
+      }
+    });
+  }
+
   bindClick('btn-start-random', () => {
-    if (queueEngine.queue.length === 0 && (!queueEngine.selectedChapterIds || queueEngine.selectedChapterIds.length === 0)) {
-      queueEngine.initSession([]);
+    if (queueEngine.queue.length === 0) {
+      const mode = queueEngine.activeDrillMode || 'all';
+      if (mode === 'all' && (!queueEngine.selectedChapterIds || queueEngine.selectedChapterIds.length === 0)) {
+        queueEngine.initSession([]);
+      } else if (mode !== 'all') {
+        const counts = typeof queueEngine.getDrillModeCounts === 'function' ? queueEngine.getDrillModeCounts() : null;
+        if (!counts || (counts[mode] || 0) === 0) {
+          queueEngine.initSession(queueEngine.selectedChapterIds, { mode: 'all', preserveTimestamp: true });
+          updateDashboardUI();
+          showAppToast('Toutes les questions de ce filtre sont maîtrisées ! Retour sur le mode Tout.', { type: 'info' });
+        } else {
+          queueEngine.initSession(queueEngine.selectedChapterIds, { mode, preserveTimestamp: true });
+        }
+      }
     }
     switchView('arena');
   });
@@ -14558,7 +20350,7 @@ function setupEventListeners() {
   });
   bindClick('btn-apply-chapters', applyChapterSelection);
   bindClick('btn-close-chapters-modal', () => {
-    if (modals.chapters) modals.chapters.style.display = 'none';
+    if (modals.chapters) closeModal(modals.chapters);
   });
 
   bindClick('btn-submit-answer', handleSubmitQcm);
@@ -14574,8 +20366,13 @@ function setupEventListeners() {
 
   const notebookSearchInput = document.getElementById('notebook-search-input');
   if (notebookSearchInput) {
-    const debouncedSearch = debounce((val) => renderNotebookUI(val), 200);
-    notebookSearchInput.oninput = (e) => debouncedSearch(e.target.value);
+    const debouncedSearch = debounce(() => renderNotebookUI(notebookSearchInput.value || ''), 200);
+    notebookSearchInput.oninput = () => {
+      const liveVal = notebookSearchInput.value || '';
+      const clearBtn = document.getElementById('btn-clear-notebook-search');
+      if (clearBtn) clearBtn.style.display = liveVal.trim().length > 0 ? 'inline-flex' : 'none';
+      debouncedSearch();
+    };
   }
 
   const notebookSortSelect = document.getElementById('notebook-sort-by');
@@ -14620,6 +20417,8 @@ function setupEventListeners() {
   if (chaptersSearchInput) {
     chaptersSearchInput.oninput = (e) => {
       const filter = e.target.value.toLowerCase();
+      const clearChapBtn = document.getElementById('btn-clear-chapters-search');
+      if (clearChapBtn) clearChapBtn.style.display = filter.trim().length > 0 ? 'inline-flex' : 'none';
       document.querySelectorAll('.chapter-select-item').forEach(item => {
         const title = item.querySelector('span')?.textContent?.toLowerCase() || '';
         item.style.display = title.includes(filter) ? 'flex' : 'none';
@@ -14627,26 +20426,24 @@ function setupEventListeners() {
     };
   }
 
-  const openSyncModal = () => {
-    updateModalLocalSummary();
-    const currentUser = firebaseSyncService.user;
-    updateGoogleAccountUI(
-      firebaseSyncService.status,
-      '',
-      currentUser,
-      currentUser ? firebaseSyncService.getLastSyncedText() : 'Non connecté'
-    );
-    if (modals.sync) modals.sync.style.display = 'flex';
-  };
-
   bindClick('btn-header-google-login', openSyncModal);
   bindClick('btn-open-user-profile', openSyncModal);
   bindClick('btn-close-sync-modal', () => {
-    if (modals.sync) modals.sync.style.display = 'none';
+    if (modals.sync) closeModal(modals.sync);
   });
 
   const btnModalGoogleLogin = document.getElementById('btn-modal-google-login');
   if (btnModalGoogleLogin) {
+    const defaultGoogleBtnHtml = `
+      <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+      </svg>
+      <span>Se connecter avec Google</span>
+    `;
+
     btnModalGoogleLogin.onclick = async () => {
       if (!firebaseSyncService.hasConfig()) {
         const panel = document.getElementById('firebase-config-panel');
@@ -14660,24 +20457,21 @@ function setupEventListeners() {
       btnModalGoogleLogin.disabled = true;
       btnModalGoogleLogin.innerHTML = '<span>Connexion Google en cours...</span>';
 
-      const res = await firebaseSyncService.signInWithGoogle();
-      btnModalGoogleLogin.disabled = false;
-      btnModalGoogleLogin.innerHTML = `
-        <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        <span>Se connecter avec Google</span>
-      `;
-
-      if (res.success && res.user) {
-        updateDashboardUI();
-        if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
-        showAppToast(`✅ Bienvenue ${res.user.displayName || res.user.email} ! Progression synchronisée avec Google.`, { type: 'success' });
-      } else if (!res.success && res.error) {
-        showAppToast(`❌ ${res.error}`, { type: 'error' });
+      try {
+        const res = await firebaseSyncService.signInWithGoogle();
+        if (res && res.success && res.user) {
+          updateDashboardUI();
+          if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
+          showAppToast(`✅ Bienvenue ${res.user.displayName || res.user.email} ! Progression synchronisée avec Google.`, { type: 'success' });
+        } else if (res && !res.success && res.error) {
+          showAppToast(`❌ ${res.error}`, { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Google login error:', err);
+        showAppToast(`❌ ${err?.message || 'Erreur lors de la connexion Google.'}`, { type: 'error' });
+      } finally {
+        btnModalGoogleLogin.disabled = false;
+        btnModalGoogleLogin.innerHTML = defaultGoogleBtnHtml;
       }
     };
   }
@@ -14692,9 +20486,13 @@ function setupEventListeners() {
         isDanger: true
       });
       if (ok) {
-        await firebaseSyncService.signOut();
-        updateDashboardUI();
-        showAppToast('Déconnecté du compte Google.');
+        try {
+          await firebaseSyncService.signOut();
+          updateDashboardUI();
+          showAppToast('Déconnecté du compte Google.');
+        } catch (err) {
+          showAppToast(`❌ ${err?.message || 'Échec de déconnexion.'}`, { type: 'error' });
+        }
       }
     };
   }
@@ -14704,15 +20502,21 @@ function setupEventListeners() {
     btnFirestorePush.onclick = async () => {
       btnFirestorePush.disabled = true;
       btnFirestorePush.innerHTML = '<span>Sauvegarde vers le Cloud...</span>';
-      const res = await firebaseSyncService.pushToFirestore();
-      btnFirestorePush.disabled = false;
-      btnFirestorePush.innerHTML = '<i data-lucide="upload-cloud"></i> <span>📤 Envoyer au Cloud</span>';
-      refreshLucide(btnFirestorePush);
-      updateModalLocalSummary();
-      if (res.success) {
-        showAppToast('✅ Progression & notes de raisonnement sauvegardées sur Google Cloud !', { type: 'success' });
-      } else {
-        showAppToast('❌ ' + (res.error || 'Échec de sauvegarde'), { type: 'error' });
+      try {
+        const res = await firebaseSyncService.pushToFirestore();
+        if (res && res.success) {
+          showAppToast('✅ Progression & notes de raisonnement sauvegardées sur Google Cloud !', { type: 'success' });
+        } else {
+          showAppToast('❌ ' + ((res && res.error) || 'Échec de sauvegarde'), { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Force push error:', err);
+        showAppToast(`❌ ${err?.message || 'Échec de sauvegarde Cloud.'}`, { type: 'error' });
+      } finally {
+        btnFirestorePush.disabled = false;
+        btnFirestorePush.innerHTML = '<i data-lucide="upload-cloud"></i> <span>Envoyer au Cloud</span>';
+        refreshLucide(btnFirestorePush);
+        updateModalLocalSummary();
       }
     };
   }
@@ -14722,17 +20526,26 @@ function setupEventListeners() {
     btnFirestorePull.onclick = async () => {
       btnFirestorePull.disabled = true;
       btnFirestorePull.innerHTML = '<span>Récupération du Cloud...</span>';
-      const res = await firebaseSyncService.pullFromFirestore();
-      btnFirestorePull.disabled = false;
-      btnFirestorePull.innerHTML = '<i data-lucide="download-cloud"></i> <span>📥 Récupérer du Cloud</span>';
-      refreshLucide(btnFirestorePull);
-      updateModalLocalSummary();
-      if (res.success) {
-        updateDashboardUI();
-        if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
-        showAppToast('✅ Progression et notes récupérées et fusionnées avec succès depuis Google Cloud !', { type: 'success' });
-      } else {
-        showAppToast('❌ ' + (res.error || 'Échec de récupération'), { type: 'error' });
+      try {
+        const res = await firebaseSyncService.pullFromFirestore();
+        if (res && res.success) {
+          applyReadingPrefs();
+          syncThemeToggleButton();
+          updateDashboardUI();
+          if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
+          if (appState.currentView === 'stats') renderStatsUI();
+          showAppToast('✅ Progression et notes récupérées et fusionnées avec succès depuis Google Cloud !', { type: 'success' });
+        } else {
+          showAppToast('❌ ' + ((res && res.error) || 'Échec de récupération'), { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Force pull error:', err);
+        showAppToast(`❌ ${err?.message || 'Échec de récupération Cloud.'}`, { type: 'error' });
+      } finally {
+        btnFirestorePull.disabled = false;
+        btnFirestorePull.innerHTML = '<i data-lucide="download-cloud"></i> <span>Récupérer du Cloud</span>';
+        refreshLucide(btnFirestorePull);
+        updateModalLocalSummary();
       }
     };
   }
@@ -14763,34 +20576,120 @@ function setupEventListeners() {
     showAppToast('✅ Configuration Firebase enregistrée et initialisée ! Vous pouvez maintenant vous connecter avec Google.', { type: 'success' });
   });
 
-  bindClick('btn-export-json', () => {
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(queueEngine.exportState());
-    const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `pediadrile_backup_${Date.now()}.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
-  });
+  // Multi-module v3 Local Backup Export (wired in both Sync & Settings modals)
+  bindClick('btn-export-json', appExportFullBackupFile);
+  bindClick('btn-export-backup', appExportFullBackupFile);
+  bindClick('btn-settings-export-backup', appExportFullBackupFile);
 
-  bindClick('btn-import-json', () => {
-    document.getElementById('file-import-input')?.click();
-  });
+  // Multi-module v3 Local Backup Import trigger (wired in both Sync & Settings modals)
+  const triggerFileImport = () => {
+    const input = document.getElementById('file-import-input');
+    if (input) {
+      input.value = '';
+      input.click();
+    }
+  };
+  bindClick('btn-import-json', triggerFileImport);
+  bindClick('btn-import-backup', triggerFileImport);
+  bindClick('btn-settings-import-backup', triggerFileImport);
 
   const fileImportInput = document.getElementById('file-import-input');
   if (fileImportInput) {
     fileImportInput.onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = (event) => {
-        const ok = queueEngine.importState(event.target.result);
-        if (ok) {
+      reader.onerror = () => {
+        fileImportInput.value = '';
+        showAppToast('❌ Impossible de lire ce fichier de sauvegarde.', { type: 'error' });
+      };
+      reader.onload = async (event) => {
+        const rawText = String(event?.target?.result || '');
+        fileImportInput.value = '';
+
+        let parsed;
+        try {
+          parsed = JSON.parse(rawText);
+        } catch {
+          showAppToast('❌ Fichier JSON invalide ou corrompu.', { type: 'error' });
+          return;
+        }
+
+        const isValidV3 = Boolean(parsed && typeof parsed === 'object' && parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object');
+        const isValidLegacy = Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed) && (
+          (parsed.stats && typeof parsed.stats === 'object') ||
+          Array.isArray(parsed.queue) ||
+          Array.isArray(parsed.reasoningNotes)
+        ));
+
+        if (!isValidV3 && !isValidLegacy) {
+          showAppToast('❌ Format de sauvegarde PédiaDrill non reconnu.', { type: 'error' });
+          return;
+        }
+
+        const previewMsg = appBuildBackupPreviewMessage(parsed);
+        const confirmed = await showConfirmModal({
+          title: 'Restaurer la sauvegarde ?',
+          message: previewMsg,
+          confirmLabel: 'Restaurer et fusionner',
+          cancelLabel: 'Annuler',
+          isDanger: false
+        });
+
+        if (!confirmed) return;
+
+        const res = typeof queueEngine.importFullBackup === 'function'
+          ? queueEngine.importFullBackup(parsed)
+          : { success: queueEngine.importState(rawText), version: 2, modulesRestored: 1, notesRestored: 0 };
+
+        if (res && res.success) {
+          if (studyTracker && typeof studyTracker.reloadForModule === 'function') {
+            studyTracker.reloadForModule();
+          }
+          if (lessonTracker && typeof lessonTracker.reloadForModule === 'function') {
+            lessonTracker.reloadForModule();
+          }
+
+          // Rehydrate restored UI preferences immediately
+          try {
+            if (typeof localStorage !== 'undefined') {
+              const savedTheme = localStorage.getItem('pedia_theme');
+              const savedFont = localStorage.getItem('pedia_font_size');
+              const savedGoal = localStorage.getItem('pedia_custom_daily_goal');
+              setReadingPrefs({
+                theme: savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : undefined,
+                fontSize: savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg' ? savedFont : undefined
+              });
+              setCustomDailyGoal(savedGoal);
+            }
+          } catch {}
+          syncThemeToggleButton();
+
+          resetArenaSessionState();
+          firebaseSyncService.triggerAutoPush(true);
           updateDashboardUI();
-          showAppToast('✅ Progression importée avec succès !', { type: 'success' });
-          if (modals.sync) modals.sync.style.display = 'none';
+          updateArenaDailyBadge();
+          updateModalLocalSummary();
+          renderLessonTrackerUI();
+
+          if (appState.currentView === 'notebook') {
+            renderNotebookUI(notebookSearchInput?.value || '');
+          } else if (appState.currentView === 'stats') {
+            renderStatsUI();
+          } else if (appState.currentView === 'arena') {
+            loadNextArenaQuestion();
+          }
+
+          if (modals.sync && modals.sync.style.display === 'flex') closeModal(modals.sync);
+          if (modals.settings && modals.settings.style.display === 'flex') closeModal(modals.settings);
+
+          showAppToast(
+            `✅ Sauvegarde restaurée (${res.modulesRestored || 1} module(s), ${res.notesRestored || 0} fiche(s) IA) !`,
+            { type: 'success' }
+          );
         } else {
-          showAppToast('❌ Fichier JSON invalide.', { type: 'error' });
+          showAppToast(`❌ ${(res && res.error) || 'Échec de la restauration JSON.'}`, { type: 'error' });
         }
       };
       reader.readAsText(file);
@@ -14802,9 +20701,9 @@ function setupEventListeners() {
     versionBadgeEl.textContent = `v${CURRENT_APP_VERSION}`;
   }
 
-  bindClick('btn-open-settings', openSettingsModal);
+  bindClick('btn-open-settings', () => openSettingsModal());
   bindClick('btn-close-settings-modal', () => {
-    if (modals.settings) modals.settings.style.display = 'none';
+    if (modals.settings) closeModal(modals.settings);
   });
 
   const geminiKeyInput = document.getElementById('settings-gemini-key');
@@ -14883,6 +20782,31 @@ function setupEventListeners() {
       getClinicalModePreference();
     }
 
+    const themeSelect = document.getElementById('settings-theme-select');
+    const fontSizeSelect = document.getElementById('settings-font-size-select');
+    if (themeSelect || fontSizeSelect) {
+      const nextTheme = themeSelect ? resolveSelectedTheme(themeSelect.value) : undefined;
+      const nextFontSize = fontSizeSelect ? fontSizeSelect.value : undefined;
+      setReadingPrefs({ theme: nextTheme, fontSize: nextFontSize });
+      syncThemeToggleButton();
+    }
+
+    const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+    const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+    if (dailyGoalModeSelect) {
+      if (dailyGoalModeSelect.value === 'custom') {
+        const parsedGoal = Number(dailyGoalValueInput?.value || 60);
+        setCustomDailyGoal(Number.isFinite(parsedGoal) && parsedGoal >= 10 ? parsedGoal : 60);
+      } else {
+        setCustomDailyGoal(null);
+      }
+    }
+
+    const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+    if (syncGeminiChk) {
+      setSyncGeminiKeysPreference(Boolean(syncGeminiChk.checked));
+    }
+
     if (translateLangSelect) {
       setHighlightTranslateLang(translateLangSelect.value);
     }
@@ -14897,7 +20821,7 @@ function setupEventListeners() {
     const keyCount = geminiService.getKeyCount();
     const keyInfo = keyCount > 0 ? `${keyCount} clé${keyCount > 1 ? 's' : ''} Gemini` : 'Aucune clé Gemini';
     showAppToast(`✅ Paramètres enregistrés (${keyInfo}) !`, { type: 'success' });
-    if (modals.settings) modals.settings.style.display = 'none';
+    if (modals.settings) closeModal(modals.settings);
 
     updateDashboardUI();
     updateArenaDailyBadge();
@@ -14910,19 +20834,64 @@ function setupEventListeners() {
 
   bindClick('btn-close-update-modal', () => {
     if (updateService) updateService.closeUpdateModal();
-    else if (modals.update) modals.update.style.display = 'none';
+    else if (modals.update) closeModal(modals.update);
   });
 
   bindClick('btn-update-later', () => {
     if (updateService) updateService.closeUpdateModal();
-    else if (modals.update) modals.update.style.display = 'none';
+    else if (modals.update) closeModal(modals.update);
   });
 
+  // Safe, state-aware modal backdrop click handler (never blindly hides #modal-error or active exam)
   window.onclick = (e) => {
     const mMap = getDomModals();
-    [mMap.error, mMap.chapters, mMap.sync, mMap.settings, mMap.update].forEach(m => {
-      if (m && e.target === m) m.style.display = 'none';
-    });
+    const target = e.target;
+    if (!target) return;
+
+    if (mMap.error && target === mMap.error) {
+      closeErrorModalAndContinue();
+      return;
+    }
+    if (mMap.clinicalSummary && target === mMap.clinicalSummary) {
+      window.closeClinicalCaseSummaryModal?.();
+      return;
+    }
+    if (mMap.examSim && target === mMap.examSim) {
+      if (typeof closeExamSimModal === 'function') closeExamSimModal();
+      else closeModal(mMap.examSim);
+      return;
+    }
+    if (mMap.searchBank && target === mMap.searchBank) {
+      if (typeof closeSearchBankModal === 'function') closeSearchBankModal();
+      else closeModal(mMap.searchBank);
+      return;
+    }
+    if (mMap.confirm && target === mMap.confirm) {
+      resolvePendingConfirmModal(false);
+      return;
+    }
+    if (mMap.update && target === mMap.update) {
+      if (updateService && typeof updateService.closeUpdateModal === 'function') {
+        updateService.closeUpdateModal();
+      } else {
+        closeModal(mMap.update);
+      }
+      return;
+    }
+
+    const simpleBackdropModals = [
+      mMap.chapters,
+      mMap.sync,
+      mMap.settings,
+      mMap.shortcuts,
+      mMap.manualLesson
+    ];
+    for (const m of simpleBackdropModals) {
+      if (m && target === m) {
+        closeModal(m);
+        return;
+      }
+    }
   };
 }
 
@@ -14930,51 +20899,136 @@ function setupEventListeners() {
 // KEYBOARD SHORTCUTS
 // ============================================================================
 function setupKeyboardShortcuts() {
+  if (_appGlobalListenersBound || typeof window === 'undefined') return;
+  _appGlobalListenersBound = true;
+
   window.addEventListener('keydown', (e) => {
-    const confirmModal = document.getElementById('modal-app-confirm');
-    if (confirmModal && confirmModal.style.display === 'flex') {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        resolvePendingConfirmModal(false);
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        resolvePendingConfirmModal(true);
-      }
+    const keyLower = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+
+    // 1. Ctrl+K / Cmd+K -> Global Question Bank Search
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && keyLower === 'k') {
+      const confirmEl = document.getElementById('modal-app-confirm');
+      if (confirmEl && confirmEl.style.display === 'flex') return;
+      if (typeof isExamSimActive === 'function' && isExamSimActive()) return;
+      e.preventDefault();
+      if (typeof openSearchBankModal === 'function') openSearchBankModal();
       return;
     }
 
+    // 2. Ctrl+Enter / Cmd+Enter inside CROQ textarea -> Evaluate CROQ
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key === 'Enter') {
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.id === 'arena-croq-input') {
+        e.preventDefault();
+        handleSubmitCroq();
+        return;
+      }
+    }
+
+    // 3. Never fire single-key shortcuts when Ctrl/Meta/Alt modifiers are pressed (protects Ctrl+C, Ctrl+A, etc.)
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+
+    // 4. Confirm modal: handled by uiDialogs.js openModal (danger-safe); block background shortcuts
+    const confirmModal = document.getElementById('modal-app-confirm');
+    if (confirmModal && confirmModal.style.display === 'flex') {
+      return;
+    }
+
+    // 5. Lightbox modal
     const lightboxModal = document.getElementById('media-lightbox-modal');
     if (lightboxModal && lightboxModal.style.display === 'flex') {
       if (e.key === 'Escape') {
         e.preventDefault();
         window.closeMediaLightbox?.();
-        return;
       }
+      return;
     }
 
+    // 6. Error modal: Enter or Escape closes cleanly; Space scrolls normally (NEVER dismisses!)
     const modals = getDomModals();
     if (modals.error && modals.error.style.display === 'flex') {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
         closeErrorModalAndContinue();
       }
       return;
     }
 
+    // 7. Clinical Case Summary modal: Enter or Escape closes; Space scrolls normally
     if (modals.clinicalSummary && modals.clinicalSummary.style.display === 'flex') {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
         window.closeClinicalCaseSummaryModal?.();
       }
       return;
     }
 
-    const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-    if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') {
+    // 8. Any other modal open -> let openModal's own Escape/Tab handlers handle it, block Arena shortcuts
+    if (isAnyModalOpen()) {
       return;
     }
 
+    // 9. AI Chatbox open: Escape closes chatbox; block Arena single-key shortcuts while open
+    if (appCheckAiChatboxOpen()) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        appCloseAiChatbox();
+      }
+      return;
+    }
+
+    // 10. Ignore single-key shortcuts while typing in inputs, textareas, selects, or editable zones
+    const activeEl = document.activeElement;
+    const activeTag = activeEl && activeEl.tagName ? activeEl.tagName.toLowerCase() : '';
+    if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || (activeEl && activeEl.isContentEditable)) {
+      return;
+    }
+
+    // 11. Global '?' shortcut -> Keyboard Shortcuts Cheatsheet
+    if (e.key === '?') {
+      e.preventDefault();
+      openShortcutsModal();
+      return;
+    }
+
+    // 12. Arena-specific keyboard shortcuts
     if (appState.currentView === 'arena') {
+      const isScrollClinical = Boolean(
+        appState.isClinicalRunActive &&
+        appState.clinicalRunState &&
+        appState.clinicalRunState.mode === 'scroll'
+      );
+
+      // Always-available Arena tool shortcuts
+      if (keyLower === 'z') {
+        e.preventDefault();
+        appToggleZenMode();
+        return;
+      }
+      if (keyLower === 't') {
+        e.preventDefault();
+        appToggleAiChatbox();
+        return;
+      }
+      if (keyLower === 'h') {
+        e.preventDefault();
+        if (typeof toggleArenaChapterSpoiler === 'function') toggleArenaChapterSpoiler();
+        return;
+      }
+      if (keyLower === 'f') {
+        e.preventDefault();
+        if (typeof toggleCurrentQuestionFlag === 'function') toggleCurrentQuestionFlag();
+        return;
+      }
+      if (e.key === 'E') {
+        e.preventDefault();
+        if (typeof toggleArenaMediaSpoiler === 'function') toggleArenaMediaSpoiler();
+        return;
+      }
+
+      // Sequential clinical case navigation
       if (appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -14986,6 +21040,11 @@ function setupKeyboardShortcuts() {
           window.navClinicalSequentialStep?.(1);
           return;
         }
+      }
+
+      // Disable single-question history / QCM / snooze shortcuts during scroll clinical mode
+      if (isScrollClinical) {
+        return;
       }
 
       if (e.key === 'ArrowLeft') {
@@ -15013,11 +21072,25 @@ function setupKeyboardShortcuts() {
       if (['1', '2', '3', '4', '5'].includes(e.key)) {
         e.preventDefault();
         selectOptionByIndex(parseInt(e.key, 10) - 1);
-      } else if (['a', 'b', 'c', 'd', 'e'].includes(e.key.toLowerCase())) {
+      } else if (['a', 'b', 'c', 'd'].includes(keyLower)) {
         e.preventDefault();
-        const idx = e.key.toLowerCase().charCodeAt(0) - 97;
+        const idx = keyLower.charCodeAt(0) - 97;
         selectOptionByIndex(idx);
-      } else if (e.key === 's' || e.key === 'S') {
+      } else if (e.key === 'e') {
+        const hasOptionE = Boolean(
+          !appState.isCurrentQuestionAnswered &&
+          appState.currentQuestion &&
+          !appState.currentQuestion.is_croq &&
+          Array.isArray(appState.currentQuestion.options) &&
+          appState.currentQuestion.options.length >= 5
+        );
+        e.preventDefault();
+        if (hasOptionE) {
+          selectOptionByIndex(4);
+        } else if (typeof toggleArenaMediaSpoiler === 'function') {
+          toggleArenaMediaSpoiler();
+        }
+      } else if (keyLower === 's') {
         if (!appState.isCurrentQuestionAnswered) {
           e.preventDefault();
           window.snoozeCurrentQuestionForToday?.();

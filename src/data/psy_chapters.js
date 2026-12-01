@@ -92,7 +92,7 @@ window.PSY_CHAPTERS = [
   {
     "id": "troubles_bipolaires_et_troubles_depressifs",
     "title": "Troubles bipolaires et troubles dépressifs",
-    "count": 142,
+    "count": 141,
     "croqCount": 0
   },
   {

@@ -86,7 +86,7 @@ window.PEDIA_CHAPTERS = [
   {
     "id": "dietetique",
     "title": "Diététique",
-    "count": 58,
+    "count": 57,
     "croqCount": 3
   },
   {

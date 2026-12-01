@@ -1,7 +1,7 @@
 // ============================================================================
 // Statistiques & Analytique Étude QCM (KPIs, Heatmap, Vélocité, Cours)
 // ============================================================================
-import { appState, queueEngine } from '../state/appState.js';
+import { appState, queueEngine, navigateToView } from '../state/appState.js';
 import { studyTracker } from '../services/studyTracker.js';
 import { getActiveModule } from '../services/moduleCatalog.js';
 import {
@@ -26,8 +26,108 @@ let customStatsEnd = '';
 let selectedDayOffset = 0;
 let courseTrackerMode = 'period'; // 'period' | 'global'
 let courseTrackerSearchQuery = '';
+let statsChapterSort = 'weakest'; // 'weakest' | 'mistakes' | 'mastered' | 'alpha'
 let lastRenderedChapterTotals = {};
 let lastRenderedPeriodLabel = '';
+let statsReadoutOverride = null;
+
+function getStatsViewRoot() {
+  return typeof document !== 'undefined' ? document.getElementById('view-stats') : null;
+}
+
+function getStatsQcmRoot() {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById('stats-subpage-qcm') || document.getElementById('view-stats');
+}
+
+function readStudyDayRecord(dateStr) {
+  if (studyTracker && typeof studyTracker.getDayRecord === 'function') {
+    return studyTracker.getDayRecord(dateStr);
+  }
+  if (studyTracker && studyTracker.history && studyTracker.history[dateStr]) {
+    return studyTracker.history[dateStr];
+  }
+  return {
+    dateStr,
+    totalQuestions: 0,
+    correctAnswers: 0,
+    wrongAnswers: 0,
+    totalTimeSeconds: 0,
+    sessionsCount: 0,
+    avgTimePerQuestion: 0,
+    chapterBreakdown: {}
+  };
+}
+
+function updateStatsChartReadout(messageText, isHighlighted = false) {
+  const readoutEl = typeof document !== 'undefined' ? document.getElementById('stats-chart-readout') : null;
+  if (!readoutEl) return;
+  readoutEl.textContent = messageText || 'Touchez une barre ou une case du calendrier pour afficher le détail du jour.';
+  readoutEl.style.color = isHighlighted ? 'var(--text-main)' : 'var(--text-muted)';
+  readoutEl.style.borderColor = isHighlighted ? 'rgba(0, 212, 255, 0.45)' : 'var(--border-subtle)';
+}
+
+function formatDayReadoutSummary(dayData, dateStr) {
+  const label = formatDateFr(dateStr);
+  const total = dayData ? (dayData.totalQuestions || 0) : 0;
+  if (total === 0) {
+    return `📅 ${label} : Aucun QCM enregistré ce jour-là.`;
+  }
+  const cor = dayData.correctAnswers || 0;
+  const wr = dayData.wrongAnswers || 0;
+  const acc = Math.round((cor / total) * 100);
+  const speed = dayData.avgTimePerQuestion > 0 ? `${dayData.avgTimePerQuestion}s/QCM` : '--s/QCM';
+  const dur = formatDuration(dayData.totalTimeSeconds || 0);
+  const goalPart = (typeof dayData.dailyGoal === 'number' && dayData.dailyGoal > 0)
+    ? ` • Objectif ${Math.round((total / dayData.dailyGoal) * 100)}% (${total}/${dayData.dailyGoal})`
+    : '';
+  return `📅 ${label} : ${total} QCM (${cor} justes, ${wr} fautes • ${acc}%) • ⚡ ${speed} • ⏱️ ${dur}${goalPart}`;
+}
+
+function syncCourseSearchClearBtn() {
+  const input = typeof document !== 'undefined' ? document.getElementById('course-tracker-search') : null;
+  const clearBtn = typeof document !== 'undefined' ? document.getElementById('btn-clear-lesson-search') : null;
+  if (!clearBtn) return;
+  const hasVal = Boolean(input && input.value && input.value.length > 0);
+  clearBtn.style.display = hasVal ? 'inline-flex' : 'none';
+}
+
+function launchStatsChapterDrill(chapterId, chapterTitle, mode = 'all') {
+  if (!chapterId) return;
+  const prevChapters = Array.isArray(queueEngine.selectedChapterIds) ? [...queueEngine.selectedChapterIds] : [];
+  const prevMode = queueEngine.activeDrillMode || 'all';
+  const prevQueue = Array.isArray(queueEngine.queue) ? [...queueEngine.queue] : [];
+  const prevCursor = queueEngine.cursor || 0;
+
+  queueEngine.initSession([chapterId], { mode });
+
+  if (!queueEngine.queue || queueEngine.queue.length === 0) {
+    // Restore previous queue cleanly so user isn't left stranded on an empty session
+    queueEngine.selectedChapterIds = prevChapters;
+    queueEngine.activeDrillMode = prevMode;
+    queueEngine.queue = prevQueue;
+    queueEngine.cursor = prevCursor;
+    queueEngine.saveState();
+
+    const emptyMsg = mode === 'mistakes'
+      ? `✅ Toutes les fautes du cours « ${chapterTitle} » sont déjà nettoyées ou reportées aujourd'hui !`
+      : `🏆 Toutes les questions du cours « ${chapterTitle} » sont déjà maîtrisées ou reportées aujourd'hui !`;
+    showAppToast(emptyMsg, { type: 'info' });
+    return;
+  }
+
+  const count = queueEngine.queue.length;
+  const toastText = mode === 'mistakes'
+    ? `⚠️ Drill ciblé fautes : « ${chapterTitle} » (${count} QCM)`
+    : `🎯 Drill ciblé : « ${chapterTitle} » (${count} QCM)`;
+  showAppToast(toastText, { type: 'success', durationMs: 2600 });
+
+  if (typeof window !== 'undefined' && typeof window.switchView === 'function') {
+    window.switchView('arena');
+  } else {
+    navigateToView('arena');
+  }
+}
 
 export function setupStatsEventListeners() {
   const rangeToggle = document.getElementById('stats-range-toggle');
@@ -42,11 +142,11 @@ export function setupStatsEventListeners() {
       e.stopPropagation();
       selectedDayOffset--;
       currentStatsRange = 'today';
+      statsReadoutOverride = null;
       rangeToggle?.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('btn-range-day')?.classList.add('active');
       if (customPicker) customPicker.style.display = 'none';
       renderStatsUI();
-      refreshLucide();
     };
   }
 
@@ -57,11 +157,11 @@ export function setupStatsEventListeners() {
       if (selectedDayOffset < 0) {
         selectedDayOffset++;
         currentStatsRange = 'today';
+        statsReadoutOverride = null;
         rangeToggle?.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('btn-range-day')?.classList.add('active');
         if (customPicker) customPicker.style.display = 'none';
         renderStatsUI();
-        refreshLucide();
       }
     };
   }
@@ -72,6 +172,7 @@ export function setupStatsEventListeners() {
         rangeToggle.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const r = btn.dataset.range || 'today';
+        statsReadoutOverride = null;
 
         if (r === 'today') {
           if (currentStatsRange === 'today' && selectedDayOffset !== 0) {
@@ -99,7 +200,6 @@ export function setupStatsEventListeners() {
           if (customPicker) customPicker.style.display = 'none';
           renderStatsUI();
         }
-        refreshLucide();
       };
     });
   }
@@ -128,8 +228,8 @@ export function setupStatsEventListeners() {
         showAppToast('Veuillez sélectionner une date de début et une date de fin.', { type: 'warning' });
         return;
       }
+      statsReadoutOverride = null;
       renderStatsUI();
-      refreshLucide();
     };
   }
 
@@ -141,7 +241,7 @@ export function setupStatsEventListeners() {
         btn.classList.add('active');
         courseTrackerMode = btn.dataset.cmode || 'period';
         renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
-        refreshLucide();
+        refreshLucide(document.getElementById('stats-course-tracker-box') || getStatsQcmRoot());
       };
     });
   }
@@ -150,21 +250,46 @@ export function setupStatsEventListeners() {
   if (courseSearchInput) {
     courseSearchInput.oninput = (e) => {
       courseTrackerSearchQuery = e.target.value;
+      syncCourseSearchClearBtn();
       renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
-      refreshLucide();
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
+    };
+  }
+
+  const btnClearCourseSearch = document.getElementById('btn-clear-lesson-search');
+  if (btnClearCourseSearch) {
+    btnClearCourseSearch.onclick = () => {
+      courseTrackerSearchQuery = '';
+      if (courseSearchInput) {
+        courseSearchInput.value = '';
+        courseSearchInput.focus();
+      }
+      syncCourseSearchClearBtn();
+      renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
+    };
+  }
+
+  const chapterSortSelect = document.getElementById('stats-chapter-sort');
+  if (chapterSortSelect) {
+    chapterSortSelect.value = statsChapterSort;
+    chapterSortSelect.onchange = (e) => {
+      statsChapterSort = e.target.value || 'weakest';
+      renderStatsChapters(lastRenderedChapterTotals, lastRenderedPeriodLabel);
+      refreshLucide(document.getElementById('stats-chapters-breakdown') || getStatsQcmRoot());
     };
   }
 }
 
 export function renderStatsUI() {
   const todayStr = studyTracker.getTodayDateStr();
-  const todayRecord = studyTracker.getOrCreateDayRecord(todayStr);
+  const todayRecord = readStudyDayRecord(todayStr);
 
   let rangeDays;
   let rangeLabel = "Aujourd'hui";
   if (currentStatsRange === 'today') {
     const targetDateStr = getDateStrWithOffset(selectedDayOffset);
-    const targetRecord = studyTracker.getOrCreateDayRecord(targetDateStr);
+    const targetRecord = readStudyDayRecord(targetDateStr);
     rangeDays = [targetRecord];
     rangeLabel = getDayLabelForOffset(selectedDayOffset);
   } else if (currentStatsRange === 'custom') {
@@ -180,7 +305,7 @@ export function renderStatsUI() {
     rangeLabel = `${currentStatsRange} jours`;
   } else {
     const targetDateStr = getDateStrWithOffset(selectedDayOffset);
-    const targetRecord = studyTracker.getOrCreateDayRecord(targetDateStr);
+    const targetRecord = readStudyDayRecord(targetDateStr);
     rangeDays = [targetRecord];
     rangeLabel = getDayLabelForOffset(selectedDayOffset);
   }
@@ -200,6 +325,8 @@ export function renderStatsUI() {
       btn.classList.toggle('active', btn.dataset.range === currentStatsRange);
     });
   }
+
+  syncCourseSearchClearBtn();
 
   const periodAnalytics = (currentStatsRange === 'all')
     ? studyTracker.getGlobalAnalytics()
@@ -226,7 +353,7 @@ export function renderStatsUI() {
   const qTotalEl = document.getElementById('kpi-total-questions');
   const qSubEl = document.getElementById('kpi-questions-sub');
   if (qLabelEl) {
-    if (currentStatsRange === 'today') qLabelEl.textContent = "Questions (Aujourd'hui)";
+    if (currentStatsRange === 'today') qLabelEl.textContent = `Questions (${rangeLabel})`;
     else if (currentStatsRange === 'all') qLabelEl.textContent = 'Total Questions Faites';
     else qLabelEl.textContent = `Questions (${rangeLabel})`;
   }
@@ -245,7 +372,7 @@ export function renderStatsUI() {
   const accEl = document.getElementById('kpi-accuracy-pct');
   const accSubEl = document.getElementById('kpi-accuracy-sub');
   if (accLabelEl) {
-    if (currentStatsRange === 'today') accLabelEl.textContent = "Précision (Aujourd'hui)";
+    if (currentStatsRange === 'today') accLabelEl.textContent = `Précision (${rangeLabel})`;
     else if (currentStatsRange === 'all') accLabelEl.textContent = 'Précision Globale';
     else accLabelEl.textContent = `Précision (${rangeLabel})`;
   }
@@ -283,7 +410,7 @@ export function renderStatsUI() {
   const timeEl = document.getElementById('kpi-total-time');
   const sessSubEl = document.getElementById('kpi-sessions-sub');
   if (timeLabelEl) {
-    if (currentStatsRange === 'today') timeLabelEl.textContent = "Temps (Aujourd'hui)";
+    if (currentStatsRange === 'today') timeLabelEl.textContent = `Temps (${rangeLabel})`;
     else if (currentStatsRange === 'all') timeLabelEl.textContent = "Temps Total d'Étude";
     else timeLabelEl.textContent = `Temps d'Étude (${rangeLabel})`;
   }
@@ -296,7 +423,7 @@ export function renderStatsUI() {
   const speedEl = document.getElementById('kpi-avg-speed');
   const speedSubEl = document.getElementById('kpi-speed-sub');
   if (speedLabelEl) {
-    if (currentStatsRange === 'today') speedLabelEl.textContent = "Vitesse (Aujourd'hui)";
+    if (currentStatsRange === 'today') speedLabelEl.textContent = `Vitesse (${rangeLabel})`;
     else if (currentStatsRange === 'all') speedLabelEl.textContent = 'Vitesse Moyenne Globale';
     else speedLabelEl.textContent = `Vitesse Moyenne (${rangeLabel})`;
   }
@@ -344,10 +471,10 @@ export function renderStatsUI() {
         if (remainingToday === 0) {
           finishValEl.innerHTML = `<span style="color:var(--emerald);font-weight:700;">0 min</span> <small style="font-size:0.8rem;font-weight:600;color:var(--emerald);">✓ Terminé</small>`;
           if (finishSubEl) {
-            finishSubEl.innerHTML = `<span style="color:var(--emerald);">✓ Objectif atteint (${todayTrackerObj.count}/${countdown.dailyIterationsRequired} QCM auj.)</span>`;
+            finishSubEl.innerHTML = `<span style="color:var(--emerald);">✓ Objectif atteint (${escapeHtml(String(todayTrackerObj.count))}/${escapeHtml(String(countdown.dailyIterationsRequired))} QCM auj.)</span>`;
           }
         } else {
-          finishValEl.innerHTML = `<span>${formatDuration(totalSecNeededToday)}</span>`;
+          finishValEl.innerHTML = `<span>${escapeHtml(formatDuration(totalSecNeededToday))}</span>`;
           if (finishSubEl) {
             finishSubEl.textContent = `~${remainingToday} QCM restants auj. • ${speedSec}s/QCM`;
           }
@@ -356,7 +483,7 @@ export function renderStatsUI() {
         if (finishLabelEl) finishLabelEl.textContent = `Bilan du Jour (${rangeLabel})`;
         const dayTimeSec = periodAnalytics.totalTimeSeconds || 0;
         const dayQCount = periodAnalytics.totalQuestions || 0;
-        finishValEl.innerHTML = `<span style="font-weight:700;">${formatDuration(dayTimeSec)}</span>`;
+        finishValEl.innerHTML = `<span style="font-weight:700;">${escapeHtml(formatDuration(dayTimeSec))}</span>`;
         if (finishSubEl) {
           finishSubEl.textContent = dayQCount > 0
             ? `${dayQCount} QCM réalisés ce jour-là (${periodAnalytics.totalCorrect} justes)`
@@ -382,7 +509,7 @@ export function renderStatsUI() {
           finishSubEl.textContent = 'Toutes les questions maîtrisées (100%)';
         }
       } else {
-        finishValEl.innerHTML = `<span style="font-weight:700;">${formattedDailyTime}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">/j</small> • <span style="font-weight:700;">${formattedTotalTime}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"> total</small>`;
+        finishValEl.innerHTML = `<span style="font-weight:700;">${escapeHtml(formattedDailyTime)}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">/j</small> • <span style="font-weight:700;">${escapeHtml(formattedTotalTime)}</span><small style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"> total</small>`;
         if (finishSubEl) {
           finishSubEl.textContent = `Total : ${formattedTotalTime} (${formatNumber(totalIterationsRemaining)} QCM • ${countdown.hasDate ? 'J-' + countdown.daysLeft : 'échéance libre'})`;
         }
@@ -397,22 +524,23 @@ export function renderStatsUI() {
     chartDays = [];
     for (let i = 6; i >= 0; i--) {
       const dStr = getDateStrWithOffset(selectedDayOffset - i);
-      const rec = (studyTracker.history && studyTracker.history[dStr]) ? studyTracker.history[dStr] : {
-        dateStr: dStr,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        totalTimeSeconds: 0,
-        sessionsCount: 0,
-        avgTimePerQuestion: 0
-      };
-      chartDays.push(rec);
+      chartDays.push(readStudyDayRecord(dStr));
     }
   } else {
     chartDays = rangeDays;
   }
 
   renderStatsActivityChart(chartDays);
+  if (statsReadoutOverride) {
+    updateStatsChartReadout(statsReadoutOverride, true);
+  } else if (currentStatsRange === 'today') {
+    const activeDateStr = getDateStrWithOffset(selectedDayOffset);
+    const activeDayRec = readStudyDayRecord(activeDateStr);
+    updateStatsChartReadout(formatDayReadoutSummary(activeDayRec, activeDateStr), activeDayRec.totalQuestions > 0);
+  } else {
+    updateStatsChartReadout('Touchez une barre du graphique ou une case du calendrier pour afficher le détail du jour.', false);
+  }
+
   renderStatsVelocityAndProjection(periodAnalytics, rangeLabel);
 
   lastRenderedChapterTotals = periodAnalytics.chapterTotals || {};
@@ -422,7 +550,7 @@ export function renderStatsUI() {
   renderStatsTimeline(rangeDays);
   renderLessonTrackerUI();
   switchStatsSubpage(getCurrentStatsSubpage(), false);
-  refreshLucide();
+  refreshLucide(getStatsViewRoot());
 }
 
 function renderStatsHeatmap(history) {
@@ -430,8 +558,8 @@ function renderStatsHeatmap(history) {
   if (!container) return;
 
   const now = new Date();
-  const cellWidth = 14;
-  const cellHeight = 14;
+  const cellWidth = 15;
+  const cellHeight = 15;
   const gap = 4;
   const leftMargin = 34;
   const topMargin = 22;
@@ -441,18 +569,32 @@ function renderStatsHeatmap(history) {
 
   const todayDayOfWeek = (now.getDay() + 6) % 7;
   const startMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (8 * 7 + todayDayOfWeek));
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const activeSelectedDateStr = getDateStrWithOffset(selectedDayOffset);
 
-  let svgContent = `<svg class="heatmap-svg" viewBox="0 0 ${width} ${height}" style="max-width:100%;height:auto;">`;
+  const monthNamesShort = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+  let svgContent = `<svg class="heatmap-svg" viewBox="0 0 ${width} ${height}" role="grid" aria-label="Calendrier d'assiduité sur 9 semaines" style="max-width:100%;height:auto;display:block;">`;
+
+  // Month abbreviations along the top margin (avoiding blank unlabelled space)
+  let lastMonthLabeled = -1;
+  for (let col = 0; col < 9; col++) {
+    const colDate = new Date(startMonday.getFullYear(), startMonday.getMonth(), startMonday.getDate() + (col * 7));
+    const mIdx = colDate.getMonth();
+    if (mIdx !== lastMonthLabeled) {
+      const xMonth = leftMargin + col * (cellWidth + gap);
+      svgContent += `<text x="${xMonth}" y="13" fill="#94a3b8" font-size="9" font-weight="600" font-family="var(--font-body)">${escapeHtml(monthNamesShort[mIdx])}</text>`;
+      lastMonthLabeled = mIdx;
+    }
+  }
 
   const dayNames = ['Lun', '', 'Mer', '', 'Ven', '', 'Dim'];
   dayNames.forEach((name, idx) => {
     if (name) {
       const y = topMargin + idx * (cellHeight + gap) + 11;
-      svgContent += `<text x="4" y="${y}" fill="#64748b" font-size="9" font-family="var(--font-body)">${name}</text>`;
+      svgContent += `<text x="4" y="${y}" fill="#94a3b8" font-size="9" font-family="var(--font-body)">${name}</text>`;
     }
   });
-
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 
   for (let col = 0; col < 9; col++) {
     for (let row = 0; row < 7; row++) {
@@ -470,6 +612,7 @@ function renderStatsHeatmap(history) {
       const month = String(cellDate.getMonth() + 1).padStart(2, '0');
       const day = String(cellDate.getDate()).padStart(2, '0');
       const dateStr = `${year}-${month}-${day}`;
+      const dayOffset = Math.round((cellMidnight - todayMidnight) / 86400000);
       const dayData = history[dateStr] || null;
 
       const total = dayData ? (dayData.totalQuestions || 0) : 0;
@@ -478,7 +621,8 @@ function renderStatsHeatmap(history) {
       const timeSec = dayData ? (dayData.totalTimeSeconds || 0) : 0;
 
       let color = '#121d33';
-      let stroke = 'rgba(255,255,255,0.06)';
+      let stroke = 'rgba(255,255,255,0.08)';
+      let strokeWidth = '1';
       const dateLabel = cellDate.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
       let tooltipText;
 
@@ -510,9 +654,20 @@ function renderStatsHeatmap(history) {
           : `${dateLabel} : Aucun entraînement`;
       }
 
+      const isSelectedCell = (currentStatsRange === 'today' && dateStr === activeSelectedDateStr);
+      if (isSelectedCell) {
+        stroke = '#ffffff';
+        strokeWidth = '1.8';
+      }
+
       svgContent += `
-        <rect class="heatmap-day-cell" x="${x}" y="${y}" width="${cellWidth}" height="${cellHeight}" rx="3" ry="3"
-              fill="${color}" stroke="${stroke}" stroke-width="1">
+        <rect class="heatmap-day-cell${isSelectedCell ? ' is-selected' : ''}"
+              x="${x}" y="${y}" width="${cellWidth}" height="${cellHeight}" rx="3" ry="3"
+              fill="${color}" stroke="${stroke}" stroke-width="${strokeWidth}"
+              tabindex="0" role="button"
+              data-date="${escapeHtml(dateStr)}"
+              data-offset="${dayOffset}"
+              aria-label="${escapeHtml(tooltipText)}">
           <title>${escapeHtml(tooltipText)}</title>
         </rect>
       `;
@@ -521,6 +676,32 @@ function renderStatsHeatmap(history) {
 
   svgContent += '</svg>';
   container.innerHTML = svgContent;
+
+  const activateHeatmapCell = (cell) => {
+    const dateStr = cell.getAttribute('data-date');
+    const offset = parseInt(cell.getAttribute('data-offset'), 10);
+    if (!dateStr || Number.isNaN(offset)) return;
+    const dayData = readStudyDayRecord(dateStr);
+    const summary = formatDayReadoutSummary(dayData, dateStr);
+    statsReadoutOverride = summary;
+    updateStatsChartReadout(summary, true);
+
+    selectedDayOffset = Math.min(0, offset);
+    currentStatsRange = 'today';
+    const customPicker = document.getElementById('custom-range-picker');
+    if (customPicker) customPicker.style.display = 'none';
+    renderStatsUI();
+  };
+
+  container.querySelectorAll('.heatmap-day-cell').forEach(cell => {
+    cell.addEventListener('click', () => activateHeatmapCell(cell));
+    cell.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateHeatmapCell(cell);
+      }
+    });
+  });
 }
 
 function renderStatsActivityChart(rangeDays) {
@@ -565,7 +746,8 @@ function renderStatsActivityChart(rangeDays) {
   const maxQ = Math.max(10, ...rangeDays.map(d => d.totalQuestions || 0));
   const maxVel = Math.max(60, ...rangeDays.map(d => d.avgTimePerQuestion || 0));
 
-  let svg = `<svg class="chart-svg" viewBox="0 0 ${svgWidth} ${svgHeight}" preserveAspectRatio="none">`;
+  // Proportional viewBox so text & bars stay crisp on mobile without distortion
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Graphique combiné d'activité journalière" style="width:100%;height:auto;display:block;">`;
 
   const gridSteps = 4;
   for (let s = 0; s <= gridSteps; s++) {
@@ -573,17 +755,18 @@ function renderStatsActivityChart(rangeDays) {
     const qValue = Math.round(maxQ - (maxQ / gridSteps) * s);
     const velValue = Math.round(maxVel - (maxVel / gridSteps) * s);
 
-    svg += `<line x1="${padLeft}" y1="${yVal}" x2="${svgWidth - padRight}" y2="${yVal}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />`;
-    svg += `<text x="${padLeft - 8}" y="${yVal + 4}" fill="#64748b" font-size="9" text-anchor="end" font-family="var(--font-body)">${qValue}</text>`;
+    svg += `<line x1="${padLeft}" y1="${yVal}" x2="${svgWidth - padRight}" y2="${yVal}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3,3" />`;
+    svg += `<text x="${padLeft - 8}" y="${yVal + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="var(--font-body)">${qValue}</text>`;
     if (s < gridSteps) {
-      svg += `<text x="${svgWidth - padRight + 8}" y="${yVal + 4}" fill="#f59e0b" font-size="9" text-anchor="start" font-family="var(--font-body)">${velValue}s</text>`;
+      svg += `<text x="${svgWidth - padRight + 8}" y="${yVal + 4}" fill="#f59e0b" font-size="10" text-anchor="start" font-family="var(--font-body)">${velValue}s</text>`;
     }
   }
 
   const N = rangeDays.length;
   const colWidth = plotW / N;
-  const barWidth = Math.max(6, Math.min(36, colWidth * 0.65));
+  const barWidth = Math.max(8, Math.min(36, colWidth * 0.65));
   const velocityPoints = [];
+  const dayDataByIndex = [];
 
   rangeDays.forEach((d, i) => {
     const xCenter = padLeft + (i + 0.5) * colWidth;
@@ -600,45 +783,48 @@ function renderStatsActivityChart(rangeDays) {
     const yCor = padTop + plotH - hCor;
     const yWr = yCor - hWr;
 
-    const tooltip = `${formatDateFr(d.dateStr)} : ${total} QCM (${cor} justes, ${wr} fautes) • Vitesse : ${speed || '--'}s/QCM`;
+    const summaryText = formatDayReadoutSummary(d, d.dateStr);
+    dayDataByIndex.push({ dateStr: d.dateStr, summaryText });
 
-    svg += `<rect class="chart-col-bg" x="${xBar - 2}" y="${padTop}" width="${barWidth + 4}" height="${plotH}" rx="4" fill="rgba(255,255,255,0.02)" />`;
+    svg += `<g class="chart-day-group" data-day-index="${i}" tabindex="0" role="button" aria-label="${escapeHtml(summaryText)}" style="cursor:pointer;">`;
+    svg += `<rect class="chart-col-bg" x="${xBar - 3}" y="${padTop}" width="${barWidth + 6}" height="${plotH}" rx="4" fill="rgba(255,255,255,0.025)"><title>${escapeHtml(summaryText)}</title></rect>`;
 
     if (total > 0) {
       if (cor > 0) {
         svg += `
           <rect class="chart-bar-rect" x="${xBar}" y="${yCor}" width="${barWidth}" height="${Math.max(2, hCor)}" rx="2" fill="var(--emerald)">
-            <title>${escapeHtml(tooltip)}</title>
+            <title>${escapeHtml(summaryText)}</title>
           </rect>
         `;
       }
       if (wr > 0) {
         svg += `
           <rect class="chart-bar-rect" x="${xBar}" y="${yWr}" width="${barWidth}" height="${Math.max(2, hWr)}" rx="2" fill="var(--rose)">
-            <title>${escapeHtml(tooltip)}</title>
+            <title>${escapeHtml(summaryText)}</title>
           </rect>
         `;
       }
       if (barWidth >= 16 || N <= 10) {
         const yTopBar = (cor > 0 && wr > 0) ? yWr : (cor > 0 ? yCor : yWr);
         svg += `
-          <text x="${xCenter}" y="${yTopBar - 6}" fill="#00d4ff" font-size="${barWidth < 20 ? 9 : 10}" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${total}</text>
+          <text x="${xCenter}" y="${yTopBar - 6}" fill="#00d4ff" font-size="${barWidth < 20 ? 10 : 11}" font-weight="700" text-anchor="middle" font-family="'Outfit', sans-serif">${total}</text>
         `;
       }
     } else {
       svg += `
         <rect class="chart-bar-rect" x="${xBar}" y="${padTop + plotH - 5}" width="${barWidth}" height="5" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1">
-          <title>${escapeHtml(formatDateFr(d.dateStr))} : Aucun entraînement (0 QCM)</title>
+          <title>${escapeHtml(summaryText)}</title>
         </rect>
       `;
       if (N <= 10) {
-        svg += `<text x="${xCenter}" y="${padTop + plotH - 9}" fill="#64748b" font-size="9" text-anchor="middle" font-family="var(--font-body)">0</text>`;
+        svg += `<text x="${xCenter}" y="${padTop + plotH - 9}" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="var(--font-body)">0</text>`;
       }
     }
+    svg += '</g>';
 
     if (speed > 0) {
       const yVel = padTop + plotH - (speed / maxVel) * plotH;
-      velocityPoints.push({ x: xCenter, y: yVel, speed, dateStr: d.dateStr });
+      velocityPoints.push({ x: xCenter, y: yVel, speed, dateStr: d.dateStr, dayIndex: i, summaryText });
     }
 
     const shouldShowLabel = (N <= 10) || (N <= 31 && i % 3 === 0) || (i === N - 1);
@@ -668,31 +854,60 @@ function renderStatsActivityChart(rangeDays) {
       }
       const labelColor = isSelectedDay ? '#00d4ff' : '#94a3b8';
       const labelWeight = isSelectedDay ? '700' : '500';
-      svg += `<text x="${xCenter}" y="${svgHeight - padBottom + 16}" fill="${labelColor}" font-size="${N > 25 ? 9 : 10}" font-weight="${labelWeight}" text-anchor="middle" font-family="var(--font-body)">${labelText}</text>`;
+      svg += `<text x="${xCenter}" y="${svgHeight - padBottom + 18}" fill="${labelColor}" font-size="${N > 25 ? 10 : 11}" font-weight="${labelWeight}" text-anchor="middle" font-family="var(--font-body)">${escapeHtml(labelText)}</text>`;
     }
   });
 
   if (velocityPoints.length > 1) {
     const pointsStr = velocityPoints.map(p => `${p.x},${p.y}`).join(' ');
-    svg += `<polyline points="${pointsStr}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+    svg += `<polyline points="${pointsStr}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;" />`;
     velocityPoints.forEach(p => {
       svg += `
-        <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5">
-          <title>${escapeHtml(formatDateFr(p.dateStr))} • Vitesse : ${p.speed} s/QCM</title>
+        <circle class="chart-vel-point" data-day-index="${p.dayIndex}" cx="${p.x}" cy="${p.y}" r="5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5" style="cursor:pointer;">
+          <title>${escapeHtml(p.summaryText)}</title>
         </circle>
       `;
     });
   } else if (velocityPoints.length === 1) {
     const p = velocityPoints[0];
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4" fill="#f59e0b" stroke="#070b14" stroke-width="1.5">
-        <title>${escapeHtml(formatDateFr(p.dateStr))} • Vitesse : ${p.speed} s/QCM</title>
+      <circle class="chart-vel-point" data-day-index="${p.dayIndex}" cx="${p.x}" cy="${p.y}" r="5.5" fill="#f59e0b" stroke="#070b14" stroke-width="1.5" style="cursor:pointer;">
+        <title>${escapeHtml(p.summaryText)}</title>
       </circle>
     `;
   }
 
   svg += '</svg>';
   container.innerHTML = svg;
+
+  const selectChartDay = (idx) => {
+    const entry = dayDataByIndex[idx];
+    if (!entry) return;
+    statsReadoutOverride = entry.summaryText;
+    updateStatsChartReadout(entry.summaryText, true);
+    container.querySelectorAll('.chart-col-bg').forEach((rect, rIdx) => {
+      rect.setAttribute('fill', rIdx === idx ? 'rgba(0, 212, 255, 0.14)' : 'rgba(255,255,255,0.025)');
+    });
+  };
+
+  container.querySelectorAll('.chart-day-group').forEach(group => {
+    const idx = parseInt(group.getAttribute('data-day-index'), 10);
+    group.addEventListener('click', () => selectChartDay(idx));
+    group.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectChartDay(idx);
+      }
+    });
+  });
+
+  container.querySelectorAll('.chart-vel-point').forEach(pt => {
+    const idx = parseInt(pt.getAttribute('data-day-index'), 10);
+    pt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectChartDay(idx);
+    });
+  });
 }
 
 function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
@@ -710,7 +925,7 @@ function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
     if (analytics.totalQuestions === 0) {
       cadenceEl.textContent = '0 QCM sur la période';
     } else if (currentStatsRange === 'today') {
-      cadenceEl.textContent = `${analytics.totalQuestions} QCM aujourd'hui`;
+      cadenceEl.textContent = `${analytics.totalQuestions} QCM (${periodLabel || "aujourd'hui"})`;
     } else {
       cadenceEl.textContent = `${observedCadence} QCM / jour actif (${analytics.totalDaysActive} j)`;
     }
@@ -732,22 +947,72 @@ function renderStatsVelocityAndProjection(analytics, periodLabel = '') {
     }
   }
 
+  const safeCadenceNote = escapeHtml(cadenceNote);
+
   if (effectiveCadence > 0) {
     const daysNeeded = Math.ceil(iterationsRemaining / effectiveCadence);
     const estDate = new Date();
     estDate.setDate(estDate.getDate() + daysNeeded);
-    const estDateStr = estDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const estDateStr = escapeHtml(estDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
 
-    const targetDeadlineText = countdown.hasDate ? `avant le ${countdown.examDateStr} (J-${countdown.daysLeft})` : "avant l'échéance de l'examen";
+    const targetDeadlineText = escapeHtml(
+      countdown.hasDate ? `avant le ${countdown.examDateStr} (J-${countdown.daysLeft})` : "avant l'échéance de l'examen"
+    );
     if (daysNeeded <= (countdown.daysLeft || 999)) {
-      projTextEl.innerHTML = `<strong>🏆 Cadence excellente !</strong> Au rythme (${cadenceNote}) de <strong>${effectiveCadence} QCM/jour</strong>, vous aurez validé l'intégralité du programme en <strong>${daysNeeded} jours</strong> (vers le ${estDateStr}), soit ${targetDeadlineText} !`;
+      projTextEl.innerHTML = `<strong>🏆 Cadence excellente !</strong> Au rythme (${safeCadenceNote}) de <strong>${effectiveCadence} QCM/jour</strong>, vous aurez validé l'intégralité du programme en <strong>${daysNeeded} jours</strong> (vers le ${estDateStr}), soit ${targetDeadlineText} !`;
     } else {
-      projTextEl.innerHTML = `<strong>⚠️ Recommandation Concours :</strong> Au rythme (${cadenceNote}) de ${effectiveCadence} QCM/j, il faudrait ${daysNeeded} jours pour tout nettoyer. Pour franchir la ligne d'arrivée ${targetDeadlineText}, maintenez la cadence cible de <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.`;
+      projTextEl.innerHTML = `<strong>⚠️ Recommandation Concours :</strong> Au rythme (${safeCadenceNote}) de ${effectiveCadence} QCM/j, il faudrait ${daysNeeded} jours pour tout nettoyer. Pour franchir la ligne d'arrivée ${targetDeadlineText}, maintenez la cadence cible de <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.`;
     }
   } else {
-    const targetExamLabel = countdown.hasDate ? `vers l'examen du ${countdown.fullFormattedDate}` : 'vers votre examen';
+    const targetExamLabel = escapeHtml(
+      countdown.hasDate ? `vers l'examen du ${countdown.fullFormattedDate}` : 'vers votre examen'
+    );
     projTextEl.innerHTML = `<em>Répondez à vos premiers QCM pour activer la projection personnalisée ${targetExamLabel}. Cadence cible recommandée : <strong>${countdown.dailyIterationsRequired} QCM/jour</strong>.</em>`;
   }
+}
+
+function renderChapterActionButtonsHtml(chapterId, chapterTitle, mistakesCount) {
+  const safeId = escapeHtml(chapterId);
+  const safeTitle = escapeHtml(chapterTitle);
+  const drillBtn = `
+    <button type="button"
+      class="btn-stats-drill-chapter"
+      data-chapter-id="${safeId}"
+      data-chapter-title="${safeTitle}"
+      title="Lancer un drill ciblé sur ce cours"
+      style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;min-height:32px;border-radius:9999px;border:1px solid rgba(0,212,255,0.4);background:rgba(0,212,255,0.12);color:var(--cyan);font-size:0.74rem;font-weight:700;cursor:pointer;">
+      <i data-lucide="play" style="width:12px;height:12px;"></i>
+      <span>Driller</span>
+    </button>
+  `;
+  const mistakesBtn = mistakesCount > 0 ? `
+    <button type="button"
+      class="btn-stats-drill-mistakes"
+      data-chapter-id="${safeId}"
+      data-chapter-title="${safeTitle}"
+      title="Driller uniquement les fautes de ce cours"
+      style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;min-height:32px;border-radius:9999px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.12);color:var(--rose);font-size:0.74rem;font-weight:700;cursor:pointer;">
+      <i data-lucide="alert-triangle" style="width:12px;height:12px;"></i>
+      <span>Fautes (${mistakesCount})</span>
+    </button>
+  ` : '';
+  return `<div class="stats-chapter-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">${drillBtn}${mistakesBtn}</div>`;
+}
+
+function bindChapterDrillButtons(container) {
+  if (!container) return;
+  container.querySelectorAll('.btn-stats-drill-chapter').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      launchStatsChapterDrill(btn.dataset.chapterId, btn.dataset.chapterTitle || btn.dataset.chapterId, 'all');
+    };
+  });
+  container.querySelectorAll('.btn-stats-drill-mistakes').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      launchStatsChapterDrill(btn.dataset.chapterId, btn.dataset.chapterTitle || btn.dataset.chapterId, 'mistakes');
+    };
+  });
 }
 
 export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
@@ -766,6 +1031,24 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     btnCmodeGlobal.title = `Progression globale sur l'ensemble des ${chTotalCount} cours`;
   }
 
+  const sortSelect = document.getElementById('stats-chapter-sort');
+  if (sortSelect && sortSelect.value !== statsChapterSort) {
+    sortSelect.value = statsChapterSort;
+  }
+
+  // Group questions by chapterId once (O(N) instead of O(C * N))
+  const questionsByChapter = new Map();
+  for (let i = 0; i < appState.allQuestions.length; i++) {
+    const q = appState.allQuestions[i];
+    if (!q || !q.chapterId) continue;
+    let bucket = questionsByChapter.get(q.chapterId);
+    if (!bucket) {
+      bucket = [];
+      questionsByChapter.set(q.chapterId, bucket);
+    }
+    bucket.push(q);
+  }
+
   const query = (courseTrackerSearchQuery || '').trim().toLowerCase();
 
   if (courseTrackerMode === 'global') {
@@ -773,19 +1056,21 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     let totalMasteredAll = 0;
 
     let list = appState.allChapters.map(ch => {
-      const chQuestions = appState.allQuestions.filter(q => q.chapterId === ch.id);
+      const chQuestions = questionsByChapter.get(ch.id) || [];
       const totalQ = chQuestions.length > 0 ? chQuestions.length : (ch.count || 0);
 
       let masteredCount = 0;
       let attemptedCount = 0;
       let totalMistakes = 0;
+      let uncleanedMistakes = 0;
 
       chQuestions.forEach(q => {
         const st = queueEngine.stats[q.uid];
         if (st) {
-          if (st.current >= st.target && st.target > 0) masteredCount++;
+          if (st.done || (st.current >= st.target && st.target > 0)) masteredCount++;
           if (st.current > 0 || st.mistakes > 0) attemptedCount++;
           totalMistakes += (st.mistakes || 0);
+          if ((st.mistakes || 0) > 0 && !st.done) uncleanedMistakes++;
         }
       });
 
@@ -803,6 +1088,7 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
         untouchedCount: Math.max(0, totalQ - attemptedCount),
         inProgressCount: Math.max(0, attemptedCount - masteredCount),
         totalMistakes,
+        uncleanedMistakes,
         masteredPct,
         attemptedPct
       };
@@ -812,7 +1098,16 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       list = list.filter(item => item.title.toLowerCase().includes(query));
     }
 
-    list.sort((a, b) => b.masteredCount - a.masteredCount || b.attemptedCount - a.attemptedCount || a.title.localeCompare(b.title));
+    if (statsChapterSort === 'mistakes') {
+      list.sort((a, b) => b.totalMistakes - a.totalMistakes || a.masteredPct - b.masteredPct || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'mastered') {
+      list.sort((a, b) => b.masteredPct - a.masteredPct || b.masteredCount - a.masteredCount || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'alpha') {
+      list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    } else {
+      // 'weakest' (default): lowest mastery % / unstarted first, breaking ties by most mistakes then volume
+      list.sort((a, b) => a.masteredPct - b.masteredPct || b.totalMistakes - a.totalMistakes || b.totalQ - a.totalQ || a.title.localeCompare(b.title, 'fr'));
+    }
 
     if (badgeEl) {
       badgeEl.textContent = `${list.length}/${chTotalCount} cours • ${totalMasteredAll}/${appState.allQuestions.length} maîtrisés`;
@@ -830,6 +1125,7 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
     let html = '';
     list.forEach(item => {
       const pctColor = item.masteredPct >= 75 ? 'var(--emerald)' : (item.masteredPct >= 30 ? 'var(--cyan)' : (item.masteredPct > 0 ? 'var(--amber)' : 'var(--text-muted)'));
+      const mistakesForAction = item.uncleanedMistakes > 0 ? item.uncleanedMistakes : item.totalMistakes;
       html += `
         <div class="chapter-stat-item course-tracking-card global-card">
           <div class="chapter-stat-header">
@@ -853,21 +1149,29 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
             <span class="course-sub-detail text-muted">⚪ ${item.untouchedCount} restants</span>
             ${item.totalMistakes > 0 ? `<span class="course-sub-detail text-rose">⚠️ ${item.totalMistakes} faute${item.totalMistakes > 1 ? 's' : ''}</span>` : ''}
           </div>
+          ${renderChapterActionButtonsHtml(item.id, item.title, mistakesForAction)}
         </div>
       `;
     });
     container.innerHTML = html;
+    bindChapterDrillButtons(container);
   } else {
     if (titleEl) titleEl.textContent = `Suivi des Questions (${periodLabel || 'Période'})`;
     const entries = Object.entries(chapterTotals).filter(([_, st]) => (st.correct + st.wrong) > 0);
 
     let list = entries.map(([chId, st]) => {
       const ch = appState.chaptersMap.get(chId) || { title: chId, count: 0 };
-      const chQuestions = appState.allQuestions.filter(q => q.chapterId === chId);
+      const chQuestions = questionsByChapter.get(chId) || [];
       const totalInChapter = chQuestions.length > 0 ? chQuestions.length : (ch.count || 0);
       const totalDone = (st.correct || 0) + (st.wrong || 0);
       const pct = totalDone > 0 ? Math.round((st.correct / totalDone) * 100) : 0;
       const avgSpeed = (st.timeSeconds > 0 && totalDone > 0) ? Math.round((st.timeSeconds / totalDone) * 10) / 10 : 0;
+
+      let chapterMistakes = 0;
+      chQuestions.forEach(q => {
+        const qSt = queueEngine.stats[q.uid];
+        if (qSt && (qSt.mistakes || 0) > 0 && !qSt.done) chapterMistakes++;
+      });
 
       return {
         id: chId,
@@ -875,6 +1179,7 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
         totalDone,
         correct: st.correct || 0,
         wrong: st.wrong || 0,
+        chapterMistakes: Math.max(chapterMistakes, st.wrong || 0),
         pct,
         avgSpeed,
         totalInChapter
@@ -885,7 +1190,16 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       list = list.filter(item => item.title.toLowerCase().includes(query));
     }
 
-    list.sort((a, b) => b.totalDone - a.totalDone || b.pct - a.pct);
+    if (statsChapterSort === 'mistakes') {
+      list.sort((a, b) => b.wrong - a.wrong || a.pct - b.pct || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'mastered') {
+      list.sort((a, b) => b.pct - a.pct || b.totalDone - a.totalDone || a.title.localeCompare(b.title, 'fr'));
+    } else if (statsChapterSort === 'alpha') {
+      list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    } else {
+      // 'weakest' (default): lowest accuracy first, then most wrong answers
+      list.sort((a, b) => a.pct - b.pct || b.wrong - a.wrong || b.totalDone - a.totalDone || a.title.localeCompare(b.title, 'fr'));
+    }
 
     const totalQPeriod = list.reduce((sum, item) => sum + item.totalDone, 0);
 
@@ -909,10 +1223,10 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
       if (trigBtn) {
         trigBtn.onclick = () => {
           courseTrackerMode = 'global';
-          document.querySelectorAll('.course-pill-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#course-tracker-mode-toggle .course-pill-btn').forEach(b => b.classList.remove('active'));
           document.getElementById('btn-cmode-global')?.classList.add('active');
           renderStatsChapters(chapterTotals, periodLabel);
-          refreshLucide();
+          refreshLucide(document.getElementById('stats-course-tracker-box') || getStatsQcmRoot());
         };
       }
       return;
@@ -944,11 +1258,13 @@ export function renderStatsChapters(chapterTotals = {}, periodLabel = '') {
             ${item.avgSpeed > 0 ? `<span class="course-sub-detail text-cyan">⚡ ${item.avgSpeed}s/QCM</span>` : ''}
             <span class="course-sub-detail text-muted">(${item.totalInChapter} QCM au total dans ce cours)</span>
           </div>
+          ${renderChapterActionButtonsHtml(item.id, item.title, item.chapterMistakes)}
         </div>
       `;
     });
 
     container.innerHTML = html;
+    bindChapterDrillButtons(container);
   }
 }
 
@@ -963,7 +1279,8 @@ function renderStatsTimeline(days = []) {
 
   if (countBadge) {
     if (currentStatsRange === 'today') {
-      countBadge.textContent = activeDays.length > 0 ? "Aujourd'hui (1 jour actif)" : "Aujourd'hui (0 session)";
+      const label = getDayLabelForOffset(selectedDayOffset);
+      countBadge.textContent = activeDays.length > 0 ? `${label} (1 jour actif)` : `${label} (0 session)`;
     } else {
       countBadge.textContent = `${activeDays.length} jour${activeDays.length > 1 ? 's' : ''} actif${activeDays.length > 1 ? 's' : ''} sur la période`;
     }
@@ -1001,7 +1318,7 @@ function renderStatsTimeline(days = []) {
             <span class="timeline-pill pill-count"><i data-lucide="check-square" style="width:12px;height:12px;"></i> ${d.totalQuestions} QCM</span>
             <span class="timeline-pill pill-correct">✓ ${d.correctAnswers} justes (${accuracy}%)</span>
             <span class="timeline-pill pill-wrong">✗ ${d.wrongAnswers} fautes</span>
-            <span class="timeline-pill pill-time"><i data-lucide="clock" style="width:12px;height:12px;"></i> ${formatDuration(d.totalTimeSeconds)}</span>
+            <span class="timeline-pill pill-time"><i data-lucide="clock" style="width:12px;height:12px;"></i> ${escapeHtml(formatDuration(d.totalTimeSeconds))}</span>
             <span class="timeline-pill pill-sessions"><i data-lucide="zap" style="width:12px;height:12px;"></i> ${d.sessionsCount || 1} sess.</span>
             <span class="timeline-pill pill-speed">${d.avgTimePerQuestion || '--'}s/QCM</span>
           </div>

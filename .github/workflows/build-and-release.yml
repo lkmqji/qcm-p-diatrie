@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Numéro de version de la Release (ex: v1.3.0)'
+        description: 'Numéro de version de la Release (ex: v1.7.0)'
         required: false
-        default: 'v1.3.0'
+        default: 'v1.7.0'
 
 permissions:
   contents: write
@@ -31,22 +31,26 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: ☕ Configurer Java JDK 21
+      - name: ☕ Configurer Java JDK 21 (avec cache Gradle)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: 'gradle'
 
       - name: 📱 Configurer le SDK Android
         uses: android-actions/setup-android@v4
         with:
           packages: 'platforms;android-36 build-tools;36.0.0 platform-tools'
 
-      - name: 📦 Installer les dépendances Node
-        run: npm install
+      - name: 📦 Installer les dépendances Node (reproductible)
+        run: npm ci
 
       - name: 🔨 Générer le bundle web de production
         run: node build-bundle.cjs
+
+      - name: 🧪 Exécuter la suite de tests automatisés
+        run: npm test
 
       - name: 🔑 Permissions d'exécution sur Gradle Wrapper
         run: chmod +x android/gradlew

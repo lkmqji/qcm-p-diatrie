@@ -25,14 +25,24 @@ import {
   getClinicalModePreference,
   setClinicalModePreference,
   getDomViews,
-  getDomModals
+  getDomModals,
+  resetArenaSessionState,
+  getReadingPrefs,
+  setReadingPrefs,
+  applyReadingPrefs,
+  getCustomDailyGoal,
+  setCustomDailyGoal,
+  setSyncGeminiKeysPreference
 } from './state/appState.js';
 import { debounce } from './utils/formatters.js';
 import {
   refreshLucide,
   showAppToast,
   showConfirmModal,
-  resolvePendingConfirmModal
+  resolvePendingConfirmModal,
+  openModal,
+  closeModal,
+  isAnyModalOpen
 } from './utils/uiDialogs.js';
 import {
   updateModalLocalSummary,
@@ -44,7 +54,10 @@ import {
   updateGeminiKeyCounterBadge,
   switchActiveModule,
   openSettingsModal,
-  updateDashboardUI
+  updateDashboardUI,
+  syncThemeToggleButton,
+  resolveSelectedTheme,
+  setupDashboardEventListeners
 } from './views/dashboardView.js';
 import {
   loadAiExplanationsCache,
@@ -53,7 +66,13 @@ import {
   selectOptionByIndex,
   handleSubmitQcm,
   handleSubmitCroq,
-  closeErrorModalAndContinue
+  closeErrorModalAndContinue,
+  toggleCurrentQuestionFlag,
+  toggleArenaChapterSpoiler,
+  toggleArenaMediaSpoiler,
+  isAiChatboxOpen,
+  closeAiChatbox,
+  toggleAiChatbox
 } from './views/arenaView.js';
 import {
   renderNotebookUI,
@@ -73,6 +92,22 @@ import {
   renderLessonTrackerUI,
   updateLessonTimerTick
 } from './views/lessonView.js';
+import {
+  initSearchBankView,
+  openSearchBankModal,
+  closeSearchBankModal
+} from './views/searchBankView.js';
+import {
+  initExamSimView,
+  openExamSimModal,
+  closeExamSimModal,
+  isExamSimActive
+} from './views/examSimView.js';
+
+let _appGlobalListenersBound = false;
+let _appVisibilityListenerBound = false;
+let _appSwRegistered = false;
+let _appSwUpdateToastShown = false;
 
 // Instantiate cloud sync service & register globally on appState
 export const firebaseSyncService = new FirebaseSyncService(
@@ -81,6 +116,8 @@ export const firebaseSyncService = new FirebaseSyncService(
     updateGoogleAccountUI(status, detail, user, lastSyncText);
   },
   (_mergedState) => {
+    applyReadingPrefs();
+    syncThemeToggleButton();
     updateDashboardUI();
     if (appState.currentView === 'notebook') renderNotebookUI();
     if (appState.currentView === 'stats') renderStatsUI();
@@ -88,7 +125,13 @@ export const firebaseSyncService = new FirebaseSyncService(
     updateModalLocalSummary();
     renderLessonTrackerUI();
     updateLessonTimerTick();
-    refreshLucide();
+
+    const views = getDomViews();
+    if (views[appState.currentView]) {
+      refreshLucide(views[appState.currentView]);
+    }
+    const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+    if (headerEl) refreshLucide(headerEl);
   },
   (newRemoteModuleId) => {
     if (!newRemoteModuleId || newRemoteModuleId === getActiveModuleId()) return;
@@ -102,10 +145,112 @@ export const firebaseSyncService = new FirebaseSyncService(
 appState.firebaseSyncService = firebaseSyncService;
 
 // ============================================================================
+// MODAL HELPERS (SYNC & SHORTCUTS)
+// ============================================================================
+export function openSyncModal() {
+  updateModalLocalSummary();
+  const currentUser = firebaseSyncService.user;
+  updateGoogleAccountUI(
+    firebaseSyncService.status,
+    '',
+    currentUser,
+    currentUser ? firebaseSyncService.getLastSyncedText() : 'Non connecté'
+  );
+  const modals = getDomModals();
+  if (modals.sync) {
+    openModal(modals.sync);
+    refreshLucide(modals.sync);
+  }
+}
+
+export function openShortcutsModal() {
+  const modals = getDomModals();
+  if (modals.shortcuts) {
+    openModal(modals.shortcuts);
+    refreshLucide(modals.shortcuts);
+  }
+}
+
+function appToggleZenMode() {
+  const prefs = getReadingPrefs();
+  const nextZen = !prefs.zenMode;
+  setReadingPrefs({ zenMode: nextZen });
+  const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
+  if (zenBtn) {
+    zenBtn.classList.toggle('is-active', nextZen);
+    zenBtn.setAttribute('aria-pressed', nextZen ? 'true' : 'false');
+  }
+  showAppToast(
+    nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
+    { type: 'info', durationMs: 2000 }
+  );
+}
+
+function appCheckAiChatboxOpen() {
+  const chatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+  if (!chatbox || !chatbox.style) return false;
+  const disp = chatbox.style.display;
+  if (!disp || disp === 'none') return false;
+  if (typeof isAiChatboxOpen === 'function') {
+    return Boolean(isAiChatboxOpen());
+  }
+  return disp === 'flex' || disp === 'block';
+}
+
+function appCloseAiChatbox() {
+  if (typeof closeAiChatbox === 'function') {
+    closeAiChatbox();
+  } else if (typeof window !== 'undefined' && typeof window.toggleArenaChat === 'function') {
+    window.toggleArenaChat(false);
+  } else {
+    const chatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;
+    if (chatbox) chatbox.style.display = 'none';
+  }
+}
+
+function appToggleAiChatbox() {
+  if (typeof toggleAiChatbox === 'function') {
+    toggleAiChatbox();
+  } else if (typeof window !== 'undefined' && typeof window.toggleArenaChat === 'function') {
+    window.toggleArenaChat();
+  }
+}
+
+// ============================================================================
 // VIEW NAVIGATION
 // ============================================================================
-export function switchView(viewName) {
+export function switchView(viewName, options = {}) {
+  const force = Boolean(options && options.force);
+
+  // Guard leaving an active clinical run so unsubmitted progress isn't silently lost
+  if (!force && viewName !== 'arena' && appState.currentView === 'arena' && appState.isClinicalRunActive) {
+    showConfirmModal({
+      title: 'Quitter le cas clinique en cours ?',
+      message: 'Un cas clinique est actuellement ouvert. Vos réponses non validées sur ce cas seront réinitialisées si vous quittez l\'Arène.',
+      confirmLabel: 'Quitter le cas',
+      cancelLabel: 'Continuer le cas',
+      isDanger: true
+    }).then((confirmed) => {
+      if (confirmed) {
+        resetArenaSessionState();
+        switchView(viewName, { force: true });
+      }
+    });
+    return;
+  }
+
   closeSelectionTranslatePopover();
+
+  // Always exit Zen focus mode when leaving Arena so navigation header is restored
+  if (viewName !== 'arena' && getReadingPrefs().zenMode) {
+    setReadingPrefs({ zenMode: false });
+    const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
+    if (zenBtn) {
+      zenBtn.classList.remove('is-active');
+      zenBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
   appState.currentView = viewName;
   const views = getDomViews();
   Object.keys(views).forEach(v => {
@@ -138,7 +283,88 @@ export function switchView(viewName) {
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
-  refreshLucide();
+  if (views[viewName]) {
+    refreshLucide(views[viewName]);
+  }
+}
+
+// ============================================================================
+// FULL MULTI-MODULE v3 LOCAL BACKUP & RESTORE
+// ============================================================================
+function appExportFullBackupFile() {
+  try {
+    const backupObj = typeof queueEngine.exportFullBackup === 'function'
+      ? queueEngine.exportFullBackup()
+      : JSON.parse(queueEngine.exportState());
+    const jsonString = JSON.stringify(backupObj, null, 2);
+
+    const now = new Date();
+    const dateStamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const filename = `pediadrill_backup_${dateStamp}.json`;
+
+    let href = '';
+    let objectUrl = null;
+    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+      objectUrl = URL.createObjectURL(blob);
+      href = objectUrl;
+    } else {
+      href = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonString);
+    }
+
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute('href', href);
+    downloadAnchor.setAttribute('download', filename);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+
+    if (objectUrl && typeof URL.revokeObjectURL === 'function') {
+      setTimeout(() => {
+        try { URL.revokeObjectURL(objectUrl); } catch {}
+      }, 1500);
+    }
+
+    showAppToast(`💾 Sauvegarde complète exportée (${filename}).`, { type: 'success' });
+  } catch (err) {
+    console.error('Export backup failed:', err);
+    showAppToast('❌ Échec de l\'export de la sauvegarde.', { type: 'error' });
+  }
+}
+
+function appBuildBackupPreviewMessage(parsed) {
+  let dateLabel = '';
+  if (parsed.exportedAt) {
+    const dt = new Date(parsed.exportedAt);
+    if (!Number.isNaN(dt.getTime())) {
+      dateLabel = ` du ${dt.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+    }
+  }
+
+  if (parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object') {
+    const modEntries = Object.entries(parsed.modules);
+    let totalTracked = 0;
+    let totalNotes = 0;
+    let totalSessions = 0;
+    const modNames = [];
+    for (const [modId, bundle] of modEntries) {
+      if (!bundle || typeof bundle !== 'object') continue;
+      const statsCount = bundle.drillState && bundle.drillState.stats ? Object.keys(bundle.drillState.stats).length : 0;
+      const notesCount = Array.isArray(bundle.reasoningNotes) ? bundle.reasoningNotes.length : 0;
+      const sessCount = Array.isArray(bundle.lessonSessions) ? bundle.lessonSessions.length : 0;
+      if (statsCount > 0 || notesCount > 0 || sessCount > 0) {
+        modNames.push(modId);
+        totalTracked += statsCount;
+        totalNotes += notesCount;
+        totalSessions += sessCount;
+      }
+    }
+    return `Sauvegarde complète v3${dateLabel} détectée (${modNames.length || modEntries.length} module(s), ${totalTracked} QCM suivis, ${totalNotes} fiche(s) IA, ${totalSessions} session(s) de cours). Vos données actuelles seront fusionnées sans perte.`;
+  }
+
+  const statsCount = parsed.stats && typeof parsed.stats === 'object' ? Object.keys(parsed.stats).length : 0;
+  const notesCount = Array.isArray(parsed.reasoningNotes) ? parsed.reasoningNotes.length : 0;
+  return `Sauvegarde classique${dateLabel} détectée (${statsCount} QCM suivis, ${notesCount} fiche(s) IA) pour le module actif. Souhaitez-vous restaurer ces données ?`;
 }
 
 // ============================================================================
@@ -170,9 +396,8 @@ export function setupNativeCapacitorBackButton() {
       return;
     }
 
-    const chatbox = document.getElementById('arena-ai-chatbox');
-    if (chatbox && chatbox.style.display === 'flex') {
-      window.toggleArenaChat?.(false);
+    if (appCheckAiChatboxOpen()) {
+      appCloseAiChatbox();
       return;
     }
 
@@ -187,10 +412,43 @@ export function setupNativeCapacitorBackButton() {
       return;
     }
 
-    const closeableModals = [modals.chapters, modals.sync, modals.settings, modals.update, modals.manualLesson];
-    const openModal = closeableModals.find(m => m && m.style.display === 'flex');
-    if (openModal) {
-      openModal.style.display = 'none';
+    if ((modals.examSim && modals.examSim.style.display === 'flex') || (typeof isExamSimActive === 'function' && isExamSimActive())) {
+      if (typeof closeExamSimModal === 'function') {
+        closeExamSimModal();
+      } else if (modals.examSim) {
+        closeModal(modals.examSim);
+      }
+      return;
+    }
+
+    if (modals.searchBank && modals.searchBank.style.display === 'flex') {
+      if (typeof closeSearchBankModal === 'function') {
+        closeSearchBankModal();
+      } else {
+        closeModal(modals.searchBank);
+      }
+      return;
+    }
+
+    if (modals.update && modals.update.style.display === 'flex') {
+      if (updateService && typeof updateService.closeUpdateModal === 'function') {
+        updateService.closeUpdateModal();
+      } else {
+        closeModal(modals.update);
+      }
+      return;
+    }
+
+    const closeableModals = [
+      modals.chapters,
+      modals.sync,
+      modals.settings,
+      modals.shortcuts,
+      modals.manualLesson
+    ];
+    const activeModalEl = closeableModals.find(m => m && m.style.display === 'flex');
+    if (activeModalEl) {
+      closeModal(activeModalEl);
       return;
     }
 
@@ -209,36 +467,97 @@ export function setupNativeCapacitorBackButton() {
 // INITIALIZATION
 // ============================================================================
 export function initApp() {
+  // Apply persisted reading preferences (theme + font size) immediately on boot
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('pedia_theme_mode') === 'system') {
+      setReadingPrefs({ theme: resolveSelectedTheme('system') });
+    } else {
+      applyReadingPrefs();
+    }
+  } catch {
+    applyReadingPrefs();
+  }
+  syncThemeToggleButton();
+
   registerViewNavigator(switchView);
   registerModuleSwitcher(switchActiveModule);
-  window.openSettingsFromAi = openSettingsModal;
+
+  if (typeof window !== 'undefined') {
+    window.switchView = switchView;
+    window.openSettingsModal = openSettingsModal;
+    window.openSettingsFromAi = (opts) => openSettingsModal(opts || { focusSelector: '#settings-gemini-key' });
+    window.openSyncModal = openSyncModal;
+    window.openShortcutsModal = openShortcutsModal;
+  }
 
   queueEngine.setQuestions(appState.allQuestions, appState.allChapters);
   appState.aiExplanationsCache = loadAiExplanationsCache();
   scrubCorruptedAiExplanations();
+
   studyTracker.setDailyGoalProvider(() => {
     const metrics = queueEngine.getDashboardMetrics();
     return getExamCountdownMetrics(metrics.totalIterationsRequired).dailyIterationsRequired;
   });
   studyTracker.seedFirstPassFromExistingStats(queueEngine.stats, queueEngine.getRawReasoningNotes());
+
+  if (typeof initSearchBankView === 'function') {
+    initSearchBankView({
+      navigateToView: switchView,
+      renderDashboard: updateDashboardUI
+    });
+  }
+  if (typeof initExamSimView === 'function') {
+    initExamSimView({
+      navigateToView: switchView,
+      renderDashboard: updateDashboardUI,
+      renderNotebook: renderNotebookUI,
+      renderStats: renderStatsUI
+    });
+  }
+
   updateDashboardUI();
+  setupDashboardEventListeners();
   setupEventListeners();
   setupKeyboardShortcuts();
   setupNativeCapacitorBackButton();
   initSelectionTranslator();
   setupFirebaseService();
   initLessonTracker();
-  refreshLucide();
 
-  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const headerEl = typeof document !== 'undefined' ? document.querySelector?.('.app-header') : null;
+  if (headerEl) refreshLucide(headerEl);
+  const views = getDomViews();
+  if (views.dashboard) refreshLucide(views.dashboard);
+
+  // Register Service Worker on Web/PWA only (skip inside Capacitor native Android WebView)
+  const isCapacitorNative = Boolean(
+    typeof window !== 'undefined' &&
+    window.Capacitor &&
+    typeof window.Capacitor.isNativePlatform === 'function' &&
+    window.Capacitor.isNativePlatform()
+  );
+
+  if (!_appSwRegistered && !isCapacitorNative && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    _appSwRegistered = true;
+
+    const notifySwUpdateReady = () => {
+      if (_appSwUpdateToastShown) return;
+      _appSwUpdateToastShown = true;
+      showAppToast('Mise à jour prête !', {
+        type: 'info',
+        duration: 0,
+        actionLabel: 'Recharger',
+        onAction: () => window.location.reload()
+      });
+    };
+
     navigator.serviceWorker.register('./sw.js').then((reg) => {
       reg.addEventListener('updatefound', () => {
         const installingWorker = reg.installing;
         if (installingWorker) {
           installingWorker.addEventListener('statechange', () => {
             if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              console.log('[PediaDrill] Nouvelle mise à jour SW prête, rechargement...');
-              window.location.reload();
+              notifySwUpdateReady();
             }
           });
         }
@@ -247,12 +566,8 @@ export function initApp() {
       console.warn('SW registration:', err);
     });
 
-    let swRefreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!swRefreshing) {
-        swRefreshing = true;
-        window.location.reload();
-      }
+      notifySwUpdateReady();
     });
   }
 
@@ -284,19 +599,66 @@ export function setupEventListeners() {
   bindClick('btn-open-stats', () => switchView('stats'));
   bindClick('btn-open-stats-icon', () => switchView('stats'));
 
-  setupStatsEventListeners();
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      studyTracker.pauseTimer();
-    } else {
-      studyTracker.resumeTimer();
-    }
+  // Header & Dashboard v2.0 controls
+  bindClick('btn-open-search-bank', () => {
+    if (typeof openSearchBankModal === 'function') openSearchBankModal();
   });
 
+  bindClick('btn-toggle-theme', () => {
+    const current = getReadingPrefs().theme || 'dark';
+    const nextTheme = current === 'light' ? 'dark' : 'light';
+    resolveSelectedTheme(nextTheme);
+    setReadingPrefs({ theme: nextTheme });
+    syncThemeToggleButton();
+    const themeSel = document.getElementById('settings-theme-select');
+    if (themeSel) themeSel.value = nextTheme;
+    try {
+      localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+    } catch {}
+    firebaseSyncService.pushProfileToFirestore();
+    showAppToast(
+      nextTheme === 'light' ? '☀️ Thème clair médical activé.' : '🌙 Thème sombre clinique activé.',
+      { type: 'info', durationMs: 2000 }
+    );
+  });
+
+  bindClick('btn-open-shortcuts', openShortcutsModal);
+  bindClick('btn-close-shortcuts', () => {
+    if (modals.shortcuts) closeModal(modals.shortcuts);
+  });
+
+  bindClick('btn-launch-exam-sim', () => {
+    if (typeof openExamSimModal === 'function') openExamSimModal();
+  });
+
+  setupStatsEventListeners();
+
+  if (!_appVisibilityListenerBound && typeof document !== 'undefined') {
+    _appVisibilityListenerBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        studyTracker.pauseTimer();
+      } else {
+        studyTracker.resumeTimer();
+      }
+    });
+  }
+
   bindClick('btn-start-random', () => {
-    if (queueEngine.queue.length === 0 && (!queueEngine.selectedChapterIds || queueEngine.selectedChapterIds.length === 0)) {
-      queueEngine.initSession([]);
+    if (queueEngine.queue.length === 0) {
+      const mode = queueEngine.activeDrillMode || 'all';
+      if (mode === 'all' && (!queueEngine.selectedChapterIds || queueEngine.selectedChapterIds.length === 0)) {
+        queueEngine.initSession([]);
+      } else if (mode !== 'all') {
+        const counts = typeof queueEngine.getDrillModeCounts === 'function' ? queueEngine.getDrillModeCounts() : null;
+        if (!counts || (counts[mode] || 0) === 0) {
+          queueEngine.initSession(queueEngine.selectedChapterIds, { mode: 'all', preserveTimestamp: true });
+          updateDashboardUI();
+          showAppToast('Toutes les questions de ce filtre sont maîtrisées ! Retour sur le mode Tout.', { type: 'info' });
+        } else {
+          queueEngine.initSession(queueEngine.selectedChapterIds, { mode, preserveTimestamp: true });
+        }
+      }
     }
     switchView('arena');
   });
@@ -312,7 +674,7 @@ export function setupEventListeners() {
   });
   bindClick('btn-apply-chapters', applyChapterSelection);
   bindClick('btn-close-chapters-modal', () => {
-    if (modals.chapters) modals.chapters.style.display = 'none';
+    if (modals.chapters) closeModal(modals.chapters);
   });
 
   bindClick('btn-submit-answer', handleSubmitQcm);
@@ -328,8 +690,13 @@ export function setupEventListeners() {
 
   const notebookSearchInput = document.getElementById('notebook-search-input');
   if (notebookSearchInput) {
-    const debouncedSearch = debounce((val) => renderNotebookUI(val), 200);
-    notebookSearchInput.oninput = (e) => debouncedSearch(e.target.value);
+    const debouncedSearch = debounce(() => renderNotebookUI(notebookSearchInput.value || ''), 200);
+    notebookSearchInput.oninput = () => {
+      const liveVal = notebookSearchInput.value || '';
+      const clearBtn = document.getElementById('btn-clear-notebook-search');
+      if (clearBtn) clearBtn.style.display = liveVal.trim().length > 0 ? 'inline-flex' : 'none';
+      debouncedSearch();
+    };
   }
 
   const notebookSortSelect = document.getElementById('notebook-sort-by');
@@ -374,6 +741,8 @@ export function setupEventListeners() {
   if (chaptersSearchInput) {
     chaptersSearchInput.oninput = (e) => {
       const filter = e.target.value.toLowerCase();
+      const clearChapBtn = document.getElementById('btn-clear-chapters-search');
+      if (clearChapBtn) clearChapBtn.style.display = filter.trim().length > 0 ? 'inline-flex' : 'none';
       document.querySelectorAll('.chapter-select-item').forEach(item => {
         const title = item.querySelector('span')?.textContent?.toLowerCase() || '';
         item.style.display = title.includes(filter) ? 'flex' : 'none';
@@ -381,26 +750,24 @@ export function setupEventListeners() {
     };
   }
 
-  const openSyncModal = () => {
-    updateModalLocalSummary();
-    const currentUser = firebaseSyncService.user;
-    updateGoogleAccountUI(
-      firebaseSyncService.status,
-      '',
-      currentUser,
-      currentUser ? firebaseSyncService.getLastSyncedText() : 'Non connecté'
-    );
-    if (modals.sync) modals.sync.style.display = 'flex';
-  };
-
   bindClick('btn-header-google-login', openSyncModal);
   bindClick('btn-open-user-profile', openSyncModal);
   bindClick('btn-close-sync-modal', () => {
-    if (modals.sync) modals.sync.style.display = 'none';
+    if (modals.sync) closeModal(modals.sync);
   });
 
   const btnModalGoogleLogin = document.getElementById('btn-modal-google-login');
   if (btnModalGoogleLogin) {
+    const defaultGoogleBtnHtml = `
+      <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+      </svg>
+      <span>Se connecter avec Google</span>
+    `;
+
     btnModalGoogleLogin.onclick = async () => {
       if (!firebaseSyncService.hasConfig()) {
         const panel = document.getElementById('firebase-config-panel');
@@ -414,24 +781,21 @@ export function setupEventListeners() {
       btnModalGoogleLogin.disabled = true;
       btnModalGoogleLogin.innerHTML = '<span>Connexion Google en cours...</span>';
 
-      const res = await firebaseSyncService.signInWithGoogle();
-      btnModalGoogleLogin.disabled = false;
-      btnModalGoogleLogin.innerHTML = `
-        <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        <span>Se connecter avec Google</span>
-      `;
-
-      if (res.success && res.user) {
-        updateDashboardUI();
-        if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
-        showAppToast(`✅ Bienvenue ${res.user.displayName || res.user.email} ! Progression synchronisée avec Google.`, { type: 'success' });
-      } else if (!res.success && res.error) {
-        showAppToast(`❌ ${res.error}`, { type: 'error' });
+      try {
+        const res = await firebaseSyncService.signInWithGoogle();
+        if (res && res.success && res.user) {
+          updateDashboardUI();
+          if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
+          showAppToast(`✅ Bienvenue ${res.user.displayName || res.user.email} ! Progression synchronisée avec Google.`, { type: 'success' });
+        } else if (res && !res.success && res.error) {
+          showAppToast(`❌ ${res.error}`, { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Google login error:', err);
+        showAppToast(`❌ ${err?.message || 'Erreur lors de la connexion Google.'}`, { type: 'error' });
+      } finally {
+        btnModalGoogleLogin.disabled = false;
+        btnModalGoogleLogin.innerHTML = defaultGoogleBtnHtml;
       }
     };
   }
@@ -446,9 +810,13 @@ export function setupEventListeners() {
         isDanger: true
       });
       if (ok) {
-        await firebaseSyncService.signOut();
-        updateDashboardUI();
-        showAppToast('Déconnecté du compte Google.');
+        try {
+          await firebaseSyncService.signOut();
+          updateDashboardUI();
+          showAppToast('Déconnecté du compte Google.');
+        } catch (err) {
+          showAppToast(`❌ ${err?.message || 'Échec de déconnexion.'}`, { type: 'error' });
+        }
       }
     };
   }
@@ -458,15 +826,21 @@ export function setupEventListeners() {
     btnFirestorePush.onclick = async () => {
       btnFirestorePush.disabled = true;
       btnFirestorePush.innerHTML = '<span>Sauvegarde vers le Cloud...</span>';
-      const res = await firebaseSyncService.pushToFirestore();
-      btnFirestorePush.disabled = false;
-      btnFirestorePush.innerHTML = '<i data-lucide="upload-cloud"></i> <span>📤 Envoyer au Cloud</span>';
-      refreshLucide(btnFirestorePush);
-      updateModalLocalSummary();
-      if (res.success) {
-        showAppToast('✅ Progression & notes de raisonnement sauvegardées sur Google Cloud !', { type: 'success' });
-      } else {
-        showAppToast('❌ ' + (res.error || 'Échec de sauvegarde'), { type: 'error' });
+      try {
+        const res = await firebaseSyncService.pushToFirestore();
+        if (res && res.success) {
+          showAppToast('✅ Progression & notes de raisonnement sauvegardées sur Google Cloud !', { type: 'success' });
+        } else {
+          showAppToast('❌ ' + ((res && res.error) || 'Échec de sauvegarde'), { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Force push error:', err);
+        showAppToast(`❌ ${err?.message || 'Échec de sauvegarde Cloud.'}`, { type: 'error' });
+      } finally {
+        btnFirestorePush.disabled = false;
+        btnFirestorePush.innerHTML = '<i data-lucide="upload-cloud"></i> <span>Envoyer au Cloud</span>';
+        refreshLucide(btnFirestorePush);
+        updateModalLocalSummary();
       }
     };
   }
@@ -476,17 +850,26 @@ export function setupEventListeners() {
     btnFirestorePull.onclick = async () => {
       btnFirestorePull.disabled = true;
       btnFirestorePull.innerHTML = '<span>Récupération du Cloud...</span>';
-      const res = await firebaseSyncService.pullFromFirestore();
-      btnFirestorePull.disabled = false;
-      btnFirestorePull.innerHTML = '<i data-lucide="download-cloud"></i> <span>📥 Récupérer du Cloud</span>';
-      refreshLucide(btnFirestorePull);
-      updateModalLocalSummary();
-      if (res.success) {
-        updateDashboardUI();
-        if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
-        showAppToast('✅ Progression et notes récupérées et fusionnées avec succès depuis Google Cloud !', { type: 'success' });
-      } else {
-        showAppToast('❌ ' + (res.error || 'Échec de récupération'), { type: 'error' });
+      try {
+        const res = await firebaseSyncService.pullFromFirestore();
+        if (res && res.success) {
+          applyReadingPrefs();
+          syncThemeToggleButton();
+          updateDashboardUI();
+          if (appState.currentView === 'notebook') renderNotebookUI(notebookSearchInput?.value || '');
+          if (appState.currentView === 'stats') renderStatsUI();
+          showAppToast('✅ Progression et notes récupérées et fusionnées avec succès depuis Google Cloud !', { type: 'success' });
+        } else {
+          showAppToast('❌ ' + ((res && res.error) || 'Échec de récupération'), { type: 'error' });
+        }
+      } catch (err) {
+        console.error('Force pull error:', err);
+        showAppToast(`❌ ${err?.message || 'Échec de récupération Cloud.'}`, { type: 'error' });
+      } finally {
+        btnFirestorePull.disabled = false;
+        btnFirestorePull.innerHTML = '<i data-lucide="download-cloud"></i> <span>Récupérer du Cloud</span>';
+        refreshLucide(btnFirestorePull);
+        updateModalLocalSummary();
       }
     };
   }
@@ -517,34 +900,120 @@ export function setupEventListeners() {
     showAppToast('✅ Configuration Firebase enregistrée et initialisée ! Vous pouvez maintenant vous connecter avec Google.', { type: 'success' });
   });
 
-  bindClick('btn-export-json', () => {
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(queueEngine.exportState());
-    const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `pediadrile_backup_${Date.now()}.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
-  });
+  // Multi-module v3 Local Backup Export (wired in both Sync & Settings modals)
+  bindClick('btn-export-json', appExportFullBackupFile);
+  bindClick('btn-export-backup', appExportFullBackupFile);
+  bindClick('btn-settings-export-backup', appExportFullBackupFile);
 
-  bindClick('btn-import-json', () => {
-    document.getElementById('file-import-input')?.click();
-  });
+  // Multi-module v3 Local Backup Import trigger (wired in both Sync & Settings modals)
+  const triggerFileImport = () => {
+    const input = document.getElementById('file-import-input');
+    if (input) {
+      input.value = '';
+      input.click();
+    }
+  };
+  bindClick('btn-import-json', triggerFileImport);
+  bindClick('btn-import-backup', triggerFileImport);
+  bindClick('btn-settings-import-backup', triggerFileImport);
 
   const fileImportInput = document.getElementById('file-import-input');
   if (fileImportInput) {
     fileImportInput.onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = (event) => {
-        const ok = queueEngine.importState(event.target.result);
-        if (ok) {
+      reader.onerror = () => {
+        fileImportInput.value = '';
+        showAppToast('❌ Impossible de lire ce fichier de sauvegarde.', { type: 'error' });
+      };
+      reader.onload = async (event) => {
+        const rawText = String(event?.target?.result || '');
+        fileImportInput.value = '';
+
+        let parsed;
+        try {
+          parsed = JSON.parse(rawText);
+        } catch {
+          showAppToast('❌ Fichier JSON invalide ou corrompu.', { type: 'error' });
+          return;
+        }
+
+        const isValidV3 = Boolean(parsed && typeof parsed === 'object' && parsed.version === 3 && parsed.modules && typeof parsed.modules === 'object');
+        const isValidLegacy = Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed) && (
+          (parsed.stats && typeof parsed.stats === 'object') ||
+          Array.isArray(parsed.queue) ||
+          Array.isArray(parsed.reasoningNotes)
+        ));
+
+        if (!isValidV3 && !isValidLegacy) {
+          showAppToast('❌ Format de sauvegarde PédiaDrill non reconnu.', { type: 'error' });
+          return;
+        }
+
+        const previewMsg = appBuildBackupPreviewMessage(parsed);
+        const confirmed = await showConfirmModal({
+          title: 'Restaurer la sauvegarde ?',
+          message: previewMsg,
+          confirmLabel: 'Restaurer et fusionner',
+          cancelLabel: 'Annuler',
+          isDanger: false
+        });
+
+        if (!confirmed) return;
+
+        const res = typeof queueEngine.importFullBackup === 'function'
+          ? queueEngine.importFullBackup(parsed)
+          : { success: queueEngine.importState(rawText), version: 2, modulesRestored: 1, notesRestored: 0 };
+
+        if (res && res.success) {
+          if (studyTracker && typeof studyTracker.reloadForModule === 'function') {
+            studyTracker.reloadForModule();
+          }
+          if (lessonTracker && typeof lessonTracker.reloadForModule === 'function') {
+            lessonTracker.reloadForModule();
+          }
+
+          // Rehydrate restored UI preferences immediately
+          try {
+            if (typeof localStorage !== 'undefined') {
+              const savedTheme = localStorage.getItem('pedia_theme');
+              const savedFont = localStorage.getItem('pedia_font_size');
+              const savedGoal = localStorage.getItem('pedia_custom_daily_goal');
+              setReadingPrefs({
+                theme: savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : undefined,
+                fontSize: savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg' ? savedFont : undefined
+              });
+              setCustomDailyGoal(savedGoal);
+            }
+          } catch {}
+          syncThemeToggleButton();
+
+          resetArenaSessionState();
+          firebaseSyncService.triggerAutoPush(true);
           updateDashboardUI();
-          showAppToast('✅ Progression importée avec succès !', { type: 'success' });
-          if (modals.sync) modals.sync.style.display = 'none';
+          updateArenaDailyBadge();
+          updateModalLocalSummary();
+          renderLessonTrackerUI();
+
+          if (appState.currentView === 'notebook') {
+            renderNotebookUI(notebookSearchInput?.value || '');
+          } else if (appState.currentView === 'stats') {
+            renderStatsUI();
+          } else if (appState.currentView === 'arena') {
+            loadNextArenaQuestion();
+          }
+
+          if (modals.sync && modals.sync.style.display === 'flex') closeModal(modals.sync);
+          if (modals.settings && modals.settings.style.display === 'flex') closeModal(modals.settings);
+
+          showAppToast(
+            `✅ Sauvegarde restaurée (${res.modulesRestored || 1} module(s), ${res.notesRestored || 0} fiche(s) IA) !`,
+            { type: 'success' }
+          );
         } else {
-          showAppToast('❌ Fichier JSON invalide.', { type: 'error' });
+          showAppToast(`❌ ${(res && res.error) || 'Échec de la restauration JSON.'}`, { type: 'error' });
         }
       };
       reader.readAsText(file);
@@ -556,9 +1025,9 @@ export function setupEventListeners() {
     versionBadgeEl.textContent = `v${CURRENT_APP_VERSION}`;
   }
 
-  bindClick('btn-open-settings', openSettingsModal);
+  bindClick('btn-open-settings', () => openSettingsModal());
   bindClick('btn-close-settings-modal', () => {
-    if (modals.settings) modals.settings.style.display = 'none';
+    if (modals.settings) closeModal(modals.settings);
   });
 
   const geminiKeyInput = document.getElementById('settings-gemini-key');
@@ -637,6 +1106,31 @@ export function setupEventListeners() {
       getClinicalModePreference();
     }
 
+    const themeSelect = document.getElementById('settings-theme-select');
+    const fontSizeSelect = document.getElementById('settings-font-size-select');
+    if (themeSelect || fontSizeSelect) {
+      const nextTheme = themeSelect ? resolveSelectedTheme(themeSelect.value) : undefined;
+      const nextFontSize = fontSizeSelect ? fontSizeSelect.value : undefined;
+      setReadingPrefs({ theme: nextTheme, fontSize: nextFontSize });
+      syncThemeToggleButton();
+    }
+
+    const dailyGoalModeSelect = document.getElementById('settings-daily-goal-mode');
+    const dailyGoalValueInput = document.getElementById('settings-daily-goal-value');
+    if (dailyGoalModeSelect) {
+      if (dailyGoalModeSelect.value === 'custom') {
+        const parsedGoal = Number(dailyGoalValueInput?.value || 60);
+        setCustomDailyGoal(Number.isFinite(parsedGoal) && parsedGoal >= 10 ? parsedGoal : 60);
+      } else {
+        setCustomDailyGoal(null);
+      }
+    }
+
+    const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
+    if (syncGeminiChk) {
+      setSyncGeminiKeysPreference(Boolean(syncGeminiChk.checked));
+    }
+
     if (translateLangSelect) {
       setHighlightTranslateLang(translateLangSelect.value);
     }
@@ -651,7 +1145,7 @@ export function setupEventListeners() {
     const keyCount = geminiService.getKeyCount();
     const keyInfo = keyCount > 0 ? `${keyCount} clé${keyCount > 1 ? 's' : ''} Gemini` : 'Aucune clé Gemini';
     showAppToast(`✅ Paramètres enregistrés (${keyInfo}) !`, { type: 'success' });
-    if (modals.settings) modals.settings.style.display = 'none';
+    if (modals.settings) closeModal(modals.settings);
 
     updateDashboardUI();
     updateArenaDailyBadge();
@@ -664,19 +1158,64 @@ export function setupEventListeners() {
 
   bindClick('btn-close-update-modal', () => {
     if (updateService) updateService.closeUpdateModal();
-    else if (modals.update) modals.update.style.display = 'none';
+    else if (modals.update) closeModal(modals.update);
   });
 
   bindClick('btn-update-later', () => {
     if (updateService) updateService.closeUpdateModal();
-    else if (modals.update) modals.update.style.display = 'none';
+    else if (modals.update) closeModal(modals.update);
   });
 
+  // Safe, state-aware modal backdrop click handler (never blindly hides #modal-error or active exam)
   window.onclick = (e) => {
     const mMap = getDomModals();
-    [mMap.error, mMap.chapters, mMap.sync, mMap.settings, mMap.update].forEach(m => {
-      if (m && e.target === m) m.style.display = 'none';
-    });
+    const target = e.target;
+    if (!target) return;
+
+    if (mMap.error && target === mMap.error) {
+      closeErrorModalAndContinue();
+      return;
+    }
+    if (mMap.clinicalSummary && target === mMap.clinicalSummary) {
+      window.closeClinicalCaseSummaryModal?.();
+      return;
+    }
+    if (mMap.examSim && target === mMap.examSim) {
+      if (typeof closeExamSimModal === 'function') closeExamSimModal();
+      else closeModal(mMap.examSim);
+      return;
+    }
+    if (mMap.searchBank && target === mMap.searchBank) {
+      if (typeof closeSearchBankModal === 'function') closeSearchBankModal();
+      else closeModal(mMap.searchBank);
+      return;
+    }
+    if (mMap.confirm && target === mMap.confirm) {
+      resolvePendingConfirmModal(false);
+      return;
+    }
+    if (mMap.update && target === mMap.update) {
+      if (updateService && typeof updateService.closeUpdateModal === 'function') {
+        updateService.closeUpdateModal();
+      } else {
+        closeModal(mMap.update);
+      }
+      return;
+    }
+
+    const simpleBackdropModals = [
+      mMap.chapters,
+      mMap.sync,
+      mMap.settings,
+      mMap.shortcuts,
+      mMap.manualLesson
+    ];
+    for (const m of simpleBackdropModals) {
+      if (m && target === m) {
+        closeModal(m);
+        return;
+      }
+    }
   };
 }
 
@@ -684,51 +1223,136 @@ export function setupEventListeners() {
 // KEYBOARD SHORTCUTS
 // ============================================================================
 export function setupKeyboardShortcuts() {
+  if (_appGlobalListenersBound || typeof window === 'undefined') return;
+  _appGlobalListenersBound = true;
+
   window.addEventListener('keydown', (e) => {
-    const confirmModal = document.getElementById('modal-app-confirm');
-    if (confirmModal && confirmModal.style.display === 'flex') {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        resolvePendingConfirmModal(false);
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        resolvePendingConfirmModal(true);
-      }
+    const keyLower = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+
+    // 1. Ctrl+K / Cmd+K -> Global Question Bank Search
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && keyLower === 'k') {
+      const confirmEl = document.getElementById('modal-app-confirm');
+      if (confirmEl && confirmEl.style.display === 'flex') return;
+      if (typeof isExamSimActive === 'function' && isExamSimActive()) return;
+      e.preventDefault();
+      if (typeof openSearchBankModal === 'function') openSearchBankModal();
       return;
     }
 
+    // 2. Ctrl+Enter / Cmd+Enter inside CROQ textarea -> Evaluate CROQ
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key === 'Enter') {
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.id === 'arena-croq-input') {
+        e.preventDefault();
+        handleSubmitCroq();
+        return;
+      }
+    }
+
+    // 3. Never fire single-key shortcuts when Ctrl/Meta/Alt modifiers are pressed (protects Ctrl+C, Ctrl+A, etc.)
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+
+    // 4. Confirm modal: handled by uiDialogs.js openModal (danger-safe); block background shortcuts
+    const confirmModal = document.getElementById('modal-app-confirm');
+    if (confirmModal && confirmModal.style.display === 'flex') {
+      return;
+    }
+
+    // 5. Lightbox modal
     const lightboxModal = document.getElementById('media-lightbox-modal');
     if (lightboxModal && lightboxModal.style.display === 'flex') {
       if (e.key === 'Escape') {
         e.preventDefault();
         window.closeMediaLightbox?.();
-        return;
       }
+      return;
     }
 
+    // 6. Error modal: Enter or Escape closes cleanly; Space scrolls normally (NEVER dismisses!)
     const modals = getDomModals();
     if (modals.error && modals.error.style.display === 'flex') {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
         closeErrorModalAndContinue();
       }
       return;
     }
 
+    // 7. Clinical Case Summary modal: Enter or Escape closes; Space scrolls normally
     if (modals.clinicalSummary && modals.clinicalSummary.style.display === 'flex') {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
         window.closeClinicalCaseSummaryModal?.();
       }
       return;
     }
 
-    const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-    if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') {
+    // 8. Any other modal open -> let openModal's own Escape/Tab handlers handle it, block Arena shortcuts
+    if (isAnyModalOpen()) {
       return;
     }
 
+    // 9. AI Chatbox open: Escape closes chatbox; block Arena single-key shortcuts while open
+    if (appCheckAiChatboxOpen()) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        appCloseAiChatbox();
+      }
+      return;
+    }
+
+    // 10. Ignore single-key shortcuts while typing in inputs, textareas, selects, or editable zones
+    const activeEl = document.activeElement;
+    const activeTag = activeEl && activeEl.tagName ? activeEl.tagName.toLowerCase() : '';
+    if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || (activeEl && activeEl.isContentEditable)) {
+      return;
+    }
+
+    // 11. Global '?' shortcut -> Keyboard Shortcuts Cheatsheet
+    if (e.key === '?') {
+      e.preventDefault();
+      openShortcutsModal();
+      return;
+    }
+
+    // 12. Arena-specific keyboard shortcuts
     if (appState.currentView === 'arena') {
+      const isScrollClinical = Boolean(
+        appState.isClinicalRunActive &&
+        appState.clinicalRunState &&
+        appState.clinicalRunState.mode === 'scroll'
+      );
+
+      // Always-available Arena tool shortcuts
+      if (keyLower === 'z') {
+        e.preventDefault();
+        appToggleZenMode();
+        return;
+      }
+      if (keyLower === 't') {
+        e.preventDefault();
+        appToggleAiChatbox();
+        return;
+      }
+      if (keyLower === 'h') {
+        e.preventDefault();
+        if (typeof toggleArenaChapterSpoiler === 'function') toggleArenaChapterSpoiler();
+        return;
+      }
+      if (keyLower === 'f') {
+        e.preventDefault();
+        if (typeof toggleCurrentQuestionFlag === 'function') toggleCurrentQuestionFlag();
+        return;
+      }
+      if (e.key === 'E') {
+        e.preventDefault();
+        if (typeof toggleArenaMediaSpoiler === 'function') toggleArenaMediaSpoiler();
+        return;
+      }
+
+      // Sequential clinical case navigation
       if (appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -740,6 +1364,11 @@ export function setupKeyboardShortcuts() {
           window.navClinicalSequentialStep?.(1);
           return;
         }
+      }
+
+      // Disable single-question history / QCM / snooze shortcuts during scroll clinical mode
+      if (isScrollClinical) {
+        return;
       }
 
       if (e.key === 'ArrowLeft') {
@@ -767,11 +1396,25 @@ export function setupKeyboardShortcuts() {
       if (['1', '2', '3', '4', '5'].includes(e.key)) {
         e.preventDefault();
         selectOptionByIndex(parseInt(e.key, 10) - 1);
-      } else if (['a', 'b', 'c', 'd', 'e'].includes(e.key.toLowerCase())) {
+      } else if (['a', 'b', 'c', 'd'].includes(keyLower)) {
         e.preventDefault();
-        const idx = e.key.toLowerCase().charCodeAt(0) - 97;
+        const idx = keyLower.charCodeAt(0) - 97;
         selectOptionByIndex(idx);
-      } else if (e.key === 's' || e.key === 'S') {
+      } else if (e.key === 'e') {
+        const hasOptionE = Boolean(
+          !appState.isCurrentQuestionAnswered &&
+          appState.currentQuestion &&
+          !appState.currentQuestion.is_croq &&
+          Array.isArray(appState.currentQuestion.options) &&
+          appState.currentQuestion.options.length >= 5
+        );
+        e.preventDefault();
+        if (hasOptionE) {
+          selectOptionByIndex(4);
+        } else if (typeof toggleArenaMediaSpoiler === 'function') {
+          toggleArenaMediaSpoiler();
+        }
+      } else if (keyLower === 's') {
         if (!appState.isCurrentQuestionAnswered) {
           e.preventDefault();
           window.snoozeCurrentQuestionForToday?.();

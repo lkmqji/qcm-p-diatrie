@@ -189,84 +189,91 @@ export async function translateWithGoogle(text, targetLang = getHighlightTransla
   }
 
   const langMeta = getTranslateLanguageMeta(targetLang);
-  const chunks = splitTextIntoTranslateChunks(cleanText, 900);
+  const paragraphs = cleanText.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
   const timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 6500;
   const externalSignal = options.signal || null;
 
-  const translatedParts = [];
+  const translatedParagraphs = [];
   let detectedSourceLang = '';
 
-  for (const chunk of chunks) {
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    let timeoutId = null;
-    let abortListener = null;
+  for (const paragraph of paragraphs) {
+    const chunks = splitTextIntoTranslateChunks(paragraph, 900);
+    const translatedParts = [];
 
-    if (controller) {
-      if (externalSignal) {
-        if (externalSignal.aborted) {
-          throw createTranslateError('ABORTED', 'Traduction annulée.');
+    for (const chunk of chunks) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      let timeoutId = null;
+      let abortListener = null;
+
+      if (controller) {
+        if (externalSignal) {
+          if (externalSignal.aborted) {
+            throw createTranslateError('ABORTED', 'Traduction annulée.');
+          }
+          abortListener = () => controller.abort();
+          externalSignal.addEventListener('abort', abortListener, { once: true });
         }
-        abortListener = () => controller.abort();
-        externalSignal.addEventListener('abort', abortListener, { once: true });
+        timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       }
-      timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+      const url =
+        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(langMeta.code)}&dt=t&q=${encodeURIComponent(chunk)}`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          signal: controller ? controller.signal : undefined
+        });
+
+        if (!response || !response.ok) {
+          const status = response ? response.status : 0;
+          throw createTranslateError(
+            status === 429 ? 'RATE_LIMITED' : 'HTTP_ERROR',
+            status === 429
+              ? 'Limite temporaire Google Traduction atteinte.'
+              : `Erreur Google Traduction (HTTP ${status || 'inconnu'}).`
+          );
+        }
+
+        const data = await response.json();
+        const parsed = parseGoogleTranslateResponse(data);
+        translatedParts.push(parsed.translatedText);
+        if (!detectedSourceLang && parsed.detectedSourceLang) {
+          detectedSourceLang = parsed.detectedSourceLang;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          if (externalSignal && externalSignal.aborted) {
+            throw createTranslateError('ABORTED', 'Traduction annulée.');
+          }
+          throw createTranslateError('TIMEOUT_ERROR', 'Délai dépassé lors de la connexion à Google Traduction.');
+        }
+        if (err && err.code) {
+          throw err;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw createTranslateError(
+            'OFFLINE_ERROR',
+            'Traduction indisponible hors-ligne. Vérifiez votre connexion Internet.'
+          );
+        }
+        throw createTranslateError(
+          'NETWORK_ERROR',
+          'Impossible de joindre Google Traduction pour le moment.'
+        );
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (externalSignal && abortListener) {
+          externalSignal.removeEventListener('abort', abortListener);
+        }
+      }
     }
 
-    const url =
-      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(langMeta.code)}&dt=t&q=${encodeURIComponent(chunk)}`;
-
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        signal: controller ? controller.signal : undefined
-      });
-
-      if (!response || !response.ok) {
-        const status = response ? response.status : 0;
-        throw createTranslateError(
-          status === 429 ? 'RATE_LIMITED' : 'HTTP_ERROR',
-          status === 429
-            ? 'Limite temporaire Google Traduction atteinte.'
-            : `Erreur Google Traduction (HTTP ${status || 'inconnu'}).`
-        );
-      }
-
-      const data = await response.json();
-      const parsed = parseGoogleTranslateResponse(data);
-      translatedParts.push(parsed.translatedText);
-      if (!detectedSourceLang && parsed.detectedSourceLang) {
-        detectedSourceLang = parsed.detectedSourceLang;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') {
-        if (externalSignal && externalSignal.aborted) {
-          throw createTranslateError('ABORTED', 'Traduction annulée.');
-        }
-        throw createTranslateError('TIMEOUT_ERROR', 'Délai dépassé lors de la connexion à Google Traduction.');
-      }
-      if (err && err.code) {
-        throw err;
-      }
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        throw createTranslateError(
-          'OFFLINE_ERROR',
-          'Traduction indisponible hors-ligne. Vérifiez votre connexion Internet.'
-        );
-      }
-      throw createTranslateError(
-        'NETWORK_ERROR',
-        'Impossible de joindre Google Traduction pour le moment.'
-      );
-    } finally {
-      if (timeoutId) clearTimeout(timeoutId);
-      if (externalSignal && abortListener) {
-        externalSignal.removeEventListener('abort', abortListener);
-      }
-    }
+    translatedParagraphs.push(translatedParts.join(' ').trim());
   }
 
   return {
-    translatedText: translatedParts.join(' ').trim(),
+    translatedText: translatedParagraphs.join('\n\n').trim(),
     detectedSourceLang,
     targetLang: langMeta.code,
     provider: 'google'

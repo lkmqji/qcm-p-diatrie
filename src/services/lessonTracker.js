@@ -1,7 +1,11 @@
 // Lesson Timer & Study Time Tracking Service for PédiaDrill
-// Tracks focused study time per lesson/chapter with persistent stopwatch, background tracking, and summary analytics.
+// Tracks focused study time per lesson/chapter with persistent global stopwatch, background tracking, deletion tombstones, and multi-module analytics.
 import { resolveStorageKey } from './storageScope.js';
-import { getActiveModuleId, MEDICAL_YEARS, findModuleById } from './moduleCatalog.js';
+import { getActiveModuleId, MEDICAL_YEARS, findModuleById, normalizeModuleId } from './moduleCatalog.js';
+
+const GLOBAL_LESSON_TIMER_KEY = 'pedia_lesson_tracker_state_v1';
+const GLOBAL_LESSON_CLEARED_KEY = 'pedia_lesson_timer_cleared_at';
+const GLOBAL_DELETED_LESSON_SESSIONS_KEY = 'pedia_deleted_lesson_session_ids_v1';
 
 function getAllLessonSessionStorageKeys() {
   const keys = new Set(['pedia_lesson_sessions_v1', 'mod_psychiatrie_lesson_sessions']);
@@ -20,12 +24,12 @@ function getAllLessonSessionStorageKeys() {
 function inferModuleFromStorageKey(storageKey) {
   if (!storageKey || storageKey === 'pedia_lesson_sessions_v1') return 'pediatrie';
   const match = storageKey.match(/^mod_(.+)_lesson_sessions$/);
-  return match ? match[1] : 'pediatrie';
+  return match ? normalizeModuleId(match[1]) : 'pediatrie';
 }
 
-export function identifySessionModule(sess) {
+export function identifySessionModule(sess, fallbackMod = 'pediatrie') {
   if (sess && sess.moduleId) {
-    return (sess.moduleId === 'psychiatrie_5') ? 'psychiatrie' : sess.moduleId;
+    return normalizeModuleId(sess.moduleId);
   }
   const chId = sess && sess.chapterId;
   const name = sess && sess.lessonName ? sess.lessonName.trim().toLowerCase() : '';
@@ -50,38 +54,51 @@ export function identifySessionModule(sess) {
     }
   }
 
-  return 'pediatrie';
+  return normalizeModuleId(fallbackMod || 'pediatrie');
 }
 
 function getLessonStateKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_tracker_state') : 'pedia_lesson_tracker_state_v1';
+  // Always stored globally (matching Firestore profile/state.activeLessonTimer) so switching modules never kills a running stopwatch
+  return GLOBAL_LESSON_TIMER_KEY;
 }
 
-function getLessonSessionsKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_sessions') : 'pedia_lesson_sessions_v1';
+function getLessonSessionsKey(moduleId = null) {
+  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_sessions', moduleId) : 'pedia_lesson_sessions_v1';
 }
 
 function getLessonClearedKey() {
-  return typeof resolveStorageKey === 'function' ? resolveStorageKey('lesson_timer_cleared') : 'pedia_lesson_timer_cleared_at';
+  return GLOBAL_LESSON_CLEARED_KEY;
 }
 
 export class LessonTracker {
   constructor() {
     this.activeTimer = this.loadActiveTimer();
     this.sessions = this.loadSessions();
+    this.deletedSessionIds = this.loadDeletedSessionIds();
     this.lastTimerClearedAt = (typeof localStorage !== 'undefined') ? Number(localStorage.getItem(getLessonClearedKey()) || 0) : 0;
   }
 
   reloadForModule() {
-    this.activeTimer = this.loadActiveTimer();
+    // Keep global activeTimer intact when switching modules; only reload scoped sessions & tombstones
     this.sessions = this.loadSessions();
-    this.lastTimerClearedAt = (typeof localStorage !== 'undefined') ? Number(localStorage.getItem(getLessonClearedKey()) || 0) : 0;
+    this.deletedSessionIds = this.loadDeletedSessionIds();
   }
 
   loadActiveTimer() {
     try {
       if (typeof localStorage === 'undefined') return null;
-      const raw = localStorage.getItem(getLessonStateKey());
+      let raw = localStorage.getItem(getLessonStateKey());
+      // One-time migration fallback if a legacy per-module active timer existed
+      if (!raw && typeof resolveStorageKey === 'function') {
+        const legacyScopedKey = resolveStorageKey('lesson_tracker_state');
+        if (legacyScopedKey !== getLessonStateKey()) {
+          raw = localStorage.getItem(legacyScopedKey);
+          if (raw) {
+            localStorage.setItem(getLessonStateKey(), raw);
+            localStorage.removeItem(legacyScopedKey);
+          }
+        }
+      }
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.lessonName) {
@@ -108,10 +125,10 @@ export class LessonTracker {
     }
   }
 
-  loadSessions() {
+  loadSessions(moduleId = null) {
     try {
       if (typeof localStorage === 'undefined') return [];
-      const raw = localStorage.getItem(getLessonSessionsKey());
+      const raw = localStorage.getItem(getLessonSessionsKey(moduleId));
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed : [];
@@ -121,13 +138,38 @@ export class LessonTracker {
     }
   }
 
-  saveSessions() {
+  saveSessions(moduleId = null, sessionsList = null) {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(getLessonSessionsKey(), JSON.stringify(this.sessions));
+      const targetList = Array.isArray(sessionsList) ? sessionsList : this.sessions;
+      localStorage.setItem(getLessonSessionsKey(moduleId), JSON.stringify(targetList));
     } catch (e) {
       console.warn('Failed to save lesson sessions:', e);
     }
+  }
+
+  loadDeletedSessionIds() {
+    try {
+      if (typeof localStorage === 'undefined') return new Set();
+      const raw = localStorage.getItem(GLOBAL_DELETED_LESSON_SESSIONS_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? new Set(parsed.filter(Boolean)) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  saveDeletedSessionIds() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      const list = Array.from(this.deletedSessionIds).slice(-500);
+      localStorage.setItem(GLOBAL_DELETED_LESSON_SESSIONS_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  getDeletedSessionIds() {
+    return Array.from(this.deletedSessionIds || []);
   }
 
   getTodayDateStr() {
@@ -153,7 +195,7 @@ export class LessonTracker {
     const cleanName = (lessonName || '').trim() || 'Leçon sans titre';
     const now = Date.now();
     const offsetMs = Math.max(0, Math.floor((Number(offsetSeconds) || 0) * 1000));
-    const activeModId = moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const activeModId = normalizeModuleId(moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
 
     this.activeTimer = {
       lessonName: cleanName,
@@ -171,9 +213,6 @@ export class LessonTracker {
     return this.activeTimer;
   }
 
-  /**
-   * Pause the active timer
-   */
   pauseTimer() {
     if (!this.activeTimer || !this.activeTimer.isRunning || this.activeTimer.isPaused) {
       return this.activeTimer;
@@ -190,9 +229,6 @@ export class LessonTracker {
     return this.activeTimer;
   }
 
-  /**
-   * Resume the active timer
-   */
   resumeTimer() {
     if (!this.activeTimer || !this.activeTimer.isRunning || !this.activeTimer.isPaused) {
       return this.activeTimer;
@@ -208,12 +244,12 @@ export class LessonTracker {
 
   /**
    * Merge remote active timer from multi-device Firestore synchronization
+   * Strictly honors timestamps so stale remote snapshots NEVER resurrect a locally stopped/cancelled timer.
    */
   mergeActiveTimer(remoteTimer, remoteUpdatedAt = null) {
     const localUpdatedAt = this.getLastTimerUpdatedAt();
-    const rUpdatedAt = (remoteTimer && remoteTimer.updatedAt) || Number(remoteUpdatedAt) || 0;
+    const rUpdatedAt = (remoteTimer && Number(remoteTimer.updatedAt)) || Number(remoteUpdatedAt) || 0;
 
-    // If remote explicitly cleared the timer more recently than local update
     if (!remoteTimer) {
       if (rUpdatedAt > localUpdatedAt && this.activeTimer) {
         this.activeTimer = null;
@@ -224,9 +260,7 @@ export class LessonTracker {
       return false;
     }
 
-    // Remote has an active timer:
-    // If local has no active timer, or remote is strictly newer
-    if (!this.activeTimer || rUpdatedAt > localUpdatedAt) {
+    if (rUpdatedAt > localUpdatedAt) {
       this.activeTimer = { ...remoteTimer };
       this.saveActiveTimer();
       return true;
@@ -235,9 +269,6 @@ export class LessonTracker {
     return false;
   }
 
-  /**
-   * Get total elapsed time in milliseconds
-   */
   getElapsedTimeMs() {
     if (!this.activeTimer || !this.activeTimer.isRunning) return 0;
     let totalMs = this.activeTimer.accumulatedMs || 0;
@@ -247,11 +278,25 @@ export class LessonTracker {
     return totalMs;
   }
 
-  /**
-   * Get total elapsed time in whole seconds
-   */
   getElapsedTimeSeconds() {
     return Math.floor(this.getElapsedTimeMs() / 1000);
+  }
+
+  /**
+   * Persist a new session into its own module's storage partition
+   */
+  _persistSessionToModuleStorage(session) {
+    const targetMod = normalizeModuleId(session.moduleId || getActiveModuleId());
+    const activeMod = normalizeModuleId(typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+
+    if (targetMod === activeMod) {
+      this.sessions.unshift(session);
+      this.saveSessions(targetMod, this.sessions);
+    } else {
+      const modSessions = this.loadSessions(targetMod);
+      modSessions.unshift(session);
+      this.saveSessions(targetMod, modSessions);
+    }
   }
 
   /**
@@ -263,13 +308,13 @@ export class LessonTracker {
     const durationSeconds = Math.max(1, Math.floor(Number(sessionData.durationSeconds) || 0));
     const now = Date.now();
     const dateStr = sessionData.dateStr || this.getTodayDateStr();
-    const activeModId = sessionData.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const targetModId = normalizeModuleId(sessionData.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
 
     const session = {
       id: `sess_manual_${now}_${Math.random().toString(36).substring(2, 7)}`,
       lessonName: cleanName,
       chapterId: sessionData.chapterId || null,
-      moduleId: activeModId,
+      moduleId: targetModId,
       startTime: now - (durationSeconds * 1000),
       endTime: now,
       durationSeconds,
@@ -277,39 +322,36 @@ export class LessonTracker {
       isManual: true
     };
 
-    this.sessions.unshift(session);
-    this.saveSessions();
+    this._persistSessionToModuleStorage(session);
     return session;
   }
 
   /**
-   * Stop active timer and record session in persistent history
+   * Stop active timer and record session in its originating module's persistent history
    */
   stopAndSaveSession() {
     if (!this.activeTimer) return null;
 
     const durationSeconds = this.getElapsedTimeSeconds();
     if (durationSeconds < 1) {
-      // Too short to record as a meaningful session
       this.cancelTimer();
       return null;
     }
 
     const now = Date.now();
-    const activeModId = this.activeTimer.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
+    const originModId = normalizeModuleId(this.activeTimer.moduleId || (typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie'));
     const session = {
       id: `sess_${now}_${Math.random().toString(36).substring(2, 7)}`,
       lessonName: this.activeTimer.lessonName,
       chapterId: this.activeTimer.chapterId || null,
-      moduleId: activeModId,
+      moduleId: originModId,
       startTime: this.activeTimer.initialStartTimestamp || (now - durationSeconds * 1000),
       endTime: now,
       durationSeconds,
       dateStr: this.getTodayDateStr()
     };
 
-    this.sessions.unshift(session);
-    this.saveSessions();
+    this._persistSessionToModuleStorage(session);
 
     this.activeTimer = null;
     this.lastTimerClearedAt = now;
@@ -318,9 +360,6 @@ export class LessonTracker {
     return session;
   }
 
-  /**
-   * Cancel active timer without saving
-   */
   cancelTimer() {
     this.activeTimer = null;
     this.lastTimerClearedAt = Date.now();
@@ -328,11 +367,17 @@ export class LessonTracker {
   }
 
   /**
-   * Delete an existing session from history across memory and storage keys
+   * Delete an existing session across memory & storage keys, recording a tombstone to prevent sync resurrection
    */
   deleteSession(sessionId) {
     if (!sessionId) return false;
     let modified = false;
+
+    if (!this.deletedSessionIds) this.deletedSessionIds = new Set();
+    if (!this.deletedSessionIds.has(sessionId)) {
+      this.deletedSessionIds.add(sessionId);
+      this.saveDeletedSessionIds();
+    }
 
     const initialLen = this.sessions.length;
     this.sessions = this.sessions.filter(s => s && s.id !== sessionId);
@@ -369,11 +414,13 @@ export class LessonTracker {
   getAllSessions() {
     try {
       const sessionMap = new Map();
+      const deletedSet = this.deletedSessionIds || new Set();
+      const activeMod = normalizeModuleId(typeof getActiveModuleId === 'function' ? getActiveModuleId() : 'pediatrie');
 
       // 1. In-memory sessions
       (this.sessions || []).forEach(s => {
-        if (s && s.id) {
-          const modId = identifySessionModule(s);
+        if (s && s.id && !deletedSet.has(s.id)) {
+          const modId = identifySessionModule(s, activeMod);
           sessionMap.set(s.id, { ...s, moduleId: modId });
         }
       });
@@ -389,8 +436,8 @@ export class LessonTracker {
               if (Array.isArray(parsed)) {
                 const fallbackMod = inferModuleFromStorageKey(k);
                 parsed.forEach(s => {
-                  if (s && s.id && !sessionMap.has(s.id)) {
-                    const modId = (s.moduleId ? identifySessionModule(s) : null) || identifySessionModule(s) || fallbackMod;
+                  if (s && s.id && !deletedSet.has(s.id) && !sessionMap.has(s.id)) {
+                    const modId = identifySessionModule(s, fallbackMod);
                     sessionMap.set(s.id, { ...s, moduleId: modId });
                   }
                 });
@@ -409,20 +456,17 @@ export class LessonTracker {
     }
   }
 
-  /**
-   * Get recorded sessions, optionally filtered by module ('all' | moduleId)
-   */
   getSessions(filterModuleId = 'all') {
     const all = this.getAllSessions();
     if (!filterModuleId || filterModuleId === 'all') {
       return all;
     }
-    return all.filter(s => (s.moduleId || identifySessionModule(s)) === filterModuleId);
+    const targetMod = normalizeModuleId(filterModuleId);
+    return all.filter(s => normalizeModuleId(s.moduleId || identifySessionModule(s)) === targetMod);
   }
 
   /**
-   * Aggregates study metrics per lesson, optionally filtered by module
-   * Returns array sorted by total duration descending
+   * Aggregates study metrics per lesson (keyed by moduleId::lessonName to prevent cross-module name collisions)
    */
   getLessonSummaries(filterModuleId = 'all') {
     const map = new Map();
@@ -430,10 +474,10 @@ export class LessonTracker {
 
     sessions.forEach(sess => {
       if (!sess || !sess.lessonName) return;
-      const key = sess.lessonName.trim().toLowerCase();
+      const modId = normalizeModuleId(sess.moduleId || identifySessionModule(sess));
+      const key = `${modId}::${sess.lessonName.trim().toLowerCase()}`;
 
       if (!map.has(key)) {
-        const modId = sess.moduleId || identifySessionModule(sess);
         const modMeta = typeof findModuleById === 'function' ? findModuleById(modId) : null;
         const moduleTitle = modId === 'psychiatrie' ? 'Psychiatrie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId));
         map.set(key, {
@@ -464,10 +508,27 @@ export class LessonTracker {
   }
 
   /**
-   * Merge remote sessions from Firestore multi-device synchronization
+   * Merge remote sessions & deletion tombstones from Firestore multi-device synchronization
    */
-  mergeSessions(remoteSessions) {
-    if (!Array.isArray(remoteSessions) || remoteSessions.length === 0) return false;
+  mergeSessions(remoteSessions, remoteDeletedIds = []) {
+    let changed = false;
+
+    // 1. Apply incoming deletion tombstones first
+    if (Array.isArray(remoteDeletedIds) && remoteDeletedIds.length > 0) {
+      for (const delId of remoteDeletedIds) {
+        if (!delId) continue;
+        if (!this.deletedSessionIds.has(delId)) {
+          this.deletedSessionIds.add(delId);
+          changed = true;
+        }
+        if (this.deleteSession(delId)) {
+          changed = true;
+        }
+      }
+      this.saveDeletedSessionIds();
+    }
+
+    if (!Array.isArray(remoteSessions) || remoteSessions.length === 0) return changed;
 
     const allExisting = this.getAllSessions();
     const existingIds = new Set(allExisting.map(s => s && s.id).filter(Boolean));
@@ -475,13 +536,14 @@ export class LessonTracker {
 
     remoteSessions.forEach(remoteSess => {
       if (!remoteSess || !remoteSess.lessonName || !remoteSess.durationSeconds) return;
-
+      if (remoteSess.id && this.deletedSessionIds.has(remoteSess.id)) {
+        return; // Respect tombstone
+      }
       if (remoteSess.id && existingIds.has(remoteSess.id)) {
-        return; // Already present
+        return;
       }
 
-      // Check for fuzzy duplicate (same lesson, same start time within 5s window)
-      const isDuplicate = allExisting.some(s => 
+      const isDuplicate = allExisting.some(s =>
         s && s.lessonName === remoteSess.lessonName &&
         Math.abs((s.startTime || 0) - (remoteSess.startTime || 0)) < 5000
       );
@@ -497,7 +559,7 @@ export class LessonTracker {
       if (typeof localStorage !== 'undefined') {
         const groupedByMod = new Map();
         toAdd.forEach(s => {
-          const modId = s.moduleId || 'pediatrie';
+          const modId = normalizeModuleId(s.moduleId || 'pediatrie');
           if (!groupedByMod.has(modId)) groupedByMod.set(modId, []);
           groupedByMod.get(modId).push(s);
         });
@@ -518,7 +580,7 @@ export class LessonTracker {
       this.sessions = this.loadSessions();
       return true;
     }
-    return false;
+    return changed;
   }
 
   getRawSessions() {

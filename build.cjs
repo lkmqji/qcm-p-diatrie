@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 function ensureDir(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -10,12 +11,167 @@ function ensureDir(dirPath) {
 function copyFileSafe(srcPath, destPath, label) {
   if (!fs.existsSync(srcPath)) {
     console.warn(`[build] Warning: missing asset ${srcPath}`);
-    return;
+    return false;
   }
   ensureDir(path.dirname(destPath));
   fs.copyFileSync(srcPath, destPath);
   const stat = fs.statSync(destPath);
   console.log(`[build] Copied ${label} (${stat.size} bytes)`);
+  return true;
+}
+
+/**
+ * Safely strips JS comments and redundant indentation/blank lines while preserving
+ * string literals, template literals, and newline-based ASI semantics.
+ * Verifies valid JavaScript syntax via vm.Script before returning compacted output.
+ */
+function compactJsSafely(source, filename = 'vendor.js') {
+  let out = '';
+  const len = source.length;
+  let i = 0;
+  let state = 'code'; // 'code' | 'single' | 'double' | 'template' | 'lineComment' | 'blockComment' | 'regex'
+  let inCharClass = false;
+  let lastNonWs = '';
+
+  const regexPrevTokens = new Set(['', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '\n', '+', '-', '*', '%', '<', '>', '^', '~']);
+
+  while (i < len) {
+    const ch = source[i];
+    const next = i + 1 < len ? source[i + 1] : '';
+
+    if (state === 'code') {
+      if (ch === '/' && next === '/') {
+        state = 'lineComment';
+        i += 2;
+        continue;
+      }
+      if (ch === '/' && next === '*') {
+        state = 'blockComment';
+        i += 2;
+        continue;
+      }
+      if (ch === '\'') {
+        state = 'single';
+        out += ch;
+        lastNonWs = ch;
+        i++;
+        continue;
+      }
+      if (ch === '"') {
+        state = 'double';
+        out += ch;
+        lastNonWs = ch;
+        i++;
+        continue;
+      }
+      if (ch === '`') {
+        state = 'template';
+        out += ch;
+        lastNonWs = ch;
+        i++;
+        continue;
+      }
+      if (ch === '/' && regexPrevTokens.has(lastNonWs)) {
+        state = 'regex';
+        inCharClass = false;
+        out += ch;
+        lastNonWs = ch;
+        i++;
+        continue;
+      }
+      out += ch;
+      if (ch !== ' ' && ch !== '\t' && ch !== '\r') {
+        lastNonWs = ch;
+      }
+      i++;
+    } else if (state === 'lineComment') {
+      if (ch === '\n') {
+        state = 'code';
+        out += '\n';
+        lastNonWs = '\n';
+      }
+      i++;
+    } else if (state === 'blockComment') {
+      if (ch === '*' && next === '/') {
+        state = 'code';
+        out += ' ';
+        i += 2;
+      } else {
+        i++;
+      }
+    } else if (state === 'single') {
+      out += ch;
+      if (ch === '\\' && i + 1 < len) {
+        out += next;
+        i += 2;
+      } else {
+        if (ch === '\'') {
+          state = 'code';
+          lastNonWs = ch;
+        }
+        i++;
+      }
+    } else if (state === 'double') {
+      out += ch;
+      if (ch === '\\' && i + 1 < len) {
+        out += next;
+        i += 2;
+      } else {
+        if (ch === '"') {
+          state = 'code';
+          lastNonWs = ch;
+        }
+        i++;
+      }
+    } else if (state === 'template') {
+      out += ch;
+      if (ch === '\\' && i + 1 < len) {
+        out += next;
+        i += 2;
+      } else {
+        if (ch === '`') {
+          state = 'code';
+          lastNonWs = ch;
+        }
+        i++;
+      }
+    } else if (state === 'regex') {
+      out += ch;
+      if (ch === '\\' && i + 1 < len) {
+        out += next;
+        i += 2;
+      } else {
+        if (ch === '[') inCharClass = true;
+        else if (ch === ']') inCharClass = false;
+        else if (ch === '/' && !inCharClass) {
+          state = 'code';
+          lastNonWs = ch;
+        }
+        i++;
+      }
+    }
+  }
+
+  const compacted = out
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join('\n') + '\n';
+
+  try {
+    new vm.Script(compacted, { filename });
+    return compacted;
+  } catch (err) {
+    console.warn(`[build] Compact validation failed for ${filename}, falling back to original:`, err.message);
+    return source;
+  }
+}
+
+function writeVendorFile(content, destPath, label) {
+  ensureDir(path.dirname(destPath));
+  fs.writeFileSync(destPath, content, 'utf8');
+  const stat = fs.statSync(destPath);
+  console.log(`[build] Written ${label} (${stat.size} bytes)`);
 }
 
 function buildDist({ isDev = process.argv.includes('--dev') || process.env.PEDIA_DEV === '1' } = {}) {
@@ -27,34 +183,50 @@ function buildDist({ isDev = process.argv.includes('--dev') || process.env.PEDIA
   ensureDir(rootVendorDir);
   ensureDir(distVendorDir);
 
-  // Sync offline vendor dependencies (Lucide + Canvas-Confetti) to root vendor/ and dist/vendor/
-  const vendorEntries = [
-    {
-      src: path.join(__dirname, 'node_modules', 'lucide', 'dist', 'umd', 'lucide.min.js'),
-      outName: 'lucide.min.js'
-    },
-    {
-      src: path.join(__dirname, 'node_modules', 'canvas-confetti', 'dist', 'confetti.browser.js'),
-      outName: 'confetti.browser.min.js'
-    }
-  ];
+  // 1. Sync Lucide (already pre-minified UMD)
+  const lucideSrc = path.join(__dirname, 'node_modules', 'lucide', 'dist', 'umd', 'lucide.min.js');
+  copyFileSafe(lucideSrc, path.join(rootVendorDir, 'lucide.min.js'), 'vendor/lucide.min.js');
+  copyFileSafe(lucideSrc, path.join(distVendorDir, 'lucide.min.js'), 'dist/vendor/lucide.min.js');
 
-  for (const v of vendorEntries) {
-    copyFileSafe(v.src, path.join(rootVendorDir, v.outName), `vendor/${v.outName}`);
-    copyFileSafe(v.src, path.join(distVendorDir, v.outName), `dist/vendor/${v.outName}`);
+  // 2. Sync Canvas-Confetti (prefer official .min.js if installed; otherwise safely compact .browser.js)
+  const confettiMinSrc = path.join(__dirname, 'node_modules', 'canvas-confetti', 'dist', 'confetti.browser.min.js');
+  const confettiRawSrc = path.join(__dirname, 'node_modules', 'canvas-confetti', 'dist', 'confetti.browser.js');
+  if (fs.existsSync(confettiMinSrc)) {
+    copyFileSafe(confettiMinSrc, path.join(rootVendorDir, 'confetti.browser.min.js'), 'vendor/confetti.browser.min.js');
+    copyFileSafe(confettiMinSrc, path.join(distVendorDir, 'confetti.browser.min.js'), 'dist/vendor/confetti.browser.min.js');
+  } else if (fs.existsSync(confettiRawSrc)) {
+    const rawConfetti = fs.readFileSync(confettiRawSrc, 'utf8');
+    const minifiedConfetti = compactJsSafely(rawConfetti, 'confetti.browser.min.js');
+    writeVendorFile(minifiedConfetti, path.join(rootVendorDir, 'confetti.browser.min.js'), 'vendor/confetti.browser.min.js');
+    writeVendorFile(minifiedConfetti, path.join(distVendorDir, 'confetti.browser.min.js'), 'dist/vendor/confetti.browser.min.js');
+  } else {
+    console.warn('[build] Warning: canvas-confetti source not found in node_modules');
   }
 
+  // 3. Copy core PWA & web assets to dist/
   const filesToCopy = [
     'index.html',
     'manifest.json',
     'sw.js',
     'icon-192.svg',
     'icon-512.svg',
-    'agentation.bundle.js'
+    'icon-192.png',
+    'icon-512.png',
+    'icon-maskable-512.png',
+    'apple-touch-icon.png'
   ];
 
   for (const file of filesToCopy) {
     copyFileSafe(path.join(__dirname, file), path.join(distDir, file), `dist/${file}`);
+  }
+
+  // 4. Copy Agentation dev toolbar ONLY in dev mode; purge stale copy in production builds
+  const distAgentationPath = path.join(distDir, 'agentation.bundle.js');
+  if (isDev) {
+    copyFileSafe(path.join(__dirname, 'agentation.bundle.js'), distAgentationPath, 'dist/agentation.bundle.js');
+  } else if (fs.existsSync(distAgentationPath)) {
+    fs.unlinkSync(distAgentationPath);
+    console.log('[build] Removed dev-only dist/agentation.bundle.js from production dist/');
   }
 
   console.log(`[build] ${isDev ? 'Development' : 'Production'} bundle ready in dist/ directory.`);
@@ -64,4 +236,4 @@ if (require.main === module) {
   buildDist();
 }
 
-module.exports = { buildDist };
+module.exports = { buildDist, compactJsSafely };

@@ -14,6 +14,17 @@ if (!fs.existsSync(srcDir)) {
   process.exit(1);
 }
 
+function cleanMedicalText(value) {
+  if (value === null || value === undefined) return '';
+  const cleaned = String(value)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ' ')
+    .trim();
+  if (/^(null|undefined|n\/a)$/i.test(cleaned)) {
+    return '';
+  }
+  return cleaned;
+}
+
 const files = fs.readdirSync(srcDir).filter(f => f.endsWith('.json')).sort();
 console.log(`[psy-builder] Traitement de ${files.length} fichiers de cours de psychiatrie...`);
 
@@ -26,8 +37,8 @@ files.forEach(f => {
   const content = JSON.parse(raw);
 
   const chapterId = f.replace('.json', '');
-  const chapterTitle = (content.course && content.course.title) 
-    ? content.course.title.trim() 
+  const chapterTitle = (content.course && content.course.title)
+    ? cleanMedicalText(content.course.title)
     : chapterId.replace(/_/g, ' ');
 
   const rawQuestions = content.questions || [];
@@ -39,26 +50,30 @@ files.forEach(f => {
 
     const options = (q.options || []).map(opt => ({
       id: opt.id || (idx * 10 + 1),
-      letter: opt.letter || '',
-      text: opt.text ? opt.text.trim() : '',
+      letter: (opt.letter || '').trim(),
+      text: cleanMedicalText(opt.text),
       is_correct: !!opt.is_correct
     }));
 
     const correctCount = options.filter(o => o.is_correct).length;
     let qType = 'QCU';
     if (isCroq) {
-      qType = 'QROC';
+      qType = 'CROQ';
     } else if (correctCount > 1) {
       qType = 'QCM';
     } else if (q.metadata && q.metadata.type) {
       qType = q.metadata.type;
     }
 
-    const questionText = (q.question || q.statement || '').trim();
-    let explanationText = (q.explanation || '').trim();
+    const questionText = cleanMedicalText(q.question || q.statement || '');
+    let explanationText = cleanMedicalText(q.explanation || '');
     if (!explanationText && q.explanation_html) {
-      explanationText = q.explanation_html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      explanationText = cleanMedicalText(
+        String(q.explanation_html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+      );
     }
+
+    const clinicalCaseText = q.clinical_case ? cleanMedicalText(q.clinical_case) : null;
 
     return {
       uid: `psy_${chapterId}_${q.id || (idx + 1)}`,
@@ -68,10 +83,10 @@ files.forEach(f => {
       type: qType,
       is_croq: isCroq,
       is_cas_clinique: !!q.is_cas_clinique,
-      clinical_case: q.clinical_case || null,
+      clinical_case: clinicalCaseText,
       question: questionText,
       options: options,
-      croq_answer: q.croq_answer || '',
+      croq_answer: cleanMedicalText(q.croq_answer || ''),
       explanation: explanationText,
       media_urls: q.media_urls || []
     };

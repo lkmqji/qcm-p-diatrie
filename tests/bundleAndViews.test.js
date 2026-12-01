@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,6 +6,21 @@ import vm from 'node:vm';
 import { createMemoryStorage } from './helpers/mockDom.js';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
+
+const origGlobalDocument = globalThis.document;
+const origGlobalLocalStorage = globalThis.localStorage;
+const origGlobalWindow = globalThis.window;
+
+afterEach(() => {
+  if (origGlobalDocument === undefined) delete globalThis.document;
+  else globalThis.document = origGlobalDocument;
+
+  if (origGlobalLocalStorage === undefined) delete globalThis.localStorage;
+  else globalThis.localStorage = origGlobalLocalStorage;
+
+  if (origGlobalWindow === undefined) delete globalThis.window;
+  else globalThis.window = origGlobalWindow;
+});
 
 function collectJsFiles(dir) {
   const results = [];
@@ -243,11 +258,13 @@ test('Production bundle & modular sources contain zero blocking dialogs, dead ca
   }
 });
 
-test('Offline vendors and build outputs match PWA & Capacitor requirements with Agentation enabled everywhere', () => {
+test('Offline vendors and production build outputs satisfy PWA, Capacitor & security requirements without dev Agentation leak', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
   const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
   const rootIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
   const distIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'index.html'), 'utf8');
   const swJs = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'manifest.json'), 'utf8'));
 
   // Verify no duplicate HTML element IDs in template.html
   const idMatches = [...templateHtml.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
@@ -259,32 +276,88 @@ test('Offline vendors and build outputs match PWA & Capacitor requirements with 
   }
   assert.deepEqual(dupIds, [], `Duplicate DOM IDs found in template.html: ${dupIds.join(', ')}`);
 
-  // Verify CDN removal, local vendors, and Agentation toolbar in index.html & dist/index.html
+  // Verify CDN removal, local vendors, single closing tags, and dev-only Agentation exclusion in prod builds
   for (const [label, html] of [['index.html', rootIndexHtml], ['dist/index.html', distIndexHtml]]) {
     assert.equal(html.includes('unpkg.com/lucide'), false, `${label} must not reference unpkg lucide CDN`);
     assert.equal(html.includes('canvas-confetti'), false, `${label} must not reference jsdelivr canvas-confetti CDN`);
     assert.equal(html.includes('./vendor/lucide.min.js'), true, `${label} must load local vendor/lucide.min.js`);
     assert.equal(html.includes('./vendor/confetti.browser.min.js'), true, `${label} must load local vendor/confetti.browser.min.js`);
-    assert.equal(html.includes('agentation.bundle.js'), true, `${label} must include agentation.bundle.js everywhere`);
+    assert.equal(html.includes('agentation.bundle.js'), false, `${label} must exclude dev-only agentation.bundle.js in prod`);
+    assert.equal((html.match(/<\/html>/gi) || []).length, 1, `${label} must have exactly 1 closing </html> tag`);
+    assert.equal((html.match(/<\/body>/gi) || []).length, 1, `${label} must have exactly 1 closing </body> tag`);
   }
 
-  // Verify copied vendor files & dist/agentation.bundle.js
+  // Verify copied offline vendor files & PNG PWA icons in root and dist/ (and absence of dist/agentation.bundle.js)
   for (const relPath of [
     'vendor/lucide.min.js',
     'vendor/confetti.browser.min.js',
     'dist/vendor/lucide.min.js',
     'dist/vendor/confetti.browser.min.js',
-    'agentation.bundle.js',
-    'dist/agentation.bundle.js'
+    'icon-192.png',
+    'icon-512.png',
+    'icon-maskable-512.png',
+    'apple-touch-icon.png',
+    'dist/icon-192.png',
+    'dist/icon-512.png',
+    'dist/icon-maskable-512.png',
+    'dist/apple-touch-icon.png'
   ]) {
     const abs = path.join(ROOT_DIR, relPath);
     assert.equal(fs.existsSync(abs), true, `Missing offline asset: ${relPath}`);
-    assert.ok(fs.statSync(abs).size > 1000, `Expected non-empty vendor file: ${relPath}`);
+    assert.ok(fs.statSync(abs).size > 1000, `Expected non-empty asset file: ${relPath}`);
   }
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'dist', 'agentation.bundle.js')), false, 'Production dist/ must NOT contain agentation.bundle.js');
 
-  // Verify Service Worker pre-caches vendor libraries
+  // Verify PWA <head> tags, accessible viewport, and manifest completeness
+  assert.equal(templateHtml.includes('<link rel="manifest" href="./manifest.json">'), true, 'template.html must link manifest.json');
+  assert.equal(templateHtml.includes('icon-192.png'), true, 'template.html must reference PNG icon');
+  assert.equal(templateHtml.includes('apple-touch-icon.png'), true, 'template.html must reference apple-touch-icon.png');
+  assert.equal(templateHtml.includes('viewport-fit=cover'), true, 'viewport must declare viewport-fit=cover');
+  assert.equal(/user-scalable\s*=\s*no|maximum-scale\s*=\s*1/i.test(templateHtml), false, 'viewport must allow pinch-to-zoom');
+  assert.equal(manifest.icons.some(i => i.type === 'image/png' && i.purpose === 'maskable'), true, 'manifest.json must include a PNG maskable icon');
+  assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3, 'manifest.json must declare app shortcuts');
+
+  // Verify Service Worker version parity, vendor/icon precaching, and exclusion of dev toolbar & /api/
+  assert.equal(swJs.includes(`const CACHE_NAME = 'pedia-drill-v${pkg.version}';`), true, `sw.js CACHE_NAME must match package.json v${pkg.version}`);
+  assert.equal(swJs.includes('agentation.bundle.js'), false, 'sw.js must not precache agentation.bundle.js');
   assert.equal(swJs.includes('./vendor/lucide.min.js'), true);
   assert.equal(swJs.includes('./vendor/confetti.browser.min.js'), true);
+  assert.equal(swJs.includes('./icon-192.png'), true);
+  assert.equal(swJs.includes("startsWith('/api/')"), true, 'sw.js must bypass /api/ endpoints');
+});
+
+test('Views & sources enforce XSS hygiene (0 inline onclick in views), scoped Lucide icons, new modals, and light theme CSS', () => {
+  const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'src', 'style.css'), 'utf8');
+
+  // New modals & light theme tokens must be wired
+  for (const modalId of ['modal-search-bank', 'modal-exam-sim', 'modal-shortcuts']) {
+    assert.equal(templateHtml.includes(`id="${modalId}"`), true, `template.html must define #${modalId}`);
+  }
+  assert.equal(styleCss.includes('[data-theme="light"]'), true, 'src/style.css must define [data-theme="light"] tokens');
+  assert.equal(templateHtml.includes('[data-theme="light"]'), true, 'template.html synced styles must include [data-theme="light"]');
+
+  // Zero inline onclick="..." attributes inside JS view templates
+  const viewFiles = collectJsFiles(path.join(ROOT_DIR, 'src', 'views'));
+  for (const file of viewFiles) {
+    const src = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(ROOT_DIR, file);
+    assert.equal(/\bonclick\s*=\s*["']/.test(src), false, `${rel} must not inject inline onclick="..." attributes`);
+  }
+
+  // Zero unscoped refreshLucide() full-DOM scans across src/ (excluding bundle & data)
+  const srcFiles = [
+    ...collectJsFiles(path.join(ROOT_DIR, 'src', 'views')),
+    ...collectJsFiles(path.join(ROOT_DIR, 'src', 'utils')),
+    ...collectJsFiles(path.join(ROOT_DIR, 'src', 'state')),
+    ...collectJsFiles(path.join(ROOT_DIR, 'src', 'services')),
+    path.join(ROOT_DIR, 'src', 'app.js')
+  ];
+  for (const file of srcFiles) {
+    const src = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(ROOT_DIR, file);
+    assert.equal(/\brefreshLucide\s*\(\s*\)/.test(src), false, `${rel} must scope every refreshLucide(container) call`);
+  }
 });
 
 test('Unified bundle initializes cleanly in a simulated browser DOM and handles Capacitor hardware back button navigation', () => {
@@ -494,10 +567,12 @@ test('Clinical case run can be quit cleanly via confirm modal after answering th
   assert.equal(elementsById.get('arena-clinical-run-bar').style.display, 'none');
   assert.equal(optsContainer.style.pointerEvents, 'auto');
 
-  // Confirm modal markup must use styled .modal-content and sit above floating chat overlays
+  // Confirm modal markup must use styled .modal-content, ARIA dialog semantics, and CSS top-layer z-index
   const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
-  assert.equal(templateHtml.includes('id="modal-app-confirm" style="display:none;z-index:10500;"'), true);
+  const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'src', 'style.css'), 'utf8');
+  assert.equal(templateHtml.includes('id="modal-app-confirm" role="dialog" aria-modal="true"'), true);
   assert.equal(templateHtml.includes('<div class="modal-content confirm-modal-card">'), true);
+  assert.equal(styleCss.includes('#modal-app-confirm'), true);
 });
 
 test('Notebook separates notes & mistakes strictly per module and renders module navigation buttons', async () => {
@@ -639,7 +714,7 @@ test('Clicking clinical-uncleaned-badge launches run on uncleaned questions whil
   sandbox.PEDIA_CHAPTERS = [{ id: 'neonat', title: 'Néonatologie' }];
   sandbox.window.PEDIA_CHAPTERS = sandbox.PEDIA_CHAPTERS;
 
-  sandbox.localStorage.setItem('pedia_clinical_mode_pref', 'sequential');
+  sandbox.localStorage.setItem('pedia_clinical_case_mode', 'sequential');
   sandbox.localStorage.setItem('pedia_drill_state_v1', JSON.stringify({
     stats: {
       unc_q1: { target: 3, current: 3, mistakes: 0, done: true },

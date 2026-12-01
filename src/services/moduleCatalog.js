@@ -91,14 +91,14 @@ export const MEDICAL_YEARS = [
     cycle: "Pathologie Médicale & Chirurgicale II",
     modulesCount: 6,
     coursesCount: 211,
-    qcmCount: 9537,
+    qcmCount: 9535,
     modules: [
-      { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1905, available: true },
-      { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false },
-      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false },
-      { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false },
-      { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false },
-      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 20, qcm: 862, available: true }
+      { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1904, available: true, uidPrefix: "" },
+      { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false, uidPrefix: "locomoteur_5_" },
+      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false, uidPrefix: "gynecologie_5_" },
+      { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false, uidPrefix: "urologie_nephro_5_" },
+      { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false, uidPrefix: "endocrinologie_5_" },
+      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 20, qcm: 861, available: true, uidPrefix: "psy_" }
     ]
   },
   {
@@ -129,21 +129,27 @@ const ACTIVE_MODULE_STORAGE_KEY = 'pediadrill_active_module_id';
 const EXAM_DATE_STORAGE_PREFIX = 'pediadrill_exam_date_';
 const EXAM_DATES_UPDATED_AT_KEY = 'pediadrill_exam_dates_updated_at';
 
+export function normalizeModuleId(moduleId) {
+  if (!moduleId) return 'pediatrie';
+  return (moduleId === 'psychiatrie_5') ? 'psychiatrie' : String(moduleId);
+}
+
 export function getActiveModuleId() {
   try {
-    return localStorage.getItem(ACTIVE_MODULE_STORAGE_KEY) || 'pediatrie';
+    return normalizeModuleId(localStorage.getItem(ACTIVE_MODULE_STORAGE_KEY) || 'pediatrie');
   } catch (e) {
     return 'pediatrie';
   }
 }
 
 export function setActiveModuleId(moduleId) {
-  const mod = findModuleById(moduleId);
+  const normalizedId = normalizeModuleId(moduleId);
+  const mod = findModuleById(normalizedId);
   if (!mod || !mod.available) {
     throw new Error(`Le module ${moduleId} n'est pas encore disponible.`);
   }
   try {
-    localStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, moduleId);
+    localStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, mod.id);
   } catch (e) {
     console.error('[moduleCatalog] Erreur de sauvegarde du module actif', e);
   }
@@ -151,7 +157,7 @@ export function setActiveModuleId(moduleId) {
 }
 
 export function findModuleById(moduleId) {
-  const targetId = (moduleId === 'psychiatrie_5') ? 'psychiatrie' : moduleId;
+  const targetId = normalizeModuleId(moduleId);
   for (const y of MEDICAL_YEARS) {
     for (const m of y.modules) {
       if (m.id === targetId) {
@@ -160,6 +166,47 @@ export function findModuleById(moduleId) {
     }
   }
   return null;
+}
+
+export function getAllModuleIds() {
+  const ids = [];
+  for (const y of MEDICAL_YEARS) {
+    for (const m of y.modules) {
+      ids.push(m.id);
+    }
+  }
+  return ids;
+}
+
+export function getModuleUidPrefix(moduleId) {
+  const mod = findModuleById(moduleId);
+  if (!mod) return '';
+  if (typeof mod.uidPrefix === 'string') return mod.uidPrefix;
+  return mod.id === 'pediatrie' ? '' : `${mod.id}_`;
+}
+
+let cachedModulePrefixEntries = null;
+function getModulePrefixEntries() {
+  if (cachedModulePrefixEntries) return cachedModulePrefixEntries;
+  const entries = [];
+  for (const y of MEDICAL_YEARS) {
+    for (const m of y.modules) {
+      const prefix = typeof m.uidPrefix === 'string'
+        ? m.uidPrefix
+        : (m.id === 'pediatrie' ? '' : `${m.id}_`);
+      if (prefix) {
+        entries.push({ id: m.id, prefix });
+      }
+      // Also recognize canonical `${m.id}_` prefix if distinct from custom uidPrefix
+      if (m.id !== 'pediatrie' && `${m.id}_` !== prefix) {
+        entries.push({ id: m.id, prefix: `${m.id}_` });
+      }
+    }
+  }
+  // Sort longest prefix first so specific prefixes match before shorter ones
+  entries.sort((a, b) => b.prefix.length - a.prefix.length);
+  cachedModulePrefixEntries = entries;
+  return entries;
 }
 
 export function getActiveModule() {
@@ -200,18 +247,32 @@ export function getAvailableModules() {
 }
 
 export function resolveModuleIdForQuestionUid(questionUid, fallbackModuleId = null) {
+  const fb = normalizeModuleId(fallbackModuleId || getActiveModuleId());
   if (questionUid && typeof questionUid === 'string') {
-    if (questionUid.startsWith('psy_')) {
-      return 'psychiatrie';
+    const entries = getModulePrefixEntries();
+    for (let i = 0; i < entries.length; i++) {
+      if (questionUid.startsWith(entries[i].prefix)) {
+        return entries[i].id;
+      }
     }
-    return 'pediatrie';
+    // Legacy unprefixed UIDs belong to Pédiatrie when filtering Pediatrie/Psychiatrie
+    // (Psychiatrie UIDs always carry the psy_ prefix). For future 3rd+ modules, only
+    // attribute to pediatrie if explicitly found in PEDIA_QUESTIONS; otherwise preserve fallback.
+    if (fb === 'pediatrie' || fb === 'psychiatrie') {
+      return 'pediatrie';
+    }
+    if (typeof window !== 'undefined' && Array.isArray(window.PEDIA_QUESTIONS)) {
+      if (window.PEDIA_QUESTIONS.some(q => q && q.uid === questionUid)) {
+        return 'pediatrie';
+      }
+    }
+    return fb;
   }
-  const fb = fallbackModuleId || getActiveModuleId();
-  return (fb === 'psychiatrie_5') ? 'psychiatrie' : fb;
+  return fb;
 }
 
 export function doesQuestionBelongToModule(questionUid, moduleId = null) {
-  const targetMod = (moduleId === 'psychiatrie_5') ? 'psychiatrie' : (moduleId || getActiveModuleId());
+  const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
   if (!questionUid) {
     return targetMod === 'pediatrie';
   }
@@ -331,23 +392,38 @@ export function getExamCountdown(moduleId) {
     };
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const parts = String(dateStr).split('-');
+  const examYear = parseInt(parts[0], 10);
+  const examMonth = parseInt(parts[1], 10);
+  const examDay = parseInt(parts[2], 10);
 
-  const parts = dateStr.split('-');
-  const exam = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  exam.setHours(0, 0, 0, 0);
+  if (parts.length < 3 || !Number.isFinite(examYear) || !Number.isFinite(examMonth) || !Number.isFinite(examDay)) {
+    return {
+      hasDate: false,
+      dateString: '',
+      formattedDate: '',
+      shortFormattedDate: '',
+      daysRemaining: null,
+      isToday: false,
+      isExpired: false,
+      statusLabel: 'Date non définie'
+    };
+  }
 
-  const diffTime = exam.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  // DST-safe UTC calendar day arithmetic
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const examUtc = Date.UTC(examYear, examMonth - 1, examDay);
+  const diffDays = Math.round((examUtc - todayUtc) / 86400000);
 
-  const formattedDate = exam.toLocaleDateString('fr-FR', {
+  const examLocalDate = new Date(examYear, examMonth - 1, examDay);
+  const formattedDate = examLocalDate.toLocaleDateString('fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
   });
 
-  const shortFormattedDate = (parts.length >= 3) ? `${parts[2]}/${parts[1]}` : formattedDate;
+  const shortFormattedDate = `${String(examDay).padStart(2, '0')}/${String(examMonth).padStart(2, '0')}`;
 
   if (diffDays === 0) {
     return {
@@ -388,9 +464,12 @@ export function getExamCountdown(moduleId) {
 if (typeof window !== 'undefined') {
   window.ModuleCatalog = {
     MEDICAL_YEARS,
+    normalizeModuleId,
     getActiveModuleId,
     setActiveModuleId,
     findModuleById,
+    getAllModuleIds,
+    getModuleUidPrefix,
     getActiveModule,
     getAllYearsWithModules,
     getAvailableModules,

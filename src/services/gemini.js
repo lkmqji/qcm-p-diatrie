@@ -1,10 +1,12 @@
 // Gemini API Service with User Multi-Key Pool, Round-Robin Rotation, Resilience Cascade & Local Fallback (100% Modèles Flash)
-import { getActiveModuleId, findModuleById } from './moduleCatalog.js';
+import { getActiveModuleId, findModuleById, resolveModuleIdForQuestionUid } from './moduleCatalog.js';
 
 export function resolveAiModuleContext(question = null) {
   const uid = question && question.uid ? String(question.uid) : '';
   const activeModId = (typeof getActiveModuleId === 'function') ? getActiveModuleId() : 'pediatrie';
-  const modId = uid.startsWith('psy_') ? 'psychiatrie' : activeModId;
+  const modId = (uid && typeof resolveModuleIdForQuestionUid === 'function')
+    ? resolveModuleIdForQuestionUid(uid, activeModId)
+    : (uid.startsWith('psy_') ? 'psychiatrie' : activeModId);
   const modMeta = (typeof findModuleById === 'function') ? findModuleById(modId) : null;
 
   if (modId === 'psychiatrie') {
@@ -33,16 +35,14 @@ export function resolveAiModuleContext(question = null) {
 }
 
 /**
- * Cascade de résilience ordonnée : EXCLUSIVEMENT des modèles Flash
- * Priorise la vitesse éclair de Gemini 3 (1.9s à 4.6s) avec le roc de stabilité gemini-2.5-flash en filet de sécurité
+ * Cascade de résilience ordonnée : EXCLUSIVEMENT des modèles Flash valides
+ * Priorise la vitesse de Gemini 3 Flash avec Gemini 2.5 Flash et Flash Lite en secours
  */
 export const MODEL_CASCADE = [
-  "gemini-3-flash-preview",    // Priorité #1 : modèle Flash Génération 3 ultra-rapide (testé à ~1.9s - 4.6s)
-  "gemini-flash-lite-latest",  // Secours #2 : Flash Lite Génération 3 ultra-véloce (testé à ~2.6s)
-  "gemini-2.5-flash",          // Secours #3 : Roc de stabilité absolue en cas de pic 503 (débloqué via PediaDrill4)
-  "gemini-3.5-flash-lite",     // Secours #4 : Flash Lite haute disponibilité
-  "gemini-3.1-flash-lite",     // Secours #5 : Flash Lite secours
-  "gemini-3.8-flash"           // Secours #6 : Flash secours
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-flash-lite-latest",
+  "gemini-2.5-flash-lite"
 ];
 
 /**
@@ -136,18 +136,22 @@ export function cleanLatexMath(str) {
     res = res.replace(/\\[a-zA-Z]+\{([^{}]*)\}/g, '$1');
   } while (res !== prev);
 
-  // 8. Exposants et indices : ^{2} -> ², _{2} -> ₂
+  // 8. Exposants et indices médicaux/chimiques : ^{2} -> ², _{2} -> ₂ (sans altérer les identifiants snake_case)
   const superMap = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻'};
   const subMap = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
-  res = res.replace(/\^\{?([0-9+-])\}?/g, (m, d) => superMap[d] || m);
-  res = res.replace(/_\{?([0-9])\}?/g, (m, d) => subMap[d] || m);
+  const toSuper = (s) => s.split('').map(c => superMap[c] || c).join('');
+  const toSub = (s) => s.split('').map(c => subMap[c] || c).join('');
+  res = res.replace(/\^\{([0-9+-]+)\}/g, (_, digits) => toSuper(digits));
+  res = res.replace(/\^([0-9+-])/g, (m, d) => superMap[d] || m);
+  res = res.replace(/_\{([0-9]+)\}/g, (_, digits) => toSub(digits));
+  res = res.replace(/\b(SpO|PaO|PaCO|SaO|FiO|EtCO|HCO|CO|SO|NO|NH|CH|O|H|N|B|T|IL|Ig|CD|HbA|V|D)_([0-9]{1,2})\b/g, (_, sym, digits) => `${sym}${toSub(digits)}`);
 
-  // 9. Nettoyage des antislashs orphelins résiduels devant des mots
-  res = res.replace(/\\([a-zA-Z]+)/g, '$1');
+  // 9. Nettoyage des antislashs orphelins résiduels devant des commandes LaTeX (2+ lettres pour ne pas altérer \n/\t)
+  res = res.replace(/\\([a-zA-Z]{2,})/g, '$1');
 
-  // 10. Espacements propres
+  // 10. Espacements propres (préserve les retours à la ligne et la ponctuation française)
   res = res.replace(/[ \t]{2,}/g, ' ');
-  res = res.replace(/\s+([,.:;?!])/g, '$1');
+  res = res.replace(/[ \t]+([,.])/g, '$1');
 
   return res.trim();
 }
@@ -224,6 +228,11 @@ export class GeminiService {
       }
     }
     this._loadKeys();
+    // Clear stale quarantines whenever user updates/replaces API keys
+    this.quarantinedKeys.clear();
+    this.quarantinedModels.clear();
+    this.keyIndex = 0;
+    this._saveQuarantines();
   }
 
   getApiKey() {
@@ -276,7 +285,7 @@ export class GeminiService {
    * - Quarantaine intelligente mémorisée dans localStorage pour éliminer les latences réseau mortes
    * - Timeout adaptatif (7s ou 18s)
    */
-  async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048) {
+  async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048, options = {}) {
     if (!this.hasApiKeys()) {
       const noKeyErr = new Error('NO_API_KEY_CONFIGURED: Aucune clé API Gemini configurée dans les Paramètres.');
       noKeyErr.code = 'NO_API_KEY_CONFIGURED';
@@ -297,12 +306,10 @@ export class GeminiService {
     for (const model of candidateModels) {
       if (!model.toLowerCase().includes('flash')) continue;
 
-      // Saut immédiat des modèles indisponibles ou sous quota
       if (this._isModelQuarantined(model)) {
         continue;
       }
 
-      // Construction de la liste des clés ordonnées par Round-Robin
       const numKeys = this.apiKeys.length;
       const startIdx = this.keyIndex % (numKeys || 1);
       const orderedKeys = [];
@@ -310,27 +317,33 @@ export class GeminiService {
         orderedKeys.push(this.apiKeys[(startIdx + i) % numKeys]);
       }
 
-      let allKeysFailed429 = true;
+      let attemptedCount = 0;
+      let count429 = 0;
+      let count503 = 0;
+      let hit404 = false;
+      let hitTransientClientError = false;
 
       for (const key of orderedKeys) {
         if (this._isKeyQuarantined(key)) {
           continue;
         }
 
-        allKeysFailed429 = false;
+        attemptedCount++;
         const keyAlias = this._getKeyAlias(key);
 
         try {
           this.activeModel = model;
-          const result = await this._callModel(model, prompt, systemInstruction, maxTokens, key);
+          const result = await this._callModel(model, prompt, systemInstruction, maxTokens, key, options);
           if (result && result.text) {
             this.lastSuccessfulModel = model;
             this.quarantinedModels.delete(model);
             this.quarantinedKeys.delete(key);
             this._saveQuarantines();
-            // Rotation de la clé pour le prochain appel
             this.keyIndex = (this.keyIndex + 1) % (numKeys || 1);
             this.callLogs.push({ model, key: keyAlias, success: true, timestamp: Date.now() });
+            if (this.callLogs.length > 100) {
+              this.callLogs.splice(0, this.callLogs.length - 100);
+            }
             return { text: result.text, modelUsed: model };
           }
         } catch (err) {
@@ -341,23 +354,29 @@ export class GeminiService {
           const isInvalidKey = errMsg.includes('403') || errMsg.includes('401') || errMsg.includes('API_KEY_INVALID') || errMsg.includes('PERMISSION_DENIED');
           const is404 = errMsg.includes('404') || errMsg.includes('not available to new users') || errMsg.includes('NOT_FOUND');
           const is503 = errMsg.includes('503') || errMsg.includes('UNAVAILABLE') || errMsg.includes('high demand');
+          const isClientNetOrTimeout = err.name === 'AbortError' || err.name === 'TypeError';
 
           if (isInvalidKey) {
             console.warn(`[Gemini Multi-Key] Clé ${keyAlias} non autorisée ou API désactivée (403) -> Quarantaine 24h.`);
             this._quarantineKey(key, 24 * 60 * 60 * 1000);
             continue;
           } else if (is429) {
+            count429++;
             console.warn(`[Gemini Multi-Key] Clé ${keyAlias} quota épuisé (429) sur ${model} -> Quarantaine clé 15 min & bascule clé suivante.`);
             this._quarantineKey(key, 15 * 60 * 1000);
             continue;
           } else if (is404) {
-            console.warn(`[Gemini Multi-Key] Modèle ${model} non disponible pour la clé ${keyAlias} (404) -> Bascule clé suivante.`);
-            // Une clé spécifique peut ne pas avoir accès (projet récent vs legacy), on teste les autres clés
-            continue;
+            hit404 = true;
+            console.warn(`[Gemini Multi-Key] Modèle ${model} indisponible (404) -> Bascule immédiate au modèle suivant.`);
+            break;
           } else if (is503) {
+            count503++;
             console.warn(`[Gemini Multi-Key] Modèle ${model} sous tension Google (503) avec ${keyAlias} -> Bascule clé suivante.`);
-            // Tenter une autre clé du pool qui peut être sur un autre compte/projet
             continue;
+          } else if (isClientNetOrTimeout) {
+            hitTransientClientError = true;
+            console.warn(`[Gemini Flash Cascade] ${model} interrompu (réseau/délai) -> Bascule modèle suivant sans quarantaine.`);
+            break;
           } else {
             console.warn(`[Gemini Flash Cascade] ${model} avec ${keyAlias} échoué (${errMsg}) -> Bascule modèle suivant.`);
             break;
@@ -365,19 +384,19 @@ export class GeminiService {
         }
       }
 
-      // Si toutes les clés ont retourné 429 pour ce modèle spécifique
-      if (allKeysFailed429) {
-        this._quarantineModel(model, 15 * 60 * 1000);
-      } else {
-        // En cas de 503 global sur toutes les clés, courte quarantaine de 60s
-        this._quarantineModel(model, 60 * 1000);
+      if (attemptedCount > 0 && !hitTransientClientError) {
+        if (hit404) {
+          this._quarantineModel(model, 15 * 60 * 1000);
+        } else if (count429 === attemptedCount || count503 === attemptedCount) {
+          this._quarantineModel(model, 60 * 1000);
+        }
       }
     }
 
     throw new Error(`All Gemini Flash models and keys failed: ${JSON.stringify(errors)}`);
   }
 
-  async _callModel(model, prompt, systemInstruction, maxTokens, apiKey) {
+  async _callModel(model, prompt, systemInstruction, maxTokens, apiKey, options = {}) {
     if (!model.toLowerCase().includes('flash')) {
       throw new Error(`Modèle non autorisé (${model}) : seuls les modèles Flash sont autorisés.`);
     }
@@ -386,8 +405,8 @@ export class GeminiService {
     if (!keyToUse) {
       throw new Error('NO_API_KEY_CONFIGURED: Aucune clé API Gemini configurée.');
     }
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${keyToUse}`;
-    
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
     const contents = [
       {
         role: "user",
@@ -399,6 +418,10 @@ export class GeminiService {
       temperature: 0.2,
       maxOutputTokens: maxTokens
     };
+
+    if (options && options.responseMimeType) {
+      generationConfig.responseMimeType = options.responseMimeType;
+    }
 
     // Optimisation de latence : désactiver le budget de pensée cachée pour les modèles compatibles
     if (model.includes('gemini-3-flash-preview') || model.includes('gemini-2.5-flash')) {
@@ -416,33 +439,41 @@ export class GeminiService {
       };
     }
 
-    const controller = new AbortController();
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
     // Timeout adaptatif : 7s pour requêtes courtes (CROQ/Tuteur), 18s pour notes cliniques exhaustives (2500 tokens)
     const timeoutMs = maxTokens >= 2000 ? 18000 : 7000;
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: controller.signal
-    });
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": keyToUse
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
 
-    clearTimeout(timeoutId);
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(`HTTP ${response.status}: ${errData.error?.message || response.statusText}`);
+      }
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(`HTTP ${response.status}: ${errData.error?.message || response.statusText}`);
+      const data = await response.json();
+      const candidate = data.candidates?.[0];
+      const textPart = candidate?.content?.parts?.find(p => p.text);
+      if (!textPart || !textPart.text) {
+        throw new Error("No candidate text returned");
+      }
+
+      const rawText = textPart.text.trim();
+      return {
+        text: (options && options.skipLatexClean) ? rawText : cleanLatexMath(rawText)
+      };
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
-
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    const textPart = candidate?.content?.parts?.find(p => p.text);
-    if (!textPart || !textPart.text) {
-      throw new Error("No candidate text returned");
-    }
-
-    return { text: cleanLatexMath(textPart.text.trim()) };
   }
 
   /**
@@ -475,8 +506,18 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
 Évalue la réponse de l'étudiant et retourne UNIQUEMENT l'objet JSON complet.`;
 
     try {
-      const result = await this.callWithFallback(userPrompt, systemPrompt, 1024);
-      const cleaned = result.text.replace(/```json/g, '').replace(/```/g, '').trim();
+      const result = await this.callWithFallback(userPrompt, systemPrompt, 1024, {
+        responseMimeType: 'application/json',
+        skipLatexClean: true
+      });
+      let cleaned = result.text.replace(/```json/gi, '').replace(/```/g, '').trim();
+      if (!cleaned.startsWith('{')) {
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+        }
+      }
       const parsed = JSON.parse(cleaned);
       const score = Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0)));
       return {
@@ -498,6 +539,7 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
 
   /**
    * Offline / Local semantic matcher for CROQ when offline or API exhausted
+   * Uses whole-word and prefix-stem matching (preventing short substring false positives)
    */
   localEvaluateCroq(expectedAnswer, userAnswer) {
     if (!userAnswer || !userAnswer.trim()) {
@@ -510,15 +552,39 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
       };
     }
 
-    const clean = (s) => (s || "")
+    const stopWords = new Set([
+      'les', 'des', 'une', 'dans', 'pour', 'avec', 'sans', 'par', 'sur', 'est',
+      'sont', 'que', 'qui', 'aux', 'elle', 'ils', 'mais', 'plus', 'tres', 'tout',
+      'tous', 'chez', 'peut', 'etre', 'avoir', 'faire', 'comme', 'cette', 'dont',
+      'aussi', 'entre', 'vers', 'sous', 'donc', 'alors', 'ainsi'
+    ]);
+
+    const tokenize = (s) => (s || "")
       .toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
-      .filter(w => w.length > 2);
+      .filter(w => w.length > 2 && !stopWords.has(w));
 
-    const expWords = clean(expectedAnswer);
-    const userWords = clean(userAnswer);
+    const wordsMatch = (expectedWord, userWord) => {
+      if (expectedWord === userWord) return true;
+      // Handle simple French plural/feminine inflections (-s, -x, -e, -es)
+      const stripInflection = (w) => w.replace(/(es|s|x|e)$/, '');
+      if (expectedWord.length >= 4 && userWord.length >= 4 && stripInflection(expectedWord) === stripInflection(userWord)) {
+        return true;
+      }
+      // Stem prefix match for longer medical words (e.g. cephal... / vomiss...)
+      const minLen = Math.min(expectedWord.length, userWord.length);
+      const maxLen = Math.max(expectedWord.length, userWord.length);
+      if (minLen >= 5 && (minLen / maxLen) >= 0.65) {
+        const stemLen = Math.max(4, Math.floor(minLen * 0.75));
+        return expectedWord.slice(0, stemLen) === userWord.slice(0, stemLen);
+      }
+      return false;
+    };
+
+    const expWords = tokenize(expectedAnswer);
+    const userWords = tokenize(userAnswer);
 
     if (expWords.length === 0) {
       return { score: 100, isValid: true, feedback: "Réponse validée.", reasoningNote: "OK", modelUsed: "Local" };
@@ -527,7 +593,7 @@ RÉPONSE DONNÉE PAR L'ÉTUDIANT : ${userAnswer}
     const expSet = new Set(expWords);
     let matched = 0;
     for (const w of expSet) {
-      if (userWords.some(uw => uw.includes(w) || w.includes(uw))) {
+      if (userWords.some(uw => wordsMatch(w, uw))) {
         matched++;
       }
     }
@@ -789,13 +855,12 @@ ${allOptionsText ? `- Propositions de la question active :\n${allOptionsText}\n`
 - Bonne(s) réponse(s) officielle(s) de la question active : ${correctLetters || question.croq_answer || 'Non précisé'}
 ${question.explanation ? `- Explication officielle de la question active : "${question.explanation}"\n` : ''}
 
-Consignes pédagogiques strictes :
-1. Réponds en français médical rigoureux, clair, bienveillant et concis (va droit au but).
-2. Si un DOSSIER CLINIQUE COMPLET est fourni ci-dessus, intègre obligatoirement l'ensemble de l'histoire clinique et l'évolution chronologique depuis la question 1 pour éclairer la question ${clinicalCaseContext ? clinicalCaseContext.currentNum : 'en cours'} avec une rigueur sémiologique et diagnostique absolue.
-3. Mets en valeur les mots-clés en gras et structure avec des tirets/puces pour une lecture rapide pendant le drill.
-4. Justifie sur le plan physiopathologique, sémiologique ou thérapeutique pourquoi telle proposition est vraie ou fausse.
-5. Signale les pièges fréquents au concours de résidanat si pertinent.
-6. 🚫 RÈGLE STRICTE SUR LES CALCULS, DOSES ET FORMULES :
+Consignes strictes (style sec et direct) :
+1. ZÉRO phrase de politesse, ZÉRO salutation, ZÉRO introduction ("Bonjour", "Excellente question", "Voici...") et ZÉRO conclusion ("Bon courage", "N'hésite pas..."). Commence immédiatement par la réponse médicale brute.
+2. Réponds en français médical rigoureux, ultra-concis et factuel : privilégie 3 à 6 puces courtes avec mots-clés en gras. Pas de bavardage ni de paraphrase de l'énoncé.
+3. Si un DOSSIER CLINIQUE COMPLET est fourni ci-dessus, appuie-toi sur l'évolution chronologique depuis la question 1 pour éclairer la question ${clinicalCaseContext ? clinicalCaseContext.currentNum : 'en cours'}.
+4. Justifie brièvement (physiopathologie, sémiologie ou thérapeutique) et signale le piège concours en 1 ligne si pertinent.
+5. 🚫 RÈGLE STRICTE SUR LES CALCULS, DOSES ET FORMULES :
 - INTERDICTION TOTALE d'utiliser la syntaxe ou des balises LaTeX (strictement interdit : \\text{}, \\mathbf{}, \\times, \\frac{}, \\cdot, etc.).
 - Écris TOUJOURS les calculs, posologies, poids et unités en texte français clair et direct (exemples : "14 g/dl" et JAMAIS "14\\text{ g/dl}", "Poids = 3 kg" et JAMAIS "\\mathbf{3}\\text{ kg}", "Déficit = 4 g/dl", "×" ou "x" au lieu de "\\times", "/" au lieu de "\\frac").`;
 
@@ -808,7 +873,7 @@ Consignes pédagogiques strictes :
     }
 
     try {
-      const result = await this.callWithFallback(promptWithContext, systemInstruction, 2048);
+      const result = await this.callWithFallback(promptWithContext, systemInstruction, 1024);
       return {
         text: cleanLatexMath(result.text),
         modelUsed: result.modelUsed

@@ -1,7 +1,7 @@
 // Firebase Authentication (Google Sign-In) & Firestore Real-time Sync Service for PédiaDrill
 // Provides seamless multi-device progress sync across PC, Smartphone, and Tablet.
-// Supports multi-modules, global profile sync (exam dates, clinical mode, Gemini API key, timers),
-// and chunked anti-quota reasoning notes.
+// Supports multi-modules, global profile sync (exam dates, reading prefs, timers, opt-in Gemini key sync),
+// serialized push queue with clientWriteId echo filtering, and chunked anti-quota reasoning notes.
 
 const FIREBASE_CONFIG_STORAGE_KEY = 'pedia_firebase_config';
 
@@ -20,6 +20,7 @@ import { studyTracker } from './studyTracker.js';
 import { lessonTracker } from './lessonTracker.js';
 import {
   getActiveModuleId,
+  normalizeModuleId,
   getAllExamDates,
   setAllExamDates,
   getExamDatesUpdatedAt
@@ -39,18 +40,32 @@ function getLocalDateStr() {
   return `${year}-${month}-${day}`;
 }
 
+function isSyncGeminiKeysOptedIn() {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    return localStorage.getItem('pedia_sync_gemini_keys') === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function toSlimNote(note) {
   if (typeof slimNote === 'function') return slimNote(note);
   if (!note || typeof note !== 'object') return note;
+  let cleanScore = null;
+  if (note.score !== undefined && note.score !== null && String(note.score).trim() !== '') {
+    const num = Number(note.score);
+    if (Number.isFinite(num)) cleanScore = num;
+  }
   return {
-    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    id: note.id || `note_${note.timestamp || Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     questionUid: note.questionUid || '',
     userAnswer: note.userAnswer || '',
     userAnswerLetters: Array.isArray(note.userAnswerLetters)
       ? note.userAnswerLetters
       : (note.userAnswer ? [note.userAnswer] : []),
     correctAnswer: note.correctAnswer || '',
-    score: (note.score !== undefined && note.score !== null) ? Number(note.score) : null,
+    score: cleanScore,
     isCroq: !!note.isCroq,
     reasoningNote: note.reasoningNote || '',
     modelUsed: note.modelUsed || '',
@@ -59,23 +74,31 @@ function toSlimNote(note) {
 }
 
 /**
- * Intelligent module state merger: unites local and remote progress non-destructively.
- * - Takes highest current mastery hits
- * - Takes highest penalty target and mistakes
- * - Logical OR for question done state
- * - Full union of all unique AI reasoning notes (no notes deleted) in lean format
- * - Non-destructive merge of study history and first-pass records
+ * Pure, intelligent module state merger: unites local and remote progress non-destructively.
+ * - Preserves decrement penalties when target === 10 (uses mistakes count tie-breaker)
+ * - Fixes cursor=0 jump when using local queue
+ * - Merges flaggedQuestions and personalNotes (per-UID LWW timestamps)
+ * - Full union of all unique AI reasoning notes in lean format
+ * - Never mutates global studyTracker singleton (caller applies studyHistory/firstPassRecords explicitly per moduleId)
  */
 export function mergeStates(local, remote) {
   if (!remote || typeof remote !== 'object') return local;
   if (!local || typeof local !== 'object') return remote;
 
+  const useLocalQueue = Array.isArray(local.queue) && local.queue.length > 0;
+  const resolvedQueue = useLocalQueue
+    ? local.queue
+    : (Array.isArray(remote.queue) ? remote.queue : []);
+  const resolvedCursor = useLocalQueue
+    ? (typeof local.cursor === 'number' && Number.isFinite(local.cursor) ? local.cursor : 0)
+    : (typeof remote.cursor === 'number' && Number.isFinite(remote.cursor) ? remote.cursor : 0);
+
   const merged = {
     version: 2,
     exportedAt: new Date().toISOString(),
     stats: {},
-    queue: Array.isArray(local.queue) && local.queue.length > 0 ? local.queue : (remote.queue || []),
-    cursor: local.cursor || remote.cursor || 0,
+    queue: resolvedQueue,
+    cursor: Math.min(Math.max(0, resolvedCursor), Math.max(0, resolvedQueue.length - 1)),
     selectedChapterIds: (() => {
       const localTs = Number(local.selectedChaptersUpdatedAt || 0);
       const remoteTs = Number(remote.selectedChaptersUpdatedAt || 0);
@@ -94,10 +117,59 @@ export function mergeStates(local, remote) {
       ...((remote && remote.snoozedQuestions) || {}),
       ...((local && local.snoozedQuestions) || {})
     },
+    flaggedQuestions: {
+      ...((remote && remote.flaggedQuestions) || {}),
+      ...((local && local.flaggedQuestions) || {})
+    },
+    personalNotes: {},
+    personalNotesUpdatedAt: {},
+    dismissedNoteUids: (() => {
+      const mergedDismissed = {};
+      const rDismissed = (remote && remote.dismissedNoteUids && typeof remote.dismissedNoteUids === 'object') ? remote.dismissedNoteUids : {};
+      const lDismissed = (local && local.dismissedNoteUids && typeof local.dismissedNoteUids === 'object') ? local.dismissedNoteUids : {};
+      for (const [uid, flag] of Object.entries({ ...rDismissed, ...lDismissed })) {
+        if (flag) mergedDismissed[uid] = true;
+      }
+      return mergedDismissed;
+    })(),
+    activeDrillMode: local.activeDrillMode || remote.activeDrillMode || 'all',
     reasoningNotes: []
   };
 
-  // Merge question stats
+  // Merge personalNotes per-UID using LWW timestamps
+  const lNotes = (local.personalNotes && typeof local.personalNotes === 'object') ? local.personalNotes : {};
+  const rNotes = (remote.personalNotes && typeof remote.personalNotes === 'object') ? remote.personalNotes : {};
+  const lNotesTs = (local.personalNotesUpdatedAt && typeof local.personalNotesUpdatedAt === 'object') ? local.personalNotesUpdatedAt : {};
+  const rNotesTs = (remote.personalNotesUpdatedAt && typeof remote.personalNotesUpdatedAt === 'object') ? remote.personalNotesUpdatedAt : {};
+  const allNoteUids = new Set([
+    ...Object.keys(lNotes),
+    ...Object.keys(rNotes),
+    ...Object.keys(lNotesTs),
+    ...Object.keys(rNotesTs)
+  ]);
+  for (const uid of allNoteUids) {
+    const lt = Number(lNotesTs[uid] || 0);
+    const rt = Number(rNotesTs[uid] || 0);
+    let chosenText = '';
+    let chosenTs = Math.max(lt, rt);
+    if (rt > lt) {
+      chosenText = typeof rNotes[uid] === 'string' ? rNotes[uid] : '';
+    } else if (lt > rt) {
+      chosenText = typeof lNotes[uid] === 'string' ? lNotes[uid] : '';
+    } else {
+      chosenText = (typeof lNotes[uid] === 'string' && lNotes[uid].trim())
+        ? lNotes[uid]
+        : (typeof rNotes[uid] === 'string' ? rNotes[uid] : '');
+    }
+    if (chosenText && chosenText.trim()) {
+      merged.personalNotes[uid] = chosenText;
+    }
+    if (chosenTs > 0) {
+      merged.personalNotesUpdatedAt[uid] = chosenTs;
+    }
+  }
+
+  // Merge question stats (preserving target === 10 decrement penalties when mistakes increased)
   const allUids = new Set([
     ...Object.keys(local.stats || {}),
     ...Object.keys(remote.stats || {})
@@ -108,15 +180,24 @@ export function mergeStates(local, remote) {
     const r = (remote.stats && remote.stats[uid]) || null;
 
     if (l && r) {
-      merged.stats[uid] = {
-        current: Math.max(l.current || 0, r.current || 0),
-        target: Math.min(10, Math.max(l.target || 3, r.target || 3)),
-        mistakes: Math.max(l.mistakes || 0, r.mistakes || 0),
-        done: !!(l.done || r.done)
-      };
-      if (merged.stats[uid].current >= merged.stats[uid].target) {
-        merged.stats[uid].done = true;
+      const target = Math.min(10, Math.max(l.target || 3, r.target || 3));
+      const lMistakes = l.mistakes || 0;
+      const rMistakes = r.mistakes || 0;
+      const mistakes = Math.max(lMistakes, rMistakes);
+
+      let current;
+      let done;
+      if (target >= 10 && lMistakes !== rMistakes) {
+        // Side with more mistakes carries the newer penalty decrement at cap 10
+        const newerSide = rMistakes > lMistakes ? r : l;
+        current = newerSide.current || 0;
+        done = Boolean(newerSide.done && current >= target);
+      } else {
+        current = Math.max(l.current || 0, r.current || 0);
+        done = Boolean(l.done || r.done || current >= target);
       }
+
+      merged.stats[uid] = { current, target, mistakes, done };
     } else if (l) {
       merged.stats[uid] = { ...l, target: Math.min(10, l.target || 3) };
     } else if (r) {
@@ -124,7 +205,7 @@ export function mergeStates(local, remote) {
     }
   }
 
-  // Merge reasoning notes without loss in lean format
+  // Merge reasoning notes without loss in lean format (excluding dismissed auto-healed notes)
   const notesMap = new Map();
   const localNotes = Array.isArray(local.reasoningNotes) ? local.reasoningNotes : [];
   const remoteNotes = Array.isArray(remote.reasoningNotes) ? remote.reasoningNotes : [];
@@ -132,13 +213,16 @@ export function mergeStates(local, remote) {
   for (const rawNote of [...remoteNotes, ...localNotes]) {
     if (!rawNote) continue;
     const note = toSlimNote(rawNote);
+    if (note.questionUid && merged.dismissedNoteUids[note.questionUid]) {
+      continue;
+    }
     const key = note.id || `${note.questionUid}_${note.timestamp}`;
     notesMap.set(key, note);
   }
 
   merged.reasoningNotes = Array.from(notesMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-  // Merge today's QCM count non-destructively
+  // Merge today's QCM count non-destructively (local calendar date)
   const todayStr = getLocalDateStr();
   const effectiveDate = (local.todayTracker?.dateStr === remote.todayTracker?.dateStr && local.todayTracker?.dateStr)
     ? local.todayTracker.dateStr
@@ -150,25 +234,12 @@ export function mergeStates(local, remote) {
     count: Math.max(localToday, remoteToday)
   };
 
-  // Merge study history across devices non-destructively
-  if (remote.studyHistory && typeof remote.studyHistory === 'object') {
-    if (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.mergeHistory === 'function') {
-      studyTracker.mergeHistory(remote.studyHistory);
-    }
-  }
-
-  // Merge first pass discovery records across devices
-  if (remote.firstPassRecords && typeof remote.firstPassRecords === 'object') {
-    if (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.mergeFirstPassRecords === 'function') {
-      studyTracker.mergeFirstPassRecords(remote.firstPassRecords);
-    }
-  }
-
   return merged;
 }
 
 /**
- * Sanitize any object for Firestore: converts undefined to null or omits them
+ * Sanitize plain data objects for Firestore: converts undefined to null.
+ * IMPORTANT: Never pass FieldValue.serverTimestamp() inside this function; attach sentinels AFTER sanitizing!
  */
 export function sanitizeForFirestore(obj) {
   if (obj === undefined) return null;
@@ -180,31 +251,60 @@ export function sanitizeForFirestore(obj) {
 export class FirebaseSyncService {
   constructor(queueEngine, onStateChange = null, onDataMerged = null, onRemoteModuleSwitch = null) {
     this.queueEngine = queueEngine;
-    this.onStateChange = onStateChange; // (status, detail, user, lastSyncText) => void
-    this.onDataMerged = onDataMerged;   // (mergedState) => void - Re-renders UI
-    this.onRemoteModuleSwitch = onRemoteModuleSwitch; // (newModuleId) => void - Called when another device switched module
+    this.onStateChange = onStateChange;
+    this.onDataMerged = onDataMerged;
+    this.onRemoteModuleSwitch = onRemoteModuleSwitch;
     this.user = null;
     this.isInitialized = false;
 
-    // Separate Firestore listeners
+    // Separate Firestore & Auth listeners
+    this.authUnsubscribe = null;
     this.profileUnsubscribe = null;
     this.moduleUnsubscribe = null;
     this.activeListeningModuleId = null;
 
-    // Protection flags
+    // Concurrency & echo-loop protection
+    this.clientId = `dev_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
+    this._recentWriteIds = new Set();
     this.autoPushTimer = null;
     this.isPushing = false;
-    this.isApplyingRemoteSnapshot = false; // Anti ping-pong loop guard
+    this._pendingPush = false;
+    this._remoteSnapshotDepth = 0;
     this.lastLocalModuleSwitchTimestamp = Date.now();
     this._syncLoginPromise = null;
 
-    this.lastSyncedAt = localStorage.getItem('pedia_firebase_last_synced') || null;
-    this.status = 'idle'; // 'idle' | 'syncing' | 'synced' | 'error' | 'offline'
+    this.lastSyncedAt = (typeof localStorage !== 'undefined' ? localStorage.getItem('pedia_firebase_last_synced') : null) || null;
+    this.status = 'idle';
+  }
+
+  get isApplyingRemoteSnapshot() {
+    return this._remoteSnapshotDepth > 0;
+  }
+
+  set isApplyingRemoteSnapshot(val) {
+    if (val) this._remoteSnapshotDepth++;
+    else this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
+  }
+
+  _nextClientWriteId() {
+    const id = `${this.clientId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    this._recentWriteIds.add(id);
+    if (this._recentWriteIds.size > 30) {
+      const oldest = this._recentWriteIds.values().next().value;
+      this._recentWriteIds.delete(oldest);
+    }
+    return id;
+  }
+
+  _isOwnEchoWrite(doc, data) {
+    if (doc && doc.metadata && doc.metadata.hasPendingWrites) return true;
+    if (data && data.lastWriteId && this._recentWriteIds.has(data.lastWriteId)) return true;
+    return false;
   }
 
   getSavedConfig() {
     try {
-      const saved = localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY);
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY) : null;
       if (saved) {
         return JSON.parse(saved);
       }
@@ -246,10 +346,20 @@ export class FirebaseSyncService {
     try {
       if (window.firebase.apps.length > 0) {
         if (forceReinit) {
+          this.unsubscribeAllListeners();
+          if (this.authUnsubscribe) {
+            this.authUnsubscribe();
+            this.authUnsubscribe = null;
+          }
           window.firebase.app().delete().then(() => {
             window.firebase.initializeApp(config);
             this.configureFirestoreSettings();
+            this.isInitialized = true;
             this.setupAuthListener();
+          }).catch((delErr) => {
+            console.error('Firebase re-init error:', delErr);
+            this.isInitialized = false;
+            this.updateStatus('error', `Erreur réinitialisation Firebase: ${delErr.message}`);
           });
           return true;
         }
@@ -275,7 +385,7 @@ export class FirebaseSyncService {
         db.settings({ ignoreUndefinedProperties: true });
       }
     } catch (e) {
-      // Settings can only be applied before any firestore operation, ignore if already set
+      // Settings can only be applied before any firestore operation
     }
   }
 
@@ -290,9 +400,24 @@ export class FirebaseSyncService {
     if (!this.lastSyncedAt) return 'Jamais synchronisé avec Firestore';
     try {
       const date = new Date(Number(this.lastSyncedAt));
+      if (Number.isNaN(date.getTime())) return 'Synchronisé';
       const hours = date.getHours().toString().padStart(2, '0');
       const mins = date.getMinutes().toString().padStart(2, '0');
-      return `Synchronisé aujourd'hui à ${hours}:${mins}`;
+
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const syncUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+      const diffDays = Math.round((todayUtc - syncUtc) / 86400000);
+
+      if (diffDays === 0) {
+        return `Synchronisé aujourd'hui à ${hours}:${mins}`;
+      }
+      if (diffDays === 1) {
+        return `Synchronisé hier à ${hours}:${mins}`;
+      }
+      const dayStr = String(date.getDate()).padStart(2, '0');
+      const monthStr = String(date.getMonth() + 1).padStart(2, '0');
+      return `Synchronisé le ${dayStr}/${monthStr} à ${hours}:${mins}`;
     } catch {
       return 'Synchronisé';
     }
@@ -301,13 +426,16 @@ export class FirebaseSyncService {
   setupAuthListener() {
     if (!window.firebase || !window.firebase.auth) return;
 
-    window.firebase.auth().onAuthStateChanged(async (user) => {
+    if (this.authUnsubscribe) {
+      this.authUnsubscribe();
+      this.authUnsubscribe = null;
+    }
+
+    this.authUnsubscribe = window.firebase.auth().onAuthStateChanged(async (user) => {
       this.user = user;
       if (user) {
         console.log('Firebase User logged in:', user.displayName || user.email);
         this.updateStatus('syncing', `Connecté : ${user.displayName || user.email}`);
-        
-        // Initial sync on sign-in: check migration, pull remote profile & module, and setup listeners
         await this.syncOnLogin();
       } else {
         console.log('Firebase User logged out.');
@@ -331,7 +459,7 @@ export class FirebaseSyncService {
 
   /**
    * Launch official Google Sign-In: uses native Google dialog on Android/Capacitor,
-   * with seamless fallback to popup/redirect on Web/Desktop.
+   * with fallback to popup/redirect on Web/Desktop (respecting user popup cancellation).
    */
   async signInWithGoogle() {
     if (!this.isInitialized) {
@@ -344,9 +472,8 @@ export class FirebaseSyncService {
       }
     }
 
-    // 1. Détection de l'environnement natif Capacitor (Android / iOS)
-    const isNative = typeof window.Capacitor !== 'undefined' && 
-                     typeof window.Capacitor.isNativePlatform === 'function' && 
+    const isNative = typeof window.Capacitor !== 'undefined' &&
+                     typeof window.Capacitor.isNativePlatform === 'function' &&
                      window.Capacitor.isNativePlatform();
     const nativeAuth = window.Capacitor?.Plugins?.FirebaseAuthentication;
 
@@ -378,7 +505,7 @@ export class FirebaseSyncService {
       }
     }
 
-    // 2. Flux Web / PC Desktop (Popup avec secours redirect)
+    // Web / Desktop flow (never force redirect if user intentionally closed the popup)
     try {
       this.updateStatus('syncing', 'Ouverture de la fenêtre Google...');
       const provider = new window.firebase.auth.GoogleAuthProvider();
@@ -391,10 +518,14 @@ export class FirebaseSyncService {
         this.updateStatus('synced', `Connecté avec ${this.user.displayName || this.user.email}`);
         return { success: true, user: this.user };
       } catch (popupErr) {
-        if (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/popup-closed-by-user') {
+        if (popupErr.code === 'auth/popup-blocked') {
           console.warn('Popup blocked, attempting signInWithRedirect...');
           await window.firebase.auth().signInWithRedirect(provider);
           return { success: true, redirecting: true };
+        }
+        if (popupErr.code === 'auth/popup-closed-by-user' || popupErr.code === 'auth/cancelled-popup-request') {
+          this.updateStatus('idle', 'Connexion annulée.');
+          return { success: false, error: "Connexion annulée par l'utilisateur." };
         }
         throw popupErr;
       }
@@ -407,12 +538,12 @@ export class FirebaseSyncService {
   }
 
   async signOut() {
-    const isNative = typeof window.Capacitor !== 'undefined' && 
-                     typeof window.Capacitor.isNativePlatform === 'function' && 
+    const isNative = typeof window.Capacitor !== 'undefined' &&
+                     typeof window.Capacitor.isNativePlatform === 'function' &&
                      window.Capacitor.isNativePlatform();
     const nativeAuth = window.Capacitor?.Plugins?.FirebaseAuthentication;
     if (isNative && nativeAuth && typeof nativeAuth.signOut === 'function') {
-      try { await nativeAuth.signOut(); } catch(e) { console.warn('Native signOut error:', e); }
+      try { await nativeAuth.signOut(); } catch (e) { console.warn('Native signOut error:', e); }
     }
 
     if (!window.firebase || !window.firebase.auth) return;
@@ -429,7 +560,7 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Fetch reasoning notes from chunked Firestore subcollection (or fallback to legacy pedia doc chunks)
+   * Fetch reasoning notes from chunked Firestore subcollection `modules/{id}/notes_chunks/chunk_{i}`
    */
   async fetchRemoteNotes(moduleDocRef, remoteData) {
     const notes = [];
@@ -453,11 +584,38 @@ export class FirebaseSyncService {
       }
     }
 
-    // Fallback: Check reasoningNotes embedded in remoteData if chunks failed
     if (notes.length === 0 && Array.isArray(remoteData?.reasoningNotes) && remoteData.reasoningNotes.length > 0) {
       notes.push(...remoteData.reasoningNotes);
     }
 
+    return notes.map(n => toSlimNote(n));
+  }
+
+  /**
+   * Fetch legacy notes stored directly as `users/{uid}/pedia/notes_{i}` documents
+   */
+  async fetchLegacyPediaNotes(legacyPediaCollectionRef, legacyData) {
+    const notes = [];
+    const chunksCount = Number(legacyData?.notesChunksCount || 0);
+    if (chunksCount > 0 && legacyPediaCollectionRef && typeof legacyPediaCollectionRef.doc === 'function') {
+      try {
+        const promises = [];
+        for (let i = 0; i < chunksCount; i++) {
+          promises.push(legacyPediaCollectionRef.doc(`notes_${i}`).get());
+        }
+        const snaps = await Promise.all(promises);
+        for (const snap of snaps) {
+          if (snap.exists && Array.isArray(snap.data()?.notes)) {
+            notes.push(...snap.data().notes);
+          }
+        }
+      } catch (e) {
+        console.warn('Error fetching legacy pedia note chunks:', e);
+      }
+    }
+    if (notes.length === 0 && Array.isArray(legacyData?.reasoningNotes)) {
+      notes.push(...legacyData.reasoningNotes);
+    }
     return notes.map(n => toSlimNote(n));
   }
 
@@ -471,15 +629,12 @@ export class FirebaseSyncService {
       const newProfileDoc = await userDocRef.collection('profile').doc('state').get();
       const newPediaDoc = await userDocRef.collection('modules').doc('pediatrie').get();
 
-      // If new profile or module already exists, migration is not needed
       if (newProfileDoc.exists || newPediaDoc.exists) {
         return false;
       }
 
-      // Check if legacy data exists
       const legacyPediaRef = userDocRef.collection('pedia');
       const legacyProgressSnap = await legacyPediaRef.doc('progress').get();
-
       if (!legacyProgressSnap.exists) {
         return false;
       }
@@ -488,52 +643,42 @@ export class FirebaseSyncService {
       this.updateStatus('syncing', 'Migration automatique des données vers le format multi-modules...');
 
       const legacyData = legacyProgressSnap.data() || {};
+      const legacyNotes = await this.fetchLegacyPediaNotes(legacyPediaRef, legacyData);
 
-      // 1. Fetch legacy notes chunks
-      const legacyNotes = [];
-      const legacyChunksCount = Number(legacyData.notesChunksCount || 0);
-      if (legacyChunksCount > 0) {
-        for (let i = 0; i < legacyChunksCount; i++) {
-          try {
-            const snap = await legacyPediaRef.doc(`notes_${i}`).get();
-            if (snap.exists && Array.isArray(snap.data()?.notes)) {
-              legacyNotes.push(...snap.data().notes);
-            }
-          } catch (e) {}
-        }
-      }
-      if (legacyNotes.length === 0 && Array.isArray(legacyData.reasoningNotes)) {
-        legacyNotes.push(...legacyData.reasoningNotes);
-      }
-
-      // 2. Prepare modern profile document
       const currentExamDates = typeof getAllExamDates === 'function' ? getAllExamDates() : {};
       const currentClinicalMode = localStorage.getItem('pedia_clinical_case_mode') || 'sequential';
-      const currentGeminiKey = localStorage.getItem('pedia_gemini_key') || '';
       const currentTranslateEnabled = typeof isHighlightTranslateEnabled === 'function' ? isHighlightTranslateEnabled() : true;
       const currentTranslateLang = typeof getHighlightTranslateLang === 'function' ? getHighlightTranslateLang() : 'ar';
+      const syncKeys = isSyncGeminiKeysOptedIn();
+      const settingsObj = {
+        clinicalCaseMode: currentClinicalMode,
+        highlightTranslateEnabled: currentTranslateEnabled,
+        highlightTranslateLang: currentTranslateLang,
+        syncGeminiKeys: syncKeys
+      };
+      if (syncKeys) {
+        settingsObj.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
+      }
+
+      const writeId = this._nextClientWriteId();
 
       const profileData = sanitizeForFirestore({
         activeModuleId: 'pediatrie',
         activeModuleUpdatedAt: Date.now(),
         examDates: currentExamDates,
         examDatesUpdatedAt: Date.now(),
-        settings: {
-          clinicalCaseMode: currentClinicalMode,
-          geminiApiKey: currentGeminiKey,
-          highlightTranslateEnabled: currentTranslateEnabled,
-          highlightTranslateLang: currentTranslateLang
-        },
+        settings: settingsObj,
         settingsUpdatedAt: Date.now(),
         activeLessonTimer: legacyData.activeLessonTimer || null,
         activeLessonTimerUpdatedAt: legacyData.activeLessonTimerUpdatedAt || Date.now(),
         lessonSessions: legacyData.lessonSessions || [],
+        deletedLessonSessionIds: [],
         userEmail: this.user.email || '',
         userDisplayName: this.user.displayName || '',
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+      profileData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // 3. Prepare modern module document for pediatrie
       const moduleData = sanitizeForFirestore({
         moduleId: 'pediatrie',
         version: 2,
@@ -545,34 +690,38 @@ export class FirebaseSyncService {
         selectedChaptersUpdatedAt: legacyData.selectedChaptersUpdatedAt || Date.now(),
         totalMistakesCount: legacyData.totalMistakesCount || 0,
         snoozedQuestions: legacyData.snoozedQuestions || {},
+        flaggedQuestions: {},
+        personalNotes: {},
+        personalNotesUpdatedAt: {},
+        dismissedNoteUids: {},
         todayTracker: legacyData.todayTracker || null,
         studyHistory: legacyData.studyHistory || {},
         firstPassRecords: {},
         notesCount: legacyNotes.length,
         notesChunksCount: Math.ceil(legacyNotes.length / 50),
         reasoningNotes: [],
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+      moduleData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // Batch write migration
       const batch = db.batch();
       batch.set(userDocRef.collection('profile').doc('state'), profileData);
-      
+
       const newPediaRef = userDocRef.collection('modules').doc('pediatrie');
       batch.set(newPediaRef, moduleData);
 
-      // Write chunk notes to subcollection
       const CHUNK_SIZE = 50;
       for (let i = 0; i < legacyNotes.length; i += CHUNK_SIZE) {
         const chunkIndex = Math.floor(i / CHUNK_SIZE);
         const chunkNotes = legacyNotes.slice(i, i + CHUNK_SIZE).map(n => toSlimNote(n));
         const chunkRef = newPediaRef.collection('notes_chunks').doc(`chunk_${chunkIndex}`);
-        batch.set(chunkRef, {
+        const chunkPayload = sanitizeForFirestore({
           chunkIndex,
           totalChunks: Math.ceil(legacyNotes.length / CHUNK_SIZE),
-          notes: chunkNotes,
-          updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          notes: chunkNotes
         });
+        chunkPayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
+        batch.set(chunkRef, chunkPayload);
       }
 
       await batch.commit();
@@ -585,7 +734,7 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Set up real-time listener on the user's global profile state
+   * Set up real-time listener on the user's global profile state (uses clientWriteId echo filter)
    */
   setupProfileListener() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -600,9 +749,10 @@ export class FirebaseSyncService {
       const profileDocRef = db.collection('users').doc(this.user.uid).collection('profile').doc('state');
 
       this.profileUnsubscribe = profileDocRef.onSnapshot((doc) => {
-        if (!doc.exists || this.isPushing) return;
+        if (!doc.exists) return;
         const remoteProfile = doc.data();
         if (!remoteProfile) return;
+        if (this._isOwnEchoWrite(doc, remoteProfile)) return;
 
         this.handleRemoteProfileUpdate(remoteProfile);
       }, (err) => {
@@ -614,49 +764,53 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Set up real-time listener on the current active module progress
+   * Set up real-time listener on the current active module progress (uses clientWriteId echo filter)
    */
   setupModuleListener(moduleId = getActiveModuleId()) {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
+
+    const normalizedMod = normalizeModuleId(moduleId);
 
     if (this.moduleUnsubscribe) {
       this.moduleUnsubscribe();
       this.moduleUnsubscribe = null;
     }
 
-    this.activeListeningModuleId = moduleId;
+    this.activeListeningModuleId = normalizedMod;
 
     try {
       const db = window.firebase.firestore();
-      const moduleDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(moduleId);
+      const moduleDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(normalizedMod);
 
       this.moduleUnsubscribe = moduleDocRef.onSnapshot(async (doc) => {
-        if (!doc.exists || this.isPushing) return;
+        if (!doc.exists) return;
         const remoteData = doc.data();
         if (!remoteData) return;
+        if (this._isOwnEchoWrite(doc, remoteData)) return;
 
-        await this.handleRemoteModuleUpdate(moduleId, moduleDocRef, remoteData);
+        await this.handleRemoteModuleUpdate(normalizedMod, moduleDocRef, remoteData);
       }, (err) => {
-        console.warn(`Module snapshot error for ${moduleId}:`, err);
+        console.warn(`Module snapshot error for ${normalizedMod}:`, err);
         const friendly = this.getFriendlyFirestoreError(err);
         this.updateStatus('error', friendly);
       });
     } catch (e) {
-      console.warn(`Could not setup module listener for ${moduleId}:`, e);
+      console.warn(`Could not setup module listener for ${normalizedMod}:`, e);
     }
   }
 
   /**
-   * Handle incoming remote profile updates (settings, exam dates, stopwatch, active module)
+   * Handle incoming remote profile updates (settings, reading prefs, exam dates, stopwatch, active module)
    */
-  handleRemoteProfileUpdate(remoteProfile) {
-    if (!remoteProfile || this.isApplyingRemoteSnapshot) return;
-    this.isApplyingRemoteSnapshot = true;
+  handleRemoteProfileUpdate(remoteProfile, options = {}) {
+    if (!remoteProfile) return;
+    if (!options.allowNested && this.isApplyingRemoteSnapshot) return;
+    this._remoteSnapshotDepth++;
 
     try {
       let uiNeedsRefresh = false;
 
-      // 1. Sync Exam Dates (respecting timestamp & propagating deletions)
+      // 1. Sync Exam Dates
       if (remoteProfile.examDates && typeof remoteProfile.examDates === 'object') {
         if (typeof setAllExamDates === 'function') {
           const remoteExamTs = Number(remoteProfile.examDatesUpdatedAt || 0);
@@ -668,7 +822,7 @@ export class FirebaseSyncService {
         }
       }
 
-      // 2. Sync Settings (Clinical Mode, Gemini API Key) respecting settingsUpdatedAt
+      // 2. Sync Settings (Clinical Mode, Reading Prefs, Custom Goal, Translate, Opt-In Gemini Key)
       if (remoteProfile.settings && typeof remoteProfile.settings === 'object') {
         const remoteSettingsTs = Number(remoteProfile.settingsUpdatedAt || 0);
         const localSettingsTs = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
@@ -679,8 +833,13 @@ export class FirebaseSyncService {
             clinicalCaseMode,
             geminiApiKey,
             highlightTranslateEnabled,
-            highlightTranslateLang
+            highlightTranslateLang,
+            theme,
+            fontSize,
+            customDailyGoal,
+            syncGeminiKeys
           } = remoteProfile.settings;
+
           if (clinicalCaseMode) {
             const localMode = localStorage.getItem('pedia_clinical_case_mode');
             if (localMode !== clinicalCaseMode) {
@@ -700,6 +859,37 @@ export class FirebaseSyncService {
               uiNeedsRefresh = true;
             }
           }
+          if (theme === 'light' || theme === 'dark') {
+            if (localStorage.getItem('pedia_theme') !== theme) {
+              localStorage.setItem('pedia_theme', theme);
+              if (typeof window !== 'undefined' && typeof window.applyReadingPrefs === 'function') {
+                window.applyReadingPrefs();
+              }
+              uiNeedsRefresh = true;
+            }
+          }
+          if (fontSize === 'sm' || fontSize === 'md' || fontSize === 'lg') {
+            if (localStorage.getItem('pedia_font_size') !== fontSize) {
+              localStorage.setItem('pedia_font_size', fontSize);
+              if (typeof window !== 'undefined' && typeof window.applyReadingPrefs === 'function') {
+                window.applyReadingPrefs();
+              }
+              uiNeedsRefresh = true;
+            }
+          }
+          if (customDailyGoal !== undefined) {
+            const numGoal = Number(customDailyGoal);
+            if (Number.isFinite(numGoal) && numGoal > 0) {
+              localStorage.setItem('pedia_custom_daily_goal', String(Math.round(numGoal)));
+            } else if (customDailyGoal === null && remoteSettingsTs > localSettingsTs) {
+              localStorage.removeItem('pedia_custom_daily_goal');
+            }
+            uiNeedsRefresh = true;
+          }
+          if (typeof syncGeminiKeys === 'boolean') {
+            localStorage.setItem('pedia_sync_gemini_keys', syncGeminiKeys ? 'true' : 'false');
+          }
+          // Opt-in Gemini API Key sync: never wipe existing local keys if remote omits geminiApiKey
           if (typeof geminiApiKey === 'string') {
             const trimmedRemoteKey = geminiApiKey.trim();
             const localKey = (localStorage.getItem('pedia_gemini_key') || '').trim();
@@ -707,12 +897,6 @@ export class FirebaseSyncService {
               localStorage.setItem('pedia_gemini_key', trimmedRemoteKey);
               if (typeof window !== 'undefined' && window.geminiService) {
                 window.geminiService.setApiKey(trimmedRemoteKey);
-              }
-              uiNeedsRefresh = true;
-            } else if (!trimmedRemoteKey && remoteSettingsTs > localSettingsTs && localKey) {
-              localStorage.removeItem('pedia_gemini_key');
-              if (typeof window !== 'undefined' && window.geminiService) {
-                window.geminiService.setApiKey('');
               }
               uiNeedsRefresh = true;
             }
@@ -727,34 +911,63 @@ export class FirebaseSyncService {
       if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeActiveTimer === 'function') {
         const remoteTimer = remoteProfile.activeLessonTimer || null;
         const remoteTimerUpdatedAt = remoteProfile.activeLessonTimerUpdatedAt || (remoteTimer ? remoteTimer.updatedAt : null);
-        lessonTracker.mergeActiveTimer(remoteTimer, remoteTimerUpdatedAt);
-        uiNeedsRefresh = true;
+        if (lessonTracker.mergeActiveTimer(remoteTimer, remoteTimerUpdatedAt)) {
+          uiNeedsRefresh = true;
+        }
       }
 
-      // 4. Sync Lesson Sessions
-      if (Array.isArray(remoteProfile.lessonSessions) && remoteProfile.lessonSessions.length > 0) {
-        if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeSessions === 'function') {
-          const added = lessonTracker.mergeSessions(remoteProfile.lessonSessions);
-          if (added) uiNeedsRefresh = true;
+      // 4. Sync Lesson Sessions + Deletion Tombstones
+      if (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.mergeSessions === 'function') {
+        const remoteSessions = Array.isArray(remoteProfile.lessonSessions) ? remoteProfile.lessonSessions : [];
+        const remoteDeleted = Array.isArray(remoteProfile.deletedLessonSessionIds) ? remoteProfile.deletedLessonSessionIds : [];
+        if (remoteSessions.length > 0 || remoteDeleted.length > 0) {
+          const changed = lessonTracker.mergeSessions(remoteSessions, remoteDeleted);
+          if (changed) uiNeedsRefresh = true;
         }
       }
 
       // 5. Active Module Cross-Device Sync
-      if (remoteProfile.activeModuleId && remoteProfile.activeModuleId !== getActiveModuleId()) {
+      if (remoteProfile.activeModuleId && normalizeModuleId(remoteProfile.activeModuleId) !== getActiveModuleId()) {
         const remoteTs = Number(remoteProfile.activeModuleUpdatedAt || 0);
         if (remoteTs > this.lastLocalModuleSwitchTimestamp) {
-          console.log(`📡 Remote module switch requested: ${remoteProfile.activeModuleId}`);
+          const targetMod = normalizeModuleId(remoteProfile.activeModuleId);
+          console.log(`📡 Remote module switch requested: ${targetMod}`);
           if (typeof this.onRemoteModuleSwitch === 'function') {
-            this.onRemoteModuleSwitch(remoteProfile.activeModuleId);
+            this.onRemoteModuleSwitch(targetMod);
           }
         }
       }
 
-      if (uiNeedsRefresh && typeof this.onDataMerged === 'function') {
+      if (uiNeedsRefresh && !options.suppressCallback && typeof this.onDataMerged === 'function') {
         this.onDataMerged(null);
       }
     } finally {
-      this.isApplyingRemoteSnapshot = false;
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
+    }
+  }
+
+  /**
+   * Apply remote studyHistory & firstPassRecords strictly to targetModuleId
+   */
+  _applyRemoteTrackerDataForModule(targetModuleId, remoteData) {
+    if (!remoteData || typeof remoteData !== 'object') return;
+    if (remoteData.studyHistory && typeof remoteData.studyHistory === 'object') {
+      if (typeof studyTracker !== 'undefined' && studyTracker) {
+        if (typeof studyTracker.mergeHistoryForModule === 'function') {
+          studyTracker.mergeHistoryForModule(targetModuleId, remoteData.studyHistory);
+        } else if (typeof studyTracker.mergeHistory === 'function') {
+          studyTracker.mergeHistory(remoteData.studyHistory);
+        }
+      }
+    }
+    if (remoteData.firstPassRecords && typeof remoteData.firstPassRecords === 'object') {
+      if (typeof studyTracker !== 'undefined' && studyTracker) {
+        if (typeof studyTracker.mergeFirstPassRecordsForModule === 'function') {
+          studyTracker.mergeFirstPassRecordsForModule(targetModuleId, remoteData.firstPassRecords);
+        } else if (typeof studyTracker.mergeFirstPassRecords === 'function') {
+          studyTracker.mergeFirstPassRecords(remoteData.firstPassRecords);
+        }
+      }
     }
   }
 
@@ -763,15 +976,20 @@ export class FirebaseSyncService {
    */
   async handleRemoteModuleUpdate(moduleId, moduleDocRef, remoteData) {
     if (!remoteData || this.isApplyingRemoteSnapshot) return;
-    if (moduleId !== getActiveModuleId()) return;
+    const normalizedMod = normalizeModuleId(moduleId);
+    if (normalizedMod !== getActiveModuleId()) return;
 
-    this.isApplyingRemoteSnapshot = true;
+    this._remoteSnapshotDepth++;
     try {
-      console.log(`📡 Real-time update received for module ${moduleId}`);
+      console.log(`📡 Real-time update received for module ${normalizedMod}`);
 
-      // Fetch chunked reasoning notes
       const remoteNotes = await this.fetchRemoteNotes(moduleDocRef, remoteData);
       remoteData.reasoningNotes = remoteNotes;
+
+      // Re-verify active module did not switch while awaiting note chunks
+      if (normalizedMod !== getActiveModuleId()) return;
+
+      this._applyRemoteTrackerDataForModule(normalizedMod, remoteData);
 
       const localState = this.queueEngine.getStateObject();
       const merged = mergeStates(localState, remoteData);
@@ -785,9 +1003,9 @@ export class FirebaseSyncService {
       }
 
       const notesCount = (merged.reasoningNotes || []).length;
-      this.updateStatus('synced', `En direct (${moduleId}) : ${notesCount} note${notesCount > 1 ? 's' : ''} synchronisée${notesCount > 1 ? 's' : ''}`);
+      this.updateStatus('synced', `En direct (${normalizedMod}) : ${notesCount} note${notesCount > 1 ? 's' : ''} synchronisée${notesCount > 1 ? 's' : ''}`);
     } finally {
-      this.isApplyingRemoteSnapshot = false;
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
     }
   }
 
@@ -795,17 +1013,17 @@ export class FirebaseSyncService {
    * Switch the active Firestore listener when student changes module
    */
   switchListeningModule(newModuleId) {
+    const normalizedMod = normalizeModuleId(newModuleId);
     this.lastLocalModuleSwitchTimestamp = Date.now();
     if (!this.user || !this.isInitialized) return;
-    if (this.activeListeningModuleId === newModuleId) return;
+    if (this.activeListeningModuleId === normalizedMod) return;
 
-    this.setupModuleListener(newModuleId);
-    // Push new active module to profile in background
+    this.setupModuleListener(normalizedMod);
     this.pushProfileToFirestore();
   }
 
   /**
-   * Full synchronisation on login: migrates if needed, pulls profile, pulls active module, sets listeners, pushes back
+   * Full synchronisation on login: migrates if needed, pulls profile & active module, sets listeners, pushes back
    */
   async syncOnLogin() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -814,24 +1032,23 @@ export class FirebaseSyncService {
     this._syncLoginPromise = (async () => {
       try {
         const db = window.firebase.firestore();
-        
-        // 1. Run transparent migration if legacy format detected
+
         await this.checkAndMigrateLegacyData(db);
 
-        // 2. Setup listeners
-        const currentModId = getActiveModuleId();
-        this.setupProfileListener();
-        this.setupModuleListener(currentModId);
-
-        // 3. Pull and merge initial remote state
+        // Pull and merge initial remote state FIRST (may switch active module from profile!)
         await this.pullFromFirestore();
 
-        // 4. Push combined state back
+        // Setup listeners on the resolved active module
+        const resolvedModId = getActiveModuleId();
+        this.setupProfileListener();
+        this.setupModuleListener(resolvedModId);
+
+        // Push combined state back
         await this.pushToFirestore();
 
         this.lastSyncedAt = Date.now().toString();
         localStorage.setItem('pedia_firebase_last_synced', this.lastSyncedAt);
-        this.updateStatus('synced', `Profil & progression synchronisés avec votre compte Google !`);
+        this.updateStatus('synced', 'Profil & progression synchronisés avec votre compte Google !');
       } catch (err) {
         console.error('Sync on login error:', err);
         const friendly = this.getFriendlyFirestoreError(err);
@@ -845,7 +1062,7 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Pull global profile and active module state from Firestore
+   * Pull global profile and active module state from Firestore safely without cross-module corruption
    */
   async pullFromFirestore() {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
@@ -853,20 +1070,21 @@ export class FirebaseSyncService {
     }
 
     this.updateStatus('syncing', 'Récupération depuis Google Cloud...');
+    this._remoteSnapshotDepth++;
 
     try {
       const db = window.firebase.firestore();
       const userDocRef = db.collection('users').doc(this.user.uid);
-      const activeModId = getActiveModuleId();
 
-      // 1. Pull Profile
+      // 1. Pull Profile FIRST (may trigger a remote module switch)
       const profileSnap = await userDocRef.collection('profile').doc('state').get();
       if (profileSnap.exists) {
-        this.handleRemoteProfileUpdate(profileSnap.data());
+        this.handleRemoteProfileUpdate(profileSnap.data(), { allowNested: true, suppressCallback: true });
       }
 
-      // 2. Pull Active Module Progress
-      const modDocRef = userDocRef.collection('modules').doc(activeModId);
+      // 2. Re-read effective activeModuleId AFTER profile update!
+      const effectiveModId = getActiveModuleId();
+      const modDocRef = userDocRef.collection('modules').doc(effectiveModId);
       const modSnap = await modDocRef.get();
 
       let merged = null;
@@ -875,17 +1093,23 @@ export class FirebaseSyncService {
         const remoteNotes = await this.fetchRemoteNotes(modDocRef, remoteData);
         remoteData.reasoningNotes = remoteNotes;
 
-        const localState = this.queueEngine.getStateObject();
-        merged = mergeStates(localState, remoteData);
-        this.queueEngine.applyMergedState(merged);
-      } else {
-        // Fallback: If modules/pediatrie does not exist yet, check legacy pedia
-        if (activeModId === 'pediatrie') {
-          const legacySnap = await userDocRef.collection('pedia').doc('progress').get();
-          if (legacySnap.exists) {
-            const legacyData = legacySnap.data() || {};
-            const legacyNotes = await this.fetchRemoteNotes(userDocRef.collection('pedia'), legacyData);
-            legacyData.reasoningNotes = legacyNotes;
+        // Ensure module did not switch while awaiting chunks
+        if (effectiveModId === getActiveModuleId()) {
+          this._applyRemoteTrackerDataForModule(effectiveModId, remoteData);
+          const localState = this.queueEngine.getStateObject();
+          merged = mergeStates(localState, remoteData);
+          this.queueEngine.applyMergedState(merged);
+        }
+      } else if (effectiveModId === 'pediatrie') {
+        const legacyPediaCollection = userDocRef.collection('pedia');
+        const legacySnap = await legacyPediaCollection.doc('progress').get();
+        if (legacySnap.exists) {
+          const legacyData = legacySnap.data() || {};
+          const legacyNotes = await this.fetchLegacyPediaNotes(legacyPediaCollection, legacyData);
+          legacyData.reasoningNotes = legacyNotes;
+
+          if (effectiveModId === getActiveModuleId()) {
+            this._applyRemoteTrackerDataForModule('pediatrie', legacyData);
             const localState = this.queueEngine.getStateObject();
             merged = mergeStates(localState, legacyData);
             this.queueEngine.applyMergedState(merged);
@@ -908,11 +1132,13 @@ export class FirebaseSyncService {
       const friendly = this.getFriendlyFirestoreError(err);
       this.updateStatus('error', friendly);
       return { success: false, error: friendly };
+    } finally {
+      this._remoteSnapshotDepth = Math.max(0, this._remoteSnapshotDepth - 1);
     }
   }
 
   /**
-   * Push profile state (exam dates, settings, active module, timer, sessions)
+   * Push profile state (exam dates, reading prefs, opt-in Gemini key, active module, timer, sessions & tombstones)
    */
   async pushProfileToFirestore() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -924,22 +1150,37 @@ export class FirebaseSyncService {
       const examDates = typeof getAllExamDates === 'function' ? getAllExamDates() : {};
       const examDatesUpdatedAt = typeof getExamDatesUpdatedAt === 'function' ? getExamDatesUpdatedAt() : 0;
       const clinicalMode = localStorage.getItem('pedia_clinical_case_mode') || 'sequential';
-      const geminiKey = localStorage.getItem('pedia_gemini_key') || '';
       const highlightTranslateEnabled = typeof isHighlightTranslateEnabled === 'function' ? isHighlightTranslateEnabled() : true;
       const highlightTranslateLang = typeof getHighlightTranslateLang === 'function' ? getHighlightTranslateLang() : 'ar';
+      const theme = localStorage.getItem('pedia_theme') || 'dark';
+      const fontSize = localStorage.getItem('pedia_font_size') || 'md';
+      const rawCustomGoal = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
+      const customDailyGoal = (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null;
+      const syncGeminiKeys = isSyncGeminiKeysOptedIn();
       const settingsUpdatedAt = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
+
+      const settingsPayload = {
+        clinicalCaseMode: clinicalMode,
+        highlightTranslateEnabled,
+        highlightTranslateLang,
+        theme,
+        fontSize,
+        customDailyGoal,
+        syncGeminiKeys
+      };
+      // Opt-in only: omit geminiApiKey completely when syncGeminiKeys is false so local keys on other devices are untouched
+      if (syncGeminiKeys) {
+        settingsPayload.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
+      }
+
+      const writeId = this._nextClientWriteId();
 
       const profilePayload = sanitizeForFirestore({
         activeModuleId: getActiveModuleId(),
         activeModuleUpdatedAt: this.lastLocalModuleSwitchTimestamp || Date.now(),
         examDates,
         examDatesUpdatedAt: examDatesUpdatedAt || Date.now(),
-        settings: {
-          clinicalCaseMode: clinicalMode,
-          geminiApiKey: geminiKey,
-          highlightTranslateEnabled,
-          highlightTranslateLang
-        },
+        settings: settingsPayload,
         settingsUpdatedAt: settingsUpdatedAt || Date.now(),
         activeLessonTimer: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getActiveTimer === 'function')
           ? lessonTracker.getActiveTimer()
@@ -950,10 +1191,16 @@ export class FirebaseSyncService {
         lessonSessions: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getRawSessions === 'function')
           ? lessonTracker.getRawSessions()
           : [],
+        deletedLessonSessionIds: (typeof lessonTracker !== 'undefined' && lessonTracker && typeof lessonTracker.getDeletedSessionIds === 'function')
+          ? lessonTracker.getDeletedSessionIds()
+          : [],
         userEmail: this.user.email || '',
         userDisplayName: this.user.displayName || '',
-        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        lastWriteId: writeId
       });
+
+      // Attach FieldValue sentinel AFTER sanitizeForFirestore
+      profilePayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
       await profileDocRef.set(profilePayload, { merge: true });
     } catch (e) {
@@ -962,29 +1209,30 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Push module state (SRS stats, queue, cursor, studyHistory, firstPassRecords, chunked notes)
+   * Push module state (SRS stats, queue, cursor, flags, personal notes, studyHistory, firstPassRecords, chunked notes)
    */
   async pushModuleToFirestore(moduleId = getActiveModuleId(), explicitState = null) {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
       return { success: false, error: 'Non connecté à Google' };
     }
 
+    const normalizedMod = normalizeModuleId(moduleId);
+
     try {
       const db = window.firebase.firestore();
-      const modDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(moduleId);
+      const modDocRef = db.collection('users').doc(this.user.uid).collection('modules').doc(normalizedMod);
 
       const state = explicitState || this.queueEngine.getStateObject();
       const rawNotes = Array.isArray(state.reasoningNotes) ? state.reasoningNotes : [];
       const slimmedNotes = rawNotes.map(n => toSlimNote(n));
 
-      // 1. Chunk reasoning notes into batches of 50 (~60 KB each)
       const CHUNK_SIZE = 50;
       const noteChunks = [];
       for (let i = 0; i < slimmedNotes.length; i += CHUNK_SIZE) {
         noteChunks.push(slimmedNotes.slice(i, i + CHUNK_SIZE));
       }
 
-      // 2. Compact question stats (omit untouched questions)
+      // Compact question stats (omit untouched questions)
       const compactStats = {};
       const rawStats = state.stats || {};
       for (const [uid, st] of Object.entries(rawStats)) {
@@ -999,39 +1247,43 @@ export class FirebaseSyncService {
         }
       }
 
-      // 3. Collect module first-pass discovery records
       const firstPassRecords = (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.getRawFirstPassRecords === 'function')
         ? studyTracker.getRawFirstPassRecords()
         : {};
 
-      // 4. Collect study history
       const studyHistory = (typeof studyTracker !== 'undefined' && studyTracker && typeof studyTracker.getRawHistory === 'function')
         ? studyTracker.getRawHistory()
         : (state.studyHistory || {});
 
-      // 5. Build module progress payload (~25-35 KB, guaranteed far below 1MB)
+      const writeId = this._nextClientWriteId();
+
       const modulePayload = sanitizeForFirestore({
-        moduleId,
+        moduleId: normalizedMod,
         version: 2,
         exportedAt: state.exportedAt || new Date().toISOString(),
         stats: compactStats,
         queue: state.queue || [],
         cursor: state.cursor || 0,
         selectedChapterIds: state.selectedChapterIds || [],
-        selectedChaptersUpdatedAt: state.selectedChaptersUpdatedAt || Date.now(),
+        selectedChaptersUpdatedAt: state.selectedChaptersUpdatedAt || 0,
         totalMistakesCount: state.totalMistakesCount || 0,
         snoozedQuestions: state.snoozedQuestions || {},
+        flaggedQuestions: state.flaggedQuestions || {},
+        personalNotes: state.personalNotes || {},
+        personalNotesUpdatedAt: state.personalNotesUpdatedAt || {},
+        dismissedNoteUids: state.dismissedNoteUids || {},
+        activeDrillMode: state.activeDrillMode || 'all',
         todayTracker: state.todayTracker || null,
         studyHistory,
         firstPassRecords,
         notesCount: slimmedNotes.length,
         notesChunksCount: noteChunks.length,
-        reasoningNotes: [] // Explicitly cleared from main document
+        reasoningNotes: [],
+        lastWriteId: writeId
       });
 
       modulePayload.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
 
-      // 6. Atomic batch write for module progress doc and all chunk documents
       const batch = db.batch();
       batch.set(modDocRef, modulePayload, { merge: true });
 
@@ -1040,14 +1292,13 @@ export class FirebaseSyncService {
         const chunkData = sanitizeForFirestore({
           chunkIndex: i,
           totalChunks: noteChunks.length,
-          notes: noteChunks[i],
-          updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          notes: noteChunks[i]
         });
+        chunkData.updatedAt = window.firebase.firestore.FieldValue.serverTimestamp();
         batch.set(chunkRef, chunkData);
       }
 
-      // 7. Clean up any excess chunk docs if note count decreased
-      const chunkTrackingKey = `pedia_firebase_chunks_${moduleId}`;
+      const chunkTrackingKey = `pedia_firebase_chunks_${normalizedMod}`;
       const prevChunksCount = Number(localStorage.getItem(chunkTrackingKey) || 0);
       if (prevChunksCount > noteChunks.length) {
         for (let i = noteChunks.length; i < prevChunksCount; i++) {
@@ -1059,13 +1310,13 @@ export class FirebaseSyncService {
       await batch.commit();
       return { success: true, notesCount: slimmedNotes.length };
     } catch (err) {
-      console.error(`Push to Firestore error for module ${moduleId}:`, err);
+      console.error(`Push to Firestore error for module ${normalizedMod}:`, err);
       throw err;
     }
   }
 
   /**
-   * Push current state (Profile + Active Module) to Firestore atomically
+   * Push current state (Profile + Active Module) to Firestore with serialized queue protection
    */
   async pushToFirestore(explicitState = null) {
     if (!this.user || !window.firebase || !window.firebase.firestore) {
@@ -1081,13 +1332,16 @@ export class FirebaseSyncService {
       return { success: true, skipped: 'Receiving remote snapshot' };
     }
 
+    if (this.isPushing) {
+      this._pendingPush = true;
+      return { success: true, queued: true };
+    }
+
     this.isPushing = true;
     this.updateStatus('syncing', 'Sauvegarde vers Google Cloud...');
 
     try {
       const activeModId = getActiveModuleId();
-
-      // Push profile & active module
       await this.pushProfileToFirestore();
       const res = await this.pushModuleToFirestore(activeModId, explicitState);
 
@@ -1096,19 +1350,23 @@ export class FirebaseSyncService {
 
       const notesCount = res?.notesCount || 0;
       this.updateStatus('synced', `Enregistré : Profil & ${notesCount} note${notesCount > 1 ? 's' : ''} sauvegardée${notesCount > 1 ? 's' : ''} sur Google Cloud`);
-      this.isPushing = false;
       return { success: true };
     } catch (err) {
-      this.isPushing = false;
       console.error('Push to Firestore error:', err);
       const friendly = this.getFriendlyFirestoreError(err);
       this.updateStatus('error', friendly);
       return { success: false, error: friendly };
+    } finally {
+      this.isPushing = false;
+      if (this._pendingPush) {
+        this._pendingPush = false;
+        this.pushToFirestore();
+      }
     }
   }
 
   /**
-   * Debounced automatic push: triggered automatically after each answered question or timer change
+   * Debounced automatic push
    */
   triggerAutoPush(immediate = false) {
     if (!this.user || !this.isInitialized) return;
@@ -1125,6 +1383,7 @@ export class FirebaseSyncService {
     }
 
     this.autoPushTimer = setTimeout(() => {
+      this.autoPushTimer = null;
       this.pushToFirestore();
     }, 1200);
   }

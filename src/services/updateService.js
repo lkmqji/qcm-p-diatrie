@@ -1,11 +1,40 @@
 // Update Management Service for PédiaDrill
-// Checks GitHub Releases for new APK versions, notifies the user, and triggers direct download.
+// Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
+import { sanitizeUrl } from '../utils/formatters.js';
+import { showAppToast, openModal, closeModal } from '../utils/uiDialogs.js';
 
-export const CURRENT_APP_VERSION = '1.6.9';
+export const CURRENT_APP_VERSION = '1.7.0';
 export const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 export const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
+export const UPDATE_FETCH_TIMEOUT_MS = 10000; // 10s network timeout
 export const LAST_CHECK_KEY = 'pedia_last_update_check_ts';
+
+const ALLOWED_UPDATE_HOSTS = [
+  'github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com'
+];
+
+function validateUpdateUrl(candidate) {
+  if (!candidate || typeof candidate !== 'string') return '';
+  if (typeof sanitizeUrl === 'function') {
+    return sanitizeUrl(candidate, {
+      allowRelative: false,
+      allowDataImage: false,
+      allowedHosts: ALLOWED_UPDATE_HOSTS
+    });
+  }
+  try {
+    const parsed = new URL(candidate.trim());
+    if (parsed.protocol !== 'https:') return '';
+    const host = parsed.hostname.toLowerCase();
+    const ok = ALLOWED_UPDATE_HOSTS.some(h => host === h || host.endsWith(`.${h}`));
+    return ok ? parsed.toString() : '';
+  } catch {
+    return '';
+  }
+}
 
 export class UpdateService {
   constructor() {
@@ -44,7 +73,6 @@ export class UpdateService {
   async checkForUpdates(manual = false) {
     if (this.isChecking) return;
 
-    // Cooldown check for automatic background check
     const now = Date.now();
     if (!manual) {
       try {
@@ -60,23 +88,22 @@ export class UpdateService {
     this.isChecking = true;
     this.updateStatusText('Vérification en cours...', true);
 
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), UPDATE_FETCH_TIMEOUT_MS) : null;
+
     try {
       const response = await fetch(GITHUB_API_URL, {
         headers: {
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'PediaDrill-App'
-        }
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        signal: controller ? controller.signal : undefined
       });
 
-      try {
-        localStorage.setItem(LAST_CHECK_KEY, String(now));
-      } catch (e) {}
-
       if (response.status === 404) {
-        // No releases published yet on GitHub
+        try { localStorage.setItem(LAST_CHECK_KEY, String(now)); } catch {}
         this.updateStatusText(`Application à jour (v${this.currentVersion}) - Aucun tag sur GitHub.`);
         if (manual) {
-          this.showToast(`✅ Vous utilisez la version la plus récente (v${this.currentVersion}).`);
+          this.showToast(`✅ Vous utilisez la version la plus récente (v${this.currentVersion}).`, { type: 'success' });
         }
         return;
       }
@@ -86,6 +113,7 @@ export class UpdateService {
       }
 
       const release = await response.json();
+      try { localStorage.setItem(LAST_CHECK_KEY, String(now)); } catch {}
       this.latestRelease = release;
 
       const remoteTag = release.tag_name || release.name || '';
@@ -97,64 +125,79 @@ export class UpdateService {
       } else {
         this.updateStatusText(`✅ Version à jour (v${this.currentVersion})`);
         if (manual) {
-          this.showToast(`✅ Vous êtes à jour avec la dernière version (v${this.currentVersion}).`);
+          this.showToast(`✅ Vous êtes à jour avec la dernière version (v${this.currentVersion}).`, { type: 'success' });
         }
       }
     } catch (err) {
+      const isTimeout = err && err.name === 'AbortError';
       console.warn('[UpdateService] Check failed:', err);
-      this.updateStatusText('Impossible de joindre GitHub');
+      this.updateStatusText(isTimeout ? 'Délai dépassé (GitHub)' : 'Impossible de joindre GitHub');
       if (manual) {
-        this.showToast('⚠️ Impossible de vérifier les mises à jour (vérifiez votre connexion Internet).');
+        this.showToast(
+          isTimeout
+            ? '⚠️ Délai dépassé lors de la vérification des mises à jour.'
+            : '⚠️ Impossible de vérifier les mises à jour (vérifiez votre connexion Internet).',
+          { type: 'warning' }
+        );
       }
     } finally {
+      if (timeoutId) clearTimeout(timeoutId);
       this.isChecking = false;
     }
   }
 
   /**
-   * Find direct APK asset download URL or fallback to release webpage
+   * Find validated direct APK asset download URL or fallback to release webpage
    */
   getApkDownloadUrl(release) {
-    if (!release) return `https://github.com/${GITHUB_REPO}/releases/latest`;
+    const fallbackUrl = `https://github.com/${GITHUB_REPO}/releases/latest`;
+    if (!release) return fallbackUrl;
 
     if (Array.isArray(release.assets) && release.assets.length > 0) {
-      // Prioritize PediaDrill.apk or any .apk file
-      const apkAsset = release.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+      const apkAsset = release.assets.find(a => a && a.name && a.name.toLowerCase().endsWith('.apk'));
       if (apkAsset && apkAsset.browser_download_url) {
-        return apkAsset.browser_download_url;
+        const safeApk = validateUpdateUrl(apkAsset.browser_download_url);
+        if (safeApk) return safeApk;
       }
     }
 
-    // Fallback to release page
-    return release.html_url || `https://github.com/${GITHUB_REPO}/releases/latest`;
+    const safeHtml = validateUpdateUrl(release.html_url);
+    return safeHtml || fallbackUrl;
   }
 
   /**
-   * Trigger direct APK download or open in external system browser on Android
+   * Trigger direct APK download or open in external browser safely
    */
   downloadAndInstall(url) {
-    if (!url) return;
+    const safeUrl = validateUpdateUrl(url);
+    if (!safeUrl) {
+      this.showToast('⚠️ Lien de téléchargement invalide ou non autorisé.', { type: 'error' });
+      return false;
+    }
 
     try {
-      // On Android Capacitor native shell, open in system browser to trigger download manager
-      if (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform()) {
-        window.open(url, '_system');
+      if (typeof window !== 'undefined' && window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
       } else {
         const a = document.createElement('a');
-        a.href = url;
+        a.href = safeUrl;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
       }
+      return true;
     } catch (e) {
-      window.location.href = url;
+      if (typeof window !== 'undefined') {
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
+      }
+      return false;
     }
   }
 
   /**
-   * Displays the update modal with release details
+   * Displays the update modal with safely formatted release details
    */
   openUpdateModal(release) {
     const modal = document.getElementById('modal-app-update');
@@ -172,38 +215,73 @@ export class UpdateService {
 
     if (dateEl && release.published_at) {
       const d = new Date(release.published_at);
-      dateEl.textContent = `Publiée le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      if (!Number.isNaN(d.getTime())) {
+        dateEl.textContent = `Publiée le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      }
     }
 
     if (notesEl) {
       const rawBody = (release.body || 'Mise à jour de maintenance et améliorations de performances.').trim();
-      // Format simple markdown lines (bullet points, bold)
-      const formatted = rawBody
+      const escapedLines = rawBody
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/^[\*\-]\s+(.*)$/gm, '<li>$1</li>')
-        .replace(/\n\n/g, '<br><br>');
+        .split(/\r?\n/);
 
-      notesEl.innerHTML = formatted.includes('<li>') ? `<ul>${formatted}</ul>` : formatted;
+      let html = '';
+      let inList = false;
+      for (const line of escapedLines) {
+        const trimmed = line.trim();
+        const bullet = trimmed.match(/^[\*\-]\s+(.*)$/);
+        if (bullet) {
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+          html += `<li>${bullet[1]}</li>`;
+        } else {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          if (trimmed) {
+            html += `<p>${trimmed}</p>`;
+          }
+        }
+      }
+      if (inList) html += '</ul>';
+      notesEl.innerHTML = html || '<p>Mise à jour de maintenance et améliorations de performances.</p>';
     }
 
     const downloadUrl = this.getApkDownloadUrl(release);
     if (btnDownload) {
       btnDownload.onclick = () => {
-        this.downloadAndInstall(downloadUrl);
-        modal.style.display = 'none';
-        this.showToast('🚀 Téléchargement de l\'APK en cours dans vos notifications Android...');
+        const started = this.downloadAndInstall(downloadUrl);
+        this.closeUpdateModal();
+        if (started) {
+          this.showToast("🚀 Téléchargement de l'APK en cours...", { type: 'success' });
+        }
       };
     }
 
-    modal.style.display = 'flex';
+    if (typeof openModal === 'function') {
+      openModal(modal, { onClose: () => this.closeUpdateModal() });
+    } else {
+      modal.style.display = 'flex';
+    }
   }
 
   closeUpdateModal() {
     const modal = document.getElementById('modal-app-update');
-    if (modal) modal.style.display = 'none';
+    if (!modal) return;
+    if (typeof closeModal === 'function') {
+      closeModal(modal);
+    } else {
+      modal.style.display = 'none';
+    }
   }
 
   updateStatusText(msg, isLoading = false) {
@@ -216,24 +294,10 @@ export class UpdateService {
     }
   }
 
-  showToast(message) {
-    const existing = document.getElementById('pedia-toast-alert');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.id = 'pedia-toast-alert';
-    toast.className = 'pedia-toast-alert';
-    toast.textContent = message;
-    document.body.appendChild(toast);
-
-    setTimeout(() => {
-      toast.classList.add('show');
-    }, 50);
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 300);
-    }, 4500);
+  showToast(message, options = null) {
+    if (typeof showAppToast === 'function') {
+      showAppToast(message, options);
+    }
   }
 }
 

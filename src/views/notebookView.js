@@ -1,46 +1,112 @@
 // ============================================================================
-// Carnet de Raisonnement IA & Sélection des Chapitres
+// Carnet de Raisonnement IA & Sélection Intelligente des Chapitres
 // ============================================================================
 import {
   appState,
   queueEngine,
   switchToModule,
+  navigateToView,
   getDomViews,
   getDomModals
 } from '../state/appState.js';
+import { findQuestionGlobally } from '../services/queueEngine.js';
 import {
   getActiveModuleId,
   getActiveModule,
   getAvailableModules,
   doesQuestionBelongToModule
 } from '../services/moduleCatalog.js';
-import { resolveAiModuleContext } from '../services/gemini.js';
+import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
 import {
   escapeHtml,
   formatReasoningNote
 } from '../utils/formatters.js';
-import { refreshLucide } from '../utils/uiDialogs.js';
+import {
+  refreshLucide,
+  openModal,
+  closeModal,
+  showConfirmModal,
+  showAppToast
+} from '../utils/uiDialogs.js';
 import { updateDashboardUI } from './dashboardView.js';
 import {
   formatQuestionMistakeRecap,
-  findQuestionAcrossDatasets
+  getAiCacheKey
 } from './arenaView.js';
 
 export const NOTEBOOK_PAGE_SIZE = 30;
+
+const NOTEBOOK_VALID_STATUSES = new Set(['all', 'unmastered', 'mastered', 'no-ai', 'flagged']);
 
 let notebookSelectedChapter = '';
 let notebookSortBy = 'date'; // 'date' | 'mistakes' | 'chapter' | 'score'
 let notebookSortOrder = 'desc'; // 'desc' | 'asc'
 let notebookViewMode = 'chapter'; // 'chapter' | 'flat'
+let notebookStatusFilter = 'all'; // 'all' | 'unmastered' | 'mastered' | 'no-ai' | 'flagged'
 let notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+let notebookUiBound = false;
+let notebookChaptersModalBound = false;
+
+function notebookFindQuestion(uid) {
+  if (!uid) return null;
+  if (typeof queueEngine.findQuestionGlobally === 'function') {
+    return queueEngine.findQuestionGlobally(uid, appState.questionsMap);
+  }
+  return findQuestionGlobally(uid, appState.questionsMap);
+}
+
+function notebookNavigateToArena() {
+  if (typeof window !== 'undefined' && typeof window.switchView === 'function') {
+    window.switchView('arena');
+  } else if (typeof navigateToView === 'function') {
+    navigateToView('arena');
+  }
+}
+
+function notebookIsAiGeneratedAttempt(attempt) {
+  if (!attempt || !attempt.modelUsed) return false;
+  const model = String(attempt.modelUsed).toLowerCase();
+  if (!model.trim()) return false;
+  if (
+    model.includes('auto-raisonnement') ||
+    model.includes('hors-ligne') ||
+    model.includes('base officielle') ||
+    model.includes('examen blanc') ||
+    model.includes('locale')
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function notebookSyncStatusFilterUI() {
+  const filterWrap = document.getElementById('notebook-status-filter');
+  if (!filterWrap) return;
+  filterWrap.querySelectorAll('[data-status]').forEach(btn => {
+    const isActive = btn.getAttribute('data-status') === notebookStatusFilter;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function notebookSyncClearSearchBtn() {
+  const searchInput = document.getElementById('notebook-search-input');
+  const clearBtn = document.getElementById('btn-clear-notebook-search');
+  if (clearBtn && searchInput) {
+    clearBtn.style.display = (searchInput.value || '').trim().length > 0 ? 'inline-flex' : 'none';
+  }
+}
 
 export function resetNotebookViewFilters() {
   notebookSelectedChapter = '';
+  notebookStatusFilter = 'all';
   notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
   const chapFilterSelect = document.getElementById('notebook-chapter-filter');
   if (chapFilterSelect) chapFilterSelect.value = '';
   const notebookSearch = document.getElementById('notebook-search-input');
   if (notebookSearch) notebookSearch.value = '';
+  notebookSyncClearSearchBtn();
+  notebookSyncStatusFilterUI();
 }
 
 export function setNotebookSortBy(sortBy) {
@@ -62,6 +128,12 @@ export function setNotebookViewMode(mode) {
 export function setNotebookSelectedChapter(chapterTitle) {
   notebookSelectedChapter = chapterTitle || '';
   notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+}
+
+export function setNotebookStatusFilter(status = 'all') {
+  notebookStatusFilter = NOTEBOOK_VALID_STATUSES.has(status) ? status : 'all';
+  notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
+  notebookSyncStatusFilterUI();
 }
 
 function compareQuestions(qA, qB, sortBy, sortOrder) {
@@ -96,7 +168,7 @@ function compareQuestions(qA, qB, sortBy, sortOrder) {
 }
 
 function getSortSummaryLabel() {
-  const dirText = notebookSortOrder === 'desc' ? 'Décroissant ⬇' : 'Croissant ⬆';
+  const dirText = notebookSortOrder === 'desc' ? 'Décroissant' : 'Croissant';
   let critText = 'Date de faute';
   if (notebookSortBy === 'mistakes') critText = "Nombre d'erreurs";
   else if (notebookSortBy === 'chapter') critText = 'Ordre alphabétique des cours';
@@ -111,14 +183,14 @@ export function updateSortOrderButtonUI() {
   if (!btn || !label) return;
 
   if (notebookSortOrder === 'desc') {
-    label.textContent = 'Décroissant ⬇';
+    label.textContent = 'Décroissant';
     btn.setAttribute('data-order', 'desc');
-    btn.title = 'Ordre actuel : Décroissant (Max ➔ Min). Cliquer pour passer en Croissant.';
+    btn.title = 'Ordre actuel : Décroissant (Max vers Min). Cliquer pour passer en Croissant.';
     if (icon) icon.setAttribute('data-lucide', 'arrow-down-wide-narrow');
   } else {
-    label.textContent = 'Croissant ⬆';
+    label.textContent = 'Croissant';
     btn.setAttribute('data-order', 'asc');
-    btn.title = 'Ordre actuel : Croissant (Min ➔ Max). Cliquer pour passer en Décroissant.';
+    btn.title = 'Ordre actuel : Croissant (Min vers Max). Cliquer pour passer en Décroissant.';
     if (icon) icon.setAttribute('data-lucide', 'arrow-up-narrow-wide');
   }
   refreshLucide(btn);
@@ -127,8 +199,14 @@ export function updateSortOrderButtonUI() {
 function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
   const qDomId = `qcard_${gIdx}_${qIdx}`;
   const latestAttempt = q.attempts[0];
+  const safeUid = escapeHtml(q.questionUid || '');
+  const safeNoteId = escapeHtml(latestAttempt.id || '');
   const latestDateStr = latestAttempt.timestamp
     ? new Date(latestAttempt.timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : '';
+  const hasRealAi = notebookIsAiGeneratedAttempt(latestAttempt);
+  const personalNoteText = typeof queueEngine.getPersonalNote === 'function'
+    ? queueEngine.getPersonalNote(q.questionUid)
     : '';
 
   let switcherHtml = '';
@@ -140,9 +218,9 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
             ? new Date(att.timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
             : `Tentative ${q.attempts.length - attIdx}`;
           const scoreBadge = (att.score !== null && att.score !== undefined) ? `<span class="badge-pill-micro">${att.score}%</span>` : '';
-          const label = (attIdx === 0) ? `✨ Dernière analyse (#${q.attempts.length})` : `Tentative #${q.attempts.length - attIdx}`;
+          const label = (attIdx === 0) ? `Dernière analyse (#${q.attempts.length})` : `Tentative #${q.attempts.length - attIdx}`;
           return `
-            <button class="attempt-tab-btn ${attIdx === 0 ? 'active' : ''}" onclick="window.switchAttemptTab('${qDomId}', ${attIdx}, this)">
+            <button type="button" class="attempt-tab-btn ${attIdx === 0 ? 'active' : ''}" data-notebook-action="switch-attempt" data-card-id="${qDomId}" data-att-idx="${attIdx}">
               <span>${label}</span>
               <span class="badge-pill-micro">${timeStr}</span>
               ${scoreBadge}
@@ -154,7 +232,7 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
   }
 
   const panelsHtml = q.attempts.map((att, attIdx) => {
-    let fullQ = findQuestionAcrossDatasets(att.questionUid);
+    let fullQ = notebookFindQuestion(att.questionUid);
     if (!fullQ) {
       fullQ = {
         uid: att.questionUid,
@@ -163,11 +241,12 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
         chapterTitle: att.chapterTitle || q.chapterTitle,
         options: att.options || [],
         explanation: att.officialExplanation || '',
-        croq_answer: att.correctAnswer || ''
+        croq_answer: att.correctAnswer || '',
+        is_croq: q.isCroq
       };
     }
     if (!fullQ.media_urls && att.media_urls) {
-      fullQ.media_urls = att.media_urls;
+      fullQ = { ...fullQ, media_urls: att.media_urls };
     }
     const letters = att.userAnswerLetters || (att.userAnswer ? att.userAnswer.split(',').map(s => s.trim().toUpperCase()) : []);
     const recapHtml = formatQuestionMistakeRecap(fullQ, letters, q.isCroq, att.userAnswer, att.score);
@@ -179,7 +258,7 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
         <div class="notebook-reasoning-section">
           <div class="notebook-reasoning-title">
             <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--cyan);"></i>
-            <span>Méthode &amp; Analyse Clinique Approfondie (IA Flash)</span>
+            <span>Méthode &amp; Analyse Clinique Approfondie (${escapeHtml(att.modelUsed || 'IA Flash')})</span>
           </div>
           ${reasHtml}
         </div>
@@ -206,11 +285,25 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
     </span>
   ` : '';
 
+  const masteryBadgeHtml = q.isMastered ? `
+    <span class="note-stat-badge stat-score" title="Question maîtrisée dans le SRS">
+      <i data-lucide="check-circle" style="width:11px;height:11px;"></i>
+      Maîtrisée
+    </span>
+  ` : '';
+
+  const flaggedBadgeHtml = q.isFlagged ? `
+    <span class="note-stat-badge stat-rank" title="Question marquée à revoir">
+      <i data-lucide="bookmark" style="width:11px;height:11px;"></i>
+      À revoir
+    </span>
+  ` : '';
+
   const questionPreview = q.questionText ? escapeHtml(q.questionText) : 'Question médicale';
 
   return `
-    <div class="note-card grouped-question-card" id="${qDomId}" data-question-uid="${escapeHtml(q.questionUid || '')}">
-      <div class="note-card-header clickable-question-header" onclick="window.toggleQuestionCard('${qDomId}', event)" title="Cliquer pour replier ou déplier cette question">
+    <div class="note-card grouped-question-card" id="${qDomId}" data-question-uid="${safeUid}">
+      <div class="note-card-header clickable-question-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-card" data-card-id="${qDomId}" title="Cliquer pour replier ou déplier cette question">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <i data-lucide="chevron-down" class="question-chevron"></i>
           ${rankBadgeHtml}
@@ -220,6 +313,8 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
           </span>
           ${mistakesBadgeHtml}
           ${scoreBadgeHtml}
+          ${masteryBadgeHtml}
+          ${flaggedBadgeHtml}
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           ${q.attemptsCount > 1 ? `
@@ -228,16 +323,46 @@ function renderQuestionCard(q, gIdx, qIdx, rankNumber = null) {
               ${q.attemptsCount} tentatives
             </span>
           ` : ''}
-          <span class="note-date"><i data-lucide="calendar" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:2px;"></i>${latestDateStr}</span>
+          <span class="note-date"><i data-lucide="calendar" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:2px;"></i>${escapeHtml(latestDateStr)}</span>
         </div>
       </div>
-      <div class="question-collapsed-preview" onclick="window.toggleQuestionCard('${qDomId}', event)" title="Cliquer pour déplier l'analyse complète de la question">
+      <div class="question-collapsed-preview" role="button" tabindex="0" aria-expanded="false" data-notebook-action="toggle-card" data-card-id="${qDomId}" title="Cliquer pour déplier l'analyse complète de la question">
         <i data-lucide="file-text" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;"></i>
         <span class="question-collapsed-text">${questionPreview}</span>
       </div>
       ${switcherHtml}
       <div class="attempt-content-container">
         ${panelsHtml}
+        <div class="arena-personal-note-box notebook-personal-note-box">
+          <div class="personal-note-header">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:0.78rem;color:var(--amber);">
+              <i data-lucide="pen-line" style="width:13px;height:13px;"></i>
+              <span>Mémo personnel concours</span>
+            </span>
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="personal-note-status" data-personal-status-uid="${safeUid}">${personalNoteText ? 'Enregistré' : ''}</span>
+              <button type="button" class="btn-note-action" data-notebook-action="save-personal-note" data-uid="${safeUid}">
+                <i data-lucide="save" style="width:12px;height:12px;"></i>
+                <span>Enregistrer</span>
+              </button>
+            </div>
+          </div>
+          <textarea class="personal-note-textarea" rows="2" data-personal-note-uid="${safeUid}" placeholder="Ajoutez votre mémo personnel, moyen mnémotechnique ou référence de cours...">${escapeHtml(personalNoteText)}</textarea>
+        </div>
+        <div class="notebook-card-actions">
+          <button type="button" class="btn-note-action" data-notebook-action="ai-analyze" data-uid="${safeUid}" data-note-id="${safeNoteId}">
+            <i data-lucide="sparkles" style="width:13px;height:13px;color:var(--cyan);"></i>
+            <span>${hasRealAi ? "Régénérer l'analyse IA" : 'Analyser par IA (Gemini Flash)'}</span>
+          </button>
+          <button type="button" class="btn-note-action" data-notebook-action="drill-question" data-uid="${safeUid}">
+            <i data-lucide="target" style="width:13px;height:13px;color:var(--emerald);"></i>
+            <span>Driller cette question</span>
+          </button>
+          <button type="button" class="btn-note-action is-danger" data-notebook-action="delete-note" data-uid="${safeUid}" data-note-id="${safeNoteId}">
+            <i data-lucide="trash-2" style="width:13px;height:13px;"></i>
+            <span>Supprimer la fiche</span>
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -250,15 +375,25 @@ function resolveDefaultChapterForModule() {
 
 function groupNotesByChapterAndQuestion(notes) {
   const chapterMap = new Map();
+  const chapterIdByTitle = new Map();
   const defaultGeneralChap = resolveDefaultChapterForModule();
 
+  (appState.allChapters || []).forEach(ch => {
+    if (ch && ch.title && ch.id) {
+      chapterIdByTitle.set(ch.title, ch.id);
+    }
+  });
+
   notes.forEach(note => {
-    const fullQ = findQuestionAcrossDatasets(note.questionUid);
+    const fullQ = notebookFindQuestion(note.questionUid);
     const noteCtx = note.questionUid && note.questionUid.startsWith('psy_')
       ? resolveAiModuleContext({ uid: note.questionUid })
       : null;
     const noteChapFallback = noteCtx ? noteCtx.defaultChapter : defaultGeneralChap;
     const chap = (fullQ && fullQ.chapterTitle) || (note.chapterTitle && note.chapterTitle.trim()) || noteChapFallback;
+    if (fullQ && fullQ.chapterId && !chapterIdByTitle.has(chap)) {
+      chapterIdByTitle.set(chap, fullQ.chapterId);
+    }
     const qKey = note.questionUid || (fullQ && fullQ.question) || note.questionText || note.id;
 
     if (!chapterMap.has(chap)) {
@@ -279,18 +414,34 @@ function groupNotesByChapterAndQuestion(notes) {
       attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
       const primary = attempts[0];
-      const isCroq = primary.isCroq || (primary.correctAnswer && primary.correctAnswer.length > 50) || (primary.userAnswer && primary.userAnswer.length > 30);
+      const fullQ = notebookFindQuestion(primary.questionUid);
+      const isCroq = Boolean(primary.isCroq || fullQ?.is_croq);
       const stats = (queueEngine.stats && queueEngine.stats[primary.questionUid]) || null;
       const totalMistakes = Math.max(attempts.length, (stats ? stats.mistakes : 0));
       const latestTimestamp = attempts[0]?.timestamp || 0;
       const latestScore = (attempts[0]?.score !== null && attempts[0]?.score !== undefined) ? attempts[0].score : (isCroq ? 0 : null);
+      const isMastered = Boolean(stats && stats.done);
+      const isFlagged = typeof queueEngine.isQuestionFlagged === 'function'
+        ? queueEngine.isQuestionFlagged(primary.questionUid)
+        : Boolean(queueEngine.flaggedQuestions && queueEngine.flaggedQuestions[primary.questionUid]);
+      const hasRealAi = notebookIsAiGeneratedAttempt(primary);
+
+      // Apply active status filter at question level
+      if (notebookStatusFilter === 'unmastered' && isMastered) continue;
+      if (notebookStatusFilter === 'mastered' && !isMastered) continue;
+      if (notebookStatusFilter === 'no-ai' && hasRealAi) continue;
+      if (notebookStatusFilter === 'flagged' && !isFlagged) continue;
 
       questions.push({
         questionKey: qKey,
         questionUid: primary.questionUid,
-        questionText: primary.questionText,
+        questionText: primary.questionText || fullQ?.question || fullQ?.statement || '',
         chapterTitle: chapTitle,
-        isCroq: !!isCroq,
+        chapterId: fullQ?.chapterId || chapterIdByTitle.get(chapTitle) || '',
+        isCroq,
+        isMastered,
+        isFlagged,
+        hasRealAi,
         attemptsCount: attempts.length,
         totalMistakes,
         latestTimestamp,
@@ -299,6 +450,8 @@ function groupNotesByChapterAndQuestion(notes) {
       });
     }
 
+    if (questions.length === 0) continue;
+
     questions.sort((a, b) => compareQuestions(a, b, notebookSortBy, notebookSortOrder));
 
     const chapterLatestTimestamp = Math.max(...questions.map(q => q.latestTimestamp || 0), 0);
@@ -306,6 +459,7 @@ function groupNotesByChapterAndQuestion(notes) {
 
     result.push({
       chapterTitle: chapTitle,
+      chapterId: chapterIdByTitle.get(chapTitle) || questions[0]?.chapterId || '',
       totalQuestions: questions.length,
       totalNotes: questions.reduce((sum, q) => sum + q.attemptsCount, 0),
       chapterLatestTimestamp,
@@ -340,8 +494,15 @@ function groupNotesByChapterAndQuestion(notes) {
   return result;
 }
 
+function notebookUpdateHeaderExpandedAttr(el, isExpanded) {
+  if (!el || typeof el.setAttribute !== 'function') return;
+  el.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+}
+
 window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
-  const parentBar = clickedBtn.closest('.attempts-switcher-bar');
+  const parentBar = clickedBtn && typeof clickedBtn.closest === 'function'
+    ? clickedBtn.closest('.attempts-switcher-bar')
+    : null;
   if (parentBar) {
     parentBar.querySelectorAll('.attempt-tab-btn').forEach(b => b.classList.remove('active'));
     clickedBtn.classList.add('active');
@@ -356,19 +517,23 @@ window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
 
 window.toggleChapterGroup = function(groupId) {
   const el = document.getElementById(groupId);
-  if (el) {
-    el.classList.toggle('collapsed');
-  }
+  if (!el) return;
+  const isNowCollapsed = el.classList.toggle('collapsed');
+  const header = el.querySelector?.('.notebook-chapter-header');
+  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
 };
 
 window.toggleQuestionCard = function(cardId, e) {
-  if (e && (e.target.closest('.attempt-tab-btn') || e.target.closest('button') || e.target.closest('a'))) {
+  if (e && e.target && typeof e.target.closest === 'function' && (e.target.closest('.attempt-tab-btn') || e.target.closest('button') || e.target.closest('a') || e.target.closest('textarea'))) {
     return;
   }
   const card = document.getElementById(cardId);
-  if (card) {
-    card.classList.toggle('collapsed');
-  }
+  if (!card) return;
+  const isNowCollapsed = card.classList.toggle('collapsed');
+  const header = card.querySelector?.('.clickable-question-header');
+  const preview = card.querySelector?.('.question-collapsed-preview');
+  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
+  notebookUpdateHeaderExpandedAttr(preview, !isNowCollapsed);
 };
 
 window.toggleAllChapters = function() {
@@ -379,8 +544,15 @@ window.toggleAllChapters = function() {
   const hasExpandedCards = Array.from(allCards).some(c => !c.classList.contains('collapsed'));
   const shouldCollapse = hasExpandedGroups || (allGroups.length === 0 && hasExpandedCards);
 
-  allGroups.forEach(g => g.classList.toggle('collapsed', shouldCollapse));
-  allCards.forEach(c => c.classList.toggle('collapsed', shouldCollapse));
+  allGroups.forEach(g => {
+    g.classList.toggle('collapsed', shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(g.querySelector?.('.notebook-chapter-header'), !shouldCollapse);
+  });
+  allCards.forEach(c => {
+    c.classList.toggle('collapsed', shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(c.querySelector?.('.clickable-question-header'), !shouldCollapse);
+    notebookUpdateHeaderExpandedAttr(c.querySelector?.('.question-collapsed-preview'), !shouldCollapse);
+  });
 
   const btnText = document.getElementById('btn-toggle-all-chapters-text');
   if (btnText) {
@@ -394,20 +566,339 @@ window.loadMoreNotebookNotes = function() {
   renderNotebookUI(searchVal, { preserveLimit: true });
 };
 
-function appendNotebookPaginationButton(container, renderedCount, totalQuestions) {
-  if (!container || renderedCount >= totalQuestions) return;
+async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
+  if (!uid) return;
+
+  if (!geminiService || !geminiService.hasApiKeys()) {
+    showAppToast(
+      'Ajoutez une clé API Google Gemini dans les Paramètres pour générer une analyse IA approfondie.',
+      {
+        type: 'warning',
+        durationMs: 6000,
+        actionLabel: 'Ouvrir Paramètres',
+        onAction: () => {
+          if (typeof window !== 'undefined') {
+            (window.openSettingsModal || window.openSettingsFromAi)?.();
+          }
+        }
+      }
+    );
+    return;
+  }
+
+  const fullQ = notebookFindQuestion(uid);
+  if (!fullQ) {
+    showAppToast('Question introuvable dans la banque active.', 'error');
+    return;
+  }
+
+  const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Analyse IA en cours...</span>';
+    refreshLucide(triggerBtn);
+  }
+
+  try {
+    const existingNotes = queueEngine.getRawReasoningNotes();
+    const targetNote = existingNotes.find(n => n && ((noteId && n.id === noteId) || n.questionUid === uid)) || null;
+    const isCroq = Boolean(fullQ.is_croq || targetNote?.isCroq);
+    const userLetters = Array.isArray(targetNote?.userAnswerLetters) ? targetNote.userAnswerLetters : [];
+    const studentCroq = isCroq ? (targetNote?.userAnswer || '') : '';
+
+    const reasoningObj = await geminiService.generateReasoningNote(
+      fullQ,
+      userLetters,
+      isCroq,
+      studentCroq
+    );
+
+    const correctLetters = isCroq
+      ? []
+      : (fullQ.options || []).filter(o => o.is_correct).map(o => o.letter);
+    const correctText = isCroq
+      ? (fullQ.croq_answer || '')
+      : (fullQ.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
+
+    // Replace auto-healed placeholder note cleanly if present
+    if (targetNote && targetNote.id && String(targetNote.id).startsWith('note_auto_')) {
+      queueEngine.deleteReasoningNote(targetNote.id);
+    }
+
+    queueEngine.saveReasoningNote({
+      id: (targetNote && !String(targetNote.id || '').startsWith('note_auto_')) ? targetNote.id : `note_${Date.now()}`,
+      questionUid: uid,
+      questionText: fullQ.question || fullQ.statement || '',
+      clinicalCase: fullQ.clinical_case || null,
+      chapterTitle: fullQ.chapterTitle || resolveDefaultChapterForModule(),
+      options: fullQ.options || [],
+      media_urls: fullQ.media_urls || [],
+      userAnswer: targetNote?.userAnswer || (isCroq ? 'Révision Carnet' : userLetters.join(', ')),
+      userAnswerLetters: userLetters,
+      correctAnswer: correctText,
+      officialExplanation: fullQ.explanation || '',
+      isCroq,
+      score: targetNote?.score ?? null,
+      reasoningNote: reasoningObj.note,
+      modelUsed: reasoningObj.modelUsed,
+      timestamp: Date.now()
+    });
+
+    if (appState && appState.aiExplanationsCache) {
+      appState.aiExplanationsCache[uid] = {
+        note: reasoningObj.note,
+        modelUsed: reasoningObj.modelUsed,
+        questionText: fullQ.question || fullQ.statement || '',
+        chapterTitle: fullQ.chapterTitle || '',
+        timestamp: Date.now()
+      };
+      try {
+        localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
+      } catch {}
+    }
+
+    appState.firebaseSyncService?.triggerAutoPush?.();
+    showAppToast(`Analyse clinique générée (${reasoningObj.modelUsed}) !`, 'success');
+    const searchVal = document.getElementById('notebook-search-input')?.value || '';
+    renderNotebookUI(searchVal, { preserveLimit: true });
+  } catch (err) {
+    const msg = String(err?.message || 'Erreur lors de la génération IA');
+    if (msg.includes('NO_API_KEY_CONFIGURED')) {
+      showAppToast('Clé API Gemini requise dans Paramètres.', {
+        type: 'warning',
+        actionLabel: 'Ouvrir Paramètres',
+        onAction: () => (window.openSettingsModal || window.openSettingsFromAi)?.()
+      });
+    } else {
+      showAppToast(`Échec de l'analyse IA : ${msg}`, 'error');
+    }
+    if (triggerBtn) {
+      triggerBtn.disabled = false;
+      triggerBtn.innerHTML = originalHtml;
+      refreshLucide(triggerBtn);
+    }
+  }
+}
+
+async function notebookDeleteCard(uid, noteId) {
+  const confirmed = await showConfirmModal({
+    title: 'Supprimer cette fiche ?',
+    message: 'Cette fiche sera retirée de votre Carnet de Raisonnement IA. Votre progression SRS reste intacte.',
+    confirmLabel: 'Supprimer',
+    cancelLabel: 'Annuler',
+    isDanger: true
+  });
+  if (!confirmed) return;
+
+  if (uid && typeof queueEngine.deleteReasoningNotesByQuestionUid === 'function') {
+    queueEngine.deleteReasoningNotesByQuestionUid(uid);
+  } else if (noteId && typeof queueEngine.deleteReasoningNote === 'function') {
+    queueEngine.deleteReasoningNote(noteId);
+  }
+
+  appState.firebaseSyncService?.triggerAutoPush?.();
+  updateDashboardUI();
+  const searchVal = document.getElementById('notebook-search-input')?.value || '';
+  renderNotebookUI(searchVal, { preserveLimit: true });
+  showAppToast('Fiche supprimée du Carnet.', 'info');
+}
+
+async function notebookLaunchSingleQuestionDrill(uid) {
+  if (!uid) return;
+  if (typeof queueEngine.isQuestionSnoozed === 'function' && queueEngine.isQuestionSnoozed(uid)) {
+    queueEngine.unsnoozeQuestion?.(uid);
+  }
+  let res = queueEngine.initSession(null, { customUids: [uid] });
+  if (res && res.queueLength === 0) {
+    const st = typeof queueEngine.getQuestionStats === 'function' ? queueEngine.getQuestionStats(uid) : null;
+    if (st && st.done) {
+      const reopen = await showConfirmModal({
+        title: 'Question déjà maîtrisée',
+        message: 'Cette question est déjà validée comme maîtrisée. Voulez-vous la remettre en révision (1 validation restante) pour la driller maintenant ?',
+        confirmLabel: 'Driller maintenant',
+        cancelLabel: 'Annuler',
+        isDanger: false
+      });
+      if (!reopen) return;
+      st.done = false;
+      st.current = Math.max(0, (st.target || 3) - 1);
+      res = queueEngine.initSession(null, { customUids: [uid] });
+      appState.firebaseSyncService?.triggerAutoPush?.();
+    }
+  }
+  updateDashboardUI();
+  if (res && res.queueLength === 0) {
+    showAppToast('Impossible de charger cette question dans la file active.', 'warning');
+    return;
+  }
+  notebookNavigateToArena();
+  showAppToast('Question chargée dans l’Arène.', 'success');
+}
+
+function notebookSavePersonalNoteFromTextarea(textareaEl, notifyToast = false) {
+  if (!textareaEl) return;
+  const uid = textareaEl.getAttribute('data-personal-note-uid');
+  if (!uid || typeof queueEngine.setPersonalNote !== 'function') return;
+
+  const currentSaved = typeof queueEngine.getPersonalNote === 'function'
+    ? queueEngine.getPersonalNote(uid)
+    : '';
+  const nextVal = String(textareaEl.value || '').trim();
+  if (nextVal === currentSaved && !notifyToast) return;
+
+  queueEngine.setPersonalNote(uid, nextVal);
+  appState.firebaseSyncService?.triggerAutoPush?.();
+
+  const card = textareaEl.closest?.('.grouped-question-card');
+  const statusEl = card?.querySelector?.(`[data-personal-status-uid="${uid}"]`)
+    || document.querySelector?.(`[data-personal-status-uid="${uid}"]`);
+  if (statusEl) {
+    statusEl.textContent = nextVal ? 'Enregistré ✓' : 'Effacé';
+  }
+  if (notifyToast) {
+    showAppToast(nextVal ? 'Mémo personnel enregistré !' : 'Mémo personnel effacé.', 'success');
+  }
+}
+
+function notebookBindDelegatedEvents() {
+  if (notebookUiBound || typeof document === 'undefined') return;
+  notebookUiBound = true;
+
+  const statusFilterEl = document.getElementById('notebook-status-filter');
+  if (statusFilterEl) {
+    statusFilterEl.addEventListener('click', (e) => {
+      const btn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-status]')
+        : null;
+      if (!btn) return;
+      setNotebookStatusFilter(btn.getAttribute('data-status') || 'all');
+      const searchVal = document.getElementById('notebook-search-input')?.value || '';
+      renderNotebookUI(searchVal);
+    });
+  }
+
+  const searchInput = document.getElementById('notebook-search-input');
+  const clearSearchBtn = document.getElementById('btn-clear-notebook-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', notebookSyncClearSearchBtn);
+  }
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      notebookSyncClearSearchBtn();
+      renderNotebookUI('');
+      searchInput.focus?.();
+    });
+  }
+
+  const listEl = document.getElementById('notebook-notes-list');
+  if (listEl) {
+    listEl.addEventListener('click', (e) => {
+      const target = e.target;
+      const actionEl = target && typeof target.closest === 'function'
+        ? target.closest('[data-notebook-action]')
+        : null;
+      if (!actionEl) return;
+
+      const action = actionEl.getAttribute('data-notebook-action');
+
+      if (action === 'toggle-chapter') {
+        if (target.closest('[data-notebook-action="drill-chapter"]')) return;
+        const groupId = actionEl.getAttribute('data-group-id');
+        if (groupId) window.toggleChapterGroup(groupId);
+      } else if (action === 'toggle-card') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        if (cardId) window.toggleQuestionCard(cardId, e);
+      } else if (action === 'switch-attempt') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        const attIdx = parseInt(actionEl.getAttribute('data-att-idx'), 10) || 0;
+        if (cardId) window.switchAttemptTab(cardId, attIdx, actionEl);
+      } else if (action === 'load-more') {
+        window.loadMoreNotebookNotes();
+      } else if (action === 'ai-analyze') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const noteId = actionEl.getAttribute('data-note-id') || '';
+        notebookRunAiAnalysis(uid, noteId, actionEl);
+      } else if (action === 'drill-question') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        if (uid) {
+          notebookLaunchSingleQuestionDrill(uid);
+        }
+      } else if (action === 'drill-chapter') {
+        e.stopPropagation();
+        const chId = actionEl.getAttribute('data-chapter-id') || '';
+        const chTitle = actionEl.getAttribute('data-chapter-title') || 'ce cours';
+        const fallbackUids = (actionEl.getAttribute('data-chapter-uids') || '').split(',').filter(Boolean);
+        let res = null;
+        if (chId) {
+          res = queueEngine.initSession([chId]);
+        } else if (fallbackUids.length > 0) {
+          res = queueEngine.initSession(null, { customUids: fallbackUids });
+        } else {
+          return;
+        }
+        updateDashboardUI();
+        if (res && res.queueLength === 0) {
+          showAppToast(`Toutes les questions de « ${chTitle} » sont déjà maîtrisées ou reportées aujourd'hui.`, 'info');
+          return;
+        }
+        notebookNavigateToArena();
+        showAppToast(`Drill lancé : ${chTitle}`, 'success');
+      } else if (action === 'delete-note') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const noteId = actionEl.getAttribute('data-note-id') || '';
+        notebookDeleteCard(uid, noteId);
+      } else if (action === 'save-personal-note') {
+        const uid = actionEl.getAttribute('data-uid') || '';
+        const card = actionEl.closest?.('.grouped-question-card');
+        const textarea = card?.querySelector?.(`[data-personal-note-uid="${uid}"]`);
+        notebookSavePersonalNoteFromTextarea(textarea, true);
+      }
+    });
+
+    listEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const target = e.target;
+      if (!target || target.tagName === 'TEXTAREA' || target.tagName === 'INPUT') return;
+      const actionEl = typeof target.closest === 'function'
+        ? target.closest('[data-notebook-action="toggle-chapter"], [data-notebook-action="toggle-card"]')
+        : null;
+      if (!actionEl || target !== actionEl) return;
+
+      e.preventDefault();
+      const action = actionEl.getAttribute('data-notebook-action');
+      if (action === 'toggle-chapter') {
+        const groupId = actionEl.getAttribute('data-group-id');
+        if (groupId) window.toggleChapterGroup(groupId);
+      } else if (action === 'toggle-card') {
+        const cardId = actionEl.getAttribute('data-card-id');
+        if (cardId) window.toggleQuestionCard(cardId, null);
+      }
+    });
+
+    listEl.addEventListener('focusout', (e) => {
+      const target = e.target;
+      if (target && target.matches && target.matches('textarea[data-personal-note-uid]')) {
+        notebookSavePersonalNoteFromTextarea(target, false);
+      }
+    });
+  }
+}
+
+function appendNotebookPaginationButton(parentTarget, renderedCount, totalQuestions) {
+  if (!parentTarget || renderedCount >= totalQuestions) return;
   const remaining = totalQuestions - renderedCount;
   const nextCount = Math.min(NOTEBOOK_PAGE_SIZE, remaining);
 
   const wrap = document.createElement('div');
   wrap.className = 'notebook-pagination-wrap';
   wrap.innerHTML = `
-    <button type="button" class="btn-notebook-load-more" onclick="window.loadMoreNotebookNotes()">
+    <button type="button" class="btn-notebook-load-more" data-notebook-action="load-more">
       <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
       <span>Charger les ${nextCount} fiche${nextCount > 1 ? 's' : ''} suivante${nextCount > 1 ? 's' : ''} (${renderedCount}/${totalQuestions} affichées)</span>
     </button>
   `;
-  container.appendChild(wrap);
+  parentTarget.appendChild(wrap);
 }
 
 export function renderNotebookModuleNav() {
@@ -424,7 +915,9 @@ export function renderNotebookModuleNav() {
 
   const pillsHtml = availableModules.map(mod => {
     const isActive = mod.id === activeModId;
-    const modNotesCount = queueEngine.getRawReasoningNotes(mod.id).length;
+    const modNotesCount = typeof queueEngine.getModuleNoteCount === 'function'
+      ? queueEngine.getModuleNoteCount(mod.id)
+      : queueEngine.getRawReasoningNotes(mod.id).length;
     const modMistakesCount = queueEngine.getModuleMistakesCount(mod.id);
     const titleTooltip = `${mod.title} : ${modNotesCount} note${modNotesCount > 1 ? 's' : ''}, ${modMistakesCount} faute${modMistakesCount > 1 ? 's' : ''}`;
     return `
@@ -480,6 +973,10 @@ export function renderNotebookModuleNav() {
 }
 
 export function renderNotebookUI(filterText = '', options = {}) {
+  notebookBindDelegatedEvents();
+  notebookSyncClearSearchBtn();
+  notebookSyncStatusFilterUI();
+
   if (!options || !options.preserveLimit) {
     notebookVisibleLimit = NOTEBOOK_PAGE_SIZE;
   }
@@ -532,14 +1029,16 @@ export function renderNotebookUI(filterText = '', options = {}) {
     }
     if (!filterText) return true;
     const q = filterText.toLowerCase();
-    const fullQ = findQuestionAcrossDatasets(n.questionUid);
+    const fullQ = notebookFindQuestion(n.questionUid);
     const optionsText = fullQ && fullQ.options ? fullQ.options.map(o => o.text).join(' ').toLowerCase() : '';
     const explanationText = (fullQ && fullQ.explanation ? fullQ.explanation.toLowerCase() : '') || (n.officialExplanation ? n.officialExplanation.toLowerCase() : '');
     const qText = (fullQ && fullQ.question ? fullQ.question.toLowerCase() : '') || (n.questionText ? n.questionText.toLowerCase() : '');
     const chapText = (fullQ && fullQ.chapterTitle ? fullQ.chapterTitle.toLowerCase() : '') || (n.chapterTitle ? n.chapterTitle.toLowerCase() : '');
+    const personalNote = (typeof queueEngine.getPersonalNote === 'function' ? queueEngine.getPersonalNote(n.questionUid) : '').toLowerCase();
 
     return qText.includes(q) ||
       chapText.includes(q) ||
+      personalNote.includes(q) ||
       (n.reasoningNote && n.reasoningNote.toLowerCase().includes(q)) ||
       (n.userAnswer && n.userAnswer.toLowerCase().includes(q)) ||
       optionsText.includes(q) ||
@@ -548,21 +1047,23 @@ export function renderNotebookUI(filterText = '', options = {}) {
 
   const views = getDomViews();
   const summaryBar = document.getElementById('notebook-summary-bar');
-  if (filtered.length === 0) {
+  const groupedChapters = groupNotesByChapterAndQuestion(filtered);
+
+  if (groupedChapters.length === 0) {
     if (summaryBar) summaryBar.style.display = 'none';
+    const hasFilterActive = Boolean(filterText || notebookSelectedChapter || notebookStatusFilter !== 'all');
     container.innerHTML = `
       <div style="text-align:center;padding:40px;color:var(--text-dim);">
         <i data-lucide="book-marked" style="width:36px;height:36px;margin:0 auto 10px;display:block;"></i>
-        ${filterText || notebookSelectedChapter
+        ${hasFilterActive
           ? `Aucune note ne correspond à vos filtres actuels dans le module <strong>${escapeHtml(activeModShort)}</strong>.`
           : `Aucune note ni faute enregistrée pour le module <strong>${escapeHtml(activeModTitle)}</strong> pour le moment. Vos futures erreurs dans ce module seront automatiquement analysées et regroupées ici !`}
       </div>
     `;
-    refreshLucide(views.notebook);
+    refreshLucide(views.notebook || container);
     return;
   }
 
-  const groupedChapters = groupNotesByChapterAndQuestion(filtered);
   const totalQuestions = groupedChapters.reduce((sum, g) => sum + g.totalQuestions, 0);
   const totalNotes = groupedChapters.reduce((sum, g) => sum + g.totalNotes, 0);
   const totalMistakesSum = groupedChapters.reduce((sum, g) => sum + g.chapterTotalMistakes, 0);
@@ -572,16 +1073,25 @@ export function renderNotebookUI(filterText = '', options = {}) {
     summaryBar.innerHTML = `
       <span class="notebook-stat-summary">
         <span class="notebook-active-mod-badge">${escapeHtml(activeModShort)}</span>
-        <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''} (${totalNotes} analyse${totalNotes > 1 ? 's' : ''} • <strong class="text-rose-soft">${totalMistakesSum}</strong> faute${totalMistakesSum > 1 ? 's' : ''}) • Tri : <strong class="text-cyan">${getSortSummaryLabel()}</strong>
+        <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''} (${totalNotes} analyse${totalNotes > 1 ? 's' : ''} • <strong class="text-rose-soft">${totalMistakesSum}</strong> faute${totalMistakesSum > 1 ? 's' : ''}) • Tri : <strong class="text-cyan">${escapeHtml(getSortSummaryLabel())}</strong>
       </span>
-      <button class="notebook-toggle-all-btn" onclick="window.toggleAllChapters()" title="Tout replier ou tout déplier">
+      <button type="button" class="notebook-toggle-all-btn" id="btn-notebook-toggle-all" title="Tout replier ou tout déplier">
         <i data-lucide="chevrons-up-down" style="width:14px;height:14px;"></i>
         <span id="btn-toggle-all-chapters-text">Tout replier</span>
       </button>
     `;
+    const toggleAllBtn = document.getElementById('btn-notebook-toggle-all');
+    if (toggleAllBtn) {
+      toggleAllBtn.onclick = () => window.toggleAllChapters();
+    }
+    refreshLucide(summaryBar);
   }
 
   container.innerHTML = '';
+  const useFragment = typeof document !== 'undefined' &&
+    typeof document.createDocumentFragment === 'function' &&
+    typeof DocumentFragment !== 'undefined';
+  const batchTarget = useFragment ? document.createDocumentFragment() : container;
   let renderedQuestionsCount = 0;
 
   if (notebookViewMode === 'flat') {
@@ -596,7 +1106,7 @@ export function renderNotebookUI(filterText = '', options = {}) {
       const cardHtml = renderQuestionCard(q, 'flat', qIdx, qIdx + 1);
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = cardHtml;
-      if (tempDiv.firstElementChild) container.appendChild(tempDiv.firstElementChild);
+      if (tempDiv.firstElementChild) batchTarget.appendChild(tempDiv.firstElementChild);
     });
     renderedQuestionsCount = visibleFlat.length;
   } else {
@@ -622,7 +1132,7 @@ export function renderNotebookUI(filterText = '', options = {}) {
 
       const mistakesCountBadge = g.chapterTotalMistakes > 0 ? `
         <span class="chapter-count-badge" style="background:rgba(239, 68, 68, 0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4);" title="Total des fautes dans ce cours">
-          ⚠️ ${g.chapterTotalMistakes} faute${g.chapterTotalMistakes > 1 ? 's' : ''}
+          ${g.chapterTotalMistakes} faute${g.chapterTotalMistakes > 1 ? 's' : ''}
         </span>
       ` : '';
 
@@ -630,8 +1140,10 @@ export function renderNotebookUI(filterText = '', options = {}) {
         ? `${visibleChapQuestions.length}/${g.totalQuestions}`
         : `${g.totalQuestions}`;
 
+      const chapUidsAttr = escapeHtml(g.questions.map(q => q.questionUid).filter(Boolean).join(','));
+
       chapterGroupEl.innerHTML = `
-        <div class="notebook-chapter-header" onclick="window.toggleChapterGroup('${chapterGroupId}')">
+        <div class="notebook-chapter-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
           <div class="notebook-chapter-title-wrap">
             <i data-lucide="folder-open" class="chapter-folder-icon"></i>
             <span class="notebook-chapter-title">${escapeHtml(g.chapterTitle)}</span>
@@ -641,44 +1153,187 @@ export function renderNotebookUI(filterText = '', options = {}) {
             </span>
             ${mistakesCountBadge}
           </div>
-          <i data-lucide="chevron-down" class="chapter-chevron"></i>
+          <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button type="button" class="btn-note-action" data-notebook-action="drill-chapter" data-chapter-id="${escapeHtml(g.chapterId || '')}" data-chapter-title="${escapeHtml(g.chapterTitle)}" data-chapter-uids="${chapUidsAttr}" title="Lancer un drill ciblé sur ce cours">
+              <i data-lucide="target" style="width:12px;height:12px;color:var(--emerald);"></i>
+              <span>Driller ce cours</span>
+            </button>
+            <i data-lucide="chevron-down" class="chapter-chevron"></i>
+          </div>
         </div>
         <div class="notebook-chapter-body notebook-chapter-questions">
           ${questionsHtml}
         </div>
       `;
 
-      container.appendChild(chapterGroupEl);
+      batchTarget.appendChild(chapterGroupEl);
     }
   }
 
-  appendNotebookPaginationButton(container, renderedQuestionsCount, totalQuestions);
-  refreshLucide(views.notebook);
+  appendNotebookPaginationButton(batchTarget, renderedQuestionsCount, totalQuestions);
+  if (useFragment) {
+    container.appendChild(batchTarget);
+  }
+  refreshLucide(views.notebook || container);
 }
 
 // ============================================================================
-// CHAPTER SELECTION MODAL
+// SMART CHAPTER SELECTION MODAL
 // ============================================================================
+function computeChapterProgressMap() {
+  const map = new Map();
+  const questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
+  const stats = queueEngine.stats || {};
+
+  for (let i = 0; i < questions.length; i++) {
+    const q = questions[i];
+    if (!q || !q.chapterId) continue;
+    let entry = map.get(q.chapterId);
+    if (!entry) {
+      entry = { total: 0, mastered: 0, mistakes: 0 };
+      map.set(q.chapterId, entry);
+    }
+    entry.total += 1;
+    const st = stats[q.uid];
+    if (st) {
+      if (st.done) entry.mastered += 1;
+      if (st.mistakes > 0) entry.mistakes += st.mistakes;
+    }
+  }
+  return map;
+}
+
+function bindChaptersModalControls() {
+  if (notebookChaptersModalBound || typeof document === 'undefined') return;
+  notebookChaptersModalBound = true;
+
+  const searchInput = document.getElementById('chapters-search-input');
+  const clearBtn = document.getElementById('btn-clear-chapters-search');
+  const presetUnfinishedBtn = document.getElementById('btn-chapters-preset-unfinished');
+  const presetMistakesBtn = document.getElementById('btn-chapters-preset-mistakes');
+
+  const syncChaptersClearBtn = () => {
+    if (clearBtn && searchInput) {
+      clearBtn.style.display = (searchInput.value || '').trim().length > 0 ? 'inline-flex' : 'none';
+    }
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener('input', syncChaptersClearBtn);
+  }
+
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      syncChaptersClearBtn();
+      document.querySelectorAll('.chapter-select-item').forEach(item => {
+        item.style.display = 'flex';
+      });
+      searchInput.focus?.();
+    });
+  }
+
+  if (presetUnfinishedBtn) {
+    presetUnfinishedBtn.addEventListener('click', () => {
+      const items = document.querySelectorAll('.chapter-select-item');
+      let count = 0;
+      items.forEach(item => {
+        const shouldSelect = item.dataset.unfinished === '1';
+        const cb = item.querySelector?.('input');
+        if (cb) cb.checked = shouldSelect;
+        item.classList.toggle('checked', shouldSelect);
+        if (shouldSelect) count++;
+      });
+      showAppToast(
+        count > 0
+          ? `${count} chapitre${count > 1 ? 's' : ''} non terminé${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''}.`
+          : 'Tous les chapitres sont déjà terminés !',
+        count > 0 ? 'info' : 'success'
+      );
+    });
+  }
+
+  if (presetMistakesBtn) {
+    presetMistakesBtn.addEventListener('click', () => {
+      const items = document.querySelectorAll('.chapter-select-item');
+      let count = 0;
+      items.forEach(item => {
+        const shouldSelect = item.dataset.hasMistakes === '1';
+        const cb = item.querySelector?.('input');
+        if (cb) cb.checked = shouldSelect;
+        item.classList.toggle('checked', shouldSelect);
+        if (shouldSelect) count++;
+      });
+      showAppToast(
+        count > 0
+          ? `${count} chapitre${count > 1 ? 's' : ''} avec fautes sélectionné${count > 1 ? 's' : ''}.`
+          : 'Aucun chapitre avec fautes enregistrées dans ce module.',
+        count > 0 ? 'info' : 'warning'
+      );
+    });
+  }
+}
+
+export function closeChaptersModal() {
+  const modals = getDomModals();
+  if (modals.chapters) {
+    closeModal(modals.chapters);
+  }
+}
+
 export function openChaptersModal() {
+  bindChaptersModalControls();
   const container = document.getElementById('chapters-checkboxes-container');
   const modals = getDomModals();
   if (!container || !modals.chapters) return;
   container.innerHTML = '';
 
+  const searchInput = document.getElementById('chapters-search-input');
+  const clearBtn = document.getElementById('btn-clear-chapters-search');
+  if (searchInput) searchInput.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+
   const selectedSet = new Set(queueEngine.selectedChapterIds);
+  const progressMap = computeChapterProgressMap();
+
+  const useFragment = typeof document !== 'undefined' &&
+    typeof document.createDocumentFragment === 'function' &&
+    typeof DocumentFragment !== 'undefined';
+  const batchTarget = useFragment ? document.createDocumentFragment() : container;
 
   appState.allChapters.forEach(chap => {
     const item = document.createElement('div');
     const isChecked = selectedSet.has(chap.id);
+    const prog = progressMap.get(chap.id) || { total: chap.count || 0, mastered: 0, mistakes: 0 };
+    const totalQ = prog.total || chap.count || 0;
+    const masteredQ = prog.mastered || 0;
+    const mistakesQ = prog.mistakes || 0;
+    const pct = totalQ > 0 ? Math.round((masteredQ / totalQ) * 100) : 0;
+
     item.className = `chapter-select-item ${isChecked ? 'checked' : ''}`;
     item.dataset.chapId = chap.id;
+    item.dataset.unfinished = masteredQ < totalQ ? '1' : '0';
+    item.dataset.hasMistakes = mistakesQ > 0 ? '1' : '0';
+
+    const mistakePill = mistakesQ > 0
+      ? `<span class="chapter-count-badge" style="background:rgba(239,68,68,0.16);color:var(--rose);border-color:rgba(239,68,68,0.35);font-size:0.68rem;padding:1px 6px;">${mistakesQ} faute${mistakesQ > 1 ? 's' : ''}</span>`
+      : '';
 
     item.innerHTML = `
-      <div class="chapter-checkbox-wrap">
-        <input type="checkbox" ${isChecked ? 'checked' : ''} style="accent-color:var(--cyan);width:16px;height:16px;">
-        <span style="font-size:0.88rem;font-weight:600;">${escapeHtml(chap.title)}</span>
+      <div class="chapter-checkbox-wrap" style="flex:1;min-width:0;">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} style="accent-color:var(--cyan);width:16px;height:16px;flex-shrink:0;">
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
+          <span style="font-size:0.88rem;font-weight:600;">${escapeHtml(chap.title)}</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-muted);">
+            <span>${masteredQ}/${totalQ} maîtrisées (${pct}%)</span>
+            <div style="width:68px;height:4px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:${pct >= 100 ? 'var(--emerald)' : 'var(--cyan)'};"></div>
+            </div>
+            ${mistakePill}
+          </div>
+        </div>
       </div>
-      <span class="chapter-item-count">${chap.count} QCM</span>
+      <span class="chapter-item-count">${totalQ} QCM</span>
     `;
 
     const checkbox = item.querySelector('input');
@@ -687,10 +1342,17 @@ export function openChaptersModal() {
       item.classList.toggle('checked', checkbox.checked);
     };
 
-    container.appendChild(item);
+    batchTarget.appendChild(item);
   });
 
-  modals.chapters.style.display = 'flex';
+  if (useFragment) {
+    container.appendChild(batchTarget);
+  }
+
+  openModal(modals.chapters, {
+    initialFocusSelector: '#chapters-search-input',
+    onClose: closeChaptersModal
+  });
   refreshLucide(modals.chapters);
 }
 
@@ -705,8 +1367,7 @@ export function applyChapterSelection() {
 
   queueEngine.selectedChaptersUpdatedAt = Date.now();
   queueEngine.initSession(selected);
-  const modals = getDomModals();
-  if (modals.chapters) modals.chapters.style.display = 'none';
+  closeChaptersModal();
   updateDashboardUI();
-  appState.firebaseSyncService?.triggerAutoPush();
+  appState.firebaseSyncService?.triggerAutoPush?.();
 }
