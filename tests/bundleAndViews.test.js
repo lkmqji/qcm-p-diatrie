@@ -258,7 +258,7 @@ test('Production bundle & modular sources contain zero blocking dialogs, dead ca
   }
 });
 
-test('Offline vendors and production build outputs satisfy PWA, Capacitor & security requirements without dev Agentation leak', () => {
+test('Offline vendors and build outputs satisfy PWA, Capacitor & security requirements with Agentation enabled everywhere', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
   const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
   const rootIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
@@ -276,23 +276,25 @@ test('Offline vendors and production build outputs satisfy PWA, Capacitor & secu
   }
   assert.deepEqual(dupIds, [], `Duplicate DOM IDs found in template.html: ${dupIds.join(', ')}`);
 
-  // Verify CDN removal, local vendors, single closing tags, and dev-only Agentation exclusion in prod builds
+  // Verify CDN removal, local vendors, single closing tags, and Agentation toolbar in all builds
   for (const [label, html] of [['index.html', rootIndexHtml], ['dist/index.html', distIndexHtml]]) {
     assert.equal(html.includes('unpkg.com/lucide'), false, `${label} must not reference unpkg lucide CDN`);
     assert.equal(html.includes('canvas-confetti'), false, `${label} must not reference jsdelivr canvas-confetti CDN`);
     assert.equal(html.includes('./vendor/lucide.min.js'), true, `${label} must load local vendor/lucide.min.js`);
     assert.equal(html.includes('./vendor/confetti.browser.min.js'), true, `${label} must load local vendor/confetti.browser.min.js`);
-    assert.equal(html.includes('agentation.bundle.js'), false, `${label} must exclude dev-only agentation.bundle.js in prod`);
+    assert.equal(html.includes('agentation.bundle.js'), true, `${label} must include agentation.bundle.js everywhere`);
     assert.equal((html.match(/<\/html>/gi) || []).length, 1, `${label} must have exactly 1 closing </html> tag`);
     assert.equal((html.match(/<\/body>/gi) || []).length, 1, `${label} must have exactly 1 closing </body> tag`);
   }
 
-  // Verify copied offline vendor files & PNG PWA icons in root and dist/ (and absence of dist/agentation.bundle.js)
+  // Verify copied offline vendor files, PNG PWA icons & Agentation bundle in root and dist/
   for (const relPath of [
     'vendor/lucide.min.js',
     'vendor/confetti.browser.min.js',
     'dist/vendor/lucide.min.js',
     'dist/vendor/confetti.browser.min.js',
+    'agentation.bundle.js',
+    'dist/agentation.bundle.js',
     'icon-192.png',
     'icon-512.png',
     'icon-maskable-512.png',
@@ -306,7 +308,6 @@ test('Offline vendors and production build outputs satisfy PWA, Capacitor & secu
     assert.equal(fs.existsSync(abs), true, `Missing offline asset: ${relPath}`);
     assert.ok(fs.statSync(abs).size > 1000, `Expected non-empty asset file: ${relPath}`);
   }
-  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'dist', 'agentation.bundle.js')), false, 'Production dist/ must NOT contain agentation.bundle.js');
 
   // Verify PWA <head> tags, accessible viewport, and manifest completeness
   assert.equal(templateHtml.includes('<link rel="manifest" href="./manifest.json">'), true, 'template.html must link manifest.json');
@@ -317,9 +318,9 @@ test('Offline vendors and production build outputs satisfy PWA, Capacitor & secu
   assert.equal(manifest.icons.some(i => i.type === 'image/png' && i.purpose === 'maskable'), true, 'manifest.json must include a PNG maskable icon');
   assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3, 'manifest.json must declare app shortcuts');
 
-  // Verify Service Worker version parity, vendor/icon precaching, and exclusion of dev toolbar & /api/
+  // Verify Service Worker version parity, vendor/icon/Agentation precaching, and /api/ bypass
   assert.equal(swJs.includes(`const CACHE_NAME = 'pedia-drill-v${pkg.version}';`), true, `sw.js CACHE_NAME must match package.json v${pkg.version}`);
-  assert.equal(swJs.includes('agentation.bundle.js'), false, 'sw.js must not precache agentation.bundle.js');
+  assert.equal(swJs.includes('./agentation.bundle.js'), true, 'sw.js must precache agentation.bundle.js');
   assert.equal(swJs.includes('./vendor/lucide.min.js'), true);
   assert.equal(swJs.includes('./vendor/confetti.browser.min.js'), true);
   assert.equal(swJs.includes('./icon-192.png'), true);

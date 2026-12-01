@@ -145,6 +145,7 @@ function toggleClinicalScrollOptionElimination(qIdx, letter) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.eliminatedOptions) runState.eliminatedOptions = {};
   if (!Array.isArray(runState.eliminatedOptions[subQ.uid])) {
@@ -801,6 +802,26 @@ window.navClinicalSequentialStep = function(delta) {
   if (nextIdx >= 0 && nextIdx < appState.clinicalRunState.subQuestions.length) {
     appState.clinicalRunState.currentIndex = nextIdx;
     renderClinicalSequentialView();
+  }
+};
+
+window.navClinicalScrollStep = function(delta) {
+  const runState = appState.clinicalRunState;
+  if (!appState.isClinicalRunActive || !runState || runState.mode !== 'scroll') return;
+  const total = Array.isArray(runState.subQuestions) ? runState.subQuestions.length : 0;
+  if (total === 0) return;
+  const current = Number.isInteger(runState.currentIndex) ? runState.currentIndex : 0;
+  const nextIdx = Math.max(0, Math.min(total - 1, current + delta));
+  runState.currentIndex = nextIdx;
+  const targetCard = document.getElementById(`clinical-card-${nextIdx}`);
+  if (targetCard) {
+    if (typeof targetCard.scrollIntoView === 'function') {
+      targetCard.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }
+    if (!targetCard.getAttribute('tabindex')) {
+      targetCard.setAttribute('tabindex', '-1');
+    }
+    targetCard.focus?.({ preventScroll: true });
   }
 };
 
@@ -1568,6 +1589,7 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: false, croqText: '' };
@@ -1598,6 +1620,7 @@ window.onClinicalScrollCroqInput = function(qIdx, text) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: true, croqText: '' };
@@ -1612,6 +1635,7 @@ window.validateClinicalCardSubQuestion = async function(qIdx) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   const ans = runState.userAnswers[subQ.uid];
   if (!ans || (!ans.isCroq && ans.selectedLetters.length === 0) || (ans.isCroq && !ans.croqText)) {

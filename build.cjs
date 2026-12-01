@@ -213,20 +213,12 @@ function buildDist({ isDev = process.argv.includes('--dev') || process.env.PEDIA
     'icon-192.png',
     'icon-512.png',
     'icon-maskable-512.png',
-    'apple-touch-icon.png'
+    'apple-touch-icon.png',
+    'agentation.bundle.js'
   ];
 
   for (const file of filesToCopy) {
     copyFileSafe(path.join(__dirname, file), path.join(distDir, file), `dist/${file}`);
-  }
-
-  // 4. Copy Agentation dev toolbar ONLY in dev mode; purge stale copy in production builds
-  const distAgentationPath = path.join(distDir, 'agentation.bundle.js');
-  if (isDev) {
-    copyFileSafe(path.join(__dirname, 'agentation.bundle.js'), distAgentationPath, 'dist/agentation.bundle.js');
-  } else if (fs.existsSync(distAgentationPath)) {
-    fs.unlinkSync(distAgentationPath);
-    console.log('[build] Removed dev-only dist/agentation.bundle.js from production dist/');
   }
 
   console.log(`[build] ${isDev ? 'Development' : 'Production'} bundle ready in dist/ directory.`);

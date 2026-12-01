@@ -1352,17 +1352,30 @@ export function setupKeyboardShortcuts() {
         return;
       }
 
-      // Sequential clinical case navigation
-      if (appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          window.navClinicalSequentialStep?.(-1);
-          return;
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          window.navClinicalSequentialStep?.(1);
-          return;
+      // Clinical case sub-question navigation (sequential & scroll modes)
+      if (appState.isClinicalRunActive && appState.clinicalRunState) {
+        if (appState.clinicalRunState.mode === 'sequential') {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(-1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(1);
+            return;
+          }
+        } else if (appState.clinicalRunState.mode === 'scroll') {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            window.navClinicalScrollStep?.(-1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            window.navClinicalScrollStep?.(1);
+            return;
+          }
         }
       }
 
@@ -1420,13 +1433,25 @@ export function setupKeyboardShortcuts() {
           window.snoozeCurrentQuestionForToday?.();
         }
       } else if (e.key === 'Enter') {
+        const focusedBtn = activeEl && typeof activeEl.closest === 'function' ? activeEl.closest('button, a') : null;
+        const isPrimaryDrillBtn = focusedBtn && [
+          'btn-submit-answer',
+          'btn-next-question',
+          'btn-submit-croq'
+        ].includes(focusedBtn.id);
+        if (focusedBtn && !isPrimaryDrillBtn) {
+          return;
+        }
         e.preventDefault();
         const successBanner = document.getElementById('arena-success-banner');
         const submitBtn = document.getElementById('btn-submit-answer');
-        if (successBanner && successBanner.style.display === 'flex') {
+        const croqBtn = document.getElementById('btn-submit-croq');
+        if (successBanner && successBanner.style.display !== 'none' && successBanner.style.display !== '') {
           loadNextArenaQuestion();
-        } else if (submitBtn && !submitBtn.disabled) {
+        } else if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
           handleSubmitQcm();
+        } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
+          handleSubmitCroq();
         }
       }
     }

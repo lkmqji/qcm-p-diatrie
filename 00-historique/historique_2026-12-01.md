@@ -66,3 +66,34 @@
 - **Versionning** : Incrémentation vers `v1.7.0` / `versionCode 37` (`package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html`, `sw.js`, `MASTER_PRODUCT_TECHNICAL_CONTEXT.md`).
 - **Contenu principal** : Tuteur Chat IA (`askAboutQuestion` dans `src/services/gemini.js`) passé en mode sec et direct (zéro politesse/intro/conclusion, 3 à 6 puces courtes, `maxTokens = 1024`), tout en conservant intactes les fiches détaillées de correction QCM et Cas Cliniques.
 - **Déploiement** : Compilation du bundle de production (`node build-bundle.cjs`), synchronisation Capacitor Android (`npx cap sync android`), build APK local (`build-apk.bat`) et push `main` + tag `v1.7.0` sur GitHub (Vercel + GitHub Actions Release).
+
+## 2026-12-01 19:58 CET — Restauration d'Agentation partout (`build-bundle.cjs`, `build.cjs`, `sw.js`, `tests/bundleAndViews.test.js`)
+- **Cause de la disparition** : Lors de la refonte du 2026-12-01 (`v1.6.9` / `v1.7.0`), `agentation.bundle.js` avait été rendu conditionnel au drapeau `--dev` (`npm run build:dev`) et purgé des builds de production (`index.html`, `dist/`, `sw.js`), le faisant disparaître du site déployé sur Vercel.
+- **Restauration** :
+  - `build-bundle.cjs` : injection systématique de `<script src="agentation.bundle.js"></script>` dans `index.html` sans condition `--dev`.
+  - `build.cjs` : copie systématique de `agentation.bundle.js` vers `dist/agentation.bundle.js` (suppression de la purge en production).
+  - `sw.js` : réintégration de `./agentation.bundle.js` dans `ASSETS_TO_CACHE`.
+  - `tests/bundleAndViews.test.js` : mise à jour des assertions pour valider la présence d'`agentation.bundle.js` partout (`86/86` tests passés).
+- **Build** : Recompilation via `node build-bundle.cjs` (`index.html`, `dist/index.html`, `dist/agentation.bundle.js`, `dist/sw.js`).
+
+
+## 2026-12-01 20:39 CET — Fiabilisation de la touche Entrée dans le Drill (`src/app.js`, `src/views/arenaView.js`)
+- **Correctif `.option-item` (`src/views/arenaView.js`)** : La touche `Entrée` sur une proposition focalisée ne désélectionne plus l'option (seule la barre `Espace` bascule la sélection avec `stopPropagation()`). Ainsi, cliquer sur une proposition puis appuyer sur `Entrée` déclenche directement la validation de la réponse au lieu de décocher la case.
+- **Spoilers Arène (`src/views/arenaView.js`)** : Ajout de `e.stopPropagation()` lors de l'activation clavier (`Entrée`/`Espace`) des spoilers média et chapitre pour éviter toute soumission accidentelle du QCM.
+- **Gestion unifiée de `Entrée` dans le Drill (`src/app.js`)** :
+  - Priorité claire : passage à la question suivante (`loadNextArenaQuestion()`) si la bannière de succès `#arena-success-banner` est affichée, sinon validation QCM (`handleSubmitQcm()`) si `#btn-submit-answer` est actif, sinon évaluation CROQ (`handleSubmitCroq()`) si `#btn-submit-croq` est actif hors zone de texte.
+  - Préservation du comportement natif de `Entrée` sur les boutons secondaires (élimination de distracteur, favori, mode Zen, snooze, etc.).
+- **Build & Tests** : Recompilation via `node build-bundle.cjs` et validation complète de la suite de tests (`86/86` tests passés).
+
+## 2026-12-01 20:46 CET — Navigation par flèches clavier entre sous-questions de cas clinique (`src/app.js`, `src/views/clinicalCaseView.js`)
+- **Mode Séquentiel (`sequential`)** : Conservation de la navigation par `ArrowLeft` / `ArrowRight` via `window.navClinicalSequentialStep(-1 / +1)` (sauvegarde automatique de la sous-question en cours avant passage à la précédente/suivante).
+- **Mode Scroll (`scroll`)** : Ajout de `window.navClinicalScrollStep(delta)` dans `src/views/clinicalCaseView.js` et branchement sur `ArrowLeft` / `ArrowRight` dans `src/app.js` pour défiler et focaliser la sous-question précédente/suivante (`#clinical-card-${idx}` avec `behavior: 'auto'`). Synchronisation automatique de `runState.currentIndex` lors d'un clic sur une option ou d'une saisie CROQ sur une carte.
+- **Build & Tests** : Recompilation via `node build-bundle.cjs` et validation complète de la suite (`86/86` tests passés).
+
+## 2026-12-01 21:52 CET — Release v1.7.1 (versionCode 38)
+- **Versionning** : Incrémentation vers `v1.7.1` / `versionCode 38` (`package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html`, `sw.js`, `MASTER_PRODUCT_TECHNICAL_CONTEXT.md`).
+- **Contenu principal** :
+  - Restauration systématique d'`agentation.bundle.js` dans tous les builds (`index.html`, `dist/`, `sw.js`).
+  - Fiabilisation de la touche `Entrée` dans le Drill (validation et question suivante sans désélectionner l'option focalisée).
+  - Navigation par flèches clavier (`◀` / `▶`) entre les sous-questions de cas clinique en modes `sequential` et `scroll`.
+- **Déploiement** : Compilation du bundle (`node build-bundle.cjs`), synchronisation Capacitor Android (`npx cap sync android`), build APK local (`build-apk.bat`) et push `main` + tag `v1.7.1` sur GitHub (Vercel + GitHub Actions Release).

@@ -110,9 +110,7 @@ const pediaQuestionsJs = readDataScript('questions.js', true);
 const psyChaptersJs = readDataScript('psy_chapters.js', false);
 const psyQuestionsJs = readDataScript('psy_questions.js', false);
 
-const devToolbarHtml = isDevMode
-  ? `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar (Dev Only) -->\n  <script src="agentation.bundle.js"></script>`
-  : '';
+const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar -->\n  <script src="agentation.bundle.js"></script>`;
 
 const baseTemplateHtml = templateHtml.replace(/<\/body>[\s\S]*?<\/html>\s*$/i, '');
 

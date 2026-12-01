@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.0)
+// PédiaDrill Unified Client Bundle (v1.7.1)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -6567,7 +6567,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.0';
+const CURRENT_APP_VERSION = '1.7.1';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -10002,6 +10002,7 @@ function toggleClinicalScrollOptionElimination(qIdx, letter) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.eliminatedOptions) runState.eliminatedOptions = {};
   if (!Array.isArray(runState.eliminatedOptions[subQ.uid])) {
@@ -10658,6 +10659,26 @@ window.navClinicalSequentialStep = function(delta) {
   if (nextIdx >= 0 && nextIdx < appState.clinicalRunState.subQuestions.length) {
     appState.clinicalRunState.currentIndex = nextIdx;
     renderClinicalSequentialView();
+  }
+};
+
+window.navClinicalScrollStep = function(delta) {
+  const runState = appState.clinicalRunState;
+  if (!appState.isClinicalRunActive || !runState || runState.mode !== 'scroll') return;
+  const total = Array.isArray(runState.subQuestions) ? runState.subQuestions.length : 0;
+  if (total === 0) return;
+  const current = Number.isInteger(runState.currentIndex) ? runState.currentIndex : 0;
+  const nextIdx = Math.max(0, Math.min(total - 1, current + delta));
+  runState.currentIndex = nextIdx;
+  const targetCard = document.getElementById(`clinical-card-${nextIdx}`);
+  if (targetCard) {
+    if (typeof targetCard.scrollIntoView === 'function') {
+      targetCard.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }
+    if (!targetCard.getAttribute('tabindex')) {
+      targetCard.setAttribute('tabindex', '-1');
+    }
+    targetCard.focus?.({ preventScroll: true });
   }
 };
 
@@ -11425,6 +11446,7 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: false, croqText: '' };
@@ -11455,6 +11477,7 @@ window.onClinicalScrollCroqInput = function(qIdx, text) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   if (!runState.userAnswers[subQ.uid]) {
     runState.userAnswers[subQ.uid] = { selectedLetters: [], isCroq: true, croqText: '' };
@@ -11469,6 +11492,7 @@ window.validateClinicalCardSubQuestion = async function(qIdx) {
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
   if (!subQ || runState.cardEvaluations?.[subQ.uid]?.isPreCleaned) return;
+  runState.currentIndex = qIdx;
 
   const ans = runState.userAnswers[subQ.uid];
   if (!ans || (!ans.isCroq && ans.selectedLetters.length === 0) || (ans.isCroq && !ans.croqText)) {
@@ -12021,12 +12045,14 @@ function arenaEnsureDelegatedListeners() {
       const mediaTarget = target.closest('[data-media-action="toggle"]');
       if (mediaTarget) {
         e.preventDefault();
+        e.stopPropagation();
         handleMediaAction(mediaTarget, e);
         return;
       }
       const chapTarget = target.closest('[data-arena-action="toggle-chapter"]');
       if (chapTarget) {
         e.preventDefault();
+        e.stopPropagation();
         handleArenaAction(chapTarget, e);
       }
     }
@@ -13369,11 +13395,12 @@ function renderOptionsList(options) {
     });
 
     item.addEventListener('keydown', (e) => {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === ' ') {
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
           return;
         }
         e.preventDefault();
+        e.stopPropagation();
         toggleOptionSelection(item);
       }
     });
@@ -21028,17 +21055,30 @@ function setupKeyboardShortcuts() {
         return;
       }
 
-      // Sequential clinical case navigation
-      if (appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          window.navClinicalSequentialStep?.(-1);
-          return;
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          window.navClinicalSequentialStep?.(1);
-          return;
+      // Clinical case sub-question navigation (sequential & scroll modes)
+      if (appState.isClinicalRunActive && appState.clinicalRunState) {
+        if (appState.clinicalRunState.mode === 'sequential') {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(-1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(1);
+            return;
+          }
+        } else if (appState.clinicalRunState.mode === 'scroll') {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            window.navClinicalScrollStep?.(-1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            window.navClinicalScrollStep?.(1);
+            return;
+          }
         }
       }
 
@@ -21096,13 +21136,25 @@ function setupKeyboardShortcuts() {
           window.snoozeCurrentQuestionForToday?.();
         }
       } else if (e.key === 'Enter') {
+        const focusedBtn = activeEl && typeof activeEl.closest === 'function' ? activeEl.closest('button, a') : null;
+        const isPrimaryDrillBtn = focusedBtn && [
+          'btn-submit-answer',
+          'btn-next-question',
+          'btn-submit-croq'
+        ].includes(focusedBtn.id);
+        if (focusedBtn && !isPrimaryDrillBtn) {
+          return;
+        }
         e.preventDefault();
         const successBanner = document.getElementById('arena-success-banner');
         const submitBtn = document.getElementById('btn-submit-answer');
-        if (successBanner && successBanner.style.display === 'flex') {
+        const croqBtn = document.getElementById('btn-submit-croq');
+        if (successBanner && successBanner.style.display !== 'none' && successBanner.style.display !== '') {
           loadNextArenaQuestion();
-        } else if (submitBtn && !submitBtn.disabled) {
+        } else if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
           handleSubmitQcm();
+        } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
+          handleSubmitCroq();
         }
       }
     }

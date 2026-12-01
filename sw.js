@@ -1,5 +1,5 @@
 // PédiaDrill Service Worker - Resilient Offline-First Cache & Fast Launch
-const CACHE_NAME = 'pedia-drill-v1.7.0';
+const CACHE_NAME = 'pedia-drill-v1.7.1';
 const EXTERNAL_CACHE_NAME = 'pedia-drill-external-v1';
 const MAX_EXTERNAL_CACHE_ENTRIES = 200;
 
@@ -14,7 +14,8 @@ const ASSETS_TO_CACHE = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './vendor/lucide.min.js',
-  './vendor/confetti.browser.min.js'
+  './vendor/confetti.browser.min.js',
+  './agentation.bundle.js'
 ];
 
 function isCacheableExternalRequest(url) {

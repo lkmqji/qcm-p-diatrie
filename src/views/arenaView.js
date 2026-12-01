@@ -150,12 +150,14 @@ function arenaEnsureDelegatedListeners() {
       const mediaTarget = target.closest('[data-media-action="toggle"]');
       if (mediaTarget) {
         e.preventDefault();
+        e.stopPropagation();
         handleMediaAction(mediaTarget, e);
         return;
       }
       const chapTarget = target.closest('[data-arena-action="toggle-chapter"]');
       if (chapTarget) {
         e.preventDefault();
+        e.stopPropagation();
         handleArenaAction(chapTarget, e);
       }
     }
@@ -1498,11 +1500,12 @@ export function renderOptionsList(options) {
     });
 
     item.addEventListener('keydown', (e) => {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === ' ') {
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
           return;
         }
         e.preventDefault();
+        e.stopPropagation();
         toggleOptionSelection(item);
       }
     });
