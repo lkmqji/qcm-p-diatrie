@@ -640,12 +640,17 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
 
   if (appState.clinicalRunState.mode === 'scroll') {
     renderClinicalScrollView();
+    if (startIndex > 0) {
+      focusClinicalScrollCard(startIndex);
+    } else {
+      const arenaEl = document.getElementById('view-arena');
+      if (arenaEl) arenaEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
   } else {
     renderClinicalSequentialView();
+    const arenaEl = document.getElementById('view-arena');
+    if (arenaEl) arenaEl.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
-
-  const arenaEl = document.getElementById('view-arena');
-  if (arenaEl) arenaEl.scrollIntoView({ behavior: 'auto', block: 'start' });
 }
 
 window.startClinicalCaseRun = function() {
@@ -805,16 +810,21 @@ window.navClinicalSequentialStep = function(delta) {
   }
 };
 
-window.navClinicalScrollStep = function(delta) {
+function focusClinicalScrollCard(idx) {
   const runState = appState.clinicalRunState;
-  if (!appState.isClinicalRunActive || !runState || runState.mode !== 'scroll') return;
-  const total = Array.isArray(runState.subQuestions) ? runState.subQuestions.length : 0;
+  if (!runState || !Array.isArray(runState.subQuestions)) return;
+  const total = runState.subQuestions.length;
   if (total === 0) return;
-  const current = Number.isInteger(runState.currentIndex) ? runState.currentIndex : 0;
-  const nextIdx = Math.max(0, Math.min(total - 1, current + delta));
-  runState.currentIndex = nextIdx;
-  const targetCard = document.getElementById(`clinical-card-${nextIdx}`);
+  const safeIdx = Math.max(0, Math.min(total - 1, idx));
+  runState.currentIndex = safeIdx;
+  if (typeof document.querySelectorAll === 'function') {
+    document.querySelectorAll('.clinical-card.is-active-step').forEach(el => {
+      el.classList.remove('is-active-step');
+    });
+  }
+  const targetCard = document.getElementById(`clinical-card-${safeIdx}`);
   if (targetCard) {
+    targetCard.classList?.add('is-active-step');
     if (typeof targetCard.scrollIntoView === 'function') {
       targetCard.scrollIntoView({ behavior: 'auto', block: 'center' });
     }
@@ -823,6 +833,13 @@ window.navClinicalScrollStep = function(delta) {
     }
     targetCard.focus?.({ preventScroll: true });
   }
+}
+
+window.navClinicalScrollStep = function(delta) {
+  const runState = appState.clinicalRunState;
+  if (!appState.isClinicalRunActive || !runState || runState.mode !== 'scroll') return;
+  const current = Number.isInteger(runState.currentIndex) ? runState.currentIndex : 0;
+  focusClinicalScrollCard(current + delta);
 };
 
 window.saveAndAdvanceSequentialClinicalQuestion = function() {

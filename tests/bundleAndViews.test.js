@@ -232,7 +232,8 @@ function buildMockBrowserContext() {
   return {
     sandbox,
     elementsById,
-    getBackHandler: () => backButtonHandler
+    getBackHandler: () => backButtonHandler,
+    getWindowKeydownHandler: () => listeners.win_keydown
   };
 }
 
@@ -497,7 +498,7 @@ test('Clinical case UI displays uncleaned questions counter over total case ques
 
 test('Clinical case run can be quit cleanly via confirm modal after answering the first sub-question', async () => {
   const bundleCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app.bundle.js'), 'utf8');
-  const { sandbox, elementsById } = buildMockBrowserContext();
+  const { sandbox, elementsById, getWindowKeydownHandler } = buildMockBrowserContext();
 
   const caseQuestions = [
     {
@@ -655,7 +656,7 @@ test('Clicking clinical-uncleaned-badge launches run on uncleaned questions whil
   );
 
   const bundleCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app.bundle.js'), 'utf8');
-  const { sandbox, elementsById } = buildMockBrowserContext();
+  const { sandbox, elementsById, getWindowKeydownHandler } = buildMockBrowserContext();
 
   const caseQuestions = [
     {
@@ -741,6 +742,16 @@ test('Clicking clinical-uncleaned-badge launches run on uncleaned questions whil
 
   assert.equal(elementsById.get('arena-clinical-run-bar').style.display, 'flex');
   assert.equal(elementsById.get('clinical-run-title-text').textContent.includes('2 Q à nettoyer / 4'), true);
+  assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 2 / 4');
+
+  // Keyboard ArrowLeft / ArrowRight must navigate between sub-questions after startClinicalUncleanedRun()
+  const keydownHandler = getWindowKeydownHandler();
+  assert.equal(typeof keydownHandler, 'function');
+  keydownHandler({ key: 'ArrowLeft', preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false });
+  assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 1 / 4 • Déjà nettoyée');
+  assert.equal(elementsById.get('arena-options-container').style.pointerEvents, 'none');
+  assert.equal(elementsById.get('arena-explanation-text').innerHTML.includes('déjà nettoyée'), true);
+  keydownHandler({ key: 'ArrowRight', preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false });
   assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 2 / 4');
 
   // Navigate back 1 step to Q1 (already cleaned) -> locked & explanation shown

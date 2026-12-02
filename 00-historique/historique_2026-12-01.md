@@ -97,3 +97,7 @@
   - Fiabilisation de la touche `Entrée` dans le Drill (validation et question suivante sans désélectionner l'option focalisée).
   - Navigation par flèches clavier (`◀` / `▶`) entre les sous-questions de cas clinique en modes `sequential` et `scroll`.
 - **Déploiement** : Compilation du bundle (`node build-bundle.cjs`), synchronisation Capacitor Android (`npx cap sync android`), build APK local (`build-apk.bat`) et push `main` + tag `v1.7.1` sur GitHub (Vercel + GitHub Actions Release).
+
+## 2026-12-01 22:17 CET — Amélioration du focus & surbrillance clavier sur « X/Y à nettoyer » (`src/views/clinicalCaseView.js`, `src/style.css`, `tests/bundleAndViews.test.js`)
+- **Mode Scroll (`scroll`)** : Lors du lancement via `#clinical-uncleaned-badge` (`startClinicalUncleanedRun()`), défilement automatique vers la première sous-question à nettoyer (`focusClinicalScrollCard(startIndex)`), et ajout de la classe visuelle `.clinical-card.is-active-step` lors de la navigation au clavier (`◀` / `▶`).
+- **Tests Automatisés** : Ajout d'un test réel de `keydown` (`ArrowLeft` / `ArrowRight`) sur `window` juste après `startClinicalUncleanedRun()` dans `tests/bundleAndViews.test.js` (`86/86` tests passés).

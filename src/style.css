@@ -6968,6 +6968,11 @@ body.modal-open .arena-ai-floating-btn {
   transition: var(--transition);
 }
 
+.clinical-card.is-active-step {
+  border-color: rgba(0, 212, 255, 0.7);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.22);
+}
+
 .clinical-card.is-validated-correct {
   border-color: rgba(16, 185, 129, 0.55);
   background: rgba(16, 185, 129, 0.05);
