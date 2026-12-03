@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-01 09:35:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.2 / versionCode 39).*
+*Dernière mise à jour : 2026-12-03 14:32:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.3 / versionCode 40).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 39, versionName 1.7.2)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 40, versionName 1.7.3)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -52,7 +52,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.2) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.3) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -124,7 +124,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.7.2, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.7.3, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -191,8 +191,10 @@ qcm-p-diatrie/
   - Verrou anti-double-soumission `appState.isValidatingCase` en `try/finally`.
   - Répartition proportionnelle du temps écoulé et enregistrement de **toutes** les sous-questions évaluées (justes et fausses) dans `studyTracker.recordAnswer(..., perQuestionSec)` + `appState.sessionStats`.
   - Règle SRS « Tout ou Rien » sur les sous-questions ciblées (`targetUids`), modale bilan `#modal-clinical-case-summary` avec garde anti-réponse IA obsolète (`dataset.summaryToken`), et confirmation avant abandon d'un cas clinique en cours lors d'un changement de vue.
-- **Historique des 5 derniers QCM & Tuteur IA (`#arena-ai-chatbox`)** :
-  - Buffer immuable de 5 QCM sans altération du SRS, conversation IA persistée par UID, contexte complet de cas clinique (`buildClinicalCaseContext`), et CTA direct vers les Paramètres si aucune clé Gemini n'est configurée.
+- **Historique des 5 derniers QCM / Cas Cliniques & Tuteur IA (`#arena-ai-chatbox`)** :
+  - Buffer immuable de 5 entrées sans altération du SRS : chaque QCM/CROQ unitaire ou **cas clinique complet** (`type: 'clinical_case'` via `pushClinicalCaseToAnsweredHistory()`) occupe 1 seul emplacement.
+  - En révision d'un cas clinique (`renderClinicalCaseHistoryView()`), affichage en **Mode Séquentiel** lecture seule avec stepper interne (`#arena-clinical-sequential-stepper`, flèches `←`/`→`), toutes sous-questions incluses (y compris `isPreCleaned: true`), note de synthèse IA globale (`#arena-clinical-history-synthesis`) mise à jour dès réception, notes personnelles et Tuteur IA contextuel actif sur la sous-question courante (`getEffectiveArenaQuestion()`).
+  - Conversation IA persistée par UID, contexte complet de cas clinique (`buildClinicalCaseContext`), et CTA direct vers les Paramètres si aucune clé Gemini n'est configurée.
 
 ### 3.4. Recherche Globale dans la Banque (`src/views/searchBankView.js`)
 - Accessible depuis l'en-tête (`#btn-open-search-bank`) ou le raccourci **`Ctrl+K` / `Cmd+K`**.
@@ -202,6 +204,8 @@ qcm-p-diatrie/
 
 ### 3.5. Simulateur de Concours Blanc Chronométré (`src/views/examSimView.js`)
 - Modale `#modal-exam-sim` lancée depuis le Dashboard (`#btn-launch-exam-sim`) avec configuration du nombre de questions (`#exam-sim-count`), de la durée (`#exam-sim-duration`) et du périmètre (`#exam-sim-scope`).
+- **Intégration complète des Cas Cliniques** : `buildExamSimQuestionSet()` regroupe chaque cas clinique avec l'ensemble de ses sous-questions triées dans l'ordre (`examSimState.caseMeta`), sans jamais couper ou isoler une sous-question ; la grille `#exam-sim-nav-grid` les regroupe dans `.exam-sim-nav-case-group` et la carte affiche un stepper rapide `.exam-sim-case-stepper` (`Q1`, `Q2`...).
+- **Navigation clavier** : `examSimHandleKeydown()` gère `ArrowLeft` / `ArrowRight` (`examSimStep(-1/1)`) pour naviguer entre questions et sous-questions de cas cliniques (hors champs de saisie et modales superposées).
 - Compte à rebours basé sur l'horloge système (`#exam-sim-timer`) avec seuils visuels (`≤ 5 min` ambre, `≤ 2 min` rouge) et soumission automatique à `00:00` (nettoyage garanti de l'intervalle à la fermeture).
 - Grille interactive de navigation numérotée (`#exam-sim-nav-grid`), sélection multiple QCM, barrage des distracteurs (bouton `✕` / clic droit), saisie CROQ évaluée hors-ligne via `geminiService.localEvaluateCroq()`, drapeau de révision, et garde de confirmation avant abandon.
 - Écran de résultats : note sur **`/20`**, détail par chapitre trié du plus faible au plus fort, filtre *Erreurs uniquement / Toutes*, et bouton 1-clic `#btn-exam-push-errors` enregistrant les erreurs dans le Carnet et la file SRS.
@@ -286,7 +290,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.2` (`versionCode 39`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.7.3` (`versionCode 40`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -295,7 +299,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.2'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.3'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CORS `*` limité à `/api/(.*)`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).

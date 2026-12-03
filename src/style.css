@@ -9377,6 +9377,102 @@ body.modal-open .arena-ai-floating-btn {
   margin: 0;
 }
 
+.exam-sim-nav-case-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.exam-sim-nav-case-tag {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--purple);
+  padding: 0 4px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.exam-sim-case-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  color: var(--purple);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.exam-sim-case-stepper {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(168, 85, 247, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam-sim-case-stepper-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exam-sim-case-step-btn {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.exam-sim-case-step-btn:hover {
+  border-color: var(--purple);
+  color: var(--text-main);
+}
+
+.exam-sim-case-step-btn.is-answered {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--emerald);
+}
+
+.exam-sim-case-step-btn.is-flagged {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.exam-sim-case-step-btn.is-current {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+}
+
+.exam-sim-case-nav-hint {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
 .exam-sim-statement {
   font-size: calc(1.06rem * var(--read-scale));
   margin: 0;

@@ -1385,6 +1385,14 @@ export function setupKeyboardShortcuts() {
       }
 
       if (e.key === 'ArrowLeft') {
+        if (appState.historyCursor >= 0) {
+          const histEntry = appState.answeredHistory[appState.historyCursor];
+          if (histEntry?.type === 'clinical_case' && (histEntry.activeSubIndex || 0) > 0) {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(-1);
+            return;
+          }
+        }
         if (appState.answeredHistory.length > 0 && appState.historyCursor < appState.answeredHistory.length - 1) {
           e.preventDefault();
           window.navigateHistoryPrev?.();
@@ -1392,6 +1400,12 @@ export function setupKeyboardShortcuts() {
         }
       } else if (e.key === 'ArrowRight') {
         if (appState.historyCursor >= 0) {
+          const histEntry = appState.answeredHistory[appState.historyCursor];
+          if (histEntry?.type === 'clinical_case' && Array.isArray(histEntry.subQuestions) && (histEntry.activeSubIndex || 0) < histEntry.subQuestions.length - 1) {
+            e.preventDefault();
+            window.navClinicalSequentialStep?.(1);
+            return;
+          }
           e.preventDefault();
           window.navigateHistoryNext?.();
           return;

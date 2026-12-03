@@ -15,7 +15,8 @@ import {
   escapeHtml,
   parseMarkdownInline,
   formatMedicalContent,
-  formatReasoningNote
+  formatReasoningNote,
+  extractQuestionDateOrSession
 } from '../utils/formatters.js';
 import {
   refreshLucide,
@@ -38,7 +39,12 @@ import {
   loadNextArenaQuestion,
   applyOptionStatusBadge,
   updateArenaFlagButtonUI,
-  updateArenaSessionHud
+  updateArenaSessionHud,
+  pushClinicalCaseToAnsweredHistory,
+  updateHistoryNavUI,
+  updateArenaChatContext,
+  renderChatWelcome,
+  renderPersonalNoteBox
 } from './arenaView.js';
 
 let clinicalDelegatedListenersBound = false;
@@ -801,6 +807,17 @@ function updateSequentialActionButtons(curNum, total) {
 }
 
 window.navClinicalSequentialStep = function(delta) {
+  if (appState.historyCursor >= 0) {
+    const histEntry = appState.answeredHistory[appState.historyCursor];
+    if (histEntry && histEntry.type === 'clinical_case' && Array.isArray(histEntry.subQuestions)) {
+      const nextIdx = (histEntry.activeSubIndex || 0) + delta;
+      if (nextIdx >= 0 && nextIdx < histEntry.subQuestions.length) {
+        histEntry.activeSubIndex = nextIdx;
+        renderClinicalCaseHistoryView(histEntry);
+      }
+      return;
+    }
+  }
   if (!appState.isClinicalRunActive || !appState.clinicalRunState) return;
   saveSequentialCurrentQuestionState();
   const nextIdx = appState.clinicalRunState.currentIndex + delta;
@@ -1857,6 +1874,24 @@ window.validateAllClinicalSubQuestions = async function() {
     if (appState.currentView === 'stats') renderStatsUI();
     appState.firebaseSyncService?.triggerAutoPush();
 
+    const caseKey = `${runState.chapterId || ''}_${runState.casePrefix || ''}`;
+    pushClinicalCaseToAnsweredHistory({
+      caseKey,
+      casePrefix: runState.casePrefix,
+      caseStatement: runState.caseStatement,
+      chapterId: runState.chapterId || null,
+      chapterTitle: runState.chapterTitle,
+      totalCount: total,
+      correctCount,
+      isAllCorrect,
+      onlyUncleaned: isOnlyUncleaned,
+      subQuestions: runState.subQuestions.map(sq => ({ ...sq })),
+      userAnswers: JSON.parse(JSON.stringify(runState.userAnswers || {})),
+      cardEvaluations: JSON.parse(JSON.stringify(runState.cardEvaluations || {})),
+      synthesisNote: null,
+      synthesisModelUsed: null
+    });
+
     showClinicalCaseSummaryModal({
       isAllCorrect,
       totalCount: total,
@@ -1996,6 +2031,16 @@ async function showClinicalCaseSummaryModal(summaryData) {
           synthesisObj.modelUsed,
           targetQ
         );
+        const histCase = appState.answeredHistory.find(
+          h => h.type === 'clinical_case' && h.casePrefix === casePrefix && h.caseStatement === caseStatement
+        );
+        if (histCase) {
+          histCase.synthesisNote = synthesisObj.note;
+          histCase.synthesisModelUsed = synthesisObj.modelUsed;
+          if (appState.historyCursor >= 0 && appState.answeredHistory[appState.historyCursor] === histCase) {
+            renderClinicalCaseHistoryView(histCase);
+          }
+        }
         if (modal.style.display !== 'none' && modal.dataset.summaryToken === summaryToken) {
           aiNote.innerHTML = formatReasoningNote(synthesisObj.note);
           if (aiModelTag) aiModelTag.textContent = synthesisObj.modelUsed;
@@ -2099,3 +2144,239 @@ window.quitClinicalCaseRun = async function() {
   if (!ok) return;
   teardownClinicalRunView();
 };
+
+export function renderClinicalCaseHistoryView(historyEntry) {
+  clinicalEnsureDelegatedListeners();
+  if (!historyEntry || !Array.isArray(historyEntry.subQuestions) || historyEntry.subQuestions.length === 0) return;
+
+  const total = historyEntry.subQuestions.length;
+  const idx = Math.max(0, Math.min(historyEntry.activeSubIndex || 0, total - 1));
+  historyEntry.activeSubIndex = idx;
+
+  const subQ = historyEntry.subQuestions[idx];
+  const evalData = historyEntry.cardEvaluations?.[subQ.uid] || null;
+  const ans = historyEntry.userAnswers?.[subQ.uid] || { selectedLetters: [], isCroq: !!subQ.is_croq, croqText: '' };
+  const isPreCleaned = !!evalData?.isPreCleaned;
+  const isCorrect = !!evalData?.isCorrect;
+  const modCtx = resolveAiModuleContext(subQ);
+
+  appState.arenaChatHistory = [];
+  updateArenaChatContext();
+  const chatboxEl = document.getElementById('arena-ai-chatbox');
+  if (chatboxEl && chatboxEl.style.display !== 'none') {
+    renderChatWelcome();
+  }
+
+  const successBanner = document.getElementById('arena-success-banner');
+  if (successBanner) successBanner.style.display = 'none';
+  const secondPassBar = document.getElementById('arena-victory-second-pass-bar');
+  if (secondPassBar) secondPassBar.style.display = 'none';
+  const scrollContainer = document.getElementById('arena-clinical-scroll-container');
+  if (scrollContainer) {
+    scrollContainer.style.display = 'none';
+    scrollContainer.innerHTML = '';
+  }
+  const runBar = document.getElementById('arena-clinical-run-bar');
+  if (runBar) runBar.style.display = 'none';
+
+  updateHistoryNavUI();
+  updateArenaFlagButtonUI(subQ);
+
+  const chapterBadge = document.getElementById('arena-chapter-title');
+  if (chapterBadge) {
+    chapterBadge.classList.remove('is-blurred');
+    chapterBadge.classList.add('is-revealed');
+    chapterBadge.title = 'Cas Clinique révisé';
+    const dateStr = extractQuestionDateOrSession(subQ);
+    const dateBadgeHtml = dateStr ? `<span class="question-date-pill" title="Date ou session du QCM : ${escapeHtml(dateStr)}"><i data-lucide="calendar" style="width:11px;height:11px;"></i> ${escapeHtml(dateStr)}</span>` : '';
+    chapterBadge.innerHTML = `
+      <span class="chapter-title-text">${escapeHtml(modCtx.moduleName)} — ${escapeHtml(historyEntry.chapterTitle || subQ.chapterTitle || 'Général')}${dateBadgeHtml ? ' ' + dateBadgeHtml : ''}</span>
+      <span class="chapter-title-hint" style="color:var(--amber);"><i data-lucide="history" style="width:11px;height:11px;"></i> Cas Clinique (${historyEntry.correctCount}/${historyEntry.totalCount})</span>
+    `;
+  }
+
+  const typePill = document.getElementById('arena-type-pill');
+  if (typePill) {
+    const cleanType = String(subQ.type || 'QCM').replace(/[^a-z0-9_-]/gi, '');
+    typePill.textContent = subQ.type || 'QCM';
+    typePill.className = `tag-pill tag-${cleanType.toLowerCase() || 'qcm'}`;
+  }
+
+  const progressPill = document.getElementById('arena-progress-pill');
+  if (progressPill) {
+    if (isPreCleaned) {
+      progressPill.textContent = `✓ Q${idx + 1}/${total} Déjà nettoyée`;
+      progressPill.className = 'tag-pill progress-pill';
+    } else if (isCorrect) {
+      progressPill.textContent = `✅ Q${idx + 1}/${total} Juste • Cas ${historyEntry.correctCount}/${historyEntry.totalCount}`;
+      progressPill.className = 'tag-pill progress-pill';
+    } else {
+      progressPill.textContent = `⚠️ Q${idx + 1}/${total} Faux • Cas ${historyEntry.correctCount}/${historyEntry.totalCount}`;
+      progressPill.className = 'tag-pill progress-penalized';
+    }
+  }
+
+  const clinicalBox = document.getElementById('arena-clinical-case-box');
+  const clinicalText = document.getElementById('arena-clinical-case-text');
+  const clinicalActions = document.getElementById('arena-clinical-actions');
+  const clinicalAccordion = document.getElementById('arena-clinical-questions-accordion');
+  if (clinicalBox && clinicalText) {
+    clinicalText.innerHTML = formatMedicalContent(historyEntry.caseStatement || '');
+    clinicalBox.style.display = 'block';
+  }
+  if (clinicalActions) clinicalActions.style.display = 'none';
+  if (clinicalAccordion) clinicalAccordion.style.display = 'none';
+
+  // Global AI synthesis note for the clinical case (if generated)
+  if (clinicalBox) {
+    let synthBox = document.getElementById('arena-clinical-history-synthesis');
+    if (historyEntry.synthesisNote) {
+      if (!synthBox) {
+        synthBox = document.createElement('details');
+        synthBox.id = 'arena-clinical-history-synthesis';
+        synthBox.style.cssText = 'margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.28);';
+        clinicalBox.appendChild(synthBox);
+      }
+      synthBox.style.display = 'block';
+      synthBox.innerHTML = `
+        <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--indigo-light);display:flex;align-items:center;gap:6px;list-style:none;">
+          <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+          <span>Synthèse IA globale du cas clinique</span>
+          ${historyEntry.synthesisModelUsed ? `<span style="margin-left:auto;font-size:0.7rem;opacity:0.75;font-weight:500;">${escapeHtml(historyEntry.synthesisModelUsed)}</span>` : ''}
+        </summary>
+        <div style="margin-top:10px;font-size:0.85rem;line-height:1.55;">
+          ${formatReasoningNote(historyEntry.synthesisNote)}
+        </div>
+      `;
+    } else if (synthBox) {
+      synthBox.style.display = 'none';
+    }
+  }
+
+  const qTextEl = document.getElementById('arena-question-text');
+  if (qTextEl) {
+    qTextEl.style.display = 'block';
+    qTextEl.innerHTML = `<span style="color:var(--indigo-light);font-weight:700;">Question ${idx + 1}/${total} :</span> ` + formatMedicalContent(subQ.question || subQ.statement || '');
+  }
+
+  const mediaWrap = document.getElementById('arena-media-wrap');
+  if (mediaWrap) {
+    if (subQ.media_urls && subQ.media_urls.length > 0) {
+      mediaWrap.innerHTML = renderQuestionMedia(subQ.media_urls);
+      mediaWrap.style.display = 'block';
+    } else {
+      mediaWrap.innerHTML = '';
+      mediaWrap.style.display = 'none';
+    }
+  }
+
+  const optionsContainer = document.getElementById('arena-options-container');
+  const croqContainer = document.getElementById('arena-croq-container');
+  const btnSubmitAnswer = document.getElementById('btn-submit-answer');
+  const btnSubmitCroq = document.getElementById('btn-submit-croq');
+  const btnClinicalSaveNext = document.getElementById('btn-clinical-save-next');
+  const resumeBtn = document.getElementById('btn-history-resume-action');
+
+  if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'none';
+  if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
+  if (btnClinicalSaveNext) btnClinicalSaveNext.style.display = 'none';
+  if (resumeBtn) resumeBtn.style.display = 'inline-flex';
+
+  if (subQ.is_croq) {
+    if (optionsContainer) optionsContainer.style.display = 'none';
+    if (croqContainer) croqContainer.style.display = 'flex';
+    const croqInput = document.getElementById('arena-croq-input');
+    if (croqInput) {
+      croqInput.value = isPreCleaned ? (evalData?.correctText || subQ.croq_answer || '') : (ans.croqText || '');
+      croqInput.disabled = true;
+    }
+  } else {
+    if (croqContainer) croqContainer.style.display = 'none';
+    if (optionsContainer) {
+      optionsContainer.style.display = 'flex';
+      optionsContainer.style.pointerEvents = 'auto';
+      optionsContainer.innerHTML = '';
+
+      (subQ.options || []).forEach((opt, optIdx) => {
+        const item = document.createElement('div');
+        item.className = 'option-item read-only';
+        item.dataset.optId = opt.id || optIdx;
+        const letter = opt.letter || String.fromCharCode(65 + optIdx);
+        item.dataset.letter = letter;
+
+        const isCorrectOpt = !!opt.is_correct;
+        const userPicked = !isPreCleaned && (ans.selectedLetters || []).includes(letter);
+
+        if (isCorrectOpt) {
+          item.classList.add('correct-highlight');
+        } else if (userPicked) {
+          item.classList.add('wrong-highlight');
+        }
+
+        const statusBadge = isCorrectOpt
+          ? '<span class="option-status-badge is-correct">✓ VRAIE</span>'
+          : (userPicked ? '<span class="option-status-badge is-wrong">✗ Votre choix</span>' : '');
+
+        item.innerHTML = `
+          <div class="option-letter">${escapeHtml(letter)}</div>
+          <div class="option-text">${parseMarkdownInline(opt.text)}</div>
+          ${statusBadge}
+        `;
+        optionsContainer.appendChild(item);
+      });
+    }
+  }
+
+  const expBox = document.getElementById('arena-explanation-box');
+  const expText = document.getElementById('arena-explanation-text');
+  if (expBox && expText) {
+    let html = '';
+    if (subQ.is_croq && evalData?.feedback) {
+      const scoreBadge = evalData.score !== null && evalData.score !== undefined ? ` (${evalData.score}%)` : '';
+      html += `<div style="margin-bottom:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.04);font-size:0.84rem;"><strong>Évaluation IA${scoreBadge} :</strong> ${escapeHtml(evalData.feedback)}</div>`;
+    }
+    if (subQ.explanation && subQ.explanation.trim()) {
+      html += formatMedicalContent(subQ.explanation.trim());
+    } else if (subQ.is_croq && subQ.croq_answer) {
+      html += `<div><strong>Réponse attendue :</strong> ${formatMedicalContent(subQ.croq_answer)}</div>`;
+    } else {
+      html += `<em>Réponse officielle de référence pour le cours <strong>${escapeHtml(subQ.chapterTitle || modCtx.defaultChapter)}</strong>.</em>`;
+    }
+    expText.innerHTML = html;
+    expBox.style.display = 'flex';
+  }
+
+  renderArenaAiExplanation(subQ);
+  renderPersonalNoteBox(subQ, true);
+
+  const defaultActions = document.getElementById('arena-default-actions');
+  if (defaultActions) {
+    let stepperBar = document.getElementById('arena-clinical-sequential-stepper');
+    if (!stepperBar) {
+      stepperBar = document.createElement('div');
+      stepperBar.id = 'arena-clinical-sequential-stepper';
+      stepperBar.className = 'clinical-sequential-stepper-wrap';
+      stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;width:100%;';
+      defaultActions.parentNode.insertBefore(stepperBar, defaultActions);
+    }
+    stepperBar.style.display = 'flex';
+    const isFirst = idx === 0;
+    const isLast = idx === total - 1;
+    stepperBar.innerHTML = `
+      <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
+        <i data-lucide="chevron-left" style="width:14px;height:14px;"></i>
+        <span>Précédente</span>
+      </button>
+      <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
+        Sous-question ${idx + 1} / ${total}
+      </div>
+      <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
+        <span>Suivante</span>
+        <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+      </button>
+    `;
+  }
+
+  const views = getDomViews();
+  refreshLucide(views.arena);
+}

@@ -49,7 +49,8 @@ import {
   updateClinicalRunBarUI,
   verifySequentialSubQuestion,
   verifySequentialCroqSubQuestion,
-  renderClinicalSequentialView
+  renderClinicalSequentialView,
+  renderClinicalCaseHistoryView
 } from './clinicalCaseView.js';
 
 let arenaDelegatedListenersBound = false;
@@ -942,7 +943,28 @@ export function pushToAnsweredHistory(question, userAnswerLetters, isCorrect, sc
     timestamp: Date.now()
   };
 
-  if (appState.answeredHistory.length > 0 && appState.answeredHistory[0].question.uid === question.uid) {
+  if (appState.answeredHistory.length > 0 && appState.answeredHistory[0].type !== 'clinical_case' && appState.answeredHistory[0].question?.uid === question.uid) {
+    appState.answeredHistory[0] = snapshot;
+  } else {
+    appState.answeredHistory.unshift(snapshot);
+    if (appState.answeredHistory.length > 5) {
+      appState.answeredHistory = appState.answeredHistory.slice(0, 5);
+    }
+  }
+  updateHistoryNavUI();
+}
+
+export function pushClinicalCaseToAnsweredHistory(caseSnapshot) {
+  if (!caseSnapshot || !Array.isArray(caseSnapshot.subQuestions) || caseSnapshot.subQuestions.length === 0) return;
+  const snapshot = {
+    ...caseSnapshot,
+    type: 'clinical_case',
+    activeSubIndex: 0,
+    question: caseSnapshot.subQuestions[0],
+    timestamp: Date.now()
+  };
+
+  if (appState.answeredHistory.length > 0 && appState.answeredHistory[0].type === 'clinical_case' && appState.answeredHistory[0].caseKey === snapshot.caseKey) {
     appState.answeredHistory[0] = snapshot;
   } else {
     appState.answeredHistory.unshift(snapshot);
@@ -983,16 +1005,27 @@ export function updateHistoryNavUI() {
       }
     }
   } else {
+    const activeEntry = appState.answeredHistory[appState.historyCursor];
     prevBtn.disabled = (appState.historyCursor >= appState.answeredHistory.length - 1);
     nextBtn.disabled = false;
-    labelEl.textContent = `Précédent ${appState.historyCursor + 1}/${appState.answeredHistory.length}`;
+    if (activeEntry?.type === 'clinical_case') {
+      const totalSub = activeEntry.subQuestions?.length || 1;
+      const curSub = (activeEntry.activeSubIndex || 0) + 1;
+      labelEl.textContent = `Précédent ${appState.historyCursor + 1}/${appState.answeredHistory.length} • Cas ${curSub}/${totalSub}`;
+    } else {
+      labelEl.textContent = `Précédent ${appState.historyCursor + 1}/${appState.answeredHistory.length}`;
+    }
     if (badgeEl) badgeEl.classList.add('is-past');
     if (navBox) navBox.classList.add('is-browsing');
     if (bannerEl) bannerEl.style.display = 'flex';
     if (resumeActionBtn) resumeActionBtn.style.display = 'inline-flex';
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'none';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = 'Mode Révision : QCM en lecture seule & Tuteur IA actif';
+    if (shortcutHint) {
+      shortcutHint.textContent = activeEntry?.type === 'clinical_case'
+        ? 'Mode Révision Cas Clinique : ←/→ sous-questions & Tuteur IA actif'
+        : 'Mode Révision : QCM en lecture seule & Tuteur IA actif';
+    }
   }
 
   const btnSnooze = document.getElementById('btn-snooze-question');
@@ -1002,7 +1035,20 @@ export function updateHistoryNavUI() {
 }
 
 function renderHistoryQuestion(historyEntry) {
-  if (!historyEntry || !historyEntry.question) return;
+  if (!historyEntry) return;
+  if (historyEntry.type === 'clinical_case') {
+    renderClinicalCaseHistoryView(historyEntry);
+    return;
+  }
+  if (!historyEntry.question) return;
+  const stepperBar = document.getElementById('arena-clinical-sequential-stepper');
+  if (stepperBar) stepperBar.style.display = 'none';
+  const synthBox = document.getElementById('arena-clinical-history-synthesis');
+  if (synthBox) synthBox.style.display = 'none';
+  const scrollContainer = document.getElementById('arena-clinical-scroll-container');
+  if (scrollContainer) scrollContainer.style.display = 'none';
+  const qTextReset = document.getElementById('arena-question-text');
+  if (qTextReset) qTextReset.style.display = 'block';
   const q = historyEntry.question;
   const modCtx = resolveAiModuleContext(q);
 
@@ -1315,6 +1361,8 @@ export function loadNextArenaQuestion() {
     updateClinicalRunBarUI();
     const stepperBar = document.getElementById('arena-clinical-sequential-stepper');
     if (stepperBar) stepperBar.style.display = 'none';
+    const synthBox = document.getElementById('arena-clinical-history-synthesis');
+    if (synthBox) synthBox.style.display = 'none';
     const scrollContainer = document.getElementById('arena-clinical-scroll-container');
     if (scrollContainer) scrollContainer.style.display = 'none';
     const questionText = document.getElementById('arena-question-text');

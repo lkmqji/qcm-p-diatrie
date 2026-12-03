@@ -249,7 +249,12 @@ export function isArenaChapterRevealed() {
 
 export function getEffectiveArenaQuestion() {
   if (appState.historyCursor >= 0 && appState.answeredHistory[appState.historyCursor]) {
-    return appState.answeredHistory[appState.historyCursor].question;
+    const entry = appState.answeredHistory[appState.historyCursor];
+    if (entry.type === 'clinical_case' && Array.isArray(entry.subQuestions) && entry.subQuestions.length > 0) {
+      const idx = Math.max(0, Math.min(entry.activeSubIndex || 0, entry.subQuestions.length - 1));
+      return entry.subQuestions[idx] || entry.question;
+    }
+    return entry.question;
   }
   return appState.currentQuestion;
 }

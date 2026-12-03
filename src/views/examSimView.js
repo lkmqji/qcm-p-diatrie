@@ -28,6 +28,7 @@ let examSimTimerInterval = null;
 const examSimState = {
   phase: 'setup', // 'setup' | 'active' | 'results'
   questions: [],
+  caseMeta: {},     // index -> { caseNumber, subIndex, subTotal, startIndex, endIndex }
   currentIndex: 0,
   answers: {},      // index -> { selectedLetters: string[], croqText: string }
   eliminated: {},   // index -> Set<string>
@@ -61,10 +62,120 @@ function examSimShuffle(items) {
   return copy;
 }
 
+function examSimGetClinicalCaseSubQuestions(question, allQuestions) {
+  if (!question || !question.clinical_case || !String(question.clinical_case).trim()) {
+    return [];
+  }
+  const sourceList = Array.isArray(allQuestions) ? allQuestions : [];
+  const idStr = String(question.id || '');
+  const idParts = idStr.split('.');
+  const casePrefix = idParts.length > 1 ? idParts[0] : null;
+  const targetClinical = String(question.clinical_case).trim();
+
+  return sourceList.filter(item => {
+    if (!item || !item.clinical_case || !String(item.clinical_case).trim()) return false;
+    if (question.chapterId && item.chapterId !== question.chapterId) return false;
+    if (casePrefix) {
+      const parts = String(item.id || '').split('.');
+      if (parts[0] === casePrefix) return true;
+    }
+    return String(item.clinical_case).trim() === targetClinical;
+  }).sort((a, b) => {
+    const aParts = String(a.id || '').split('.');
+    const bParts = String(b.id || '').split('.');
+    const aIdx = parseInt(aParts[1] || a.id, 10) || 0;
+    const bIdx = parseInt(bParts[1] || b.id, 10) || 0;
+    return aIdx - bIdx;
+  });
+}
+
+export function buildExamSimQuestionSet(pool, allQuestions, requestedCount) {
+  const safePool = Array.isArray(pool) ? pool : [];
+  const safeAll = Array.isArray(allQuestions) && allQuestions.length > 0 ? allQuestions : safePool;
+  const targetCount = Math.max(1, parseInt(requestedCount, 10) || 20);
+
+  const seenUids = new Set();
+  const seenCaseKeys = new Set();
+  const units = [];
+
+  for (const q of safePool) {
+    if (!q || !q.uid || seenUids.has(q.uid)) continue;
+    const hasCase = Boolean(q.clinical_case && String(q.clinical_case).trim().length > 0);
+    if (!hasCase) {
+      seenUids.add(q.uid);
+      units.push({ isClinicalCase: false, items: [q] });
+      continue;
+    }
+
+    const subQs = examSimGetClinicalCaseSubQuestions(q, safeAll);
+    const items = subQs.length > 0 ? subQs : [q];
+    const caseKey = items.map(s => s.uid || s.id).join('|');
+    if (seenCaseKeys.has(caseKey)) continue;
+    seenCaseKeys.add(caseKey);
+    items.forEach(s => {
+      if (s && s.uid) seenUids.add(s.uid);
+    });
+    units.push({ isClinicalCase: items.length > 1 || hasCase, items });
+  }
+
+  const shuffledUnits = examSimShuffle(units);
+  const chosenUnits = [];
+  const remainingUnits = [];
+  let totalSelected = 0;
+
+  for (const unit of shuffledUnits) {
+    if (totalSelected === 0 || totalSelected + unit.items.length <= targetCount) {
+      chosenUnits.push(unit);
+      totalSelected += unit.items.length;
+      if (totalSelected >= targetCount) break;
+    } else {
+      remainingUnits.push(unit);
+    }
+  }
+
+  if (totalSelected < targetCount && remainingUnits.length > 0) {
+    remainingUnits.sort((a, b) => a.items.length - b.items.length);
+    const smallest = remainingUnits[0];
+    const diffWithout = targetCount - totalSelected;
+    const diffWith = (totalSelected + smallest.items.length) - targetCount;
+    if (diffWith <= diffWithout) {
+      chosenUnits.push(smallest);
+    }
+  }
+
+  const questions = [];
+  const caseMeta = {};
+  let caseCounter = 0;
+
+  for (const unit of chosenUnits) {
+    if (unit.isClinicalCase && unit.items.length > 1) {
+      caseCounter++;
+      const startIndex = questions.length;
+      const subTotal = unit.items.length;
+      unit.items.forEach((item, subIdx) => {
+        const globalIdx = questions.length;
+        questions.push(item);
+        caseMeta[globalIdx] = {
+          caseNumber: caseCounter,
+          subIndex: subIdx,
+          subTotal,
+          startIndex,
+          endIndex: startIndex + subTotal - 1
+        };
+      });
+    } else {
+      unit.items.forEach(item => questions.push(item));
+    }
+  }
+
+  return { questions, caseMeta };
+}
+
 function examSimResetState() {
   examSimStopTimer();
   examSimState.phase = 'setup';
   examSimState.questions = [];
+  examSimState.caseMeta = {};
   examSimState.currentIndex = 0;
   examSimState.answers = {};
   examSimState.eliminated = {};
@@ -121,6 +232,31 @@ function examSimUpdateTimerDisplay() {
   }
 }
 
+function examSimStep(delta) {
+  if (examSimState.phase !== 'active') return false;
+  const nextIdx = examSimState.currentIndex + delta;
+  if (nextIdx >= 0 && nextIdx < examSimState.questions.length) {
+    examSimState.currentIndex = nextIdx;
+    examSimRenderCurrentQuestion();
+    const areaEl = document.getElementById('exam-sim-question-area');
+    if (areaEl) areaEl.scrollTop = 0;
+    return true;
+  }
+  return false;
+}
+
+function examSimJumpTo(targetIdx) {
+  if (examSimState.phase !== 'active') return false;
+  if (!Number.isNaN(targetIdx) && targetIdx >= 0 && targetIdx < examSimState.questions.length) {
+    examSimState.currentIndex = targetIdx;
+    examSimRenderCurrentQuestion();
+    const areaEl = document.getElementById('exam-sim-question-area');
+    if (areaEl) areaEl.scrollTop = 0;
+    return true;
+  }
+  return false;
+}
+
 function examSimRenderNavGrid() {
   const gridEl = document.getElementById('exam-sim-nav-grid');
   const progressEl = document.getElementById('exam-sim-progress');
@@ -132,24 +268,34 @@ function examSimRenderNavGrid() {
   }
 
   if (progressEl) {
-    progressEl.textContent = `Question ${examSimState.currentIndex + 1} / ${total} • ${answeredCount}/${total} répondue${answeredCount > 1 ? 's' : ''}`;
+    const curMeta = examSimState.caseMeta[examSimState.currentIndex];
+    const caseLabel = curMeta ? ` (Cas ${curMeta.caseNumber} • Q${curMeta.subIndex + 1}/${curMeta.subTotal})` : '';
+    progressEl.textContent = `Question ${examSimState.currentIndex + 1} / ${total}${caseLabel} • ${answeredCount}/${total} répondue${answeredCount > 1 ? 's' : ''}`;
   }
 
   if (!gridEl) return;
 
   let html = '';
   for (let i = 0; i < total; i++) {
+    const meta = examSimState.caseMeta[i];
+    if (meta && i === meta.startIndex) {
+      html += `<div class="exam-sim-nav-case-group" title="Cas Clinique #${meta.caseNumber} (${meta.subTotal} sous-questions)">`;
+      html += `<span class="exam-sim-nav-case-tag">Cas ${meta.caseNumber}</span>`;
+    }
+
     const isCurrent = i === examSimState.currentIndex;
     const isAns = examSimIsAnswered(i);
     const isFlag = examSimState.flagged.has(i);
     const cls = [
       'exam-sim-nav-btn',
+      meta ? 'is-clinical' : '',
       isCurrent ? 'is-current' : '',
       isAns ? 'is-answered' : '',
       isFlag ? 'is-flagged' : ''
     ].filter(Boolean).join(' ');
 
     const ariaParts = [`Question ${i + 1}`];
+    if (meta) ariaParts.push(`Cas clinique ${meta.caseNumber}, sous-question ${meta.subIndex + 1} sur ${meta.subTotal}`);
     if (isAns) ariaParts.push('répondue');
     if (isFlag) ariaParts.push('marquée à revoir');
 
@@ -158,6 +304,10 @@ function examSimRenderNavGrid() {
         ${i + 1}
       </button>
     `;
+
+    if (meta && i === meta.endIndex) {
+      html += `</div>`;
+    }
   }
   gridEl.innerHTML = html;
 }
@@ -190,16 +340,46 @@ function examSimRenderCurrentQuestion() {
   const elimSet = examSimState.eliminated[idx] || new Set();
   const isCroq = !!q.is_croq;
   const safeUid = escapeHtml(q.uid || '');
+  const meta = examSimState.caseMeta[idx] || null;
 
   let clinicalHtml = '';
   if (q.clinical_case && q.clinical_case.trim()) {
+    const caseHeaderText = meta
+      ? `Cas Clinique #${meta.caseNumber} — Sous-question ${meta.subIndex + 1} / ${meta.subTotal}`
+      : 'Cas Clinique';
+    let stepperHtml = '';
+    if (meta && meta.subTotal > 1) {
+      const steps = [];
+      for (let k = meta.startIndex; k <= meta.endIndex; k++) {
+        const subNum = k - meta.startIndex + 1;
+        const isStepCurrent = k === idx;
+        const isStepAns = examSimIsAnswered(k);
+        const isStepFlag = examSimState.flagged.has(k);
+        const stepCls = [
+          'exam-sim-case-step-btn',
+          isStepCurrent ? 'is-current' : '',
+          isStepAns ? 'is-answered' : '',
+          isStepFlag ? 'is-flagged' : ''
+        ].filter(Boolean).join(' ');
+        steps.push(
+          `<button type="button" class="${stepCls}" data-exam-jump="${k}" aria-label="Sous-question ${subNum} sur ${meta.subTotal}"${isStepCurrent ? ' aria-current="step"' : ''}>Q${subNum}</button>`
+        );
+      }
+      stepperHtml = `
+        <div class="exam-sim-case-stepper" role="navigation" aria-label="Sous-questions du cas clinique">
+          <div class="exam-sim-case-stepper-pills">${steps.join('')}</div>
+          <span class="exam-sim-case-nav-hint">Flèches ← / → pour naviguer</span>
+        </div>
+      `;
+    }
     clinicalHtml = `
       <div class="clinical-case-box exam-sim-clinical-box">
         <div class="clinical-case-title">
           <i data-lucide="stethoscope" style="width:13px;height:13px;"></i>
-          <span>Cas Clinique</span>
+          <span>${escapeHtml(caseHeaderText)}</span>
         </div>
         <div>${formatMedicalContent(q.clinical_case.trim())}</div>
+        ${stepperHtml}
       </div>
     `;
   }
@@ -257,6 +437,7 @@ function examSimRenderCurrentQuestion() {
       <div class="exam-sim-q-meta">
         <span class="tag-pill tag-${escapeHtml((q.type || (isCroq ? 'croq' : 'qcm')).toLowerCase())}">${escapeHtml(q.type || (isCroq ? 'CROQ' : 'QCM'))}</span>
         <span class="exam-sim-q-index">Question ${idx + 1} sur ${total}</span>
+        ${meta ? `<span class="exam-sim-case-badge">Cas Clinique #${meta.caseNumber} • ${meta.subIndex + 1}/${meta.subTotal}</span>` : ''}
         ${!isCroq ? '<span class="exam-sim-hint">Clic droit ou ✕ pour rayer un distracteur</span>' : ''}
       </div>
       ${clinicalHtml}
@@ -460,10 +641,13 @@ function examSimRenderResultsView() {
         ? `<div class="exam-sim-review-exp">${formatMedicalContent(q.explanation.trim())}</div>`
         : '';
 
+      const meta = examSimState.caseMeta[item.index];
+      const caseSuffix = meta ? ` • Cas #${meta.caseNumber} (${meta.subIndex + 1}/${meta.subTotal})` : '';
+
       return `
         <div class="exam-sim-review-card ${statusCls}" data-question-uid="${escapeHtml(q.uid || '')}">
           <div class="exam-sim-review-head">
-            <span class="exam-sim-review-qnum">Q${item.index + 1} • ${escapeHtml(q.chapterTitle || 'Général')}</span>
+            <span class="exam-sim-review-qnum">Q${item.index + 1}${escapeHtml(caseSuffix)} • ${escapeHtml(q.chapterTitle || 'Général')}</span>
             <span class="exam-sim-review-status ${statusCls}">${statusLabel}</span>
           </div>
           <div class="exam-sim-review-statement">${parseMarkdownInline(q.question || q.statement || '')}</div>
@@ -676,13 +860,16 @@ function examSimStartFromSetup() {
     return;
   }
 
-  const sampled = examSimShuffle(pool).slice(0, Math.min(requestedCount, pool.length));
+  const { questions: sampled, caseMeta } = buildExamSimQuestionSet(pool, allQuestions, requestedCount);
   if (sampled.length < requestedCount) {
     showAppToast(`Périmètre ajusté : ${sampled.length} question${sampled.length > 1 ? 's' : ''} disponible${sampled.length > 1 ? 's' : ''}.`, 'info');
+  } else if (sampled.length > requestedCount) {
+    showAppToast(`Cas clinique intégré en entier : ${sampled.length} questions au total.`, 'info');
   }
 
   examSimResetState();
   examSimState.questions = sampled;
+  examSimState.caseMeta = caseMeta;
   examSimState.durationMinutes = durationMin;
   examSimState.startTimeMs = Date.now();
   examSimState.endTimeMs = examSimState.startTimeMs + (durationMin * 60 * 1000);
@@ -790,19 +977,13 @@ export function initExamSimView(callbacks = {}) {
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      if (examSimState.phase === 'active' && examSimState.currentIndex > 0) {
-        examSimState.currentIndex--;
-        examSimRenderCurrentQuestion();
-      }
+      examSimStep(-1);
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      if (examSimState.phase === 'active' && examSimState.currentIndex < examSimState.questions.length - 1) {
-        examSimState.currentIndex++;
-        examSimRenderCurrentQuestion();
-      }
+      examSimStep(1);
     });
   }
 
@@ -826,16 +1007,22 @@ export function initExamSimView(callbacks = {}) {
         : null;
       if (!btn || examSimState.phase !== 'active') return;
       const targetIdx = parseInt(btn.getAttribute('data-exam-jump'), 10);
-      if (!Number.isNaN(targetIdx) && targetIdx >= 0 && targetIdx < examSimState.questions.length) {
-        examSimState.currentIndex = targetIdx;
-        examSimRenderCurrentQuestion();
-      }
+      examSimJumpTo(targetIdx);
     });
   }
 
   if (questionAreaEl) {
     questionAreaEl.addEventListener('click', (e) => {
       if (hasActiveTextSelection()) return;
+      const jumpBtn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-exam-jump]')
+        : null;
+      if (jumpBtn) {
+        const targetIdx = parseInt(jumpBtn.getAttribute('data-exam-jump'), 10);
+        examSimJumpTo(targetIdx);
+        return;
+      }
+
       const elimBtn = e.target && typeof e.target.closest === 'function'
         ? e.target.closest('[data-exam-action="eliminate-opt"]')
         : null;
@@ -904,5 +1091,35 @@ export function initExamSimView(callbacks = {}) {
         examSimRequestClose();
       }
     });
+  }
+
+  document.addEventListener('keydown', examSimHandleKeydown);
+}
+
+function examSimHandleKeydown(e) {
+  if (examSimState.phase !== 'active') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  const modalEl = document.getElementById('modal-exam-sim');
+  if (!modalEl || modalEl.style.display !== 'flex') return;
+
+  const confirmModal = document.getElementById('modal-app-confirm');
+  if (confirmModal && confirmModal.style.display === 'flex') return;
+
+  const lightboxModal = document.getElementById('media-lightbox-modal');
+  if (lightboxModal && lightboxModal.style.display === 'flex') return;
+
+  const activeEl = document.activeElement;
+  const activeTag = activeEl && activeEl.tagName ? activeEl.tagName.toLowerCase() : '';
+  if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || (activeEl && activeEl.isContentEditable)) {
+    return;
+  }
+
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    examSimStep(-1);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    examSimStep(1);
   }
 }
