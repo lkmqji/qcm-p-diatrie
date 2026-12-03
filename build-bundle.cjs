@@ -41,6 +41,7 @@ const orderedSourceFiles = [
   ['src', 'services', 'translateService.js'],
   ['src', 'services', 'gemini.js'],
   ['src', 'services', 'queueEngine.js'],
+  ['src', 'services', 'notebookExport.js'],
   ['src', 'services', 'studyTracker.js'],
   ['src', 'services', 'lessonTracker.js'],
   ['src', 'services', 'firebaseSyncService.js'],

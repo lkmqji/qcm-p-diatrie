@@ -33,6 +33,12 @@ import {
   formatQuestionMistakeRecap,
   getAiCacheKey
 } from './arenaView.js';
+import {
+  NOTEBOOK_EXPORT_TYPES,
+  getAvailableExportCatalog,
+  buildNotebookExportPayload,
+  downloadNotebookJsonFile
+} from '../services/notebookExport.js';
 
 export const NOTEBOOK_PAGE_SIZE = 30;
 
@@ -764,6 +770,14 @@ function notebookBindDelegatedEvents() {
   if (notebookUiBound || typeof document === 'undefined') return;
   notebookUiBound = true;
 
+  const openExportBtn = document.getElementById('btn-open-notebook-export');
+  if (openExportBtn) {
+    openExportBtn.addEventListener('click', () => {
+      openNotebookExportModal();
+    });
+  }
+  bindNotebookExportModalControls();
+
   const statusFilterEl = document.getElementById('notebook-status-filter');
   if (statusFilterEl) {
     statusFilterEl.addEventListener('click', (e) => {
@@ -1370,4 +1384,328 @@ export function applyChapterSelection() {
   closeChaptersModal();
   updateDashboardUI();
   appState.firebaseSyncService?.triggerAutoPush?.();
+}
+
+// ============================================================================
+// NOTEBOOK JSON EXPORT CUSTOMIZER MODAL
+// ============================================================================
+let notebookExportModalBound = false;
+let notebookExportCatalog = [];
+let notebookExportState = {
+  moduleIds: new Set(),
+  chapterKeys: new Set(),
+  statuses: new Set(['all']),
+  types: new Set(NOTEBOOK_EXPORT_TYPES),
+  chapterSearch: ''
+};
+
+function syncNotebookExportPillsUI() {
+  const statusWrap = document.getElementById('notebook-export-status-pills');
+  if (statusWrap) {
+    statusWrap.querySelectorAll('[data-export-status]').forEach(btn => {
+      const val = btn.getAttribute('data-export-status');
+      const active = notebookExportState.statuses.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  const typeWrap = document.getElementById('notebook-export-type-pills');
+  if (typeWrap) {
+    typeWrap.querySelectorAll('[data-export-type]').forEach(btn => {
+      const val = btn.getAttribute('data-export-type');
+      const active = notebookExportState.types.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+}
+
+function getCurrentExportSelection() {
+  return {
+    moduleIds: Array.from(notebookExportState.moduleIds),
+    chapterKeys: notebookExportState.chapterKeys,
+    statuses: Array.from(notebookExportState.statuses),
+    types: Array.from(notebookExportState.types)
+  };
+}
+
+function updateNotebookExportPreview() {
+  const summaryEl = document.getElementById('notebook-export-summary');
+  const confirmBtn = document.getElementById('btn-confirm-notebook-export');
+  const payload = buildNotebookExportPayload(getCurrentExportSelection());
+  const { totalQuestions, totalAnalyses, totalChapters } = payload.summary;
+
+  if (summaryEl) {
+    if (totalQuestions === 0) {
+      summaryEl.innerHTML = `<span class="notebook-export-empty-msg">Aucune question ne correspond à cette sélection.</span>`;
+    } else {
+      summaryEl.innerHTML = `
+        <span>
+          Sélection : <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''}
+          (${totalAnalyses} analyse${totalAnalyses > 1 ? 's' : ''} • ${totalChapters} cours)
+        </span>
+      `;
+    }
+  }
+  if (confirmBtn) {
+    confirmBtn.disabled = totalQuestions === 0;
+  }
+}
+
+function renderNotebookExportChaptersList() {
+  const listEl = document.getElementById('notebook-export-chapters-list');
+  if (!listEl) return;
+
+  const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+  const activeModules = notebookExportCatalog.filter(m => notebookExportState.moduleIds.has(m.moduleId));
+
+  if (activeModules.length === 0) {
+    listEl.innerHTML = `<div class="notebook-export-empty-hint">Cochez au moins un module pour afficher ses cours.</div>`;
+    return;
+  }
+
+  let html = '';
+  let visibleCount = 0;
+
+  activeModules.forEach(mod => {
+    const matchingChaps = mod.chapters.filter(ch =>
+      !query || ch.chapterTitle.toLowerCase().includes(query)
+    );
+    if (matchingChaps.length === 0) return;
+
+    if (activeModules.length > 1) {
+      html += `<div class="notebook-export-module-divider">${escapeHtml(mod.shortTitle)}</div>`;
+    }
+
+    matchingChaps.forEach(ch => {
+      visibleCount += 1;
+      const checked = notebookExportState.chapterKeys.has(ch.chapterKey);
+      html += `
+        <label class="notebook-export-chap-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" class="notebook-export-chap-cb" data-chapter-key="${escapeHtml(ch.chapterKey)}" ${checked ? 'checked' : ''}>
+          <span class="notebook-export-chap-title">${escapeHtml(ch.chapterTitle)}</span>
+          <span class="notebook-export-chap-badge">${ch.totalQuestions} Q • ${ch.totalNotes} note${ch.totalNotes > 1 ? 's' : ''}</span>
+        </label>
+      `;
+    });
+  });
+
+  if (visibleCount === 0) {
+    html = `<div class="notebook-export-empty-hint">Aucun cours avec des notes ne correspond à votre recherche.</div>`;
+  }
+
+  listEl.innerHTML = html;
+}
+
+function renderNotebookExportModulesList() {
+  const listEl = document.getElementById('notebook-export-modules-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = notebookExportCatalog.map(mod => {
+    const checked = notebookExportState.moduleIds.has(mod.moduleId);
+    return `
+      <label class="notebook-export-mod-item ${checked ? 'checked' : ''}">
+        <input type="checkbox" class="notebook-export-mod-cb" data-module-id="${escapeHtml(mod.moduleId)}" ${checked ? 'checked' : ''}>
+        <span class="notebook-export-mod-info">
+          <span class="notebook-export-mod-name">${escapeHtml(mod.shortTitle)}</span>
+          <span class="notebook-export-mod-meta">${mod.totalQuestions} Q • ${mod.totalNotes} note${mod.totalNotes > 1 ? 's' : ''}</span>
+        </span>
+      </label>
+    `;
+  }).join('');
+}
+
+export function closeNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (modal) closeModal(modal);
+}
+
+export function openNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+
+  bindNotebookExportModalControls();
+  notebookExportCatalog = getAvailableExportCatalog();
+
+  const activeModId = getActiveModuleId();
+  notebookExportState.moduleIds = new Set([activeModId]);
+  notebookExportState.chapterKeys = new Set();
+  const activeModEntry = notebookExportCatalog.find(m => m.moduleId === activeModId);
+  if (activeModEntry) {
+    activeModEntry.chapters.forEach(ch => {
+      if (!notebookSelectedChapter || ch.chapterTitle === notebookSelectedChapter) {
+        notebookExportState.chapterKeys.add(ch.chapterKey);
+      }
+    });
+  }
+
+  notebookExportState.statuses = new Set([notebookStatusFilter || 'all']);
+  notebookExportState.types = new Set(NOTEBOOK_EXPORT_TYPES);
+  notebookExportState.chapterSearch = '';
+
+  const searchInput = document.getElementById('notebook-export-chapter-search');
+  if (searchInput) searchInput.value = '';
+
+  renderNotebookExportModulesList();
+  renderNotebookExportChaptersList();
+  syncNotebookExportPillsUI();
+  updateNotebookExportPreview();
+
+  openModal(modal, {
+    initialFocusSelector: '#btn-close-notebook-export',
+    onClose: closeNotebookExportModal
+  });
+  refreshLucide(modal);
+}
+
+function bindNotebookExportModalControls() {
+  if (notebookExportModalBound || typeof document === 'undefined') return;
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+  notebookExportModalBound = true;
+
+  document.getElementById('btn-close-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+  document.getElementById('btn-cancel-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeNotebookExportModal();
+  });
+
+  const modulesList = document.getElementById('notebook-export-modules-list');
+  modulesList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-mod-cb')) return;
+    const modId = cb.getAttribute('data-module-id');
+    const modEntry = notebookExportCatalog.find(m => m.moduleId === modId);
+    if (cb.checked) {
+      notebookExportState.moduleIds.add(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    } else {
+      notebookExportState.moduleIds.delete(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.delete(ch.chapterKey));
+    }
+    cb.closest('.notebook-export-mod-item')?.classList.toggle('checked', cb.checked);
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  const chaptersList = document.getElementById('notebook-export-chapters-list');
+  chaptersList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-chap-cb')) return;
+    const key = cb.getAttribute('data-chapter-key');
+    if (cb.checked) {
+      notebookExportState.chapterKeys.add(key);
+    } else {
+      notebookExportState.chapterKeys.delete(key);
+    }
+    cb.closest('.notebook-export-chap-item')?.classList.toggle('checked', cb.checked);
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-modules')?.addEventListener('click', () => {
+    notebookExportCatalog.forEach(m => {
+      notebookExportState.moduleIds.add(m.moduleId);
+      m.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    });
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-modules')?.addEventListener('click', () => {
+    notebookExportState.moduleIds.clear();
+    notebookExportState.chapterKeys.clear();
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.add(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.delete(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-chapter-search')?.addEventListener('input', (e) => {
+    notebookExportState.chapterSearch = e.target.value || '';
+    renderNotebookExportChaptersList();
+  });
+
+  document.getElementById('notebook-export-status-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-status]');
+    if (!btn) return;
+    const status = btn.getAttribute('data-export-status');
+    if (status === 'all') {
+      notebookExportState.statuses = new Set(['all']);
+    } else {
+      notebookExportState.statuses.delete('all');
+      if (notebookExportState.statuses.has(status)) {
+        notebookExportState.statuses.delete(status);
+      } else {
+        notebookExportState.statuses.add(status);
+      }
+      if (notebookExportState.statuses.size === 0) {
+        notebookExportState.statuses.add('all');
+      }
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-type-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-type]');
+    if (!btn) return;
+    const type = btn.getAttribute('data-export-type');
+    if (notebookExportState.types.has(type)) {
+      if (notebookExportState.types.size > 1) {
+        notebookExportState.types.delete(type);
+      }
+    } else {
+      notebookExportState.types.add(type);
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-confirm-notebook-export')?.addEventListener('click', () => {
+    try {
+      const payload = buildNotebookExportPayload(getCurrentExportSelection());
+      if (!payload || payload.summary.totalQuestions === 0) {
+        showAppToast('Aucune question à extraire pour cette sélection.', 'info');
+        return;
+      }
+      const filename = downloadNotebookJsonFile(payload);
+      closeNotebookExportModal();
+      showAppToast(`📥 Extraction JSON téléchargée (${filename}) — ${payload.summary.totalQuestions} question(s).`, { type: 'success' });
+    } catch (err) {
+      console.error('Notebook export failed:', err);
+      showAppToast('❌ Échec de l\'extraction JSON du carnet.', { type: 'error' });
+    }
+  });
 }

@@ -555,7 +555,7 @@ test('Clinical case run can be quit cleanly via confirm modal after answering th
   firstOptEl.click();
   await elementsById.get('btn-submit-answer').onclick();
 
-  assert.equal(optsContainer.style.pointerEvents, 'none');
+  assert.equal(optsContainer.classList.contains('is-answered-readonly'), true);
 
   // Click Quitter -> opens confirm modal; confirming exits the clinical run cleanly
   const quitPromise = sandbox.window.quitClinicalCaseRun();
@@ -567,7 +567,7 @@ test('Clinical case run can be quit cleanly via confirm modal after answering th
 
   assert.equal(confirmModal.style.display, 'none');
   assert.equal(elementsById.get('arena-clinical-run-bar').style.display, 'none');
-  assert.equal(optsContainer.style.pointerEvents, 'auto');
+  assert.equal(optsContainer.classList.contains('is-answered-readonly'), false);
 
   // Confirm modal markup must use styled .modal-content, ARIA dialog semantics, and CSS top-layer z-index
   const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
@@ -749,7 +749,7 @@ test('Clicking clinical-uncleaned-badge launches run on uncleaned questions whil
   assert.equal(typeof keydownHandler, 'function');
   keydownHandler({ key: 'ArrowLeft', preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false });
   assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 1 / 4 • Déjà nettoyée');
-  assert.equal(elementsById.get('arena-options-container').style.pointerEvents, 'none');
+  assert.equal(elementsById.get('arena-options-container').classList.contains('is-answered-readonly'), true);
   assert.equal(elementsById.get('arena-explanation-text').innerHTML.includes('déjà nettoyée'), true);
   keydownHandler({ key: 'ArrowRight', preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false });
   assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 2 / 4');
@@ -757,7 +757,7 @@ test('Clicking clinical-uncleaned-badge launches run on uncleaned questions whil
   // Navigate back 1 step to Q1 (already cleaned) -> locked & explanation shown
   sandbox.window.navClinicalSequentialStep(-1);
   assert.equal(elementsById.get('clinical-run-step-counter').textContent, 'Question 1 / 4 • Déjà nettoyée');
-  assert.equal(elementsById.get('arena-options-container').style.pointerEvents, 'none');
+  assert.equal(elementsById.get('arena-options-container').classList.contains('is-answered-readonly'), true);
   assert.equal(elementsById.get('arena-explanation-text').innerHTML.includes('déjà nettoyée'), true);
 
   // Switch to scroll mode -> all 4 cards shown, cleaned cards read-only, toggle blocked on cleaned card

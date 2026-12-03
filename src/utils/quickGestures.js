@@ -8,7 +8,7 @@ import {
 } from '../state/appState.js';
 import { isAnyModalOpen, closeModal } from './uiDialogs.js';
 import {
-  isSelectionTranslatePopoverOpen,
+  hasActiveTextSelection,
   closeSelectionTranslatePopover
 } from './selectionTranslator.js';
 
@@ -94,20 +94,6 @@ export function isGestureExcludedTarget(target, extraSelectors = []) {
     }
   }
   return false;
-}
-
-function clearSelectionSilently() {
-  try {
-    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
-      const sel = window.getSelection();
-      if (sel && typeof sel.removeAllRanges === 'function') {
-        sel.removeAllRanges();
-      }
-    }
-  } catch {}
-  try {
-    closeSelectionTranslatePopover();
-  } catch {}
 }
 
 function isModalVisible(modalEl) {
@@ -253,19 +239,32 @@ export function initQuickGestures(callbacks = {}) {
   }
   quickGesturesInitialized = true;
 
-  const rightTracker = createDoubleTapTracker({ maxDelayMs: 380, maxDistPx: 36 });
-  const leftTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 28 });
+  const rightTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  const leftTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  let lastDownPos = null;
+
+  const recordDown = (e) => {
+    if (e && (e.button === undefined || e.button === 0)) {
+      lastDownPos = { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+  };
+  document.addEventListener('pointerdown', recordDown);
+  document.addEventListener('mousedown', recordDown);
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) {
+      rightTracker.reset();
+      return;
+    }
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.next !== 'function') return;
+    if (!ctx || typeof ctx.prev !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
 
     e.preventDefault();
     if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.next();
+      closeSelectionTranslatePopover();
+      ctx.prev();
     }
   });
 
@@ -273,15 +272,26 @@ export function initQuickGestures(callbacks = {}) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
 
+    const x = e.clientX || 0;
+    const y = e.clientY || 0;
+    const wasDrag = Boolean(lastDownPos && Math.hypot(x - lastDownPos.x, y - lastDownPos.y) > 8);
+    lastDownPos = null;
+    if (wasDrag || hasActiveTextSelection()) {
+      leftTracker.reset();
+      return;
+    }
+
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.prev !== 'function') return;
+    if (!ctx || typeof ctx.next !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
-    if (isSelectionTranslatePopoverOpen()) return;
 
-    if (leftTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.prev();
+    const isTrackedDouble = leftTracker.register(ctx.id, x, y);
+    const isNativeDouble = e.detail === 2;
+    if (isTrackedDouble || isNativeDouble) {
+      leftTracker.reset();
+      closeSelectionTranslatePopover();
+      ctx.next();
     }
   });
 }

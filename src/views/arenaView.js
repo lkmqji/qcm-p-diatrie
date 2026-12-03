@@ -1496,7 +1496,10 @@ export function loadNextArenaQuestion() {
     btnClinicalSaveNext.style.display = 'none';
     btnClinicalSaveNext.disabled = true;
   }
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   if (curQ.is_croq) {
     if (optionsContainer) optionsContainer.style.display = 'none';
@@ -1529,12 +1532,23 @@ export function loadNextArenaQuestion() {
   refreshLucide(views.arena);
 }
 
+function isActiveArenaQuestionLocked() {
+  if (appState.isCurrentQuestionAnswered) return true;
+  if (appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'sequential') {
+    const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
+    if (subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]) return true;
+  }
+  return false;
+}
+
 export function renderOptionsList(options) {
   const container = document.getElementById('arena-options-container');
   if (!container) return;
   container.innerHTML = '';
+  container.style.pointerEvents = 'auto';
+  container.classList?.toggle('is-answered-readonly', isActiveArenaQuestionLocked());
   appState.eliminatedOptionIds?.clear();
-  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 36 });
+  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
@@ -1562,26 +1576,50 @@ export function renderOptionsList(options) {
     }
 
     item.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
+      if (isActiveArenaQuestionLocked()) return;
       e.preventDefault();
       toggleOptionElimination(item);
     });
+
+    let downPos = null;
+    const recordItemDown = (e) => {
+      if (e && (e.button === undefined || e.button === 0)) {
+        downPos = { x: e.clientX || 0, y: e.clientY || 0 };
+      }
+    };
+    item.addEventListener('pointerdown', recordItemDown);
+    item.addEventListener('mousedown', recordItemDown);
 
     item.addEventListener('click', (e) => {
       if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
         return;
       }
-      if (hasActiveTextSelection()) return;
 
-      if (isQuickGesturesEnabled() && !appState.isCurrentQuestionAnswered && !appState.isEvaluating) {
-        const isDoubleTap = optionTapTracker.register(optId, e?.clientX || 0, e?.clientY || 0);
+      if (hasActiveTextSelection()) {
+        optionTapTracker.reset();
+        return;
+      }
+
+      if (isActiveArenaQuestionLocked()) return;
+
+      const x = e?.clientX || 0;
+      const y = e?.clientY || 0;
+      const wasDrag = Boolean(downPos && Math.hypot(x - downPos.x, y - downPos.y) > 8);
+      downPos = null;
+
+      if (isQuickGesturesEnabled() && !appState.isEvaluating && !wasDrag) {
+        const isDoubleTap = optionTapTracker.register(optId, x, y) || (e?.detail === 2);
         if (isDoubleTap) {
+          optionTapTracker.reset();
           ensureOptionSelected(item);
-          try {
-            window.getSelection?.()?.removeAllRanges?.();
-          } catch {}
+          closeSelectionTranslatePopover();
+          e?.stopPropagation?.();
           handleSubmitQcm();
           return;
         }
+      } else if (wasDrag) {
+        optionTapTracker.reset();
       }
 
       toggleOptionSelection(item);
@@ -1844,7 +1882,10 @@ export function handleAnswerSuccess(score = null, _feedback = null, customLetter
   if (btnSnoozeSuccess) btnSnoozeSuccess.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (curQ.options) {
     document.querySelectorAll('.option-item').forEach(el => {
@@ -1935,7 +1976,10 @@ export async function handleAnswerFailure(userAnswerLetters, correctAnswerText, 
   }
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (targetQuestion.options) {
     document.querySelectorAll('.option-item').forEach(el => {

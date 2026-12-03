@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-03 20:59:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.4 / versionCode 41).*
+*Dernière mise à jour : 2026-12-03 21:54:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.5 / versionCode 42).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 41, versionName 1.7.4)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 42, versionName 1.7.5)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -52,7 +52,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.4) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.5) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -74,6 +74,7 @@ qcm-p-diatrie/
 │   │   ├── translateService.js             # Traduction Google directe (préservation \n\n) & préférences langue/activation
 │   │   ├── gemini.js                       # IA Gemini Flash (en-tête x-goog-api-key, 4 modèles valides, JSON CROQ, localEvaluateCroq)
 │   │   ├── queueEngine.js                  # SRS, modes ciblés, favoris, perles perso, dismissedNoteUids, export/import v3 & index O(1)
+│   │   ├── notebookExport.js               # Agrégation multi-modules/cours/statuts/types & export JSON personnalisé du Carnet
 │   │   ├── studyTracker.js                 # Suivi QCM DST-safe, getDayRecord lecture seule, objectif perso, explicitDurationSeconds
 │   │   ├── lessonTracker.js                # Chronomètre global persistant, tombstones deletedSessionIds, isolation moduleId::lessonName
 │   │   ├── firebaseSyncService.js          # Auth Google, sync temps réel/chunkée, sentinelles serverTimestamp, echo filter & opt-in clés
@@ -125,7 +126,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.7.4, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.7.5, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -217,6 +218,7 @@ qcm-p-diatrie/
 - Filtres combinés : recherche instantanée (lecture live de la valeur dans le debounce + bouton d'effacement `#btn-clear-notebook-search`), chapitre (`#notebook-chapter-filter`), **statut (`#notebook-status-filter` : `all|unmastered|mastered|no-ai|flagged`)**, tri multi-critères (`date|mistakes|chapter|score`) et mode d'affichage (*Par cours* / *Liste continue*), avec pagination progressive par 30 fiches et batching `DocumentFragment`.
 - Actions 100 % déléguées par fiche et par cours : *Driller cette question* (lève un éventuel snooze et propose de réouvrir si déjà maîtrisée), *Driller ce cours*, *Analyser / Régénérer IA* (avec redirection toast vers Paramètres si aucune clé n'est configurée), *Supprimer la fiche* (confirmation dangereuse + enregistrement dans `dismissedNoteUids`), et édition inline de la **Perle clinique personnelle**.
 - **Sélecteur de Chapitres (`#modal-chapters`)** : ouvert via `openModal`/`closeModal`, calcul $O(N)$ du ratio de maîtrise, mini-barre de progression et pastille de fautes par cours, effacement rapide `#btn-clear-chapters-search`, et présélections rapides *Non finis* (`#btn-chapters-preset-unfinished`) et *Avec fautes* (`#btn-chapters-preset-mistakes`).
+- **Extraction JSON Personnalisée (`#btn-open-notebook-export`, `#modal-notebook-export`, `src/services/notebookExport.js`)** : bouton dans `.notebook-top-bar` ouvrant une modale accessible permettant de sélectionner plusieurs modules, plusieurs cours (clés `moduleId::chapterTitle` avec recherche rapide), statuts (`all|unmastered|mastered|no-ai|flagged`) et types (`qcm|croq|clinical_case`), avec compteur en temps réel et téléchargement direct d'un fichier JSON structuré (`pediadrill.notebook.export.v1`).
 
 ### 3.7. Statistiques QCM Actionnables (`src/views/statsView.js` & `src/services/studyTracker.js`)
 - **Lecture sans mutation** : `studyTracker.getDayRecord(dateStr)` ne crée jamais de jours fantômes dans `history` lors de la navigation ou du rendu des graphiques.
@@ -251,7 +253,7 @@ qcm-p-diatrie/
 - **Raccourcis Clavier & Gestes Rapides (`src/app.js`, `src/utils/quickGestures.js`, `#modal-shortcuts`)** :
   - `Ctrl/Cmd+K` : Recherche Globale ; `?` : Aide raccourcis ; `Échap` : fermeture contextuelle (modale au sommet / chatbox / bulle).
   - En Arène : `A`–`E` (cocher/décocher), `Entrée` (valider / continuer), `Ctrl/Cmd+Enter` (soumettre CROQ), `F` (favori), `S` (passer pour aujourd'hui), `Z` (mode Zen), `H` (révéler/masquer cours), `T` (afficher/masquer clichés), `Shift+E` (explication IA), `◀`/`▶` (historique 5 QCM ou navigation entre sous-questions de cas clinique en modes `sequential` et `scroll` avec surbrillance `.clinical-card.is-active-step`, y compris après lancement via `#clinical-uncleaned-badge`).
-  - **Gestes Rapides Souris / Tactile** (activés par défaut, réglables dans `#modal-settings` via `#btn-toggle-quick-gestures`, persistés en `pedia_quick_gestures_enabled`, backup v3 & Firestore) : double-appui rapide (`≤ 340 ms`) sur une proposition QCM en Arène / Cas clinique séquentiel (`ensureOptionSelected` + `handleSubmitQcm`), et en mode correction / `#modal-error` / historique / Cas clinique séquentiel évalué / `#modal-clinical-case-summary` / Concours Blanc actif (hors options) : **double clic droit** = Suivant (suppression ciblée du menu contextuel) et **double clic gauche** = Précédent (`navigateToDistinctPreviousQuestion()` sautant la question courante).
+  - **Gestes Rapides Souris / Tactile** (activés par défaut, réglables dans `#modal-settings` via `#btn-toggle-quick-gestures`, persistés en `pedia_quick_gestures_enabled`, backup v3 & Firestore) : priorité stricte et universelle à la sélection de texte (`hasActiveTextSelection()` préserve le double-clic/surlignage et le menu Copier sur `click` et `contextmenu` dans toute l'application — Arène active et corrigée via `.is-answered-readonly` sans `pointer-events: none`, Cas cliniques séquentiel/déroulant/pré-nettoyés, `#modal-error` et Concours Blanc) ; hors sélection de texte (espace vide / zone non sélectionnable), double-appui rapide (`≤ 480 ms`) sur une proposition QCM en Arène / Cas clinique séquentiel (`ensureOptionSelected` + `e.stopPropagation()` + `handleSubmitQcm`), et en mode correction / `#modal-error` / historique / Cas clinique séquentiel évalué / `#modal-clinical-case-summary` / Concours Blanc actif (hors options) : **double clic gauche** = Suivant et **double clic droit** = Précédent (`navigateToDistinctPreviousQuestion()` sautant la question courante).
   - Raccourcis isolés lorsque une modale, un champ de saisie, le chatbox IA ou une touche modificatrice (`Ctrl`/`Meta`/`Alt`) est actif.
 
 ---
@@ -292,7 +294,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.4` (`versionCode 41`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.7.5` (`versionCode 42`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -301,7 +303,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.4'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.5'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CORS `*` limité à `/api/(.*)`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).

@@ -1052,6 +1052,7 @@ export function initExamSimView(callbacks = {}) {
     });
 
     questionAreaEl.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
       const optEl = e.target && typeof e.target.closest === 'function'
         ? e.target.closest('[data-exam-action="toggle-opt"]')
         : null;

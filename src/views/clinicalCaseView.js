@@ -105,6 +105,7 @@ function clinicalEnsureDelegatedListeners() {
   });
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) return;
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
     const optEl = target.closest('[data-clinical-opt="true"]');
@@ -1172,7 +1173,10 @@ export function verifySequentialSubQuestion(subQ) {
   });
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   renderClinicalExplanationArea(subQ, isCorrect, correctLetters.join(', '));
 
@@ -1336,7 +1340,8 @@ export function renderClinicalSequentialView() {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) {
       optionsContainer.style.display = 'flex';
-      optionsContainer.style.pointerEvents = isAlreadyEvaluated ? 'none' : 'auto';
+      optionsContainer.style.pointerEvents = 'auto';
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
     }
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'flex';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
@@ -1345,6 +1350,9 @@ export function renderClinicalSequentialView() {
       : `Mode Cas Clinique Séquentiel • Question ${curNum}/${total}`;
 
     renderOptionsList(subQ.options || []);
+    if (optionsContainer) {
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
+    }
 
     if (isAlreadyEvaluated) {
       const correctOptions = (subQ.options || []).filter(o => o.is_correct);
@@ -2129,7 +2137,10 @@ function teardownClinicalRunView() {
   if (btnClinicalSaveNext) btnClinicalSaveNext.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   const scrollContainer = document.getElementById('arena-clinical-scroll-container');
   if (scrollContainer) {

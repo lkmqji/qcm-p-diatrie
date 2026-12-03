@@ -1597,6 +1597,32 @@ body.modal-open .arena-ai-floating-btn {
   background: var(--bg-card-hover);
 }
 
+.options-list.is-answered-readonly .option-item,
+.option-item.read-only {
+  cursor: default;
+}
+
+.options-list.is-answered-readonly .option-item:active,
+.option-item.read-only:active {
+  transform: none;
+}
+
+.options-list.is-answered-readonly .option-item:hover,
+.option-item.read-only:hover {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.options-list.is-answered-readonly .option-item.correct-highlight:hover,
+.option-item.read-only.correct-highlight:hover {
+  border-color: var(--emerald);
+}
+
+.options-list.is-answered-readonly .option-item.wrong-highlight:hover,
+.option-item.read-only.wrong-highlight:hover {
+  border-color: var(--rose);
+}
+
 .option-item.selected {
   border-color: var(--cyan);
   background: rgba(0, 212, 255, 0.08);
@@ -2393,6 +2419,45 @@ body.modal-open .arena-ai-floating-btn {
   font-weight: 700;
   font-size: 1.08rem;
   color: var(--cyan);
+}
+
+.notebook-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-notebook-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--cyan);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-notebook-export:hover {
+  background: rgba(0, 212, 255, 0.22);
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.btn-notebook-export:active {
+  transform: translateY(0);
+}
+
+.btn-notebook-export svg,
+.btn-notebook-export i {
+  width: 15px;
+  height: 15px;
 }
 
 .notebook-module-nav {
@@ -7028,7 +7093,6 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .clinical-card.is-pre-cleaned .clinical-card-opt-item {
-  pointer-events: none;
   cursor: default;
 }
 
@@ -7110,6 +7174,13 @@ body.modal-open .arena-ai-floating-btn {
   transition: var(--transition);
   font-size: 0.85rem;
   color: var(--text-muted);
+  user-select: none;
+}
+
+.clinical-card-opt-text {
+  flex: 1;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .clinical-card-opt-item:hover {
@@ -10913,8 +10984,20 @@ body.arena-zen-mode .arena-top-bar {
     text-align: right;
   }
 
-  .notebook-module-nav {
+  .notebook-top-actions {
     width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-notebook-export {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .notebook-module-nav {
+    flex: 1;
+    min-width: 0;
     justify-content: space-between;
   }
 
@@ -11300,6 +11383,237 @@ body.arena-zen-mode .arena-top-bar {
   .exam-sim-timer.is-danger {
     animation: none !important;
   }
+}
+
+/* ============================================================================
+   NOTEBOOK JSON EXPORT MODAL
+   ============================================================================ */
+.notebook-export-modal-card {
+  max-width: 680px;
+  width: min(94vw, 680px);
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+.notebook-export-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.notebook-export-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notebook-export-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notebook-export-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.notebook-export-quick-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-link-subtle {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link-subtle:hover {
+  opacity: 0.85;
+}
+
+.notebook-export-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.notebook-export-mod-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.notebook-export-mod-item.checked {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.notebook-export-mod-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notebook-export-mod-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.notebook-export-mod-meta {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.notebook-export-chapter-search-wrap {
+  margin-bottom: 2px;
+}
+
+.notebook-export-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.notebook-export-module-divider {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+  padding: 4px 4px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.notebook-export-chap-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+.notebook-export-chap-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.notebook-export-chap-item.checked {
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.notebook-export-chap-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notebook-export-chap-badge {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.notebook-export-filters-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.notebook-export-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notebook-export-pill {
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.notebook-export-pill.active {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.16);
+  color: var(--cyan);
+}
+
+.notebook-export-summary {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.notebook-export-empty-msg,
+.notebook-export-empty-hint {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.notebook-export-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.notebook-export-footer .btn-primary-large {
+  width: auto;
+  margin-top: 0;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notebook-export-footer .btn-primary-large:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 </style>
@@ -11852,7 +12166,13 @@ body.arena-zen-mode .arena-top-bar {
           <div class="notebook-view-title">
             Carnet de Raisonnement IA
           </div>
-          <div class="notebook-module-nav" id="notebook-module-nav" aria-label="Navigation entre modules"></div>
+          <div class="notebook-top-actions">
+            <div class="notebook-module-nav" id="notebook-module-nav" aria-label="Navigation entre modules"></div>
+            <button type="button" class="btn-notebook-export" id="btn-open-notebook-export" title="Extraire et personnaliser l'export JSON du Carnet">
+              <i data-lucide="download"></i>
+              <span>Extraire</span>
+            </button>
+          </div>
         </div>
 
         <div class="notebook-toolbar">
@@ -12758,6 +13078,87 @@ body.arena-zen-mode .arena-top-bar {
   </div>
 
   <!-- ─────────────────────────────────────────────────────────────
+       MODALE : EXTRACTION JSON PERSONNALISÉE DU CARNET
+       ───────────────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-notebook-export" role="dialog" aria-modal="true" aria-labelledby="notebook-export-modal-title" style="display:none;">
+    <div class="modal-content notebook-export-modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="notebook-export-modal-title">
+          <i data-lucide="file-json-2" style="color:var(--cyan);"></i>
+          <span>Extraire le Carnet (JSON)</span>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-notebook-export" aria-label="Fermer la fenêtre d'extraction">&times;</button>
+      </div>
+
+      <div class="notebook-export-body">
+        <!-- 1. Modules -->
+        <div class="notebook-export-section">
+          <div class="notebook-export-section-head">
+            <span class="notebook-export-label">1. Modules à inclure</span>
+            <div class="notebook-export-quick-links">
+              <button type="button" class="btn-link-subtle" id="btn-export-select-all-modules">Tout cocher</button>
+              <button type="button" class="btn-link-subtle" id="btn-export-deselect-all-modules">Tout décocher</button>
+            </div>
+          </div>
+          <div class="notebook-export-modules-grid" id="notebook-export-modules-list"></div>
+        </div>
+
+        <!-- 2. Cours -->
+        <div class="notebook-export-section">
+          <div class="notebook-export-section-head">
+            <span class="notebook-export-label">2. Cours concernés</span>
+            <div class="notebook-export-quick-links">
+              <button type="button" class="btn-link-subtle" id="btn-export-select-all-chapters">Tout cocher</button>
+              <button type="button" class="btn-link-subtle" id="btn-export-deselect-all-chapters">Tout décocher</button>
+            </div>
+          </div>
+          <div class="search-input-wrap notebook-export-chapter-search-wrap">
+            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+            <input type="text" class="search-input" id="notebook-export-chapter-search" placeholder="Filtrer la liste des cours..." aria-label="Filtrer les cours à extraire">
+          </div>
+          <div class="notebook-export-chapters-list" id="notebook-export-chapters-list"></div>
+        </div>
+
+        <!-- 3. Statut & Type -->
+        <div class="notebook-export-filters-row">
+          <div class="notebook-export-section">
+            <span class="notebook-export-label">3. Statut des fiches</span>
+            <div class="notebook-export-pills" id="notebook-export-status-pills" role="group" aria-label="Filtrer par statut">
+              <button type="button" class="notebook-export-pill active" data-export-status="all" aria-pressed="true">Toutes</button>
+              <button type="button" class="notebook-export-pill" data-export-status="unmastered" aria-pressed="false">Non maîtrisées</button>
+              <button type="button" class="notebook-export-pill" data-export-status="mastered" aria-pressed="false">Maîtrisées</button>
+              <button type="button" class="notebook-export-pill" data-export-status="no-ai" aria-pressed="false">Sans analyse IA</button>
+              <button type="button" class="notebook-export-pill" data-export-status="flagged" aria-pressed="false">À revoir</button>
+            </div>
+          </div>
+
+          <div class="notebook-export-section">
+            <span class="notebook-export-label">4. Types de questions</span>
+            <div class="notebook-export-pills" id="notebook-export-type-pills" role="group" aria-label="Filtrer par type">
+              <button type="button" class="notebook-export-pill active" data-export-type="qcm" aria-pressed="true">QCM</button>
+              <button type="button" class="notebook-export-pill" data-export-type="croq" aria-pressed="true">CROQ</button>
+              <button type="button" class="notebook-export-pill active" data-export-type="clinical_case" aria-pressed="true">Cas cliniques</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résumé dynamique -->
+        <div class="notebook-export-summary" id="notebook-export-summary">
+          <span>Sélection : <strong>0</strong> question(s)</span>
+        </div>
+      </div>
+
+      <div class="notebook-export-footer">
+        <button type="button" class="btn-secondary" id="btn-cancel-notebook-export">Annuler</button>
+        <button type="button" class="btn-primary-large" id="btn-confirm-notebook-export" disabled>
+          <i data-lucide="download"></i>
+          <span>Télécharger (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────
        MODALE 3: COMPTE GOOGLE & SYNCHRONISATION MULTI-APPAREILS
        ───────────────────────────────────────────────────────────── -->
   <div class="modal-overlay" id="modal-sync" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" style="display:none;">
@@ -13105,7 +13506,7 @@ body.arena-zen-mode .arena-top-bar {
           </span>
         </div>
         <div class="settings-group-desc">
-          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic droit</strong> pour Suivant et <strong>double clic gauche</strong> pour Précédent.
+          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic gauche</strong> pour Suivant et <strong>double clic droit</strong> pour Précédent.
         </div>
         <div class="translate-settings-controls">
           <button type="button" class="btn-translate-toggle is-active" id="btn-toggle-quick-gestures" aria-pressed="true">
@@ -13183,9 +13584,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.4</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.5</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.4</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.5</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>
@@ -13401,8 +13802,8 @@ body.arena-zen-mode .arena-top-bar {
         <div class="shortcut-group">
           <div class="shortcut-group-title">Gestes Rapides Souris / Tactile</div>
           <div class="shortcut-row"><span>Sélectionner + Vérifier</span><span class="shortcut-keys"><kbd>2× Clic</kbd> option</span></div>
-          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
-          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
+          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
+          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
         </div>
       </div>
     </div>

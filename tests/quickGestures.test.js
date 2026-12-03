@@ -217,3 +217,78 @@ test('ensureOptionSelected keeps option checked on double-tap and navigateToDist
   assert.equal(navigateToDistinctPreviousQuestion(), false);
   assert.equal(appState.historyCursor, -1);
 });
+
+test('initQuickGestures maps double left-click to Next and double right-click to Previous', async () => {
+  setupMockEnv();
+  const docListeners = {};
+  globalThis.document.addEventListener = (ev, cb) => {
+    docListeners[ev] = cb;
+  };
+
+  const { appState, setQuickGesturesEnabled } = await import('../src/state/appState.js');
+  const { initQuickGestures } = await import('../src/utils/quickGestures.js');
+
+  setQuickGesturesEnabled(true);
+  appState.currentView = 'arena';
+  appState.isCurrentQuestionAnswered = true;
+  appState.historyCursor = -1;
+  appState.isClinicalRunActive = false;
+
+  let nextCount = 0;
+  let prevCount = 0;
+  initQuickGestures({
+    loadNextArenaQuestion: () => { nextCount++; },
+    navigateToDistinctPreviousQuestion: () => { prevCount++; }
+  });
+
+  const targetInsideArena = {
+    nodeType: 1,
+    closest: (sel) => sel === '#view-arena' ? {} : null
+  };
+
+  // Double left-click -> Next
+  docListeners.click({ button: 0, clientX: 50, clientY: 50, target: targetInsideArena });
+  docListeners.click({ button: 0, clientX: 52, clientY: 52, target: targetInsideArena });
+  assert.equal(nextCount, 1);
+  assert.equal(prevCount, 0);
+
+  // Double right-click -> Previous (with preventDefault)
+  let prevented = 0;
+  const ctxEvent = () => ({
+    clientX: 60,
+    clientY: 60,
+    target: targetInsideArena,
+    preventDefault() { prevented++; }
+  });
+  docListeners.contextmenu(ctxEvent());
+  docListeners.contextmenu(ctxEvent());
+  assert.equal(prevented, 2);
+  assert.equal(prevCount, 1);
+  assert.equal(nextCount, 1);
+
+  // Native e.detail === 2 without prior tracked click (e.g. double-click on text) -> Next
+  docListeners.mousedown({ button: 0, clientX: 80, clientY: 80 });
+  docListeners.click({ button: 0, detail: 2, clientX: 81, clientY: 80, target: targetInsideArena });
+  assert.equal(nextCount, 2);
+
+  // Drag selection on text (dist > 8px) -> does NOT trigger Next even with detail === 2
+  docListeners.mousedown({ button: 0, clientX: 80, clientY: 80 });
+  docListeners.click({ button: 0, detail: 2, clientX: 140, clientY: 80, target: targetInsideArena });
+  assert.equal(nextCount, 2);
+
+  // Active text selection (e.g. double-click on a word) -> preserves selection, does NOT trigger Next or block contextmenu
+  globalThis.window.getSelection = () => ({ isCollapsed: false, toString: () => 'bronchiolite' });
+  docListeners.mousedown({ button: 0, clientX: 90, clientY: 90 });
+  docListeners.click({ button: 0, detail: 2, clientX: 90, clientY: 90, target: targetInsideArena });
+  assert.equal(nextCount, 2);
+
+  let preventedWhileSelected = 0;
+  docListeners.contextmenu({
+    clientX: 90,
+    clientY: 90,
+    target: targetInsideArena,
+    preventDefault() { preventedWhileSelected++; }
+  });
+  assert.equal(preventedWhileSelected, 0);
+  delete globalThis.window.getSelection;
+});

@@ -1597,6 +1597,32 @@ body.modal-open .arena-ai-floating-btn {
   background: var(--bg-card-hover);
 }
 
+.options-list.is-answered-readonly .option-item,
+.option-item.read-only {
+  cursor: default;
+}
+
+.options-list.is-answered-readonly .option-item:active,
+.option-item.read-only:active {
+  transform: none;
+}
+
+.options-list.is-answered-readonly .option-item:hover,
+.option-item.read-only:hover {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.options-list.is-answered-readonly .option-item.correct-highlight:hover,
+.option-item.read-only.correct-highlight:hover {
+  border-color: var(--emerald);
+}
+
+.options-list.is-answered-readonly .option-item.wrong-highlight:hover,
+.option-item.read-only.wrong-highlight:hover {
+  border-color: var(--rose);
+}
+
 .option-item.selected {
   border-color: var(--cyan);
   background: rgba(0, 212, 255, 0.08);
@@ -2393,6 +2419,45 @@ body.modal-open .arena-ai-floating-btn {
   font-weight: 700;
   font-size: 1.08rem;
   color: var(--cyan);
+}
+
+.notebook-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-notebook-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--cyan);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-notebook-export:hover {
+  background: rgba(0, 212, 255, 0.22);
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.btn-notebook-export:active {
+  transform: translateY(0);
+}
+
+.btn-notebook-export svg,
+.btn-notebook-export i {
+  width: 15px;
+  height: 15px;
 }
 
 .notebook-module-nav {
@@ -7028,7 +7093,6 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .clinical-card.is-pre-cleaned .clinical-card-opt-item {
-  pointer-events: none;
   cursor: default;
 }
 
@@ -7110,6 +7174,13 @@ body.modal-open .arena-ai-floating-btn {
   transition: var(--transition);
   font-size: 0.85rem;
   color: var(--text-muted);
+  user-select: none;
+}
+
+.clinical-card-opt-text {
+  flex: 1;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .clinical-card-opt-item:hover {
@@ -10913,8 +10984,20 @@ body.arena-zen-mode .arena-top-bar {
     text-align: right;
   }
 
-  .notebook-module-nav {
+  .notebook-top-actions {
     width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-notebook-export {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .notebook-module-nav {
+    flex: 1;
+    min-width: 0;
     justify-content: space-between;
   }
 
@@ -11300,6 +11383,237 @@ body.arena-zen-mode .arena-top-bar {
   .exam-sim-timer.is-danger {
     animation: none !important;
   }
+}
+
+/* ============================================================================
+   NOTEBOOK JSON EXPORT MODAL
+   ============================================================================ */
+.notebook-export-modal-card {
+  max-width: 680px;
+  width: min(94vw, 680px);
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+.notebook-export-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.notebook-export-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notebook-export-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notebook-export-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.notebook-export-quick-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-link-subtle {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link-subtle:hover {
+  opacity: 0.85;
+}
+
+.notebook-export-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.notebook-export-mod-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.notebook-export-mod-item.checked {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.notebook-export-mod-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notebook-export-mod-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.notebook-export-mod-meta {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.notebook-export-chapter-search-wrap {
+  margin-bottom: 2px;
+}
+
+.notebook-export-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.notebook-export-module-divider {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+  padding: 4px 4px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.notebook-export-chap-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+.notebook-export-chap-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.notebook-export-chap-item.checked {
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.notebook-export-chap-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notebook-export-chap-badge {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.notebook-export-filters-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.notebook-export-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notebook-export-pill {
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.notebook-export-pill.active {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.16);
+  color: var(--cyan);
+}
+
+.notebook-export-summary {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.notebook-export-empty-msg,
+.notebook-export-empty-hint {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.notebook-export-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.notebook-export-footer .btn-primary-large {
+  width: auto;
+  margin-top: 0;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notebook-export-footer .btn-primary-large:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 </style>
@@ -11852,7 +12166,13 @@ body.arena-zen-mode .arena-top-bar {
           <div class="notebook-view-title">
             Carnet de Raisonnement IA
           </div>
-          <div class="notebook-module-nav" id="notebook-module-nav" aria-label="Navigation entre modules"></div>
+          <div class="notebook-top-actions">
+            <div class="notebook-module-nav" id="notebook-module-nav" aria-label="Navigation entre modules"></div>
+            <button type="button" class="btn-notebook-export" id="btn-open-notebook-export" title="Extraire et personnaliser l'export JSON du Carnet">
+              <i data-lucide="download"></i>
+              <span>Extraire</span>
+            </button>
+          </div>
         </div>
 
         <div class="notebook-toolbar">
@@ -12758,6 +13078,87 @@ body.arena-zen-mode .arena-top-bar {
   </div>
 
   <!-- ─────────────────────────────────────────────────────────────
+       MODALE : EXTRACTION JSON PERSONNALISÉE DU CARNET
+       ───────────────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-notebook-export" role="dialog" aria-modal="true" aria-labelledby="notebook-export-modal-title" style="display:none;">
+    <div class="modal-content notebook-export-modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="notebook-export-modal-title">
+          <i data-lucide="file-json-2" style="color:var(--cyan);"></i>
+          <span>Extraire le Carnet (JSON)</span>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-notebook-export" aria-label="Fermer la fenêtre d'extraction">&times;</button>
+      </div>
+
+      <div class="notebook-export-body">
+        <!-- 1. Modules -->
+        <div class="notebook-export-section">
+          <div class="notebook-export-section-head">
+            <span class="notebook-export-label">1. Modules à inclure</span>
+            <div class="notebook-export-quick-links">
+              <button type="button" class="btn-link-subtle" id="btn-export-select-all-modules">Tout cocher</button>
+              <button type="button" class="btn-link-subtle" id="btn-export-deselect-all-modules">Tout décocher</button>
+            </div>
+          </div>
+          <div class="notebook-export-modules-grid" id="notebook-export-modules-list"></div>
+        </div>
+
+        <!-- 2. Cours -->
+        <div class="notebook-export-section">
+          <div class="notebook-export-section-head">
+            <span class="notebook-export-label">2. Cours concernés</span>
+            <div class="notebook-export-quick-links">
+              <button type="button" class="btn-link-subtle" id="btn-export-select-all-chapters">Tout cocher</button>
+              <button type="button" class="btn-link-subtle" id="btn-export-deselect-all-chapters">Tout décocher</button>
+            </div>
+          </div>
+          <div class="search-input-wrap notebook-export-chapter-search-wrap">
+            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+            <input type="text" class="search-input" id="notebook-export-chapter-search" placeholder="Filtrer la liste des cours..." aria-label="Filtrer les cours à extraire">
+          </div>
+          <div class="notebook-export-chapters-list" id="notebook-export-chapters-list"></div>
+        </div>
+
+        <!-- 3. Statut & Type -->
+        <div class="notebook-export-filters-row">
+          <div class="notebook-export-section">
+            <span class="notebook-export-label">3. Statut des fiches</span>
+            <div class="notebook-export-pills" id="notebook-export-status-pills" role="group" aria-label="Filtrer par statut">
+              <button type="button" class="notebook-export-pill active" data-export-status="all" aria-pressed="true">Toutes</button>
+              <button type="button" class="notebook-export-pill" data-export-status="unmastered" aria-pressed="false">Non maîtrisées</button>
+              <button type="button" class="notebook-export-pill" data-export-status="mastered" aria-pressed="false">Maîtrisées</button>
+              <button type="button" class="notebook-export-pill" data-export-status="no-ai" aria-pressed="false">Sans analyse IA</button>
+              <button type="button" class="notebook-export-pill" data-export-status="flagged" aria-pressed="false">À revoir</button>
+            </div>
+          </div>
+
+          <div class="notebook-export-section">
+            <span class="notebook-export-label">4. Types de questions</span>
+            <div class="notebook-export-pills" id="notebook-export-type-pills" role="group" aria-label="Filtrer par type">
+              <button type="button" class="notebook-export-pill active" data-export-type="qcm" aria-pressed="true">QCM</button>
+              <button type="button" class="notebook-export-pill" data-export-type="croq" aria-pressed="true">CROQ</button>
+              <button type="button" class="notebook-export-pill active" data-export-type="clinical_case" aria-pressed="true">Cas cliniques</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résumé dynamique -->
+        <div class="notebook-export-summary" id="notebook-export-summary">
+          <span>Sélection : <strong>0</strong> question(s)</span>
+        </div>
+      </div>
+
+      <div class="notebook-export-footer">
+        <button type="button" class="btn-secondary" id="btn-cancel-notebook-export">Annuler</button>
+        <button type="button" class="btn-primary-large" id="btn-confirm-notebook-export" disabled>
+          <i data-lucide="download"></i>
+          <span>Télécharger (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────
        MODALE 3: COMPTE GOOGLE & SYNCHRONISATION MULTI-APPAREILS
        ───────────────────────────────────────────────────────────── -->
   <div class="modal-overlay" id="modal-sync" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" style="display:none;">
@@ -13105,7 +13506,7 @@ body.arena-zen-mode .arena-top-bar {
           </span>
         </div>
         <div class="settings-group-desc">
-          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic droit</strong> pour Suivant et <strong>double clic gauche</strong> pour Précédent.
+          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic gauche</strong> pour Suivant et <strong>double clic droit</strong> pour Précédent.
         </div>
         <div class="translate-settings-controls">
           <button type="button" class="btn-translate-toggle is-active" id="btn-toggle-quick-gestures" aria-pressed="true">
@@ -13183,9 +13584,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.4</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.5</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.4</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.5</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>
@@ -13401,8 +13802,8 @@ body.arena-zen-mode .arena-top-bar {
         <div class="shortcut-group">
           <div class="shortcut-group-title">Gestes Rapides Souris / Tactile</div>
           <div class="shortcut-row"><span>Sélectionner + Vérifier</span><span class="shortcut-keys"><kbd>2× Clic</kbd> option</span></div>
-          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
-          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
+          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
+          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
         </div>
       </div>
     </div>
@@ -13880,7 +14281,7 @@ window.PSY_QUESTIONS = [{"uid":"psy_aspects_medico-legaux_et_organisations_des_s
 
   <script>
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.4)
+// PédiaDrill Unified Client Bundle (v1.7.5)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -17666,6 +18067,365 @@ ${expText}`;
 }
 
 
+// --- src/services/notebookExport.js ---
+// ============================================================================
+// Service d'Extraction JSON Personnalisée du Carnet de Raisonnement IA
+// ============================================================================
+
+const NOTEBOOK_EXPORT_SCHEMA = 'pediadrill.notebook.export.v1';
+const NOTEBOOK_EXPORT_TYPES = ['qcm', 'croq', 'clinical_case'];
+const NOTEBOOK_EXPORT_STATUSES = ['unmastered', 'mastered', 'no-ai', 'flagged'];
+
+function isRealAiAttempt(attempt) {
+  if (!attempt || !attempt.modelUsed) return false;
+  const model = String(attempt.modelUsed).toLowerCase().trim();
+  if (!model) return false;
+  if (
+    model.includes('auto-raisonnement') ||
+    model.includes('hors-ligne') ||
+    model.includes('base officielle') ||
+    model.includes('examen blanc') ||
+    model.includes('locale')
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function resolveDefaultChapter(moduleId) {
+  return normalizeModuleId(moduleId) === 'psychiatrie'
+    ? 'Psychiatrie Générale'
+    : 'Pédiatrie Générale';
+}
+
+function readModuleScopedDrillMeta(moduleId, deps = {}) {
+  const targetMod = normalizeModuleId(moduleId);
+  const activeMod = normalizeModuleId(
+    typeof deps.getActiveModuleId === 'function' ? deps.getActiveModuleId() : getActiveModuleId()
+  );
+  const qe = deps.queueEngine || (typeof queueEngine !== 'undefined' ? queueEngine : null);
+
+  if (targetMod === activeMod && qe) {
+    return {
+      stats: qe.stats || {},
+      flaggedQuestions: qe.flaggedQuestions || {},
+      personalNotes: qe.personalNotes || {}
+    };
+  }
+
+  const storage = deps.localStorage || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (!storage || typeof storage.getItem !== 'function') {
+    return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+  }
+
+  try {
+    const key = resolveStorageKey('drill_state', targetMod);
+    const raw = storage.getItem(key);
+    if (!raw) return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      stats: (parsed && parsed.stats) || {},
+      flaggedQuestions: (parsed && parsed.flaggedQuestions) || {},
+      personalNotes: (parsed && parsed.personalNotes) || {}
+    };
+  } catch {
+    return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+  }
+}
+
+function resolveQuestionType(primary, fullQ) {
+  if (fullQ && fullQ.clinical_case && String(fullQ.clinical_case).trim().length > 0) {
+    return 'clinical_case';
+  }
+  if (primary && primary.isClinicalCase) {
+    return 'clinical_case';
+  }
+  if ((primary && primary.isCroq) || (fullQ && fullQ.is_croq)) {
+    return 'croq';
+  }
+  return 'qcm';
+}
+
+function extractCorrectAnswers(primary, fullQ, type) {
+  if (type === 'croq') {
+    const ans = (fullQ && fullQ.croq_answer) || (primary && primary.correctAnswer) || '';
+    return ans ? [ans] : [];
+  }
+  const opts = (fullQ && Array.isArray(fullQ.options) && fullQ.options.length > 0)
+    ? fullQ.options
+    : (Array.isArray(primary?.options) ? primary.options : []);
+  return opts
+    .filter(o => o && o.is_correct)
+    .map(o => `${o.letter}. ${o.text}`);
+}
+
+function collectModuleNotebookSnapshot(moduleId, deps = {}) {
+  const targetMod = normalizeModuleId(moduleId);
+  const qe = deps.queueEngine || (typeof queueEngine !== 'undefined' ? queueEngine : null);
+  const lookupFn = deps.findQuestionGlobally || (uid => {
+    if (qe && typeof qe.findQuestionGlobally === 'function') {
+      return qe.findQuestionGlobally(uid);
+    }
+    return findQuestionGlobally(uid);
+  });
+
+  const rawNotes = qe && typeof qe.getReasoningNotes === 'function'
+    ? qe.getReasoningNotes(targetMod)
+    : [];
+
+  const scopedNotes = (Array.isArray(rawNotes) ? rawNotes : []).filter(
+    n => n && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod))
+  );
+
+  const meta = readModuleScopedDrillMeta(targetMod, deps);
+  const defaultChap = resolveDefaultChapter(targetMod);
+  const chapterMap = new Map();
+
+  scopedNotes.forEach(note => {
+    const fullQ = note.questionUid ? lookupFn(note.questionUid) : null;
+    const chapTitle = (fullQ && fullQ.chapterTitle) || (note.chapterTitle && note.chapterTitle.trim()) || defaultChap;
+    const qKey = note.questionUid || (fullQ && fullQ.question) || note.questionText || note.id;
+
+    if (!chapterMap.has(chapTitle)) {
+      chapterMap.set(chapTitle, new Map());
+    }
+    const qMap = chapterMap.get(chapTitle);
+    if (!qMap.has(qKey)) {
+      qMap.set(qKey, []);
+    }
+    qMap.get(qKey).push(note);
+  });
+
+  const chapters = [];
+  for (const [chapTitle, qMap] of chapterMap.entries()) {
+    const questions = [];
+    for (const [, attempts] of qMap.entries()) {
+      attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const primary = attempts[0];
+      const uid = primary.questionUid || '';
+      const fullQ = uid ? lookupFn(uid) : null;
+      const statsEntry = (uid && meta.stats[uid]) || null;
+      const isMastered = Boolean(statsEntry && statsEntry.done);
+      const isFlagged = Boolean(uid && meta.flaggedQuestions && meta.flaggedQuestions[uid]);
+      const personalNote = uid && meta.personalNotes && typeof meta.personalNotes[uid] === 'string'
+        ? meta.personalNotes[uid]
+        : '';
+      const hasRealAi = isRealAiAttempt(primary);
+      const qType = resolveQuestionType(primary, fullQ);
+      const totalMistakes = Math.max(attempts.length, statsEntry ? (statsEntry.mistakes || 0) : 0);
+
+      const optionsList = (fullQ && Array.isArray(fullQ.options) && fullQ.options.length > 0)
+        ? fullQ.options.map(o => ({ letter: o.letter, text: o.text, isCorrect: Boolean(o.is_correct) }))
+        : (Array.isArray(primary.options) ? primary.options.map(o => ({ letter: o.letter, text: o.text, isCorrect: Boolean(o.is_correct) })) : []);
+
+      questions.push({
+        uid,
+        type: qType,
+        question: (fullQ && (fullQ.question || fullQ.statement)) || primary.questionText || '',
+        clinicalCase: (fullQ && fullQ.clinical_case) || null,
+        options: optionsList,
+        correctAnswers: extractCorrectAnswers(primary, fullQ, qType),
+        officialExplanation: (fullQ && fullQ.explanation) || primary.officialExplanation || '',
+        isMastered,
+        isFlagged,
+        hasRealAi,
+        totalMistakes,
+        latestTimestamp: primary.timestamp || 0,
+        personalNote,
+        attempts: attempts.map(a => ({
+          id: a.id || null,
+          timestamp: a.timestamp || null,
+          userAnswer: a.userAnswer || '',
+          score: (a.score !== undefined && a.score !== null) ? a.score : null,
+          modelUsed: a.modelUsed || '',
+          reasoningNote: a.reasoningNote || ''
+        }))
+      });
+    }
+
+    questions.sort((a, b) => (b.latestTimestamp || 0) - (a.latestTimestamp || 0));
+    chapters.push({
+      chapterTitle: chapTitle,
+      chapterKey: `${targetMod}::${chapTitle}`,
+      totalQuestions: questions.length,
+      totalNotes: questions.reduce((s, q) => s + q.attempts.length, 0),
+      totalMistakes: questions.reduce((s, q) => s + q.totalMistakes, 0),
+      questions
+    });
+  }
+
+  chapters.sort((a, b) => a.chapterTitle.localeCompare(b.chapterTitle, 'fr'));
+  return {
+    moduleId: targetMod,
+    chapters
+  };
+}
+
+function getAvailableExportCatalog(deps = {}) {
+  const modules = typeof deps.getAvailableModules === 'function'
+    ? deps.getAvailableModules()
+    : getAvailableModules();
+
+  return (Array.isArray(modules) ? modules : []).map(mod => {
+    const snapshot = collectModuleNotebookSnapshot(mod.id, deps);
+    const totalQuestions = snapshot.chapters.reduce((s, c) => s + c.totalQuestions, 0);
+    const totalNotes = snapshot.chapters.reduce((s, c) => s + c.totalNotes, 0);
+    return {
+      moduleId: mod.id,
+      moduleTitle: mod.title,
+      shortTitle: mod.shortTitle || mod.title,
+      totalQuestions,
+      totalNotes,
+      chapters: snapshot.chapters.map(ch => ({
+        chapterTitle: ch.chapterTitle,
+        chapterKey: ch.chapterKey,
+        totalQuestions: ch.totalQuestions,
+        totalNotes: ch.totalNotes
+      }))
+    };
+  });
+}
+
+function matchesStatusFilter(question, statuses) {
+  if (!statuses || statuses.length === 0 || statuses.includes('all')) return true;
+  return statuses.some(st => {
+    if (st === 'unmastered') return !question.isMastered;
+    if (st === 'mastered') return question.isMastered;
+    if (st === 'no-ai') return !question.hasRealAi;
+    if (st === 'flagged') return question.isFlagged;
+    return false;
+  });
+}
+
+function buildNotebookExportPayload(selection = {}, deps = {}) {
+  const modules = typeof deps.getAvailableModules === 'function'
+    ? deps.getAvailableModules()
+    : getAvailableModules();
+
+  const selectedModuleIds = Array.isArray(selection.moduleIds) && selection.moduleIds.length > 0
+    ? new Set(selection.moduleIds.map(normalizeModuleId))
+    : new Set();
+
+  const selectedChapterKeys = selection.chapterKeys instanceof Set
+    ? selection.chapterKeys
+    : (Array.isArray(selection.chapterKeys) ? new Set(selection.chapterKeys) : null);
+
+  const selectedStatuses = Array.isArray(selection.statuses) && selection.statuses.length > 0
+    ? selection.statuses
+    : ['all'];
+
+  const selectedTypes = Array.isArray(selection.types) && selection.types.length > 0
+    ? new Set(selection.types)
+    : new Set(NOTEBOOK_EXPORT_TYPES);
+
+  const exportedModules = [];
+  let totalChapters = 0;
+  let totalQuestions = 0;
+  let totalAnalyses = 0;
+  let totalMistakes = 0;
+
+  (Array.isArray(modules) ? modules : []).forEach(mod => {
+    const modId = normalizeModuleId(mod.id);
+    if (!selectedModuleIds.has(modId)) return;
+
+    const snapshot = collectModuleNotebookSnapshot(modId, deps);
+    const filteredChapters = [];
+
+    snapshot.chapters.forEach(ch => {
+      if (selectedChapterKeys !== null && !selectedChapterKeys.has(ch.chapterKey)) {
+        return;
+      }
+
+      const filteredQuestions = ch.questions.filter(q => {
+        if (!selectedTypes.has(q.type)) return false;
+        if (!matchesStatusFilter(q, selectedStatuses)) return false;
+        return true;
+      });
+
+      if (filteredQuestions.length === 0) return;
+
+      totalChapters += 1;
+      totalQuestions += filteredQuestions.length;
+      totalAnalyses += filteredQuestions.reduce((s, q) => s + q.attempts.length, 0);
+      totalMistakes += filteredQuestions.reduce((s, q) => s + q.totalMistakes, 0);
+
+      filteredChapters.push({
+        chapterTitle: ch.chapterTitle,
+        totalQuestions: filteredQuestions.length,
+        questions: filteredQuestions.map(q => ({
+          uid: q.uid,
+          type: q.type,
+          question: q.question,
+          ...(q.clinicalCase ? { clinicalCase: q.clinicalCase } : {}),
+          options: q.options,
+          correctAnswers: q.correctAnswers,
+          officialExplanation: q.officialExplanation,
+          isMastered: q.isMastered,
+          isFlagged: q.isFlagged,
+          hasRealAi: q.hasRealAi,
+          totalMistakes: q.totalMistakes,
+          personalNote: q.personalNote,
+          attempts: q.attempts
+        }))
+      });
+    });
+
+    if (filteredChapters.length > 0) {
+      exportedModules.push({
+        moduleId: modId,
+        moduleTitle: mod.title,
+        chapters: filteredChapters
+      });
+    }
+  });
+
+  return {
+    schema: NOTEBOOK_EXPORT_SCHEMA,
+    exportedAt: new Date().toISOString(),
+    filters: {
+      modules: Array.from(selectedModuleIds),
+      chapters: selectedChapterKeys === null ? 'all' : Array.from(selectedChapterKeys),
+      statuses: selectedStatuses,
+      types: Array.from(selectedTypes)
+    },
+    summary: {
+      totalModules: exportedModules.length,
+      totalChapters,
+      totalQuestions,
+      totalAnalyses,
+      totalMistakes
+    },
+    modules: exportedModules
+  };
+}
+
+function downloadNotebookJsonFile(payload, customFilename = null) {
+  if (typeof document === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
+    throw new Error('Environnement navigateur requis pour le téléchargement.');
+  }
+  const datePart = new Date().toISOString().slice(0, 10);
+  const filename = customFilename || `pediadrill-carnet-${datePart}.json`;
+  const jsonString = JSON.stringify(payload, null, 2);
+  const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => {
+    try {
+      URL.revokeObjectURL(url);
+    } catch {
+      // ignore
+    }
+  }, 1000);
+  return filename;
+}
+
+
 // --- src/services/studyTracker.js ---
 // Study Progress & Analytics Tracking Service for PédiaDrill
 // Manages daily study history, intelligent sessions, precise question timers, streaks, first-pass discovery tracking, and analytics.
@@ -20466,7 +21226,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.4';
+const CURRENT_APP_VERSION = '1.7.5';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -22938,20 +23698,6 @@ function isGestureExcludedTarget(target, extraSelectors = []) {
   return false;
 }
 
-function clearSelectionSilently() {
-  try {
-    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
-      const sel = window.getSelection();
-      if (sel && typeof sel.removeAllRanges === 'function') {
-        sel.removeAllRanges();
-      }
-    }
-  } catch {}
-  try {
-    closeSelectionTranslatePopover();
-  } catch {}
-}
-
 function isModalVisible(modalEl) {
   return Boolean(modalEl && modalEl.style && modalEl.style.display === 'flex');
 }
@@ -23095,19 +23841,32 @@ function initQuickGestures(callbacks = {}) {
   }
   quickGesturesInitialized = true;
 
-  const rightTracker = createDoubleTapTracker({ maxDelayMs: 380, maxDistPx: 36 });
-  const leftTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 28 });
+  const rightTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  const leftTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  let lastDownPos = null;
+
+  const recordDown = (e) => {
+    if (e && (e.button === undefined || e.button === 0)) {
+      lastDownPos = { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+  };
+  document.addEventListener('pointerdown', recordDown);
+  document.addEventListener('mousedown', recordDown);
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) {
+      rightTracker.reset();
+      return;
+    }
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.next !== 'function') return;
+    if (!ctx || typeof ctx.prev !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
 
     e.preventDefault();
     if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.next();
+      closeSelectionTranslatePopover();
+      ctx.prev();
     }
   });
 
@@ -23115,15 +23874,26 @@ function initQuickGestures(callbacks = {}) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
 
+    const x = e.clientX || 0;
+    const y = e.clientY || 0;
+    const wasDrag = Boolean(lastDownPos && Math.hypot(x - lastDownPos.x, y - lastDownPos.y) > 8);
+    lastDownPos = null;
+    if (wasDrag || hasActiveTextSelection()) {
+      leftTracker.reset();
+      return;
+    }
+
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.prev !== 'function') return;
+    if (!ctx || typeof ctx.next !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
-    if (isSelectionTranslatePopoverOpen()) return;
 
-    if (leftTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.prev();
+    const isTrackedDouble = leftTracker.register(ctx.id, x, y);
+    const isNativeDouble = e.detail === 2;
+    if (isTrackedDouble || isNativeDouble) {
+      leftTracker.reset();
+      closeSelectionTranslatePopover();
+      ctx.next();
     }
   });
 }
@@ -24188,6 +24958,7 @@ function clinicalEnsureDelegatedListeners() {
   });
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) return;
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
     const optEl = target.closest('[data-clinical-opt="true"]');
@@ -25255,7 +26026,10 @@ function verifySequentialSubQuestion(subQ) {
   });
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   renderClinicalExplanationArea(subQ, isCorrect, correctLetters.join(', '));
 
@@ -25419,7 +26193,8 @@ function renderClinicalSequentialView() {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) {
       optionsContainer.style.display = 'flex';
-      optionsContainer.style.pointerEvents = isAlreadyEvaluated ? 'none' : 'auto';
+      optionsContainer.style.pointerEvents = 'auto';
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
     }
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'flex';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
@@ -25428,6 +26203,9 @@ function renderClinicalSequentialView() {
       : `Mode Cas Clinique Séquentiel • Question ${curNum}/${total}`;
 
     renderOptionsList(subQ.options || []);
+    if (optionsContainer) {
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
+    }
 
     if (isAlreadyEvaluated) {
       const correctOptions = (subQ.options || []).filter(o => o.is_correct);
@@ -26212,7 +26990,10 @@ function teardownClinicalRunView() {
   if (btnClinicalSaveNext) btnClinicalSaveNext.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   const scrollContainer = document.getElementById('arena-clinical-scroll-container');
   if (scrollContainer) {
@@ -27905,7 +28686,10 @@ function loadNextArenaQuestion() {
     btnClinicalSaveNext.style.display = 'none';
     btnClinicalSaveNext.disabled = true;
   }
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   if (curQ.is_croq) {
     if (optionsContainer) optionsContainer.style.display = 'none';
@@ -27938,12 +28722,23 @@ function loadNextArenaQuestion() {
   refreshLucide(views.arena);
 }
 
+function isActiveArenaQuestionLocked() {
+  if (appState.isCurrentQuestionAnswered) return true;
+  if (appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'sequential') {
+    const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
+    if (subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]) return true;
+  }
+  return false;
+}
+
 function renderOptionsList(options) {
   const container = document.getElementById('arena-options-container');
   if (!container) return;
   container.innerHTML = '';
+  container.style.pointerEvents = 'auto';
+  container.classList?.toggle('is-answered-readonly', isActiveArenaQuestionLocked());
   appState.eliminatedOptionIds?.clear();
-  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 36 });
+  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
@@ -27971,26 +28766,50 @@ function renderOptionsList(options) {
     }
 
     item.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
+      if (isActiveArenaQuestionLocked()) return;
       e.preventDefault();
       toggleOptionElimination(item);
     });
+
+    let downPos = null;
+    const recordItemDown = (e) => {
+      if (e && (e.button === undefined || e.button === 0)) {
+        downPos = { x: e.clientX || 0, y: e.clientY || 0 };
+      }
+    };
+    item.addEventListener('pointerdown', recordItemDown);
+    item.addEventListener('mousedown', recordItemDown);
 
     item.addEventListener('click', (e) => {
       if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
         return;
       }
-      if (hasActiveTextSelection()) return;
 
-      if (isQuickGesturesEnabled() && !appState.isCurrentQuestionAnswered && !appState.isEvaluating) {
-        const isDoubleTap = optionTapTracker.register(optId, e?.clientX || 0, e?.clientY || 0);
+      if (hasActiveTextSelection()) {
+        optionTapTracker.reset();
+        return;
+      }
+
+      if (isActiveArenaQuestionLocked()) return;
+
+      const x = e?.clientX || 0;
+      const y = e?.clientY || 0;
+      const wasDrag = Boolean(downPos && Math.hypot(x - downPos.x, y - downPos.y) > 8);
+      downPos = null;
+
+      if (isQuickGesturesEnabled() && !appState.isEvaluating && !wasDrag) {
+        const isDoubleTap = optionTapTracker.register(optId, x, y) || (e?.detail === 2);
         if (isDoubleTap) {
+          optionTapTracker.reset();
           ensureOptionSelected(item);
-          try {
-            window.getSelection?.()?.removeAllRanges?.();
-          } catch {}
+          closeSelectionTranslatePopover();
+          e?.stopPropagation?.();
           handleSubmitQcm();
           return;
         }
+      } else if (wasDrag) {
+        optionTapTracker.reset();
       }
 
       toggleOptionSelection(item);
@@ -28253,7 +29072,10 @@ function handleAnswerSuccess(score = null, _feedback = null, customLetters = nul
   if (btnSnoozeSuccess) btnSnoozeSuccess.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (curQ.options) {
     document.querySelectorAll('.option-item').forEach(el => {
@@ -28344,7 +29166,10 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
   }
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (targetQuestion.options) {
     document.querySelectorAll('.option-item').forEach(el => {
@@ -29572,6 +30397,14 @@ function notebookBindDelegatedEvents() {
   if (notebookUiBound || typeof document === 'undefined') return;
   notebookUiBound = true;
 
+  const openExportBtn = document.getElementById('btn-open-notebook-export');
+  if (openExportBtn) {
+    openExportBtn.addEventListener('click', () => {
+      openNotebookExportModal();
+    });
+  }
+  bindNotebookExportModalControls();
+
   const statusFilterEl = document.getElementById('notebook-status-filter');
   if (statusFilterEl) {
     statusFilterEl.addEventListener('click', (e) => {
@@ -30178,6 +31011,330 @@ function applyChapterSelection() {
   closeChaptersModal();
   updateDashboardUI();
   appState.firebaseSyncService?.triggerAutoPush?.();
+}
+
+// ============================================================================
+// NOTEBOOK JSON EXPORT CUSTOMIZER MODAL
+// ============================================================================
+let notebookExportModalBound = false;
+let notebookExportCatalog = [];
+let notebookExportState = {
+  moduleIds: new Set(),
+  chapterKeys: new Set(),
+  statuses: new Set(['all']),
+  types: new Set(NOTEBOOK_EXPORT_TYPES),
+  chapterSearch: ''
+};
+
+function syncNotebookExportPillsUI() {
+  const statusWrap = document.getElementById('notebook-export-status-pills');
+  if (statusWrap) {
+    statusWrap.querySelectorAll('[data-export-status]').forEach(btn => {
+      const val = btn.getAttribute('data-export-status');
+      const active = notebookExportState.statuses.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  const typeWrap = document.getElementById('notebook-export-type-pills');
+  if (typeWrap) {
+    typeWrap.querySelectorAll('[data-export-type]').forEach(btn => {
+      const val = btn.getAttribute('data-export-type');
+      const active = notebookExportState.types.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+}
+
+function getCurrentExportSelection() {
+  return {
+    moduleIds: Array.from(notebookExportState.moduleIds),
+    chapterKeys: notebookExportState.chapterKeys,
+    statuses: Array.from(notebookExportState.statuses),
+    types: Array.from(notebookExportState.types)
+  };
+}
+
+function updateNotebookExportPreview() {
+  const summaryEl = document.getElementById('notebook-export-summary');
+  const confirmBtn = document.getElementById('btn-confirm-notebook-export');
+  const payload = buildNotebookExportPayload(getCurrentExportSelection());
+  const { totalQuestions, totalAnalyses, totalChapters } = payload.summary;
+
+  if (summaryEl) {
+    if (totalQuestions === 0) {
+      summaryEl.innerHTML = `<span class="notebook-export-empty-msg">Aucune question ne correspond à cette sélection.</span>`;
+    } else {
+      summaryEl.innerHTML = `
+        <span>
+          Sélection : <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''}
+          (${totalAnalyses} analyse${totalAnalyses > 1 ? 's' : ''} • ${totalChapters} cours)
+        </span>
+      `;
+    }
+  }
+  if (confirmBtn) {
+    confirmBtn.disabled = totalQuestions === 0;
+  }
+}
+
+function renderNotebookExportChaptersList() {
+  const listEl = document.getElementById('notebook-export-chapters-list');
+  if (!listEl) return;
+
+  const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+  const activeModules = notebookExportCatalog.filter(m => notebookExportState.moduleIds.has(m.moduleId));
+
+  if (activeModules.length === 0) {
+    listEl.innerHTML = `<div class="notebook-export-empty-hint">Cochez au moins un module pour afficher ses cours.</div>`;
+    return;
+  }
+
+  let html = '';
+  let visibleCount = 0;
+
+  activeModules.forEach(mod => {
+    const matchingChaps = mod.chapters.filter(ch =>
+      !query || ch.chapterTitle.toLowerCase().includes(query)
+    );
+    if (matchingChaps.length === 0) return;
+
+    if (activeModules.length > 1) {
+      html += `<div class="notebook-export-module-divider">${escapeHtml(mod.shortTitle)}</div>`;
+    }
+
+    matchingChaps.forEach(ch => {
+      visibleCount += 1;
+      const checked = notebookExportState.chapterKeys.has(ch.chapterKey);
+      html += `
+        <label class="notebook-export-chap-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" class="notebook-export-chap-cb" data-chapter-key="${escapeHtml(ch.chapterKey)}" ${checked ? 'checked' : ''}>
+          <span class="notebook-export-chap-title">${escapeHtml(ch.chapterTitle)}</span>
+          <span class="notebook-export-chap-badge">${ch.totalQuestions} Q • ${ch.totalNotes} note${ch.totalNotes > 1 ? 's' : ''}</span>
+        </label>
+      `;
+    });
+  });
+
+  if (visibleCount === 0) {
+    html = `<div class="notebook-export-empty-hint">Aucun cours avec des notes ne correspond à votre recherche.</div>`;
+  }
+
+  listEl.innerHTML = html;
+}
+
+function renderNotebookExportModulesList() {
+  const listEl = document.getElementById('notebook-export-modules-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = notebookExportCatalog.map(mod => {
+    const checked = notebookExportState.moduleIds.has(mod.moduleId);
+    return `
+      <label class="notebook-export-mod-item ${checked ? 'checked' : ''}">
+        <input type="checkbox" class="notebook-export-mod-cb" data-module-id="${escapeHtml(mod.moduleId)}" ${checked ? 'checked' : ''}>
+        <span class="notebook-export-mod-info">
+          <span class="notebook-export-mod-name">${escapeHtml(mod.shortTitle)}</span>
+          <span class="notebook-export-mod-meta">${mod.totalQuestions} Q • ${mod.totalNotes} note${mod.totalNotes > 1 ? 's' : ''}</span>
+        </span>
+      </label>
+    `;
+  }).join('');
+}
+
+function closeNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (modal) closeModal(modal);
+}
+
+function openNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+
+  bindNotebookExportModalControls();
+  notebookExportCatalog = getAvailableExportCatalog();
+
+  const activeModId = getActiveModuleId();
+  notebookExportState.moduleIds = new Set([activeModId]);
+  notebookExportState.chapterKeys = new Set();
+  const activeModEntry = notebookExportCatalog.find(m => m.moduleId === activeModId);
+  if (activeModEntry) {
+    activeModEntry.chapters.forEach(ch => {
+      if (!notebookSelectedChapter || ch.chapterTitle === notebookSelectedChapter) {
+        notebookExportState.chapterKeys.add(ch.chapterKey);
+      }
+    });
+  }
+
+  notebookExportState.statuses = new Set([notebookStatusFilter || 'all']);
+  notebookExportState.types = new Set(NOTEBOOK_EXPORT_TYPES);
+  notebookExportState.chapterSearch = '';
+
+  const searchInput = document.getElementById('notebook-export-chapter-search');
+  if (searchInput) searchInput.value = '';
+
+  renderNotebookExportModulesList();
+  renderNotebookExportChaptersList();
+  syncNotebookExportPillsUI();
+  updateNotebookExportPreview();
+
+  openModal(modal, {
+    initialFocusSelector: '#btn-close-notebook-export',
+    onClose: closeNotebookExportModal
+  });
+  refreshLucide(modal);
+}
+
+function bindNotebookExportModalControls() {
+  if (notebookExportModalBound || typeof document === 'undefined') return;
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+  notebookExportModalBound = true;
+
+  document.getElementById('btn-close-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+  document.getElementById('btn-cancel-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeNotebookExportModal();
+  });
+
+  const modulesList = document.getElementById('notebook-export-modules-list');
+  modulesList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-mod-cb')) return;
+    const modId = cb.getAttribute('data-module-id');
+    const modEntry = notebookExportCatalog.find(m => m.moduleId === modId);
+    if (cb.checked) {
+      notebookExportState.moduleIds.add(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    } else {
+      notebookExportState.moduleIds.delete(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.delete(ch.chapterKey));
+    }
+    cb.closest('.notebook-export-mod-item')?.classList.toggle('checked', cb.checked);
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  const chaptersList = document.getElementById('notebook-export-chapters-list');
+  chaptersList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-chap-cb')) return;
+    const key = cb.getAttribute('data-chapter-key');
+    if (cb.checked) {
+      notebookExportState.chapterKeys.add(key);
+    } else {
+      notebookExportState.chapterKeys.delete(key);
+    }
+    cb.closest('.notebook-export-chap-item')?.classList.toggle('checked', cb.checked);
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-modules')?.addEventListener('click', () => {
+    notebookExportCatalog.forEach(m => {
+      notebookExportState.moduleIds.add(m.moduleId);
+      m.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    });
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-modules')?.addEventListener('click', () => {
+    notebookExportState.moduleIds.clear();
+    notebookExportState.chapterKeys.clear();
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.add(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.delete(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-chapter-search')?.addEventListener('input', (e) => {
+    notebookExportState.chapterSearch = e.target.value || '';
+    renderNotebookExportChaptersList();
+  });
+
+  document.getElementById('notebook-export-status-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-status]');
+    if (!btn) return;
+    const status = btn.getAttribute('data-export-status');
+    if (status === 'all') {
+      notebookExportState.statuses = new Set(['all']);
+    } else {
+      notebookExportState.statuses.delete('all');
+      if (notebookExportState.statuses.has(status)) {
+        notebookExportState.statuses.delete(status);
+      } else {
+        notebookExportState.statuses.add(status);
+      }
+      if (notebookExportState.statuses.size === 0) {
+        notebookExportState.statuses.add('all');
+      }
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-type-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-type]');
+    if (!btn) return;
+    const type = btn.getAttribute('data-export-type');
+    if (notebookExportState.types.has(type)) {
+      if (notebookExportState.types.size > 1) {
+        notebookExportState.types.delete(type);
+      }
+    } else {
+      notebookExportState.types.add(type);
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-confirm-notebook-export')?.addEventListener('click', () => {
+    try {
+      const payload = buildNotebookExportPayload(getCurrentExportSelection());
+      if (!payload || payload.summary.totalQuestions === 0) {
+        showAppToast('Aucune question à extraire pour cette sélection.', 'info');
+        return;
+      }
+      const filename = downloadNotebookJsonFile(payload);
+      closeNotebookExportModal();
+      showAppToast(`📥 Extraction JSON téléchargée (${filename}) — ${payload.summary.totalQuestions} question(s).`, { type: 'success' });
+    } catch (err) {
+      console.error('Notebook export failed:', err);
+      showAppToast('❌ Échec de l\'extraction JSON du carnet.', { type: 'error' });
+    }
+  });
 }
 
 
@@ -34572,6 +35729,7 @@ function initExamSimView(callbacks = {}) {
     });
 
     questionAreaEl.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
       const optEl = e.target && typeof e.target.closest === 'function'
         ? e.target.closest('[data-exam-action="toggle-opt"]')
         : null;

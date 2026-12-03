@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.4)
+// PédiaDrill Unified Client Bundle (v1.7.5)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -3785,6 +3785,365 @@ ${expText}`;
 }
 
 
+// --- src/services/notebookExport.js ---
+// ============================================================================
+// Service d'Extraction JSON Personnalisée du Carnet de Raisonnement IA
+// ============================================================================
+
+const NOTEBOOK_EXPORT_SCHEMA = 'pediadrill.notebook.export.v1';
+const NOTEBOOK_EXPORT_TYPES = ['qcm', 'croq', 'clinical_case'];
+const NOTEBOOK_EXPORT_STATUSES = ['unmastered', 'mastered', 'no-ai', 'flagged'];
+
+function isRealAiAttempt(attempt) {
+  if (!attempt || !attempt.modelUsed) return false;
+  const model = String(attempt.modelUsed).toLowerCase().trim();
+  if (!model) return false;
+  if (
+    model.includes('auto-raisonnement') ||
+    model.includes('hors-ligne') ||
+    model.includes('base officielle') ||
+    model.includes('examen blanc') ||
+    model.includes('locale')
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function resolveDefaultChapter(moduleId) {
+  return normalizeModuleId(moduleId) === 'psychiatrie'
+    ? 'Psychiatrie Générale'
+    : 'Pédiatrie Générale';
+}
+
+function readModuleScopedDrillMeta(moduleId, deps = {}) {
+  const targetMod = normalizeModuleId(moduleId);
+  const activeMod = normalizeModuleId(
+    typeof deps.getActiveModuleId === 'function' ? deps.getActiveModuleId() : getActiveModuleId()
+  );
+  const qe = deps.queueEngine || (typeof queueEngine !== 'undefined' ? queueEngine : null);
+
+  if (targetMod === activeMod && qe) {
+    return {
+      stats: qe.stats || {},
+      flaggedQuestions: qe.flaggedQuestions || {},
+      personalNotes: qe.personalNotes || {}
+    };
+  }
+
+  const storage = deps.localStorage || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (!storage || typeof storage.getItem !== 'function') {
+    return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+  }
+
+  try {
+    const key = resolveStorageKey('drill_state', targetMod);
+    const raw = storage.getItem(key);
+    if (!raw) return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      stats: (parsed && parsed.stats) || {},
+      flaggedQuestions: (parsed && parsed.flaggedQuestions) || {},
+      personalNotes: (parsed && parsed.personalNotes) || {}
+    };
+  } catch {
+    return { stats: {}, flaggedQuestions: {}, personalNotes: {} };
+  }
+}
+
+function resolveQuestionType(primary, fullQ) {
+  if (fullQ && fullQ.clinical_case && String(fullQ.clinical_case).trim().length > 0) {
+    return 'clinical_case';
+  }
+  if (primary && primary.isClinicalCase) {
+    return 'clinical_case';
+  }
+  if ((primary && primary.isCroq) || (fullQ && fullQ.is_croq)) {
+    return 'croq';
+  }
+  return 'qcm';
+}
+
+function extractCorrectAnswers(primary, fullQ, type) {
+  if (type === 'croq') {
+    const ans = (fullQ && fullQ.croq_answer) || (primary && primary.correctAnswer) || '';
+    return ans ? [ans] : [];
+  }
+  const opts = (fullQ && Array.isArray(fullQ.options) && fullQ.options.length > 0)
+    ? fullQ.options
+    : (Array.isArray(primary?.options) ? primary.options : []);
+  return opts
+    .filter(o => o && o.is_correct)
+    .map(o => `${o.letter}. ${o.text}`);
+}
+
+function collectModuleNotebookSnapshot(moduleId, deps = {}) {
+  const targetMod = normalizeModuleId(moduleId);
+  const qe = deps.queueEngine || (typeof queueEngine !== 'undefined' ? queueEngine : null);
+  const lookupFn = deps.findQuestionGlobally || (uid => {
+    if (qe && typeof qe.findQuestionGlobally === 'function') {
+      return qe.findQuestionGlobally(uid);
+    }
+    return findQuestionGlobally(uid);
+  });
+
+  const rawNotes = qe && typeof qe.getReasoningNotes === 'function'
+    ? qe.getReasoningNotes(targetMod)
+    : [];
+
+  const scopedNotes = (Array.isArray(rawNotes) ? rawNotes : []).filter(
+    n => n && (!n.questionUid || doesQuestionBelongToModule(n.questionUid, targetMod))
+  );
+
+  const meta = readModuleScopedDrillMeta(targetMod, deps);
+  const defaultChap = resolveDefaultChapter(targetMod);
+  const chapterMap = new Map();
+
+  scopedNotes.forEach(note => {
+    const fullQ = note.questionUid ? lookupFn(note.questionUid) : null;
+    const chapTitle = (fullQ && fullQ.chapterTitle) || (note.chapterTitle && note.chapterTitle.trim()) || defaultChap;
+    const qKey = note.questionUid || (fullQ && fullQ.question) || note.questionText || note.id;
+
+    if (!chapterMap.has(chapTitle)) {
+      chapterMap.set(chapTitle, new Map());
+    }
+    const qMap = chapterMap.get(chapTitle);
+    if (!qMap.has(qKey)) {
+      qMap.set(qKey, []);
+    }
+    qMap.get(qKey).push(note);
+  });
+
+  const chapters = [];
+  for (const [chapTitle, qMap] of chapterMap.entries()) {
+    const questions = [];
+    for (const [, attempts] of qMap.entries()) {
+      attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const primary = attempts[0];
+      const uid = primary.questionUid || '';
+      const fullQ = uid ? lookupFn(uid) : null;
+      const statsEntry = (uid && meta.stats[uid]) || null;
+      const isMastered = Boolean(statsEntry && statsEntry.done);
+      const isFlagged = Boolean(uid && meta.flaggedQuestions && meta.flaggedQuestions[uid]);
+      const personalNote = uid && meta.personalNotes && typeof meta.personalNotes[uid] === 'string'
+        ? meta.personalNotes[uid]
+        : '';
+      const hasRealAi = isRealAiAttempt(primary);
+      const qType = resolveQuestionType(primary, fullQ);
+      const totalMistakes = Math.max(attempts.length, statsEntry ? (statsEntry.mistakes || 0) : 0);
+
+      const optionsList = (fullQ && Array.isArray(fullQ.options) && fullQ.options.length > 0)
+        ? fullQ.options.map(o => ({ letter: o.letter, text: o.text, isCorrect: Boolean(o.is_correct) }))
+        : (Array.isArray(primary.options) ? primary.options.map(o => ({ letter: o.letter, text: o.text, isCorrect: Boolean(o.is_correct) })) : []);
+
+      questions.push({
+        uid,
+        type: qType,
+        question: (fullQ && (fullQ.question || fullQ.statement)) || primary.questionText || '',
+        clinicalCase: (fullQ && fullQ.clinical_case) || null,
+        options: optionsList,
+        correctAnswers: extractCorrectAnswers(primary, fullQ, qType),
+        officialExplanation: (fullQ && fullQ.explanation) || primary.officialExplanation || '',
+        isMastered,
+        isFlagged,
+        hasRealAi,
+        totalMistakes,
+        latestTimestamp: primary.timestamp || 0,
+        personalNote,
+        attempts: attempts.map(a => ({
+          id: a.id || null,
+          timestamp: a.timestamp || null,
+          userAnswer: a.userAnswer || '',
+          score: (a.score !== undefined && a.score !== null) ? a.score : null,
+          modelUsed: a.modelUsed || '',
+          reasoningNote: a.reasoningNote || ''
+        }))
+      });
+    }
+
+    questions.sort((a, b) => (b.latestTimestamp || 0) - (a.latestTimestamp || 0));
+    chapters.push({
+      chapterTitle: chapTitle,
+      chapterKey: `${targetMod}::${chapTitle}`,
+      totalQuestions: questions.length,
+      totalNotes: questions.reduce((s, q) => s + q.attempts.length, 0),
+      totalMistakes: questions.reduce((s, q) => s + q.totalMistakes, 0),
+      questions
+    });
+  }
+
+  chapters.sort((a, b) => a.chapterTitle.localeCompare(b.chapterTitle, 'fr'));
+  return {
+    moduleId: targetMod,
+    chapters
+  };
+}
+
+function getAvailableExportCatalog(deps = {}) {
+  const modules = typeof deps.getAvailableModules === 'function'
+    ? deps.getAvailableModules()
+    : getAvailableModules();
+
+  return (Array.isArray(modules) ? modules : []).map(mod => {
+    const snapshot = collectModuleNotebookSnapshot(mod.id, deps);
+    const totalQuestions = snapshot.chapters.reduce((s, c) => s + c.totalQuestions, 0);
+    const totalNotes = snapshot.chapters.reduce((s, c) => s + c.totalNotes, 0);
+    return {
+      moduleId: mod.id,
+      moduleTitle: mod.title,
+      shortTitle: mod.shortTitle || mod.title,
+      totalQuestions,
+      totalNotes,
+      chapters: snapshot.chapters.map(ch => ({
+        chapterTitle: ch.chapterTitle,
+        chapterKey: ch.chapterKey,
+        totalQuestions: ch.totalQuestions,
+        totalNotes: ch.totalNotes
+      }))
+    };
+  });
+}
+
+function matchesStatusFilter(question, statuses) {
+  if (!statuses || statuses.length === 0 || statuses.includes('all')) return true;
+  return statuses.some(st => {
+    if (st === 'unmastered') return !question.isMastered;
+    if (st === 'mastered') return question.isMastered;
+    if (st === 'no-ai') return !question.hasRealAi;
+    if (st === 'flagged') return question.isFlagged;
+    return false;
+  });
+}
+
+function buildNotebookExportPayload(selection = {}, deps = {}) {
+  const modules = typeof deps.getAvailableModules === 'function'
+    ? deps.getAvailableModules()
+    : getAvailableModules();
+
+  const selectedModuleIds = Array.isArray(selection.moduleIds) && selection.moduleIds.length > 0
+    ? new Set(selection.moduleIds.map(normalizeModuleId))
+    : new Set();
+
+  const selectedChapterKeys = selection.chapterKeys instanceof Set
+    ? selection.chapterKeys
+    : (Array.isArray(selection.chapterKeys) ? new Set(selection.chapterKeys) : null);
+
+  const selectedStatuses = Array.isArray(selection.statuses) && selection.statuses.length > 0
+    ? selection.statuses
+    : ['all'];
+
+  const selectedTypes = Array.isArray(selection.types) && selection.types.length > 0
+    ? new Set(selection.types)
+    : new Set(NOTEBOOK_EXPORT_TYPES);
+
+  const exportedModules = [];
+  let totalChapters = 0;
+  let totalQuestions = 0;
+  let totalAnalyses = 0;
+  let totalMistakes = 0;
+
+  (Array.isArray(modules) ? modules : []).forEach(mod => {
+    const modId = normalizeModuleId(mod.id);
+    if (!selectedModuleIds.has(modId)) return;
+
+    const snapshot = collectModuleNotebookSnapshot(modId, deps);
+    const filteredChapters = [];
+
+    snapshot.chapters.forEach(ch => {
+      if (selectedChapterKeys !== null && !selectedChapterKeys.has(ch.chapterKey)) {
+        return;
+      }
+
+      const filteredQuestions = ch.questions.filter(q => {
+        if (!selectedTypes.has(q.type)) return false;
+        if (!matchesStatusFilter(q, selectedStatuses)) return false;
+        return true;
+      });
+
+      if (filteredQuestions.length === 0) return;
+
+      totalChapters += 1;
+      totalQuestions += filteredQuestions.length;
+      totalAnalyses += filteredQuestions.reduce((s, q) => s + q.attempts.length, 0);
+      totalMistakes += filteredQuestions.reduce((s, q) => s + q.totalMistakes, 0);
+
+      filteredChapters.push({
+        chapterTitle: ch.chapterTitle,
+        totalQuestions: filteredQuestions.length,
+        questions: filteredQuestions.map(q => ({
+          uid: q.uid,
+          type: q.type,
+          question: q.question,
+          ...(q.clinicalCase ? { clinicalCase: q.clinicalCase } : {}),
+          options: q.options,
+          correctAnswers: q.correctAnswers,
+          officialExplanation: q.officialExplanation,
+          isMastered: q.isMastered,
+          isFlagged: q.isFlagged,
+          hasRealAi: q.hasRealAi,
+          totalMistakes: q.totalMistakes,
+          personalNote: q.personalNote,
+          attempts: q.attempts
+        }))
+      });
+    });
+
+    if (filteredChapters.length > 0) {
+      exportedModules.push({
+        moduleId: modId,
+        moduleTitle: mod.title,
+        chapters: filteredChapters
+      });
+    }
+  });
+
+  return {
+    schema: NOTEBOOK_EXPORT_SCHEMA,
+    exportedAt: new Date().toISOString(),
+    filters: {
+      modules: Array.from(selectedModuleIds),
+      chapters: selectedChapterKeys === null ? 'all' : Array.from(selectedChapterKeys),
+      statuses: selectedStatuses,
+      types: Array.from(selectedTypes)
+    },
+    summary: {
+      totalModules: exportedModules.length,
+      totalChapters,
+      totalQuestions,
+      totalAnalyses,
+      totalMistakes
+    },
+    modules: exportedModules
+  };
+}
+
+function downloadNotebookJsonFile(payload, customFilename = null) {
+  if (typeof document === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
+    throw new Error('Environnement navigateur requis pour le téléchargement.');
+  }
+  const datePart = new Date().toISOString().slice(0, 10);
+  const filename = customFilename || `pediadrill-carnet-${datePart}.json`;
+  const jsonString = JSON.stringify(payload, null, 2);
+  const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => {
+    try {
+      URL.revokeObjectURL(url);
+    } catch {
+      // ignore
+    }
+  }, 1000);
+  return filename;
+}
+
+
 // --- src/services/studyTracker.js ---
 // Study Progress & Analytics Tracking Service for PédiaDrill
 // Manages daily study history, intelligent sessions, precise question timers, streaks, first-pass discovery tracking, and analytics.
@@ -6585,7 +6944,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.4';
+const CURRENT_APP_VERSION = '1.7.5';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -9057,20 +9416,6 @@ function isGestureExcludedTarget(target, extraSelectors = []) {
   return false;
 }
 
-function clearSelectionSilently() {
-  try {
-    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
-      const sel = window.getSelection();
-      if (sel && typeof sel.removeAllRanges === 'function') {
-        sel.removeAllRanges();
-      }
-    }
-  } catch {}
-  try {
-    closeSelectionTranslatePopover();
-  } catch {}
-}
-
 function isModalVisible(modalEl) {
   return Boolean(modalEl && modalEl.style && modalEl.style.display === 'flex');
 }
@@ -9214,19 +9559,32 @@ function initQuickGestures(callbacks = {}) {
   }
   quickGesturesInitialized = true;
 
-  const rightTracker = createDoubleTapTracker({ maxDelayMs: 380, maxDistPx: 36 });
-  const leftTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 28 });
+  const rightTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  const leftTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  let lastDownPos = null;
+
+  const recordDown = (e) => {
+    if (e && (e.button === undefined || e.button === 0)) {
+      lastDownPos = { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+  };
+  document.addEventListener('pointerdown', recordDown);
+  document.addEventListener('mousedown', recordDown);
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) {
+      rightTracker.reset();
+      return;
+    }
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.next !== 'function') return;
+    if (!ctx || typeof ctx.prev !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
 
     e.preventDefault();
     if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.next();
+      closeSelectionTranslatePopover();
+      ctx.prev();
     }
   });
 
@@ -9234,15 +9592,26 @@ function initQuickGestures(callbacks = {}) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
 
+    const x = e.clientX || 0;
+    const y = e.clientY || 0;
+    const wasDrag = Boolean(lastDownPos && Math.hypot(x - lastDownPos.x, y - lastDownPos.y) > 8);
+    lastDownPos = null;
+    if (wasDrag || hasActiveTextSelection()) {
+      leftTracker.reset();
+      return;
+    }
+
     const ctx = resolveQuickGestureContext();
-    if (!ctx || typeof ctx.prev !== 'function') return;
+    if (!ctx || typeof ctx.next !== 'function') return;
     if (!isTargetInsideContext(e.target, ctx)) return;
     if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
-    if (isSelectionTranslatePopoverOpen()) return;
 
-    if (leftTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      clearSelectionSilently();
-      ctx.prev();
+    const isTrackedDouble = leftTracker.register(ctx.id, x, y);
+    const isNativeDouble = e.detail === 2;
+    if (isTrackedDouble || isNativeDouble) {
+      leftTracker.reset();
+      closeSelectionTranslatePopover();
+      ctx.next();
     }
   });
 }
@@ -10307,6 +10676,7 @@ function clinicalEnsureDelegatedListeners() {
   });
 
   document.addEventListener('contextmenu', (e) => {
+    if (hasActiveTextSelection()) return;
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
     const optEl = target.closest('[data-clinical-opt="true"]');
@@ -11374,7 +11744,10 @@ function verifySequentialSubQuestion(subQ) {
   });
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   renderClinicalExplanationArea(subQ, isCorrect, correctLetters.join(', '));
 
@@ -11538,7 +11911,8 @@ function renderClinicalSequentialView() {
     if (croqContainer) croqContainer.style.display = 'none';
     if (optionsContainer) {
       optionsContainer.style.display = 'flex';
-      optionsContainer.style.pointerEvents = isAlreadyEvaluated ? 'none' : 'auto';
+      optionsContainer.style.pointerEvents = 'auto';
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
     }
     if (btnSubmitAnswer) btnSubmitAnswer.style.display = 'flex';
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
@@ -11547,6 +11921,9 @@ function renderClinicalSequentialView() {
       : `Mode Cas Clinique Séquentiel • Question ${curNum}/${total}`;
 
     renderOptionsList(subQ.options || []);
+    if (optionsContainer) {
+      optionsContainer.classList?.toggle('is-answered-readonly', isAlreadyEvaluated);
+    }
 
     if (isAlreadyEvaluated) {
       const correctOptions = (subQ.options || []).filter(o => o.is_correct);
@@ -12331,7 +12708,10 @@ function teardownClinicalRunView() {
   if (btnClinicalSaveNext) btnClinicalSaveNext.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   const scrollContainer = document.getElementById('arena-clinical-scroll-container');
   if (scrollContainer) {
@@ -14024,7 +14404,10 @@ function loadNextArenaQuestion() {
     btnClinicalSaveNext.style.display = 'none';
     btnClinicalSaveNext.disabled = true;
   }
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'auto';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.remove('is-answered-readonly');
+  }
 
   if (curQ.is_croq) {
     if (optionsContainer) optionsContainer.style.display = 'none';
@@ -14057,12 +14440,23 @@ function loadNextArenaQuestion() {
   refreshLucide(views.arena);
 }
 
+function isActiveArenaQuestionLocked() {
+  if (appState.isCurrentQuestionAnswered) return true;
+  if (appState.isClinicalRunActive && appState.clinicalRunState?.mode === 'sequential') {
+    const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
+    if (subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]) return true;
+  }
+  return false;
+}
+
 function renderOptionsList(options) {
   const container = document.getElementById('arena-options-container');
   if (!container) return;
   container.innerHTML = '';
+  container.style.pointerEvents = 'auto';
+  container.classList?.toggle('is-answered-readonly', isActiveArenaQuestionLocked());
   appState.eliminatedOptionIds?.clear();
-  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 36 });
+  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
@@ -14090,26 +14484,50 @@ function renderOptionsList(options) {
     }
 
     item.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
+      if (isActiveArenaQuestionLocked()) return;
       e.preventDefault();
       toggleOptionElimination(item);
     });
+
+    let downPos = null;
+    const recordItemDown = (e) => {
+      if (e && (e.button === undefined || e.button === 0)) {
+        downPos = { x: e.clientX || 0, y: e.clientY || 0 };
+      }
+    };
+    item.addEventListener('pointerdown', recordItemDown);
+    item.addEventListener('mousedown', recordItemDown);
 
     item.addEventListener('click', (e) => {
       if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.btn-option-eliminate')) {
         return;
       }
-      if (hasActiveTextSelection()) return;
 
-      if (isQuickGesturesEnabled() && !appState.isCurrentQuestionAnswered && !appState.isEvaluating) {
-        const isDoubleTap = optionTapTracker.register(optId, e?.clientX || 0, e?.clientY || 0);
+      if (hasActiveTextSelection()) {
+        optionTapTracker.reset();
+        return;
+      }
+
+      if (isActiveArenaQuestionLocked()) return;
+
+      const x = e?.clientX || 0;
+      const y = e?.clientY || 0;
+      const wasDrag = Boolean(downPos && Math.hypot(x - downPos.x, y - downPos.y) > 8);
+      downPos = null;
+
+      if (isQuickGesturesEnabled() && !appState.isEvaluating && !wasDrag) {
+        const isDoubleTap = optionTapTracker.register(optId, x, y) || (e?.detail === 2);
         if (isDoubleTap) {
+          optionTapTracker.reset();
           ensureOptionSelected(item);
-          try {
-            window.getSelection?.()?.removeAllRanges?.();
-          } catch {}
+          closeSelectionTranslatePopover();
+          e?.stopPropagation?.();
           handleSubmitQcm();
           return;
         }
+      } else if (wasDrag) {
+        optionTapTracker.reset();
       }
 
       toggleOptionSelection(item);
@@ -14372,7 +14790,10 @@ function handleAnswerSuccess(score = null, _feedback = null, customLetters = nul
   if (btnSnoozeSuccess) btnSnoozeSuccess.style.display = 'none';
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (curQ.options) {
     document.querySelectorAll('.option-item').forEach(el => {
@@ -14463,7 +14884,10 @@ async function handleAnswerFailure(userAnswerLetters, correctAnswerText, isCroq 
   }
 
   const optionsContainer = document.getElementById('arena-options-container');
-  if (optionsContainer) optionsContainer.style.pointerEvents = 'none';
+  if (optionsContainer) {
+    optionsContainer.style.pointerEvents = 'auto';
+    optionsContainer.classList?.add('is-answered-readonly');
+  }
 
   if (targetQuestion.options) {
     document.querySelectorAll('.option-item').forEach(el => {
@@ -15691,6 +16115,14 @@ function notebookBindDelegatedEvents() {
   if (notebookUiBound || typeof document === 'undefined') return;
   notebookUiBound = true;
 
+  const openExportBtn = document.getElementById('btn-open-notebook-export');
+  if (openExportBtn) {
+    openExportBtn.addEventListener('click', () => {
+      openNotebookExportModal();
+    });
+  }
+  bindNotebookExportModalControls();
+
   const statusFilterEl = document.getElementById('notebook-status-filter');
   if (statusFilterEl) {
     statusFilterEl.addEventListener('click', (e) => {
@@ -16297,6 +16729,330 @@ function applyChapterSelection() {
   closeChaptersModal();
   updateDashboardUI();
   appState.firebaseSyncService?.triggerAutoPush?.();
+}
+
+// ============================================================================
+// NOTEBOOK JSON EXPORT CUSTOMIZER MODAL
+// ============================================================================
+let notebookExportModalBound = false;
+let notebookExportCatalog = [];
+let notebookExportState = {
+  moduleIds: new Set(),
+  chapterKeys: new Set(),
+  statuses: new Set(['all']),
+  types: new Set(NOTEBOOK_EXPORT_TYPES),
+  chapterSearch: ''
+};
+
+function syncNotebookExportPillsUI() {
+  const statusWrap = document.getElementById('notebook-export-status-pills');
+  if (statusWrap) {
+    statusWrap.querySelectorAll('[data-export-status]').forEach(btn => {
+      const val = btn.getAttribute('data-export-status');
+      const active = notebookExportState.statuses.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  const typeWrap = document.getElementById('notebook-export-type-pills');
+  if (typeWrap) {
+    typeWrap.querySelectorAll('[data-export-type]').forEach(btn => {
+      const val = btn.getAttribute('data-export-type');
+      const active = notebookExportState.types.has(val);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+}
+
+function getCurrentExportSelection() {
+  return {
+    moduleIds: Array.from(notebookExportState.moduleIds),
+    chapterKeys: notebookExportState.chapterKeys,
+    statuses: Array.from(notebookExportState.statuses),
+    types: Array.from(notebookExportState.types)
+  };
+}
+
+function updateNotebookExportPreview() {
+  const summaryEl = document.getElementById('notebook-export-summary');
+  const confirmBtn = document.getElementById('btn-confirm-notebook-export');
+  const payload = buildNotebookExportPayload(getCurrentExportSelection());
+  const { totalQuestions, totalAnalyses, totalChapters } = payload.summary;
+
+  if (summaryEl) {
+    if (totalQuestions === 0) {
+      summaryEl.innerHTML = `<span class="notebook-export-empty-msg">Aucune question ne correspond à cette sélection.</span>`;
+    } else {
+      summaryEl.innerHTML = `
+        <span>
+          Sélection : <strong>${totalQuestions}</strong> question${totalQuestions > 1 ? 's' : ''}
+          (${totalAnalyses} analyse${totalAnalyses > 1 ? 's' : ''} • ${totalChapters} cours)
+        </span>
+      `;
+    }
+  }
+  if (confirmBtn) {
+    confirmBtn.disabled = totalQuestions === 0;
+  }
+}
+
+function renderNotebookExportChaptersList() {
+  const listEl = document.getElementById('notebook-export-chapters-list');
+  if (!listEl) return;
+
+  const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+  const activeModules = notebookExportCatalog.filter(m => notebookExportState.moduleIds.has(m.moduleId));
+
+  if (activeModules.length === 0) {
+    listEl.innerHTML = `<div class="notebook-export-empty-hint">Cochez au moins un module pour afficher ses cours.</div>`;
+    return;
+  }
+
+  let html = '';
+  let visibleCount = 0;
+
+  activeModules.forEach(mod => {
+    const matchingChaps = mod.chapters.filter(ch =>
+      !query || ch.chapterTitle.toLowerCase().includes(query)
+    );
+    if (matchingChaps.length === 0) return;
+
+    if (activeModules.length > 1) {
+      html += `<div class="notebook-export-module-divider">${escapeHtml(mod.shortTitle)}</div>`;
+    }
+
+    matchingChaps.forEach(ch => {
+      visibleCount += 1;
+      const checked = notebookExportState.chapterKeys.has(ch.chapterKey);
+      html += `
+        <label class="notebook-export-chap-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" class="notebook-export-chap-cb" data-chapter-key="${escapeHtml(ch.chapterKey)}" ${checked ? 'checked' : ''}>
+          <span class="notebook-export-chap-title">${escapeHtml(ch.chapterTitle)}</span>
+          <span class="notebook-export-chap-badge">${ch.totalQuestions} Q • ${ch.totalNotes} note${ch.totalNotes > 1 ? 's' : ''}</span>
+        </label>
+      `;
+    });
+  });
+
+  if (visibleCount === 0) {
+    html = `<div class="notebook-export-empty-hint">Aucun cours avec des notes ne correspond à votre recherche.</div>`;
+  }
+
+  listEl.innerHTML = html;
+}
+
+function renderNotebookExportModulesList() {
+  const listEl = document.getElementById('notebook-export-modules-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = notebookExportCatalog.map(mod => {
+    const checked = notebookExportState.moduleIds.has(mod.moduleId);
+    return `
+      <label class="notebook-export-mod-item ${checked ? 'checked' : ''}">
+        <input type="checkbox" class="notebook-export-mod-cb" data-module-id="${escapeHtml(mod.moduleId)}" ${checked ? 'checked' : ''}>
+        <span class="notebook-export-mod-info">
+          <span class="notebook-export-mod-name">${escapeHtml(mod.shortTitle)}</span>
+          <span class="notebook-export-mod-meta">${mod.totalQuestions} Q • ${mod.totalNotes} note${mod.totalNotes > 1 ? 's' : ''}</span>
+        </span>
+      </label>
+    `;
+  }).join('');
+}
+
+function closeNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (modal) closeModal(modal);
+}
+
+function openNotebookExportModal() {
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+
+  bindNotebookExportModalControls();
+  notebookExportCatalog = getAvailableExportCatalog();
+
+  const activeModId = getActiveModuleId();
+  notebookExportState.moduleIds = new Set([activeModId]);
+  notebookExportState.chapterKeys = new Set();
+  const activeModEntry = notebookExportCatalog.find(m => m.moduleId === activeModId);
+  if (activeModEntry) {
+    activeModEntry.chapters.forEach(ch => {
+      if (!notebookSelectedChapter || ch.chapterTitle === notebookSelectedChapter) {
+        notebookExportState.chapterKeys.add(ch.chapterKey);
+      }
+    });
+  }
+
+  notebookExportState.statuses = new Set([notebookStatusFilter || 'all']);
+  notebookExportState.types = new Set(NOTEBOOK_EXPORT_TYPES);
+  notebookExportState.chapterSearch = '';
+
+  const searchInput = document.getElementById('notebook-export-chapter-search');
+  if (searchInput) searchInput.value = '';
+
+  renderNotebookExportModulesList();
+  renderNotebookExportChaptersList();
+  syncNotebookExportPillsUI();
+  updateNotebookExportPreview();
+
+  openModal(modal, {
+    initialFocusSelector: '#btn-close-notebook-export',
+    onClose: closeNotebookExportModal
+  });
+  refreshLucide(modal);
+}
+
+function bindNotebookExportModalControls() {
+  if (notebookExportModalBound || typeof document === 'undefined') return;
+  const modal = document.getElementById('modal-notebook-export');
+  if (!modal) return;
+  notebookExportModalBound = true;
+
+  document.getElementById('btn-close-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+  document.getElementById('btn-cancel-notebook-export')?.addEventListener('click', closeNotebookExportModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeNotebookExportModal();
+  });
+
+  const modulesList = document.getElementById('notebook-export-modules-list');
+  modulesList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-mod-cb')) return;
+    const modId = cb.getAttribute('data-module-id');
+    const modEntry = notebookExportCatalog.find(m => m.moduleId === modId);
+    if (cb.checked) {
+      notebookExportState.moduleIds.add(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    } else {
+      notebookExportState.moduleIds.delete(modId);
+      modEntry?.chapters.forEach(ch => notebookExportState.chapterKeys.delete(ch.chapterKey));
+    }
+    cb.closest('.notebook-export-mod-item')?.classList.toggle('checked', cb.checked);
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  const chaptersList = document.getElementById('notebook-export-chapters-list');
+  chaptersList?.addEventListener('change', (e) => {
+    const cb = e.target;
+    if (!cb || !cb.classList.contains('notebook-export-chap-cb')) return;
+    const key = cb.getAttribute('data-chapter-key');
+    if (cb.checked) {
+      notebookExportState.chapterKeys.add(key);
+    } else {
+      notebookExportState.chapterKeys.delete(key);
+    }
+    cb.closest('.notebook-export-chap-item')?.classList.toggle('checked', cb.checked);
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-modules')?.addEventListener('click', () => {
+    notebookExportCatalog.forEach(m => {
+      notebookExportState.moduleIds.add(m.moduleId);
+      m.chapters.forEach(ch => notebookExportState.chapterKeys.add(ch.chapterKey));
+    });
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-modules')?.addEventListener('click', () => {
+    notebookExportState.moduleIds.clear();
+    notebookExportState.chapterKeys.clear();
+    renderNotebookExportModulesList();
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-select-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.add(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-export-deselect-all-chapters')?.addEventListener('click', () => {
+    const query = (notebookExportState.chapterSearch || '').trim().toLowerCase();
+    notebookExportCatalog
+      .filter(m => notebookExportState.moduleIds.has(m.moduleId))
+      .forEach(m => {
+        m.chapters.forEach(ch => {
+          if (!query || ch.chapterTitle.toLowerCase().includes(query)) {
+            notebookExportState.chapterKeys.delete(ch.chapterKey);
+          }
+        });
+      });
+    renderNotebookExportChaptersList();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-chapter-search')?.addEventListener('input', (e) => {
+    notebookExportState.chapterSearch = e.target.value || '';
+    renderNotebookExportChaptersList();
+  });
+
+  document.getElementById('notebook-export-status-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-status]');
+    if (!btn) return;
+    const status = btn.getAttribute('data-export-status');
+    if (status === 'all') {
+      notebookExportState.statuses = new Set(['all']);
+    } else {
+      notebookExportState.statuses.delete('all');
+      if (notebookExportState.statuses.has(status)) {
+        notebookExportState.statuses.delete(status);
+      } else {
+        notebookExportState.statuses.add(status);
+      }
+      if (notebookExportState.statuses.size === 0) {
+        notebookExportState.statuses.add('all');
+      }
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('notebook-export-type-pills')?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-export-type]');
+    if (!btn) return;
+    const type = btn.getAttribute('data-export-type');
+    if (notebookExportState.types.has(type)) {
+      if (notebookExportState.types.size > 1) {
+        notebookExportState.types.delete(type);
+      }
+    } else {
+      notebookExportState.types.add(type);
+    }
+    syncNotebookExportPillsUI();
+    updateNotebookExportPreview();
+  });
+
+  document.getElementById('btn-confirm-notebook-export')?.addEventListener('click', () => {
+    try {
+      const payload = buildNotebookExportPayload(getCurrentExportSelection());
+      if (!payload || payload.summary.totalQuestions === 0) {
+        showAppToast('Aucune question à extraire pour cette sélection.', 'info');
+        return;
+      }
+      const filename = downloadNotebookJsonFile(payload);
+      closeNotebookExportModal();
+      showAppToast(`📥 Extraction JSON téléchargée (${filename}) — ${payload.summary.totalQuestions} question(s).`, { type: 'success' });
+    } catch (err) {
+      console.error('Notebook export failed:', err);
+      showAppToast('❌ Échec de l\'extraction JSON du carnet.', { type: 'error' });
+    }
+  });
 }
 
 
@@ -20691,6 +21447,7 @@ function initExamSimView(callbacks = {}) {
     });
 
     questionAreaEl.addEventListener('contextmenu', (e) => {
+      if (hasActiveTextSelection()) return;
       const optEl = e.target && typeof e.target.closest === 'function'
         ? e.target.closest('[data-exam-action="toggle-opt"]')
         : null;

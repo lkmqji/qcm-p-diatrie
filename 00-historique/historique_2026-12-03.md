@@ -48,3 +48,54 @@
   - Repositionnement en haut de `#arena-clinical-sequential-stepper` (`Précédente` / `Suivante`) dans les cas cliniques séquentiels et en révision d'historique.
   - **Gestes Rapides Souris / Tactile** (`src/utils/quickGestures.js`) : double-appui rapide sur une option pour la sélectionner et valider immédiatement (`handleSubmitQcm()`), et en correction / `#modal-error` / historique / cas clinique séquentiel / Concours Blanc actif : **double clic droit** = Suivant et **double clic gauche** = Précédent distinct, avec réglage On/Off dans Paramètres, backup v3 et sync Firestore.
 - **Déploiement** : Compilation du bundle (`node build-bundle.cjs`), synchronisation Capacitor (`npx cap sync android`), build APK local (`build-apk.bat`), validation (`node -c` + `npm test` 92/92) et publication sur GitHub (`main` + tag `v1.7.4`) pour Vercel & GitHub Actions Release.
+
+
+
+## 21:13 — Inversion Double Clic Gauche (Suivant) / Double Clic Droit (Précédent)
+- **Mise à jour `src/utils/quickGestures.js`** : inversion des actions de navigation en mode correction, `#modal-error`, historique, cas clinique séquentiel évalué, `#modal-clinical-case-summary` et Concours Blanc actif : **double clic gauche** déclenche `ctx.next()` (Suivant) et **double clic droit** déclenche `ctx.prev()` (Précédent).
+- **UI & Documentation** : mise à jour des libellés dans `#modal-settings` et `#modal-shortcuts` (`template.html`) ainsi que dans `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Tests & Build** : ajout d'un test dédié dans `tests/quickGestures.test.js`, reconstruction du bundle (`node build-bundle.cjs`) et exécution complète de `npm test`.
+
+
+
+## 21:18 — Correction gestes rapides sur les zones de texte (sélection de mot au double-clic)
+- **Correctif `src/views/arenaView.js`** : dans `renderOptionsList()`, la détection de double-appui sur une option (`optionTapTracker` à `480 ms` + `e.detail === 2`, hors glissé `> 8 px`) est désormais évaluée **avant** la garde `hasActiveTextSelection()`, ce qui permet au double-clic sur le texte d'une proposition (`.option-text`) de fonctionner exactement comme sur l'espace vide, tout en préservant le surlignage glissé pour le traducteur. Ajout de `e.stopPropagation()` pour empêcher le 2e clic de passer instantanément la correction juste après la soumission.
+- **Correctif `src/utils/quickGestures.js`** : ajout du suivi `pointerdown`/`mousedown` pour distinguer un clic-glissé (`> 8 px`, réservé au traducteur au surlignage) d'un double-clic sur un mot (`≤ 8 px`), alignement des seuils à `480 ms` / `36 px`, prise en charge de `e.detail === 2`, et suppression du blocage lié à l'ancien état ouvert du popover de traduction (seul le clic *dans* `.selection-translate-popover` reste exclu).
+- **Tests & Build** : ajout des assertions anti-glissé et `detail === 2` dans `tests/quickGestures.test.js`, reconstruction du bundle (`node build-bundle.cjs`) et validation complète (`npm test`).
+
+
+
+## 21:21 — Priorité stricte à la sélection de texte sur les gestes rapides
+- **`src/views/arenaView.js` & `src/utils/quickGestures.js`** : restauration de la garde `if (hasActiveTextSelection())` **avant** toute détection de double-appui ou double-clic (`click` et `contextmenu`) et suppression de l'effacement automatique de sélection (`clearSelectionSilently`). Lorsqu'un utilisateur double-clique sur un mot dans un texte, le mot reste sélectionné (traducteur au surlignage + menu contextuel natif Copier disponibles) et les gestes rapides ne se déclenchent que hors sélection de texte (espaces vides / zones non sélectionnables).
+- **Tests & Build** : ajout d'une assertion dédiée dans `tests/quickGestures.test.js`, reconstruction du bundle (`node build-bundle.cjs`), vérification syntaxique (`node -c`) et exécution complète de `npm test`.
+
+
+
+## 21:25 — Sélection de texte prioritaire généralisée partout (Arène corrigée, Cas cliniques & Concours Blanc)
+- **Suppression des `pointer-events: none` bloquants sur les options corrigées** :
+  - `src/views/arenaView.js` (`handleAnswerSuccess`, `handleAnswerFailure`) & `src/views/clinicalCaseView.js` (`verifySequentialSubQuestion`, `renderClinicalSequentialView`, `teardownClinicalRunView`) : remplacement de `optionsContainer.style.pointerEvents = 'none'` par la classe `.is-answered-readonly` et le garde-fou `isActiveArenaQuestionLocked()` dans `renderOptionsList()`, permettant de double-cliquer / surligner le texte des propositions même après validation tout en gardant les clics sur l'espace vide disponibles pour les gestes rapides.
+  - `src/style.css` : suppression de `pointer-events: none` sur `.clinical-card.is-pre-cleaned .clinical-card-opt-item`, ajout de `.options-list.is-answered-readonly` / `.option-item.read-only` et `user-select: text` sur `.clinical-card-opt-text`.
+- **Garde `hasActiveTextSelection()` sur tous les `contextmenu`** :
+  - Ajout de `if (hasActiveTextSelection()) return;` avant `e.preventDefault()` dans `src/views/arenaView.js` (`.option-item`), `src/views/clinicalCaseView.js` (`[data-clinical-opt="true"]`) et `src/views/examSimView.js` (`[data-exam-action="toggle-opt"]`) afin que le clic droit sur un texte sélectionné conserve le menu natif Copier partout.
+- **Build & Validation** : reconstruction du bundle (`node build-bundle.cjs`), vérification syntaxique (`node -c`) et exécution complète de `npm test`.
+
+
+## 21:32 — Extraction JSON Personnalisée du Carnet de Raisonnement IA (`#btn-open-notebook-export` & `#modal-notebook-export`)
+- **Nouveau service `src/services/notebookExport.js`** :
+  - `collectModuleNotebookSnapshot(moduleId)` & `getAvailableExportCatalog()` : agrégation multi-modules des fiches du Carnet (`queueEngine.getReasoningNotes(moduleId)`), avec hydratation exacte des métadonnées (`stats`, `flaggedQuestions`, `personalNotes`) depuis `localStorage` pour les modules non actifs.
+  - `buildNotebookExportPayload(selection)` : filtrage combiné multi-modules, multi-cours (clé `moduleId::chapterTitle` anti-collision), statuts (`all`, `unmastered`, `mastered`, `no-ai`, `flagged`) et types (`qcm`, `croq`, `clinical_case`), générant un fichier JSON structuré (`schema: pediadrill.notebook.export.v1`, `summary`, `modules -> chapters -> questions -> attempts`).
+  - `downloadNotebookJsonFile(payload)` : téléchargement direct via `Blob` + URL temporaire révoquée proprement.
+- **UI & Modale accessible (`template.html`, `src/views/notebookView.js`, `src/style.css`)** :
+  - Ajout du bouton `#btn-open-notebook-export` dans `.notebook-top-bar` à côté de `#notebook-module-nav`.
+  - Ajout de la modale `#modal-notebook-export` (gérée via `openModal`/`closeModal`) avec cases à cocher multi-modules & multi-cours, recherche de cours, boutons *Tout cocher / Tout décocher*, pilules de statut/type et compteur dynamique en temps réel avant téléchargement.
+- **Bundle & Tests (`tests/notebookExport.test.js`)** :
+  - Ajout de `src/services/notebookExport.js` dans `build-bundle.cjs`, reconstruction du bundle (`node build-bundle.cjs`) et passage de **95/95 tests** (`npm test`).
+
+
+
+## 21:54 — Release v1.7.5 (versionCode 42)
+- **Incrémentation de version** : `1.7.4` → `1.7.5` (`versionCode` `41` → `42`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Contenu de la release** :
+  - **Gestes rapides & sélection de texte** (`src/utils/quickGestures.js`, `src/views/arenaView.js`, `src/views/clinicalCaseView.js`, `src/views/examSimView.js`, `src/style.css`) : inversion double clic gauche (Suivant) / double clic droit (Précédent), priorité stricte à la sélection de texte (`hasActiveTextSelection()`), et suppression des `pointer-events: none` bloquants sur les options corrigées.
+  - **Extraction JSON personnalisée du Carnet de Raisonnement IA** (`src/services/notebookExport.js`, `src/views/notebookView.js`, `#modal-notebook-export`) : export multi-modules, multi-cours, filtré par statuts et types avec compteur temps réel et tests unitaires (`tests/notebookExport.test.js`).
+- **Déploiement** : Compilation du bundle (`node build-bundle.cjs`), synchronisation Capacitor (`npx cap sync android`), build APK local (`build-apk.bat`), validation (`node -c` + `npm test`) et publication sur GitHub (`main` + tag `v1.7.5`) pour Vercel & GitHub Actions Release.
