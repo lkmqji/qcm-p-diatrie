@@ -1362,6 +1362,7 @@ ${expText}`;
       clinicalCaseMode: 'sequential',
       highlightTranslateEnabled: true,
       highlightTranslateLang: 'ar',
+      quickGesturesEnabled: true,
       theme: 'dark',
       fontSize: 'md',
       customDailyGoal: null
@@ -1373,6 +1374,7 @@ ${expText}`;
           clinicalCaseMode: localStorage.getItem('pedia_clinical_case_mode') || 'sequential',
           highlightTranslateEnabled: localStorage.getItem('pedia_translate_enabled') !== 'false',
           highlightTranslateLang: localStorage.getItem('pedia_translate_lang') || 'ar',
+          quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
           theme: localStorage.getItem('pedia_theme') || 'dark',
           fontSize: localStorage.getItem('pedia_font_size') || 'md',
           customDailyGoal: (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null
@@ -1534,6 +1536,9 @@ ${expText}`;
             }
             if (typeof s.highlightTranslateLang === 'string' && s.highlightTranslateLang) {
               localStorage.setItem('pedia_translate_lang', s.highlightTranslateLang);
+            }
+            if (typeof s.quickGesturesEnabled === 'boolean') {
+              localStorage.setItem('pedia_quick_gestures_enabled', s.quickGesturesEnabled ? 'true' : 'false');
             }
             if (s.theme === 'light' || s.theme === 'dark') {
               localStorage.setItem('pedia_theme', s.theme);

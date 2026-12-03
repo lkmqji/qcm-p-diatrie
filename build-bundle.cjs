@@ -49,6 +49,7 @@ const orderedSourceFiles = [
   ['src', 'utils', 'uiDialogs.js'],
   ['src', 'state', 'appState.js'],
   ['src', 'utils', 'selectionTranslator.js'],
+  ['src', 'utils', 'quickGestures.js'],
   ['src', 'views', 'dashboardView.js'],
   ['src', 'views', 'clinicalCaseView.js'],
   ['src', 'views', 'arenaView.js'],

@@ -12,8 +12,10 @@ import {
   getDomViews,
   getDomModals,
   getReadingPrefs,
-  setReadingPrefs
+  setReadingPrefs,
+  isQuickGesturesEnabled
 } from '../state/appState.js';
+import { createDoubleTapTracker } from '../utils/quickGestures.js';
 import { hydrateNote, findQuestionGlobally } from '../services/queueEngine.js';
 import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
@@ -1190,6 +1192,29 @@ window.navigateHistoryPrev = function() {
   }
 };
 
+export function navigateToDistinctPreviousQuestion() {
+  if (!Array.isArray(appState.answeredHistory) || appState.answeredHistory.length === 0) {
+    showAppToast("Aucune question précédente dans l'historique.", { type: 'info', durationMs: 2000 });
+    return false;
+  }
+  if (appState.historyCursor === -1) {
+    if (appState.answeredHistory.length >= 2) {
+      appState.historyCursor = 1;
+      renderHistoryQuestion(appState.answeredHistory[1]);
+      return true;
+    }
+    showAppToast("Aucune question précédente dans l'historique.", { type: 'info', durationMs: 2000 });
+    return false;
+  }
+  if (appState.historyCursor < appState.answeredHistory.length - 1) {
+    appState.historyCursor++;
+    renderHistoryQuestion(appState.answeredHistory[appState.historyCursor]);
+    return true;
+  }
+  showAppToast("Début de l'historique récent atteint.", { type: 'info', durationMs: 2000 });
+  return false;
+}
+
 window.navigateHistoryNext = function() {
   if (appState.historyCursor > 0) {
     appState.historyCursor--;
@@ -1509,11 +1534,13 @@ export function renderOptionsList(options) {
   if (!container) return;
   container.innerHTML = '';
   appState.eliminatedOptionIds?.clear();
+  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 36 });
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
     item.className = 'option-item';
-    item.dataset.optId = String(opt.id !== undefined ? opt.id : idx);
+    const optId = String(opt.id !== undefined ? opt.id : idx);
+    item.dataset.optId = optId;
     const letter = opt.letter || String.fromCharCode(65 + idx);
     item.dataset.letter = letter;
     item.setAttribute('tabindex', '0');
@@ -1544,6 +1571,19 @@ export function renderOptionsList(options) {
         return;
       }
       if (hasActiveTextSelection()) return;
+
+      if (isQuickGesturesEnabled() && !appState.isCurrentQuestionAnswered && !appState.isEvaluating) {
+        const isDoubleTap = optionTapTracker.register(optId, e?.clientX || 0, e?.clientY || 0);
+        if (isDoubleTap) {
+          ensureOptionSelected(item);
+          try {
+            window.getSelection?.()?.removeAllRanges?.();
+          } catch {}
+          handleSubmitQcm();
+          return;
+        }
+      }
+
       toggleOptionSelection(item);
     });
 
@@ -1562,14 +1602,46 @@ export function renderOptionsList(options) {
   });
 }
 
+function syncOptionSubmitButtonsState() {
+  const btnSubmit = document.getElementById('btn-submit-answer');
+  if (btnSubmit) {
+    btnSubmit.disabled = appState.selectedOptionIds.size === 0;
+  }
+
+  const btnClinicalSave = document.getElementById('btn-clinical-save-next');
+  if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
+    btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
+  }
+}
+
+export function ensureOptionSelected(itemElement) {
+  if (!itemElement) return;
+  const optId = itemElement.dataset.optId;
+
+  if (appState.eliminatedOptionIds?.has(optId) || itemElement.classList?.contains?.('is-eliminated')) {
+    appState.eliminatedOptionIds?.delete(optId);
+    itemElement.classList?.remove('is-eliminated');
+    const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  if (!appState.selectedOptionIds.has(optId)) {
+    appState.selectedOptionIds.add(optId);
+    itemElement.classList.add('selected');
+    itemElement.setAttribute?.('aria-checked', 'true');
+  }
+
+  syncOptionSubmitButtonsState();
+}
+
 export function toggleOptionSelection(itemElement) {
   if (!itemElement) return;
   const optId = itemElement.dataset.optId;
 
   // Selecting an eliminated option un-eliminates it smoothly
-  if (appState.eliminatedOptionIds?.has(optId)) {
-    appState.eliminatedOptionIds.delete(optId);
-    itemElement.classList.remove('is-eliminated');
+  if (appState.eliminatedOptionIds?.has(optId) || itemElement.classList?.contains?.('is-eliminated')) {
+    appState.eliminatedOptionIds?.delete(optId);
+    itemElement.classList?.remove('is-eliminated');
     const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
     if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
   }
@@ -1584,15 +1656,7 @@ export function toggleOptionSelection(itemElement) {
     itemElement.setAttribute?.('aria-checked', 'true');
   }
 
-  const btnSubmit = document.getElementById('btn-submit-answer');
-  if (btnSubmit) {
-    btnSubmit.disabled = appState.selectedOptionIds.size === 0;
-  }
-
-  const btnClinicalSave = document.getElementById('btn-clinical-save-next');
-  if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
-    btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
-  }
+  syncOptionSubmitButtonsState();
 }
 
 export function selectOptionByIndex(index) {

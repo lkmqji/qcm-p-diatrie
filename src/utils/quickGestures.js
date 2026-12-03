@@ -1,0 +1,287 @@
+// ============================================================================
+// Gestes Rapides Souris & Tactile (Double-appui option + Double-clic Navigation)
+// ============================================================================
+import {
+  appState,
+  getDomModals,
+  isQuickGesturesEnabled
+} from '../state/appState.js';
+import { isAnyModalOpen, closeModal } from './uiDialogs.js';
+import {
+  isSelectionTranslatePopoverOpen,
+  closeSelectionTranslatePopover
+} from './selectionTranslator.js';
+
+const EXCLUDED_GESTURE_SELECTORS = [
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  'label',
+  'summary',
+  '[contenteditable="true"]',
+  '[role="button"]',
+  '.btn-option-eliminate',
+  '#arena-ai-chatbox',
+  '#btn-arena-ai-chat',
+  '#arena-personal-note-box',
+  '.selection-translate-popover',
+  '.medical-media-card',
+  '.media-lightbox-overlay',
+  '.arena-top-bar',
+  '.arena-session-hud',
+  '.clinical-run-bar',
+  '.arena-actions-bar',
+  '.clinical-sequential-stepper-wrap',
+  '.modal-header',
+  '.exam-sim-nav-panel',
+  '.exam-sim-footer',
+  '.exam-sim-header',
+  '.exam-sim-case-stepper',
+  '.exam-sim-media-row'
+];
+
+let quickGesturesInitialized = false;
+let quickGestureCallbacks = {};
+
+/**
+ * Pure double-tap / double-click detector based on target key, time delta, and pointer distance.
+ */
+export function createDoubleTapTracker({ maxDelayMs = 340, maxDistPx = 28 } = {}) {
+  let lastTap = null;
+
+  return {
+    register(key, x = 0, y = 0, now = Date.now()) {
+      const safeKey = key === undefined || key === null ? '' : String(key);
+      const safeX = Number.isFinite(Number(x)) ? Number(x) : 0;
+      const safeY = Number.isFinite(Number(y)) ? Number(y) : 0;
+
+      if (
+        lastTap &&
+        lastTap.key === safeKey &&
+        (now - lastTap.time) <= maxDelayMs &&
+        Math.hypot(safeX - lastTap.x, safeY - lastTap.y) <= maxDistPx
+      ) {
+        lastTap = null;
+        return true;
+      }
+
+      lastTap = { key: safeKey, x: safeX, y: safeY, time: now };
+      return false;
+    },
+    reset() {
+      lastTap = null;
+    }
+  };
+}
+
+function normalizeEventElement(target) {
+  if (!target) return null;
+  if (target.nodeType === 3) return target.parentElement || null;
+  return target;
+}
+
+export function isGestureExcludedTarget(target, extraSelectors = []) {
+  const el = normalizeEventElement(target);
+  if (!el || typeof el.closest !== 'function') return true;
+  if (EXCLUDED_GESTURE_SELECTORS.some(sel => Boolean(el.closest(sel)))) {
+    return true;
+  }
+  if (Array.isArray(extraSelectors) && extraSelectors.length > 0) {
+    if (extraSelectors.some(sel => Boolean(el.closest(sel)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function clearSelectionSilently() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
+      const sel = window.getSelection();
+      if (sel && typeof sel.removeAllRanges === 'function') {
+        sel.removeAllRanges();
+      }
+    }
+  } catch {}
+  try {
+    closeSelectionTranslatePopover();
+  } catch {}
+}
+
+function isModalVisible(modalEl) {
+  return Boolean(modalEl && modalEl.style && modalEl.style.display === 'flex');
+}
+
+export function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
+  if (!isQuickGesturesEnabled()) return null;
+
+  const modals = getDomModals();
+  if (isModalVisible(modals.confirm)) return null;
+
+  if (typeof document !== 'undefined') {
+    const lightbox = document.getElementById('media-lightbox-modal');
+    if (isModalVisible(lightbox)) return null;
+  }
+
+  // 1. Error modal (#modal-error)
+  if (isModalVisible(modals.error)) {
+    return {
+      id: 'error-modal',
+      containerSelector: '#modal-error .modal-content',
+      extraExcluded: [],
+      next: () => callbacks.closeErrorModalAndContinue?.(),
+      prev: () => {
+        if (modals.error) closeModal(modals.error);
+        callbacks.navigateToDistinctPreviousQuestion?.();
+      }
+    };
+  }
+
+  // 2. Clinical Case Summary modal (#modal-clinical-case-summary)
+  if (isModalVisible(modals.clinicalSummary)) {
+    return {
+      id: 'clinical-summary-modal',
+      containerSelector: '#modal-clinical-case-summary .modal-content',
+      extraExcluded: [],
+      next: () => {
+        if (typeof window !== 'undefined') window.closeClinicalCaseSummaryModal?.();
+      },
+      prev: null
+    };
+  }
+
+  // 3. Exam Simulator modal (#modal-exam-sim) in active phase
+  if (isModalVisible(modals.examSim) && callbacks.isExamSimActive?.()) {
+    return {
+      id: 'exam-sim',
+      containerSelector: '#modal-exam-sim .exam-sim-modal-card',
+      extraExcluded: ['.exam-sim-option-item'],
+      next: () => callbacks.examSimStep?.(1),
+      prev: () => callbacks.examSimStep?.(-1)
+    };
+  }
+
+  // Block gestures if any other modal or AI chatbox is open
+  if (isAnyModalOpen()) return null;
+  if (callbacks.isAiChatboxOpen?.()) return null;
+
+  if (appState.currentView !== 'arena') return null;
+
+  // 4. Arena History Review mode
+  if (appState.historyCursor >= 0) {
+    const histEntry = appState.answeredHistory[appState.historyCursor];
+    return {
+      id: 'arena-history',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => {
+        if (
+          histEntry?.type === 'clinical_case' &&
+          Array.isArray(histEntry.subQuestions) &&
+          (histEntry.activeSubIndex || 0) < histEntry.subQuestions.length - 1
+        ) {
+          if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(1);
+          return;
+        }
+        if (typeof window !== 'undefined') window.navigateHistoryNext?.();
+      },
+      prev: () => {
+        if (
+          histEntry?.type === 'clinical_case' &&
+          (histEntry.activeSubIndex || 0) > 0
+        ) {
+          if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(-1);
+          return;
+        }
+        if (typeof window !== 'undefined') window.navigateHistoryPrev?.();
+      }
+    };
+  }
+
+  // 5. Clinical Case Sequential mode (evaluated sub-question)
+  if (appState.isClinicalRunActive && appState.clinicalRunState) {
+    if (appState.clinicalRunState.mode !== 'sequential') return null;
+    const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
+    const isEvaluated = Boolean(subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]);
+    if (!isEvaluated) return null;
+
+    const isLast = appState.clinicalRunState.currentIndex >= appState.clinicalRunState.subQuestions.length - 1;
+    return {
+      id: 'clinical-sequential-correction',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => {
+        if (isLast) {
+          if (typeof window !== 'undefined') window.validateAllClinicalSubQuestions?.();
+        } else if (typeof window !== 'undefined') {
+          window.navClinicalSequentialStep?.(1);
+        }
+      },
+      prev: () => {
+        if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(-1);
+      }
+    };
+  }
+
+  // 6. Standard Arena QCM / CROQ correction screen
+  if (appState.isCurrentQuestionAnswered) {
+    return {
+      id: 'arena-correction',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => callbacks.loadNextArenaQuestion?.(),
+      prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
+    };
+  }
+
+  return null;
+}
+
+function isTargetInsideContext(target, ctx) {
+  if (!ctx || !ctx.containerSelector) return false;
+  const el = normalizeEventElement(target);
+  if (!el || typeof el.closest !== 'function') return false;
+  return Boolean(el.closest(ctx.containerSelector));
+}
+
+export function initQuickGestures(callbacks = {}) {
+  quickGestureCallbacks = { ...quickGestureCallbacks, ...(callbacks || {}) };
+  if (quickGesturesInitialized || typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+    return;
+  }
+  quickGesturesInitialized = true;
+
+  const rightTracker = createDoubleTapTracker({ maxDelayMs: 380, maxDistPx: 36 });
+  const leftTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 28 });
+
+  document.addEventListener('contextmenu', (e) => {
+    const ctx = resolveQuickGestureContext();
+    if (!ctx || typeof ctx.next !== 'function') return;
+    if (!isTargetInsideContext(e.target, ctx)) return;
+    if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
+
+    e.preventDefault();
+    if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
+      clearSelectionSilently();
+      ctx.next();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+
+    const ctx = resolveQuickGestureContext();
+    if (!ctx || typeof ctx.prev !== 'function') return;
+    if (!isTargetInsideContext(e.target, ctx)) return;
+    if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
+    if (isSelectionTranslatePopoverOpen()) return;
+
+    if (leftTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
+      clearSelectionSilently();
+      ctx.prev();
+    }
+  });
+}

@@ -717,23 +717,31 @@ export function saveSequentialCurrentQuestionState() {
   }
 }
 
-function updateSequentialActionButtons(curNum, total) {
-  const defaultActions = document.getElementById('arena-default-actions');
-  const runState = appState.clinicalRunState;
-  if (!defaultActions || !runState) return;
+/**
+ * Ensures the clinical sequential navigation bar (Précédente / Suivante) is mounted
+ * at the top of the question area (before the subquestion badge / statement) and updated.
+ */
+function ensureClinicalSequentialStepper(labelText, curNum, total) {
+  const anchor =
+    document.getElementById('arena-subquestion-badge') ||
+    document.getElementById('arena-question-text') ||
+    document.getElementById('arena-default-actions');
+  if (!anchor || !anchor.parentNode) return null;
 
   let stepperBar = document.getElementById('arena-clinical-sequential-stepper');
   if (!stepperBar) {
     stepperBar = document.createElement('div');
     stepperBar.id = 'arena-clinical-sequential-stepper';
     stepperBar.className = 'clinical-sequential-stepper-wrap';
-    stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;width:100%;';
-    defaultActions.parentNode.insertBefore(stepperBar, defaultActions);
+    stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;width:100%;';
+  }
+  if (stepperBar.nextSibling !== anchor) {
+    anchor.parentNode.insertBefore(stepperBar, anchor);
   }
   stepperBar.style.display = 'flex';
 
-  const isFirst = curNum === 1;
-  const isLast = curNum === total;
+  const isFirst = curNum <= 1;
+  const isLast = curNum >= total;
 
   stepperBar.innerHTML = `
     <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
@@ -741,13 +749,24 @@ function updateSequentialActionButtons(curNum, total) {
       <span>Précédente</span>
     </button>
     <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
-      ${curNum} / ${total}
+      ${labelText}
     </div>
     <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
       <span>Suivante</span>
       <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
     </button>
   `;
+
+  return stepperBar;
+}
+
+function updateSequentialActionButtons(curNum, total) {
+  const defaultActions = document.getElementById('arena-default-actions');
+  const runState = appState.clinicalRunState;
+  if (!defaultActions || !runState) return;
+
+  const isLast = curNum === total;
+  const stepperBar = ensureClinicalSequentialStepper(`${curNum} / ${total}`, curNum, total);
 
   const subQ = runState.subQuestions[runState.currentIndex];
   const evalData = runState.cardEvaluations ? runState.cardEvaluations[subQ?.uid] : null;
@@ -2349,33 +2368,7 @@ export function renderClinicalCaseHistoryView(historyEntry) {
   renderArenaAiExplanation(subQ);
   renderPersonalNoteBox(subQ, true);
 
-  const defaultActions = document.getElementById('arena-default-actions');
-  if (defaultActions) {
-    let stepperBar = document.getElementById('arena-clinical-sequential-stepper');
-    if (!stepperBar) {
-      stepperBar = document.createElement('div');
-      stepperBar.id = 'arena-clinical-sequential-stepper';
-      stepperBar.className = 'clinical-sequential-stepper-wrap';
-      stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;width:100%;';
-      defaultActions.parentNode.insertBefore(stepperBar, defaultActions);
-    }
-    stepperBar.style.display = 'flex';
-    const isFirst = idx === 0;
-    const isLast = idx === total - 1;
-    stepperBar.innerHTML = `
-      <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
-        <i data-lucide="chevron-left" style="width:14px;height:14px;"></i>
-        <span>Précédente</span>
-      </button>
-      <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
-        Sous-question ${idx + 1} / ${total}
-      </div>
-      <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
-        <span>Suivante</span>
-        <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
-      </button>
-    `;
-  }
+  ensureClinicalSequentialStepper(`Sous-question ${idx + 1} / ${total}`, idx + 1, total);
 
   const views = getDomViews();
   refreshLucide(views.arena);

@@ -15,7 +15,9 @@ import {
   getCustomDailyGoal,
   setCustomDailyGoal,
   getSyncGeminiKeysPreference,
-  setSyncGeminiKeysPreference
+  setSyncGeminiKeysPreference,
+  isQuickGesturesEnabled,
+  setQuickGesturesEnabled
 } from '../state/appState.js';
 import {
   getActiveModuleId,
@@ -892,6 +894,7 @@ export function openSettingsModal(options = {}) {
 
   setHighlightTranslateEnabled(isHighlightTranslateEnabled());
   setHighlightTranslateLang(getHighlightTranslateLang());
+  setQuickGesturesEnabled(isQuickGesturesEnabled());
 
   updateActiveModuleBadge();
   renderModuleSelectorUI();

@@ -17,6 +17,7 @@ import {
   closeSelectionTranslatePopover,
   isSelectionTranslatePopoverOpen
 } from './utils/selectionTranslator.js';
+import { initQuickGestures } from './utils/quickGestures.js';
 import {
   appState,
   queueEngine,
@@ -32,7 +33,9 @@ import {
   applyReadingPrefs,
   getCustomDailyGoal,
   setCustomDailyGoal,
-  setSyncGeminiKeysPreference
+  setSyncGeminiKeysPreference,
+  isQuickGesturesEnabled,
+  setQuickGesturesEnabled
 } from './state/appState.js';
 import { debounce } from './utils/formatters.js';
 import {
@@ -67,6 +70,7 @@ import {
   handleSubmitQcm,
   handleSubmitCroq,
   closeErrorModalAndContinue,
+  navigateToDistinctPreviousQuestion,
   toggleCurrentQuestionFlag,
   toggleArenaChapterSpoiler,
   toggleArenaMediaSpoiler,
@@ -101,7 +105,8 @@ import {
   initExamSimView,
   openExamSimModal,
   closeExamSimModal,
-  isExamSimActive
+  isExamSimActive,
+  examSimStep
 } from './views/examSimView.js';
 
 let _appGlobalListenersBound = false;
@@ -521,6 +526,14 @@ export function initApp() {
   setupKeyboardShortcuts();
   setupNativeCapacitorBackButton();
   initSelectionTranslator();
+  initQuickGestures({
+    loadNextArenaQuestion,
+    closeErrorModalAndContinue,
+    navigateToDistinctPreviousQuestion,
+    isAiChatboxOpen,
+    isExamSimActive,
+    examSimStep
+  });
   setupFirebaseService();
   initLessonTracker();
 
@@ -981,11 +994,15 @@ export function setupEventListeners() {
               const savedTheme = localStorage.getItem('pedia_theme');
               const savedFont = localStorage.getItem('pedia_font_size');
               const savedGoal = localStorage.getItem('pedia_custom_daily_goal');
+              const savedGestures = localStorage.getItem('pedia_quick_gestures_enabled');
               setReadingPrefs({
                 theme: savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : undefined,
                 fontSize: savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg' ? savedFont : undefined
               });
               setCustomDailyGoal(savedGoal);
+              if (savedGestures !== null) {
+                setQuickGesturesEnabled(savedGestures !== 'false');
+              }
             }
           } catch {}
           syncThemeToggleButton();
@@ -1088,6 +1105,24 @@ export function setupEventListeners() {
   if (translateLangSelect) {
     translateLangSelect.onchange = (e) => {
       setHighlightTranslateLang(e.target.value);
+    };
+  }
+
+  const quickGesturesToggleBtn = document.getElementById('btn-toggle-quick-gestures');
+  if (quickGesturesToggleBtn) {
+    quickGesturesToggleBtn.onclick = () => {
+      const nextState = !isQuickGesturesEnabled();
+      setQuickGesturesEnabled(nextState);
+      try {
+        localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+      } catch {}
+      firebaseSyncService.pushProfileToFirestore();
+      showAppToast(
+        nextState
+          ? '⚡ Gestes rapides souris/tactile activés.'
+          : '🔇 Gestes rapides souris/tactile désactivés.',
+        { type: nextState ? 'success' : 'info', durationMs: 2200 }
+      );
     };
   }
 

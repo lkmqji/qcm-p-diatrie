@@ -232,7 +232,7 @@ function examSimUpdateTimerDisplay() {
   }
 }
 
-function examSimStep(delta) {
+export function examSimStep(delta) {
   if (examSimState.phase !== 'active') return false;
   const nextIdx = examSimState.currentIndex + delta;
   if (nextIdx >= 0 && nextIdx < examSimState.questions.length) {

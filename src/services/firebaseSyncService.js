@@ -654,6 +654,7 @@ export class FirebaseSyncService {
         clinicalCaseMode: currentClinicalMode,
         highlightTranslateEnabled: currentTranslateEnabled,
         highlightTranslateLang: currentTranslateLang,
+        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
         syncGeminiKeys: syncKeys
       };
       if (syncKeys) {
@@ -834,6 +835,7 @@ export class FirebaseSyncService {
             geminiApiKey,
             highlightTranslateEnabled,
             highlightTranslateLang,
+            quickGesturesEnabled,
             theme,
             fontSize,
             customDailyGoal,
@@ -856,6 +858,16 @@ export class FirebaseSyncService {
           if (typeof highlightTranslateLang === 'string' && highlightTranslateLang.trim() && typeof setHighlightTranslateLang === 'function') {
             if (getHighlightTranslateLang() !== highlightTranslateLang.trim().toLowerCase()) {
               setHighlightTranslateLang(highlightTranslateLang);
+              uiNeedsRefresh = true;
+            }
+          }
+          if (typeof quickGesturesEnabled === 'boolean') {
+            const localGestures = localStorage.getItem('pedia_quick_gestures_enabled') !== 'false';
+            if (localGestures !== quickGesturesEnabled) {
+              localStorage.setItem('pedia_quick_gestures_enabled', quickGesturesEnabled ? 'true' : 'false');
+              if (typeof window !== 'undefined' && typeof window.setQuickGesturesEnabled === 'function') {
+                window.setQuickGesturesEnabled(quickGesturesEnabled);
+              }
               uiNeedsRefresh = true;
             }
           }
@@ -1163,6 +1175,7 @@ export class FirebaseSyncService {
         clinicalCaseMode: clinicalMode,
         highlightTranslateEnabled,
         highlightTranslateLang,
+        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
         theme,
         fontSize,
         customDailyGoal,

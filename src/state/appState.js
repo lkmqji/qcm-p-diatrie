@@ -8,6 +8,7 @@ const THEME_STORAGE_KEY = 'pedia_theme';
 const FONT_SIZE_STORAGE_KEY = 'pedia_font_size';
 const CUSTOM_DAILY_GOAL_KEY = 'pedia_custom_daily_goal';
 const SYNC_GEMINI_KEYS_KEY = 'pedia_sync_gemini_keys';
+const QUICK_GESTURES_STORAGE_KEY = 'pedia_quick_gestures_enabled';
 
 function loadReadingPrefs() {
   let theme = 'dark';
@@ -39,6 +40,16 @@ function loadSyncGeminiKeys() {
     return localStorage.getItem(SYNC_GEMINI_KEYS_KEY) === 'true';
   } catch {
     return false;
+  }
+}
+
+function loadQuickGesturesEnabled() {
+  try {
+    if (typeof localStorage === 'undefined') return true;
+    const raw = localStorage.getItem(QUICK_GESTURES_STORAGE_KEY);
+    return raw !== 'false';
+  } catch {
+    return true;
   }
 }
 
@@ -89,6 +100,7 @@ export const appState = {
   readingPrefs: loadReadingPrefs(),
   customDailyGoal: loadCustomDailyGoal(),
   syncGeminiKeys: loadSyncGeminiKeys(),
+  quickGesturesEnabled: loadQuickGesturesEnabled(),
   aiExplanationsCache: {},
   arenaChatHistory: [],
   questionChatHistories: {},
@@ -196,6 +208,40 @@ export function setSyncGeminiKeysPreference(enabled) {
   return clean;
 }
 
+export function isQuickGesturesEnabled() {
+  if (typeof appState.quickGesturesEnabled === 'boolean') {
+    return appState.quickGesturesEnabled;
+  }
+  return loadQuickGesturesEnabled();
+}
+
+export function setQuickGesturesEnabled(enabled) {
+  const clean = enabled !== false && enabled !== 'false';
+  appState.quickGesturesEnabled = clean;
+  try {
+    localStorage.setItem(QUICK_GESTURES_STORAGE_KEY, clean ? 'true' : 'false');
+  } catch {}
+  if (typeof document !== 'undefined') {
+    const btn = document.getElementById('btn-toggle-quick-gestures');
+    const badge = document.getElementById('settings-quick-gestures-badge');
+    if (btn) {
+      btn.classList.toggle('is-active', clean);
+      btn.setAttribute('aria-pressed', clean ? 'true' : 'false');
+      const labelEl = btn.querySelector?.('[data-quick-gestures-label]');
+      if (labelEl) {
+        labelEl.textContent = clean
+          ? 'Gestes rapides activés (Cliquer pour désactiver)'
+          : 'Gestes rapides désactivés (Cliquer pour activer)';
+      }
+    }
+    if (badge) {
+      badge.textContent = clean ? 'Activés' : 'Désactivés';
+      badge.classList.toggle('is-disabled', !clean);
+    }
+  }
+  return clean;
+}
+
 export function registerViewNavigator(fn) {
   appState.switchViewHandler = typeof fn === 'function' ? fn : null;
 }
@@ -293,5 +339,6 @@ export function getDomModals() {
 if (typeof window !== 'undefined') {
   window.applyReadingPrefs = applyReadingPrefs;
   window.navigateToView = navigateToView;
+  window.setQuickGesturesEnabled = setQuickGesturesEnabled;
 }
 applyReadingPrefs();

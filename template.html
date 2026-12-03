@@ -13093,6 +13093,28 @@ body.arena-zen-mode .arena-top-bar {
         </div>
       </div>
 
+      <!-- SECTION 4B-BIS: GESTES RAPIDES SOURIS & TACTILE -->
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <div class="settings-group-title">
+            <i data-lucide="mouse-pointer-click" style="width:16px;height:16px;"></i>
+            <span>Gestes Rapides Souris / Tactile</span>
+          </div>
+          <span class="badge translate-status-badge" id="settings-quick-gestures-badge">
+            Activés
+          </span>
+        </div>
+        <div class="settings-group-desc">
+          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic droit</strong> pour Suivant et <strong>double clic gauche</strong> pour Précédent.
+        </div>
+        <div class="translate-settings-controls">
+          <button type="button" class="btn-translate-toggle is-active" id="btn-toggle-quick-gestures" aria-pressed="true">
+            <i data-lucide="zap" style="width:15px;height:15px;"></i>
+            <span data-quick-gestures-label>Gestes rapides activés (Cliquer pour désactiver)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- SECTION 4C: SAUVEGARDE COMPLÈTE & NOUVEAU TOUR (RESET) -->
       <div class="settings-group">
         <div class="settings-group-header">
@@ -13161,9 +13183,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.3</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.4</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.3</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.4</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>
@@ -13375,6 +13397,12 @@ body.arena-zen-mode .arena-top-bar {
           <div class="shortcut-row"><span>Afficher cette aide</span><span class="shortcut-keys"><kbd>?</kbd></span></div>
           <div class="shortcut-row"><span>Fermer une modale / chat</span><span class="shortcut-keys"><kbd>Échap</kbd></span></div>
           <div class="shortcut-row"><span>Confirmer dialogue</span><span class="shortcut-keys"><kbd>Entrée</kbd></span></div>
+        </div>
+        <div class="shortcut-group">
+          <div class="shortcut-group-title">Gestes Rapides Souris / Tactile</div>
+          <div class="shortcut-row"><span>Sélectionner + Vérifier</span><span class="shortcut-keys"><kbd>2× Clic</kbd> option</span></div>
+          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
+          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
         </div>
       </div>
     </div>

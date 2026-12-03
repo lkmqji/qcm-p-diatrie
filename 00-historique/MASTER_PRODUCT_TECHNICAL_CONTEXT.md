@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-03 14:32:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.3 / versionCode 40).*
+*Dernière mise à jour : 2026-12-03 20:59:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.4 / versionCode 41).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 40, versionName 1.7.3)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 41, versionName 1.7.4)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -52,7 +52,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.3) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.4) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -83,6 +83,7 @@ qcm-p-diatrie/
 │   ├── utils/
 │   │   ├── formatters.js                   # escapeHtml, sanitizeUrl, formatMedicalContent (whitelist médicale/URL), dates & debounce
 │   │   ├── selectionTranslator.js          # Bulle traduction (bouton fermer, mobile below-selection, scroll/resize, séquences async)
+│   │   ├── quickGestures.js                # Gestes rapides souris/tactile (double-appui option+valider, double clic D/G Suivant/Précédent)
 │   │   └── uiDialogs.js                    # Pile de modales accessibles (openModal/closeModal), confirm danger, toasts empilés & confettis
 │   ├── views/
 │   │   ├── dashboardView.js                # Dashboard, switcher 1-clic, 6 modes ciblés, onboarding, paramètres & thème/police/objectif
@@ -124,7 +125,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.7.3, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.7.4, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -187,7 +188,7 @@ qcm-p-diatrie/
   - **Anti-duplication de notes** : `handleAnswerFailure()` passe `{ skipNotebookSave: true }` à `saveAiExplanationForQuestion()` (1 seule note créée par erreur) ; `scrubCorruptedAiExplanations()` est non destructif.
   - **Modale d'erreur `#modal-error`** : ouverte via `openModal(..., { initialFocusSelector: '.modal-content', onClose: closeErrorModalAndContinue })` avec `tabindex="-1"` sur `.modal-content` pour que `Espace` fasse défiler l'explication tandis que `Entrée`/`Échap`/clic ferment proprement.
 - **Cas Cliniques (`clinicalCaseView.js`)** :
-  - Modes **Séquentiel**, **Déroulant** (tout-en-un) et **« À nettoyer seulement »** (`#clinical-uncleaned-badge` : pré-remplissage en lecture seule des questions déjà maîtrisées `isPreCleaned: true`).
+  - Modes **Séquentiel**, **Déroulant** (tout-en-un) et **« À nettoyer seulement »** (`#clinical-uncleaned-badge` : pré-remplissage en lecture seule des questions déjà maîtrisées `isPreCleaned: true`). En mode Séquentiel (actif ou historique), le stepper (`#arena-clinical-sequential-stepper` via `ensureClinicalSequentialStepper()`) est positionné en haut juste avant `#arena-subquestion-badge` / `#arena-question-text`.
   - Verrou anti-double-soumission `appState.isValidatingCase` en `try/finally`.
   - Répartition proportionnelle du temps écoulé et enregistrement de **toutes** les sous-questions évaluées (justes et fausses) dans `studyTracker.recordAnswer(..., perQuestionSec)` + `appState.sessionStats`.
   - Règle SRS « Tout ou Rien » sur les sous-questions ciblées (`targetUids`), modale bilan `#modal-clinical-case-summary` avec garde anti-réponse IA obsolète (`dataset.summaryToken`), et confirmation avant abandon d'un cas clinique en cours lors d'un changement de vue.
@@ -247,9 +248,10 @@ qcm-p-diatrie/
 - **Checklist d'Onboarding (`#dashboard-onboarding-card`)** : guide en 3 étapes (Date d'examen, Clé Gemini, Sync Google) avec liens profonds, masquage automatique à complétion ou fermeture définitive (`pedia_onboarding_dismissed`).
 - **Sous-statistiques cliquables** : liens profonds vers le Carnet filtré (`unmastered`) ou les Statistiques.
 - **Paramètres complets (`#modal-settings`)** : sélecteur cursus 6 ans, date d'examen avec aperçu DST-safe, objectif quotidien (auto vs fixe), apparence (Thème Sombre/Clair/Système + taille de police `sm`/`md`/`lg`), mode cas cliniques, traduction au surlignage, clés Gemini + bascule **opt-in** sync cloud des clés, sauvegarde/restauration locale v3, réinitialisation sécurisée de la progression, et vérification des mises à jour.
-- **Raccourcis Clavier (`src/app.js` & `#modal-shortcuts`)** :
+- **Raccourcis Clavier & Gestes Rapides (`src/app.js`, `src/utils/quickGestures.js`, `#modal-shortcuts`)** :
   - `Ctrl/Cmd+K` : Recherche Globale ; `?` : Aide raccourcis ; `Échap` : fermeture contextuelle (modale au sommet / chatbox / bulle).
   - En Arène : `A`–`E` (cocher/décocher), `Entrée` (valider / continuer), `Ctrl/Cmd+Enter` (soumettre CROQ), `F` (favori), `S` (passer pour aujourd'hui), `Z` (mode Zen), `H` (révéler/masquer cours), `T` (afficher/masquer clichés), `Shift+E` (explication IA), `◀`/`▶` (historique 5 QCM ou navigation entre sous-questions de cas clinique en modes `sequential` et `scroll` avec surbrillance `.clinical-card.is-active-step`, y compris après lancement via `#clinical-uncleaned-badge`).
+  - **Gestes Rapides Souris / Tactile** (activés par défaut, réglables dans `#modal-settings` via `#btn-toggle-quick-gestures`, persistés en `pedia_quick_gestures_enabled`, backup v3 & Firestore) : double-appui rapide (`≤ 340 ms`) sur une proposition QCM en Arène / Cas clinique séquentiel (`ensureOptionSelected` + `handleSubmitQcm`), et en mode correction / `#modal-error` / historique / Cas clinique séquentiel évalué / `#modal-clinical-case-summary` / Concours Blanc actif (hors options) : **double clic droit** = Suivant (suppression ciblée du menu contextuel) et **double clic gauche** = Précédent (`navigateToDistinctPreviousQuestion()` sautant la question courante).
   - Raccourcis isolés lorsque une modale, un champ de saisie, le chatbox IA ou une touche modificatrice (`Ctrl`/`Meta`/`Alt`) est actif.
 
 ---
@@ -290,7 +292,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.3` (`versionCode 40`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.7.4` (`versionCode 41`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -299,7 +301,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.3'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.4'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CORS `*` limité à `/api/(.*)`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).
@@ -310,10 +312,10 @@ qcm-p-diatrie/
 ## 7. Pipeline de Compilation, Performance & Qualité
 
 - **Assemblage (`build-bundle.cjs` & `build.cjs`)** :
-  - Assemble les **22 modules ES** en une IIFE autonome `src/app.bundle.js`, synchronise `src/style.css` dans `template.html` (via remplaçant fonctionnel sûr), génère `index.html` et `dist/index.html` (strictement **1 seul `</html>`**), copie les 4 icônes PNG et les vendors locaux (`lucide.min.js` + `confetti.browser.min.js` compacté à 18.7 Ko), et synchronise `CACHE_NAME` dans `sw.js`.
+  - Assemble les **23 modules ES** en une IIFE autonome `src/app.bundle.js`, synchronise `src/style.css` dans `template.html` (via remplaçant fonctionnel sûr), génère `index.html` et `dist/index.html` (strictement **1 seul `</html>`**), copie les 4 icônes PNG et les vendors locaux (`lucide.min.js` + `confetti.browser.min.js` compacté à 18.7 Ko), et synchronise `CACHE_NAME` dans `sw.js`.
   - **`agentation.bundle.js` actif partout** : injecté systématiquement dans `index.html` et `dist/index.html`, copié dans `dist/agentation.bundle.js` et pré-caché dans `sw.js` pour tous les builds (`npm run build`).
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :
-  - **86 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 fichiers de tests avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n`, `StudyTracker`/`LessonTracker`, intégrité intégrale des 2 765 questions médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
+  - **92 tests automatisés** (`node --test tests/*.test.js`) couvrant les 9 fichiers de tests (dont `quickGestures.test.js`) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n`, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 765 questions médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
   - Validation complémentaire E2E en navigateur Chromium réel (Desktop `1440×900` & Mobile `390×844`, thèmes Sombre & Clair) : `0` erreur console, `0` erreur JS non gérée, `0 px` de débordement horizontal, `0` icône Lucide manquante.

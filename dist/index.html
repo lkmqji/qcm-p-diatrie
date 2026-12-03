@@ -13093,6 +13093,28 @@ body.arena-zen-mode .arena-top-bar {
         </div>
       </div>
 
+      <!-- SECTION 4B-BIS: GESTES RAPIDES SOURIS & TACTILE -->
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <div class="settings-group-title">
+            <i data-lucide="mouse-pointer-click" style="width:16px;height:16px;"></i>
+            <span>Gestes Rapides Souris / Tactile</span>
+          </div>
+          <span class="badge translate-status-badge" id="settings-quick-gestures-badge">
+            Activés
+          </span>
+        </div>
+        <div class="settings-group-desc">
+          <strong>Double appui rapide</strong> sur une proposition pour la sélectionner et valider immédiatement. En correction, révision ou concours blanc : <strong>double clic droit</strong> pour Suivant et <strong>double clic gauche</strong> pour Précédent.
+        </div>
+        <div class="translate-settings-controls">
+          <button type="button" class="btn-translate-toggle is-active" id="btn-toggle-quick-gestures" aria-pressed="true">
+            <i data-lucide="zap" style="width:15px;height:15px;"></i>
+            <span data-quick-gestures-label>Gestes rapides activés (Cliquer pour désactiver)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- SECTION 4C: SAUVEGARDE COMPLÈTE & NOUVEAU TOUR (RESET) -->
       <div class="settings-group">
         <div class="settings-group-header">
@@ -13161,9 +13183,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.3</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.4</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.3</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.4</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>
@@ -13375,6 +13397,12 @@ body.arena-zen-mode .arena-top-bar {
           <div class="shortcut-row"><span>Afficher cette aide</span><span class="shortcut-keys"><kbd>?</kbd></span></div>
           <div class="shortcut-row"><span>Fermer une modale / chat</span><span class="shortcut-keys"><kbd>Échap</kbd></span></div>
           <div class="shortcut-row"><span>Confirmer dialogue</span><span class="shortcut-keys"><kbd>Entrée</kbd></span></div>
+        </div>
+        <div class="shortcut-group">
+          <div class="shortcut-group-title">Gestes Rapides Souris / Tactile</div>
+          <div class="shortcut-row"><span>Sélectionner + Vérifier</span><span class="shortcut-keys"><kbd>2× Clic</kbd> option</span></div>
+          <div class="shortcut-row"><span>Question suivante (correction)</span><span class="shortcut-keys"><kbd>2× Clic Droit</kbd></span></div>
+          <div class="shortcut-row"><span>Question précédente (correction)</span><span class="shortcut-keys"><kbd>2× Clic Gauche</kbd></span></div>
         </div>
       </div>
     </div>
@@ -13852,7 +13880,7 @@ window.PSY_QUESTIONS = [{"uid":"psy_aspects_medico-legaux_et_organisations_des_s
 
   <script>
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.3)
+// PédiaDrill Unified Client Bundle (v1.7.4)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -17269,6 +17297,7 @@ ${expText}`;
       clinicalCaseMode: 'sequential',
       highlightTranslateEnabled: true,
       highlightTranslateLang: 'ar',
+      quickGesturesEnabled: true,
       theme: 'dark',
       fontSize: 'md',
       customDailyGoal: null
@@ -17280,6 +17309,7 @@ ${expText}`;
           clinicalCaseMode: localStorage.getItem('pedia_clinical_case_mode') || 'sequential',
           highlightTranslateEnabled: localStorage.getItem('pedia_translate_enabled') !== 'false',
           highlightTranslateLang: localStorage.getItem('pedia_translate_lang') || 'ar',
+          quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
           theme: localStorage.getItem('pedia_theme') || 'dark',
           fontSize: localStorage.getItem('pedia_font_size') || 'md',
           customDailyGoal: (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null
@@ -17441,6 +17471,9 @@ ${expText}`;
             }
             if (typeof s.highlightTranslateLang === 'string' && s.highlightTranslateLang) {
               localStorage.setItem('pedia_translate_lang', s.highlightTranslateLang);
+            }
+            if (typeof s.quickGesturesEnabled === 'boolean') {
+              localStorage.setItem('pedia_quick_gestures_enabled', s.quickGesturesEnabled ? 'true' : 'false');
             }
             if (s.theme === 'light' || s.theme === 'dark') {
               localStorage.setItem('pedia_theme', s.theme);
@@ -19630,6 +19663,7 @@ class FirebaseSyncService {
         clinicalCaseMode: currentClinicalMode,
         highlightTranslateEnabled: currentTranslateEnabled,
         highlightTranslateLang: currentTranslateLang,
+        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
         syncGeminiKeys: syncKeys
       };
       if (syncKeys) {
@@ -19810,6 +19844,7 @@ class FirebaseSyncService {
             geminiApiKey,
             highlightTranslateEnabled,
             highlightTranslateLang,
+            quickGesturesEnabled,
             theme,
             fontSize,
             customDailyGoal,
@@ -19832,6 +19867,16 @@ class FirebaseSyncService {
           if (typeof highlightTranslateLang === 'string' && highlightTranslateLang.trim() && typeof setHighlightTranslateLang === 'function') {
             if (getHighlightTranslateLang() !== highlightTranslateLang.trim().toLowerCase()) {
               setHighlightTranslateLang(highlightTranslateLang);
+              uiNeedsRefresh = true;
+            }
+          }
+          if (typeof quickGesturesEnabled === 'boolean') {
+            const localGestures = localStorage.getItem('pedia_quick_gestures_enabled') !== 'false';
+            if (localGestures !== quickGesturesEnabled) {
+              localStorage.setItem('pedia_quick_gestures_enabled', quickGesturesEnabled ? 'true' : 'false');
+              if (typeof window !== 'undefined' && typeof window.setQuickGesturesEnabled === 'function') {
+                window.setQuickGesturesEnabled(quickGesturesEnabled);
+              }
               uiNeedsRefresh = true;
             }
           }
@@ -20139,6 +20184,7 @@ class FirebaseSyncService {
         clinicalCaseMode: clinicalMode,
         highlightTranslateEnabled,
         highlightTranslateLang,
+        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
         theme,
         fontSize,
         customDailyGoal,
@@ -20420,7 +20466,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.3';
+const CURRENT_APP_VERSION = '1.7.4';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -21752,6 +21798,7 @@ const THEME_STORAGE_KEY = 'pedia_theme';
 const FONT_SIZE_STORAGE_KEY = 'pedia_font_size';
 const CUSTOM_DAILY_GOAL_KEY = 'pedia_custom_daily_goal';
 const SYNC_GEMINI_KEYS_KEY = 'pedia_sync_gemini_keys';
+const QUICK_GESTURES_STORAGE_KEY = 'pedia_quick_gestures_enabled';
 
 function loadReadingPrefs() {
   let theme = 'dark';
@@ -21783,6 +21830,16 @@ function loadSyncGeminiKeys() {
     return localStorage.getItem(SYNC_GEMINI_KEYS_KEY) === 'true';
   } catch {
     return false;
+  }
+}
+
+function loadQuickGesturesEnabled() {
+  try {
+    if (typeof localStorage === 'undefined') return true;
+    const raw = localStorage.getItem(QUICK_GESTURES_STORAGE_KEY);
+    return raw !== 'false';
+  } catch {
+    return true;
   }
 }
 
@@ -21833,6 +21890,7 @@ const appState = {
   readingPrefs: loadReadingPrefs(),
   customDailyGoal: loadCustomDailyGoal(),
   syncGeminiKeys: loadSyncGeminiKeys(),
+  quickGesturesEnabled: loadQuickGesturesEnabled(),
   aiExplanationsCache: {},
   arenaChatHistory: [],
   questionChatHistories: {},
@@ -21940,6 +21998,40 @@ function setSyncGeminiKeysPreference(enabled) {
   return clean;
 }
 
+function isQuickGesturesEnabled() {
+  if (typeof appState.quickGesturesEnabled === 'boolean') {
+    return appState.quickGesturesEnabled;
+  }
+  return loadQuickGesturesEnabled();
+}
+
+function setQuickGesturesEnabled(enabled) {
+  const clean = enabled !== false && enabled !== 'false';
+  appState.quickGesturesEnabled = clean;
+  try {
+    localStorage.setItem(QUICK_GESTURES_STORAGE_KEY, clean ? 'true' : 'false');
+  } catch {}
+  if (typeof document !== 'undefined') {
+    const btn = document.getElementById('btn-toggle-quick-gestures');
+    const badge = document.getElementById('settings-quick-gestures-badge');
+    if (btn) {
+      btn.classList.toggle('is-active', clean);
+      btn.setAttribute('aria-pressed', clean ? 'true' : 'false');
+      const labelEl = btn.querySelector?.('[data-quick-gestures-label]');
+      if (labelEl) {
+        labelEl.textContent = clean
+          ? 'Gestes rapides activés (Cliquer pour désactiver)'
+          : 'Gestes rapides désactivés (Cliquer pour activer)';
+      }
+    }
+    if (badge) {
+      badge.textContent = clean ? 'Activés' : 'Désactivés';
+      badge.classList.toggle('is-disabled', !clean);
+    }
+  }
+  return clean;
+}
+
 function registerViewNavigator(fn) {
   appState.switchViewHandler = typeof fn === 'function' ? fn : null;
 }
@@ -22037,6 +22129,7 @@ function getDomModals() {
 if (typeof window !== 'undefined') {
   window.applyReadingPrefs = applyReadingPrefs;
   window.navigateToView = navigateToView;
+  window.setQuickGesturesEnabled = setQuickGesturesEnabled;
 }
 applyReadingPrefs();
 
@@ -22753,6 +22846,286 @@ function initSelectionTranslator() {
       });
     });
   }
+}
+
+
+// --- src/utils/quickGestures.js ---
+// ============================================================================
+// Gestes Rapides Souris & Tactile (Double-appui option + Double-clic Navigation)
+// ============================================================================
+
+const EXCLUDED_GESTURE_SELECTORS = [
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  'label',
+  'summary',
+  '[contenteditable="true"]',
+  '[role="button"]',
+  '.btn-option-eliminate',
+  '#arena-ai-chatbox',
+  '#btn-arena-ai-chat',
+  '#arena-personal-note-box',
+  '.selection-translate-popover',
+  '.medical-media-card',
+  '.media-lightbox-overlay',
+  '.arena-top-bar',
+  '.arena-session-hud',
+  '.clinical-run-bar',
+  '.arena-actions-bar',
+  '.clinical-sequential-stepper-wrap',
+  '.modal-header',
+  '.exam-sim-nav-panel',
+  '.exam-sim-footer',
+  '.exam-sim-header',
+  '.exam-sim-case-stepper',
+  '.exam-sim-media-row'
+];
+
+let quickGesturesInitialized = false;
+let quickGestureCallbacks = {};
+
+/**
+ * Pure double-tap / double-click detector based on target key, time delta, and pointer distance.
+ */
+function createDoubleTapTracker({ maxDelayMs = 340, maxDistPx = 28 } = {}) {
+  let lastTap = null;
+
+  return {
+    register(key, x = 0, y = 0, now = Date.now()) {
+      const safeKey = key === undefined || key === null ? '' : String(key);
+      const safeX = Number.isFinite(Number(x)) ? Number(x) : 0;
+      const safeY = Number.isFinite(Number(y)) ? Number(y) : 0;
+
+      if (
+        lastTap &&
+        lastTap.key === safeKey &&
+        (now - lastTap.time) <= maxDelayMs &&
+        Math.hypot(safeX - lastTap.x, safeY - lastTap.y) <= maxDistPx
+      ) {
+        lastTap = null;
+        return true;
+      }
+
+      lastTap = { key: safeKey, x: safeX, y: safeY, time: now };
+      return false;
+    },
+    reset() {
+      lastTap = null;
+    }
+  };
+}
+
+function normalizeEventElement(target) {
+  if (!target) return null;
+  if (target.nodeType === 3) return target.parentElement || null;
+  return target;
+}
+
+function isGestureExcludedTarget(target, extraSelectors = []) {
+  const el = normalizeEventElement(target);
+  if (!el || typeof el.closest !== 'function') return true;
+  if (EXCLUDED_GESTURE_SELECTORS.some(sel => Boolean(el.closest(sel)))) {
+    return true;
+  }
+  if (Array.isArray(extraSelectors) && extraSelectors.length > 0) {
+    if (extraSelectors.some(sel => Boolean(el.closest(sel)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function clearSelectionSilently() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
+      const sel = window.getSelection();
+      if (sel && typeof sel.removeAllRanges === 'function') {
+        sel.removeAllRanges();
+      }
+    }
+  } catch {}
+  try {
+    closeSelectionTranslatePopover();
+  } catch {}
+}
+
+function isModalVisible(modalEl) {
+  return Boolean(modalEl && modalEl.style && modalEl.style.display === 'flex');
+}
+
+function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
+  if (!isQuickGesturesEnabled()) return null;
+
+  const modals = getDomModals();
+  if (isModalVisible(modals.confirm)) return null;
+
+  if (typeof document !== 'undefined') {
+    const lightbox = document.getElementById('media-lightbox-modal');
+    if (isModalVisible(lightbox)) return null;
+  }
+
+  // 1. Error modal (#modal-error)
+  if (isModalVisible(modals.error)) {
+    return {
+      id: 'error-modal',
+      containerSelector: '#modal-error .modal-content',
+      extraExcluded: [],
+      next: () => callbacks.closeErrorModalAndContinue?.(),
+      prev: () => {
+        if (modals.error) closeModal(modals.error);
+        callbacks.navigateToDistinctPreviousQuestion?.();
+      }
+    };
+  }
+
+  // 2. Clinical Case Summary modal (#modal-clinical-case-summary)
+  if (isModalVisible(modals.clinicalSummary)) {
+    return {
+      id: 'clinical-summary-modal',
+      containerSelector: '#modal-clinical-case-summary .modal-content',
+      extraExcluded: [],
+      next: () => {
+        if (typeof window !== 'undefined') window.closeClinicalCaseSummaryModal?.();
+      },
+      prev: null
+    };
+  }
+
+  // 3. Exam Simulator modal (#modal-exam-sim) in active phase
+  if (isModalVisible(modals.examSim) && callbacks.isExamSimActive?.()) {
+    return {
+      id: 'exam-sim',
+      containerSelector: '#modal-exam-sim .exam-sim-modal-card',
+      extraExcluded: ['.exam-sim-option-item'],
+      next: () => callbacks.examSimStep?.(1),
+      prev: () => callbacks.examSimStep?.(-1)
+    };
+  }
+
+  // Block gestures if any other modal or AI chatbox is open
+  if (isAnyModalOpen()) return null;
+  if (callbacks.isAiChatboxOpen?.()) return null;
+
+  if (appState.currentView !== 'arena') return null;
+
+  // 4. Arena History Review mode
+  if (appState.historyCursor >= 0) {
+    const histEntry = appState.answeredHistory[appState.historyCursor];
+    return {
+      id: 'arena-history',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => {
+        if (
+          histEntry?.type === 'clinical_case' &&
+          Array.isArray(histEntry.subQuestions) &&
+          (histEntry.activeSubIndex || 0) < histEntry.subQuestions.length - 1
+        ) {
+          if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(1);
+          return;
+        }
+        if (typeof window !== 'undefined') window.navigateHistoryNext?.();
+      },
+      prev: () => {
+        if (
+          histEntry?.type === 'clinical_case' &&
+          (histEntry.activeSubIndex || 0) > 0
+        ) {
+          if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(-1);
+          return;
+        }
+        if (typeof window !== 'undefined') window.navigateHistoryPrev?.();
+      }
+    };
+  }
+
+  // 5. Clinical Case Sequential mode (evaluated sub-question)
+  if (appState.isClinicalRunActive && appState.clinicalRunState) {
+    if (appState.clinicalRunState.mode !== 'sequential') return null;
+    const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
+    const isEvaluated = Boolean(subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]);
+    if (!isEvaluated) return null;
+
+    const isLast = appState.clinicalRunState.currentIndex >= appState.clinicalRunState.subQuestions.length - 1;
+    return {
+      id: 'clinical-sequential-correction',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => {
+        if (isLast) {
+          if (typeof window !== 'undefined') window.validateAllClinicalSubQuestions?.();
+        } else if (typeof window !== 'undefined') {
+          window.navClinicalSequentialStep?.(1);
+        }
+      },
+      prev: () => {
+        if (typeof window !== 'undefined') window.navClinicalSequentialStep?.(-1);
+      }
+    };
+  }
+
+  // 6. Standard Arena QCM / CROQ correction screen
+  if (appState.isCurrentQuestionAnswered) {
+    return {
+      id: 'arena-correction',
+      containerSelector: '#view-arena',
+      extraExcluded: [],
+      next: () => callbacks.loadNextArenaQuestion?.(),
+      prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
+    };
+  }
+
+  return null;
+}
+
+function isTargetInsideContext(target, ctx) {
+  if (!ctx || !ctx.containerSelector) return false;
+  const el = normalizeEventElement(target);
+  if (!el || typeof el.closest !== 'function') return false;
+  return Boolean(el.closest(ctx.containerSelector));
+}
+
+function initQuickGestures(callbacks = {}) {
+  quickGestureCallbacks = { ...quickGestureCallbacks, ...(callbacks || {}) };
+  if (quickGesturesInitialized || typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+    return;
+  }
+  quickGesturesInitialized = true;
+
+  const rightTracker = createDoubleTapTracker({ maxDelayMs: 380, maxDistPx: 36 });
+  const leftTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 28 });
+
+  document.addEventListener('contextmenu', (e) => {
+    const ctx = resolveQuickGestureContext();
+    if (!ctx || typeof ctx.next !== 'function') return;
+    if (!isTargetInsideContext(e.target, ctx)) return;
+    if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
+
+    e.preventDefault();
+    if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
+      clearSelectionSilently();
+      ctx.next();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+
+    const ctx = resolveQuickGestureContext();
+    if (!ctx || typeof ctx.prev !== 'function') return;
+    if (!isTargetInsideContext(e.target, ctx)) return;
+    if (isGestureExcludedTarget(e.target, ctx.extraExcluded)) return;
+    if (isSelectionTranslatePopoverOpen()) return;
+
+    if (leftTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
+      clearSelectionSilently();
+      ctx.prev();
+    }
+  });
 }
 
 
@@ -23602,6 +23975,7 @@ function openSettingsModal(options = {}) {
 
   setHighlightTranslateEnabled(isHighlightTranslateEnabled());
   setHighlightTranslateLang(getHighlightTranslateLang());
+  setQuickGesturesEnabled(isQuickGesturesEnabled());
 
   updateActiveModuleBadge();
   renderModuleSelectorUI();
@@ -24426,23 +24800,31 @@ function saveSequentialCurrentQuestionState() {
   }
 }
 
-function updateSequentialActionButtons(curNum, total) {
-  const defaultActions = document.getElementById('arena-default-actions');
-  const runState = appState.clinicalRunState;
-  if (!defaultActions || !runState) return;
+/**
+ * Ensures the clinical sequential navigation bar (Précédente / Suivante) is mounted
+ * at the top of the question area (before the subquestion badge / statement) and updated.
+ */
+function ensureClinicalSequentialStepper(labelText, curNum, total) {
+  const anchor =
+    document.getElementById('arena-subquestion-badge') ||
+    document.getElementById('arena-question-text') ||
+    document.getElementById('arena-default-actions');
+  if (!anchor || !anchor.parentNode) return null;
 
   let stepperBar = document.getElementById('arena-clinical-sequential-stepper');
   if (!stepperBar) {
     stepperBar = document.createElement('div');
     stepperBar.id = 'arena-clinical-sequential-stepper';
     stepperBar.className = 'clinical-sequential-stepper-wrap';
-    stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;width:100%;';
-    defaultActions.parentNode.insertBefore(stepperBar, defaultActions);
+    stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;width:100%;';
+  }
+  if (stepperBar.nextSibling !== anchor) {
+    anchor.parentNode.insertBefore(stepperBar, anchor);
   }
   stepperBar.style.display = 'flex';
 
-  const isFirst = curNum === 1;
-  const isLast = curNum === total;
+  const isFirst = curNum <= 1;
+  const isLast = curNum >= total;
 
   stepperBar.innerHTML = `
     <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
@@ -24450,13 +24832,24 @@ function updateSequentialActionButtons(curNum, total) {
       <span>Précédente</span>
     </button>
     <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
-      ${curNum} / ${total}
+      ${labelText}
     </div>
     <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
       <span>Suivante</span>
       <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
     </button>
   `;
+
+  return stepperBar;
+}
+
+function updateSequentialActionButtons(curNum, total) {
+  const defaultActions = document.getElementById('arena-default-actions');
+  const runState = appState.clinicalRunState;
+  if (!defaultActions || !runState) return;
+
+  const isLast = curNum === total;
+  const stepperBar = ensureClinicalSequentialStepper(`${curNum} / ${total}`, curNum, total);
 
   const subQ = runState.subQuestions[runState.currentIndex];
   const evalData = runState.cardEvaluations ? runState.cardEvaluations[subQ?.uid] : null;
@@ -26058,33 +26451,7 @@ function renderClinicalCaseHistoryView(historyEntry) {
   renderArenaAiExplanation(subQ);
   renderPersonalNoteBox(subQ, true);
 
-  const defaultActions = document.getElementById('arena-default-actions');
-  if (defaultActions) {
-    let stepperBar = document.getElementById('arena-clinical-sequential-stepper');
-    if (!stepperBar) {
-      stepperBar = document.createElement('div');
-      stepperBar.id = 'arena-clinical-sequential-stepper';
-      stepperBar.className = 'clinical-sequential-stepper-wrap';
-      stepperBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;width:100%;';
-      defaultActions.parentNode.insertBefore(stepperBar, defaultActions);
-    }
-    stepperBar.style.display = 'flex';
-    const isFirst = idx === 0;
-    const isLast = idx === total - 1;
-    stepperBar.innerHTML = `
-      <button type="button" class="btn-secondary" id="btn-clinical-prev-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isFirst ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="-1">
-        <i data-lucide="chevron-left" style="width:14px;height:14px;"></i>
-        <span>Précédente</span>
-      </button>
-      <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);font-family:var(--font-heading);">
-        Sous-question ${idx + 1} / ${total}
-      </div>
-      <button type="button" class="btn-secondary" id="btn-clinical-next-q" style="padding:8px 16px;font-size:0.78rem;gap:6px;" ${isLast ? 'disabled' : ''} data-clinical-action="seq-step" data-delta="1">
-        <span>Suivante</span>
-        <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
-      </button>
-    `;
-  }
+  ensureClinicalSequentialStepper(`Sous-question ${idx + 1} / ${total}`, idx + 1, total);
 
   const views = getDomViews();
   refreshLucide(views.arena);
@@ -27234,6 +27601,29 @@ window.navigateHistoryPrev = function() {
   }
 };
 
+function navigateToDistinctPreviousQuestion() {
+  if (!Array.isArray(appState.answeredHistory) || appState.answeredHistory.length === 0) {
+    showAppToast("Aucune question précédente dans l'historique.", { type: 'info', durationMs: 2000 });
+    return false;
+  }
+  if (appState.historyCursor === -1) {
+    if (appState.answeredHistory.length >= 2) {
+      appState.historyCursor = 1;
+      renderHistoryQuestion(appState.answeredHistory[1]);
+      return true;
+    }
+    showAppToast("Aucune question précédente dans l'historique.", { type: 'info', durationMs: 2000 });
+    return false;
+  }
+  if (appState.historyCursor < appState.answeredHistory.length - 1) {
+    appState.historyCursor++;
+    renderHistoryQuestion(appState.answeredHistory[appState.historyCursor]);
+    return true;
+  }
+  showAppToast("Début de l'historique récent atteint.", { type: 'info', durationMs: 2000 });
+  return false;
+}
+
 window.navigateHistoryNext = function() {
   if (appState.historyCursor > 0) {
     appState.historyCursor--;
@@ -27553,11 +27943,13 @@ function renderOptionsList(options) {
   if (!container) return;
   container.innerHTML = '';
   appState.eliminatedOptionIds?.clear();
+  const optionTapTracker = createDoubleTapTracker({ maxDelayMs: 340, maxDistPx: 36 });
 
   options.forEach((opt, idx) => {
     const item = document.createElement('div');
     item.className = 'option-item';
-    item.dataset.optId = String(opt.id !== undefined ? opt.id : idx);
+    const optId = String(opt.id !== undefined ? opt.id : idx);
+    item.dataset.optId = optId;
     const letter = opt.letter || String.fromCharCode(65 + idx);
     item.dataset.letter = letter;
     item.setAttribute('tabindex', '0');
@@ -27588,6 +27980,19 @@ function renderOptionsList(options) {
         return;
       }
       if (hasActiveTextSelection()) return;
+
+      if (isQuickGesturesEnabled() && !appState.isCurrentQuestionAnswered && !appState.isEvaluating) {
+        const isDoubleTap = optionTapTracker.register(optId, e?.clientX || 0, e?.clientY || 0);
+        if (isDoubleTap) {
+          ensureOptionSelected(item);
+          try {
+            window.getSelection?.()?.removeAllRanges?.();
+          } catch {}
+          handleSubmitQcm();
+          return;
+        }
+      }
+
       toggleOptionSelection(item);
     });
 
@@ -27606,14 +28011,46 @@ function renderOptionsList(options) {
   });
 }
 
+function syncOptionSubmitButtonsState() {
+  const btnSubmit = document.getElementById('btn-submit-answer');
+  if (btnSubmit) {
+    btnSubmit.disabled = appState.selectedOptionIds.size === 0;
+  }
+
+  const btnClinicalSave = document.getElementById('btn-clinical-save-next');
+  if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
+    btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
+  }
+}
+
+function ensureOptionSelected(itemElement) {
+  if (!itemElement) return;
+  const optId = itemElement.dataset.optId;
+
+  if (appState.eliminatedOptionIds?.has(optId) || itemElement.classList?.contains?.('is-eliminated')) {
+    appState.eliminatedOptionIds?.delete(optId);
+    itemElement.classList?.remove('is-eliminated');
+    const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
+    if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  if (!appState.selectedOptionIds.has(optId)) {
+    appState.selectedOptionIds.add(optId);
+    itemElement.classList.add('selected');
+    itemElement.setAttribute?.('aria-checked', 'true');
+  }
+
+  syncOptionSubmitButtonsState();
+}
+
 function toggleOptionSelection(itemElement) {
   if (!itemElement) return;
   const optId = itemElement.dataset.optId;
 
   // Selecting an eliminated option un-eliminates it smoothly
-  if (appState.eliminatedOptionIds?.has(optId)) {
-    appState.eliminatedOptionIds.delete(optId);
-    itemElement.classList.remove('is-eliminated');
+  if (appState.eliminatedOptionIds?.has(optId) || itemElement.classList?.contains?.('is-eliminated')) {
+    appState.eliminatedOptionIds?.delete(optId);
+    itemElement.classList?.remove('is-eliminated');
     const elimBtn = itemElement.querySelector?.('.btn-option-eliminate');
     if (elimBtn) elimBtn.setAttribute('aria-pressed', 'false');
   }
@@ -27628,15 +28065,7 @@ function toggleOptionSelection(itemElement) {
     itemElement.setAttribute?.('aria-checked', 'true');
   }
 
-  const btnSubmit = document.getElementById('btn-submit-answer');
-  if (btnSubmit) {
-    btnSubmit.disabled = appState.selectedOptionIds.size === 0;
-  }
-
-  const btnClinicalSave = document.getElementById('btn-clinical-save-next');
-  if (btnClinicalSave && appState.isClinicalRunActive && appState.clinicalRunState && appState.clinicalRunState.mode === 'sequential') {
-    btnClinicalSave.disabled = appState.selectedOptionIds.size === 0;
-  }
+  syncOptionSubmitButtonsState();
 }
 
 function selectOptionByIndex(index) {
@@ -34638,6 +35067,14 @@ function initApp() {
   setupKeyboardShortcuts();
   setupNativeCapacitorBackButton();
   initSelectionTranslator();
+  initQuickGestures({
+    loadNextArenaQuestion,
+    closeErrorModalAndContinue,
+    navigateToDistinctPreviousQuestion,
+    isAiChatboxOpen,
+    isExamSimActive,
+    examSimStep
+  });
   setupFirebaseService();
   initLessonTracker();
 
@@ -35098,11 +35535,15 @@ function setupEventListeners() {
               const savedTheme = localStorage.getItem('pedia_theme');
               const savedFont = localStorage.getItem('pedia_font_size');
               const savedGoal = localStorage.getItem('pedia_custom_daily_goal');
+              const savedGestures = localStorage.getItem('pedia_quick_gestures_enabled');
               setReadingPrefs({
                 theme: savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : undefined,
                 fontSize: savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg' ? savedFont : undefined
               });
               setCustomDailyGoal(savedGoal);
+              if (savedGestures !== null) {
+                setQuickGesturesEnabled(savedGestures !== 'false');
+              }
             }
           } catch {}
           syncThemeToggleButton();
@@ -35205,6 +35646,24 @@ function setupEventListeners() {
   if (translateLangSelect) {
     translateLangSelect.onchange = (e) => {
       setHighlightTranslateLang(e.target.value);
+    };
+  }
+
+  const quickGesturesToggleBtn = document.getElementById('btn-toggle-quick-gestures');
+  if (quickGesturesToggleBtn) {
+    quickGesturesToggleBtn.onclick = () => {
+      const nextState = !isQuickGesturesEnabled();
+      setQuickGesturesEnabled(nextState);
+      try {
+        localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+      } catch {}
+      firebaseSyncService.pushProfileToFirestore();
+      showAppToast(
+        nextState
+          ? '⚡ Gestes rapides souris/tactile activés.'
+          : '🔇 Gestes rapides souris/tactile désactivés.',
+        { type: nextState ? 'success' : 'info', durationMs: 2200 }
+      );
     };
   }
 
