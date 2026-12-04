@@ -17,7 +17,10 @@ import {
   closeSelectionTranslatePopover,
   isSelectionTranslatePopoverOpen
 } from './utils/selectionTranslator.js';
-import { initQuickGestures } from './utils/quickGestures.js';
+import {
+  initQuickGestures,
+  isQuestionTransitionCooldownActive
+} from './utils/quickGestures.js';
 import {
   appState,
   queueEngine,
@@ -1279,6 +1282,9 @@ export function setupKeyboardShortcuts() {
       const activeEl = document.activeElement;
       if (activeEl && activeEl.id === 'arena-croq-input') {
         e.preventDefault();
+        if (isQuestionTransitionCooldownActive()) {
+          return;
+        }
         handleSubmitCroq();
         return;
       }
@@ -1497,10 +1503,23 @@ export function setupKeyboardShortcuts() {
         const croqBtn = document.getElementById('btn-submit-croq');
         if (successBanner && successBanner.style.display !== 'none' && successBanner.style.display !== '') {
           loadNextArenaQuestion();
-        } else if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
-          handleSubmitQcm();
-        } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
-          handleSubmitCroq();
+        } else {
+          const isAdvancingClinical = Boolean(
+            appState.isClinicalRunActive &&
+            appState.clinicalRunState?.mode === 'sequential' &&
+            appState.clinicalRunState.cardEvaluations?.[appState.currentQuestion?.uid]
+          );
+          if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
+            if (!isAdvancingClinical && isQuestionTransitionCooldownActive()) {
+              return;
+            }
+            handleSubmitQcm();
+          } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
+            if (!isAdvancingClinical && isQuestionTransitionCooldownActive()) {
+              return;
+            }
+            handleSubmitCroq();
+          }
         }
       }
     }

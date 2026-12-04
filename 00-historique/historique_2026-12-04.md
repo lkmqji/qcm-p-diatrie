@@ -44,3 +44,21 @@
 - **Version** : `v1.7.7` (`versionCode 44`).
 - **Contenu** : Sélection stricte sur glyphes de texte (`isPointStrictlyOverTextGlyph`), suppression des popups/sélections fantômes aux transitions (`closeSelectionTranslatePopover({ clearSelection: true })`), et réactivation du double-clic « Suivant » sur `.option-item` en mode correction (`arena-correction` et `clinical-sequential-correction`).
 - **Déploiement** : `node build-bundle.cjs`, `cap sync android`, `build-apk.bat`, commit & tag `v1.7.7` poussés vers GitHub (Vercel + GitHub Actions Release).
+
+## 19:47 — Latence anti-validation accidentelle de 650 ms après changement de question
+- **Problème résolu** : Lors d'un changement de question (Arène standard, sortie de `#modal-error`, retour d'historique ou changement de sous-question/carte en Cas Clinique), un double-clic résiduel (`e.detail >= 2`) ou un appui rapide sur une proposition / touche `Entrée` pouvait sélectionner et valider immédiatement la nouvelle question par erreur.
+- **Modifications effectuées** :
+  - `src/utils/quickGestures.js` : ajout de `QUESTION_TRANSITION_COOLDOWN_MS = 650`, `markQuestionTransition()`, `resetQuestionTransitionCooldown()`, `isQuestionTransitionCooldownActive()` et du helper unifié `evaluateOptionTapAction()`. Pendant ces 650 ms silencieux : réinitialisation des trackers de double-clic, neutralisation des clics résiduels `e.detail >= 2`, blocage de l'auto-validation par double-clic sur les options, tout en gardant le clic simple (`e.detail <= 1`) pour cocher/décocher et les boutons « Valider / Vérifier » 100 % fonctionnels normalement.
+  - `src/views/arenaView.js` : appel à `markQuestionTransition()` dans `loadNextArenaQuestion()` et utilisation de `evaluateOptionTapAction()` sur `.option-item`.
+  - `src/views/clinicalCaseView.js` : appel à `markQuestionTransition()` dans `launchClinicalCaseRun()`, `switchClinicalRunMode()`, `focusClinicalScrollCard()` et `renderClinicalSequentialView()`, et utilisation de `evaluateOptionTapAction()` sur `[data-clinical-opt="true"]`.
+  - `src/app.js` : garde `isQuestionTransitionCooldownActive()` sur les raccourcis clavier de validation `Entrée` et `Ctrl/Cmd+Entrée` (sans bloquer l'avancement depuis les écrans de correction ou les sous-questions cliniques déjà évaluées).
+  - `tests/quickGestures.test.js` : ajout d'un test unitaire déterministe couvrant la fenêtre de 650 ms, la neutralisation de `detail >= 2`, la non-accumulation de clics avant/après expiration et la réactivation normale après 650 ms.
+  - `node build-bundle.cjs` : reconstruction de `src/app.bundle.js`, `index.html` et `dist/`.
+- **Tests & Vérifications** :
+  - `node --test tests/*.test.js` : **97/97 tests réussis** (8 suites).
+  - `node -c` sur `src/utils/quickGestures.js`, `src/views/arenaView.js`, `src/views/clinicalCaseView.js`, `src/app.js` et `src/app.bundle.js` : aucune erreur de syntaxe (`SYNTAX_OK`).
+
+## 22:29 — Release v1.7.8 (versionCode 45)
+- **Version** : `v1.7.8` (`versionCode 45`).
+- **Contenu** : Latence silencieuse de protection de 650 ms après chaque changement de question (`QUESTION_TRANSITION_COOLDOWN_MS`, `markQuestionTransition()`, `evaluateOptionTapAction()`) bloquant le double-clic accidentel sur les options (Arène et Cas Cliniques Séquentiel/Déroulant), neutralisant les clics résiduels `e.detail >= 2` et retardant la validation clavier `Entrée`/`Ctrl+Entrée` sans affecter la sélection simple ni les boutons « Valider / Vérifier ».
+- **Déploiement** : `node build-bundle.cjs`, `cap sync android`, `build-apk.bat`, validation `node -c` + `node --test tests/*.test.js`, commit & tag `v1.7.8` poussés vers GitHub (Vercel + GitHub Actions Release).

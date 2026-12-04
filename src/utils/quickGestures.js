@@ -44,6 +44,81 @@ const EXCLUDED_GESTURE_SELECTORS = [
 
 let quickGesturesInitialized = false;
 let quickGestureCallbacks = {};
+export const QUESTION_TRANSITION_COOLDOWN_MS = 650;
+let lastQuestionTransitionAt = 0;
+let activeLeftTracker = null;
+let activeRightTracker = null;
+
+/**
+ * Marks the start of a question transition cooldown so accidental double-clicks
+ * or Enter presses immediately after a question change cannot auto-validate.
+ */
+export function markQuestionTransition(now = Date.now()) {
+  const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  lastQuestionTransitionAt = safeNow;
+  activeLeftTracker?.reset();
+  activeRightTracker?.reset();
+  return lastQuestionTransitionAt;
+}
+
+/**
+ * Clears any active question transition cooldown (useful on view exit or tests).
+ */
+export function resetQuestionTransitionCooldown() {
+  lastQuestionTransitionAt = 0;
+}
+
+/**
+ * Returns true while within the post-transition latency window (< cooldownMs).
+ */
+export function isQuestionTransitionCooldownActive(
+  cooldownMs = QUESTION_TRANSITION_COOLDOWN_MS,
+  now = Date.now()
+) {
+  if (!lastQuestionTransitionAt || cooldownMs <= 0) return false;
+  const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  const elapsed = safeNow - lastQuestionTransitionAt;
+  return elapsed >= 0 && elapsed < cooldownMs;
+}
+
+/**
+ * Evaluates a pointer click on a QCM option against the post-transition cooldown
+ * and double-tap detector:
+ * - 'ignore': trailing double-click (detail >= 2) landed during cooldown -> skip toggle & submit.
+ * - 'double': confirmed double-tap outside cooldown -> ensure selected & submit.
+ * - 'single': normal single tap -> toggle selection only.
+ */
+export function evaluateOptionTapAction({
+  tracker,
+  key,
+  x = 0,
+  y = 0,
+  detail = 1,
+  wasDrag = false,
+  quickGesturesEnabled = true,
+  cooldownMs = QUESTION_TRANSITION_COOLDOWN_MS,
+  now = Date.now()
+} = {}) {
+  if (isQuestionTransitionCooldownActive(cooldownMs, now)) {
+    tracker?.reset();
+    if (Number(detail) >= 2) {
+      return 'ignore';
+    }
+    return 'single';
+  }
+
+  if (quickGesturesEnabled && !wasDrag) {
+    const isDoubleTap = Boolean(tracker?.register(key, x, y, now)) || Number(detail) === 2;
+    if (isDoubleTap) {
+      tracker?.reset();
+      return 'double';
+    }
+  } else if (wasDrag) {
+    tracker?.reset();
+  }
+
+  return 'single';
+}
 
 /**
  * Pure double-tap / double-click detector based on target key, time delta, and pointer distance.
@@ -261,6 +336,8 @@ export function initQuickGestures(callbacks = {}) {
 
   const rightTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
   const leftTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  activeRightTracker = rightTracker;
+  activeLeftTracker = leftTracker;
   let lastDownPos = null;
 
   const recordDown = (e) => {

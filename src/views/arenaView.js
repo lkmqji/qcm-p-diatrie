@@ -15,7 +15,11 @@ import {
   setReadingPrefs,
   isQuickGesturesEnabled
 } from '../state/appState.js';
-import { createDoubleTapTracker } from '../utils/quickGestures.js';
+import {
+  createDoubleTapTracker,
+  markQuestionTransition,
+  evaluateOptionTapAction
+} from '../utils/quickGestures.js';
 import { hydrateNote, findQuestionGlobally } from '../services/queueEngine.js';
 import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
@@ -1400,6 +1404,7 @@ export function loadNextArenaQuestion() {
   appState.isEvaluating = false;
 
   if (appState.currentQuestion) {
+    markQuestionTransition();
     studyTracker.startQuestionTimer();
   }
 
@@ -1608,18 +1613,25 @@ export function renderOptionsList(options) {
       const wasDrag = Boolean(downPos && Math.hypot(x - downPos.x, y - downPos.y) > 8);
       downPos = null;
 
-      if (isQuickGesturesEnabled() && !appState.isEvaluating && !wasDrag) {
-        const isDoubleTap = optionTapTracker.register(optId, x, y) || (e?.detail === 2);
-        if (isDoubleTap) {
-          optionTapTracker.reset();
-          ensureOptionSelected(item);
-          closeSelectionTranslatePopover({ clearSelection: true });
-          e?.stopPropagation?.();
-          handleSubmitQcm();
-          return;
-        }
-      } else if (wasDrag) {
-        optionTapTracker.reset();
+      const tapAction = evaluateOptionTapAction({
+        tracker: optionTapTracker,
+        key: optId,
+        x,
+        y,
+        detail: e?.detail,
+        wasDrag,
+        quickGesturesEnabled: isQuickGesturesEnabled() && !appState.isEvaluating
+      });
+      if (tapAction === 'ignore') {
+        e?.stopPropagation?.();
+        return;
+      }
+      if (tapAction === 'double') {
+        ensureOptionSelected(item);
+        closeSelectionTranslatePopover({ clearSelection: true });
+        e?.stopPropagation?.();
+        handleSubmitQcm();
+        return;
       }
 
       toggleOptionSelection(item);

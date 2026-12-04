@@ -358,3 +358,67 @@ test('isPointStrictlyOverTextGlyph hits only tight non-whitespace glyph rects an
   };
   assert.equal(isPointStrictlyOverTextGlyph(600, 1245, headerEl), false);
 });
+
+test('question transition cooldown (650 ms) blocks accidental double-click validation while keeping single click active', async () => {
+  const {
+    QUESTION_TRANSITION_COOLDOWN_MS,
+    createDoubleTapTracker,
+    markQuestionTransition,
+    resetQuestionTransitionCooldown,
+    isQuestionTransitionCooldownActive,
+    evaluateOptionTapAction
+  } = await import('../src/utils/quickGestures.js');
+
+  assert.equal(QUESTION_TRANSITION_COOLDOWN_MS, 650);
+  resetQuestionTransitionCooldown();
+  assert.equal(isQuestionTransitionCooldownActive(QUESTION_TRANSITION_COOLDOWN_MS, 1000), false);
+
+  markQuestionTransition(1000);
+  assert.equal(isQuestionTransitionCooldownActive(QUESTION_TRANSITION_COOLDOWN_MS, 1000), true);
+  assert.equal(isQuestionTransitionCooldownActive(QUESTION_TRANSITION_COOLDOWN_MS, 1649), true);
+  assert.equal(isQuestionTransitionCooldownActive(QUESTION_TRANSITION_COOLDOWN_MS, 1650), false);
+  // Negative clock skew never locks permanently
+  assert.equal(isQuestionTransitionCooldownActive(QUESTION_TRANSITION_COOLDOWN_MS, 900), false);
+
+  const tracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+
+  // 1. Trailing native double-click (detail >= 2) landing right after question swap -> ignored
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 100, y: 100, detail: 2, now: 1080 }),
+    'ignore'
+  );
+
+  // 2. Two rapid clicks during cooldown -> both stay single selection (no auto-validation)
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 100, y: 100, detail: 1, now: 1200 }),
+    'single'
+  );
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 102, y: 101, detail: 1, now: 1350 }),
+    'single'
+  );
+
+  // 3. A click inside cooldown (1500) cannot pair with a click right after cooldown (1700)
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 100, y: 100, detail: 1, now: 1500 }),
+    'single'
+  );
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 100, y: 100, detail: 1, now: 1700 }),
+    'single'
+  );
+
+  // 4. Rapid double-tap AFTER cooldown (>= 650 ms) triggers double-tap validation normally
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_0', x: 100, y: 100, detail: 1, now: 1850 }),
+    'double'
+  );
+
+  // 5. Native detail === 2 AFTER cooldown triggers double-tap validation normally
+  assert.equal(
+    evaluateOptionTapAction({ tracker, key: 'opt_1', x: 100, y: 150, detail: 2, now: 2000 }),
+    'double'
+  );
+
+  resetQuestionTransitionCooldown();
+});

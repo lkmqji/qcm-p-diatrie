@@ -31,7 +31,11 @@ import {
   hasActiveTextSelection,
   closeSelectionTranslatePopover
 } from '../utils/selectionTranslator.js';
-import { createDoubleTapTracker } from '../utils/quickGestures.js';
+import {
+  createDoubleTapTracker,
+  markQuestionTransition,
+  evaluateOptionTapAction
+} from '../utils/quickGestures.js';
 import { updateArenaDailyBadge } from './dashboardView.js';
 import { renderStatsUI } from './statsView.js';
 import {
@@ -100,18 +104,25 @@ function clinicalEnsureDelegatedListeners() {
         const wasDrag = Boolean(scrollDownPos && Math.hypot(x - scrollDownPos.x, y - scrollDownPos.y) > 8);
         scrollDownPos = null;
 
-        if (isQuickGesturesEnabled() && !wasDrag) {
-          const isDoubleTap = scrollOptionTapTracker.register(`${qIdx}:${letter}`, x, y) || (e.detail === 2);
-          if (isDoubleTap) {
-            scrollOptionTapTracker.reset();
-            ensureClinicalScrollOptionSelected(qIdx, letter);
-            closeSelectionTranslatePopover({ clearSelection: true });
-            e.stopPropagation();
-            window.validateClinicalCardSubQuestion(qIdx);
-            return;
-          }
-        } else if (wasDrag) {
-          scrollOptionTapTracker.reset();
+        const tapAction = evaluateOptionTapAction({
+          tracker: scrollOptionTapTracker,
+          key: `${qIdx}:${letter}`,
+          x,
+          y,
+          detail: e.detail,
+          wasDrag,
+          quickGesturesEnabled: isQuickGesturesEnabled()
+        });
+        if (tapAction === 'ignore') {
+          e.stopPropagation();
+          return;
+        }
+        if (tapAction === 'double') {
+          ensureClinicalScrollOptionSelected(qIdx, letter);
+          closeSelectionTranslatePopover({ clearSelection: true });
+          e.stopPropagation();
+          window.validateClinicalCardSubQuestion(qIdx);
+          return;
         }
 
         window.toggleClinicalScrollOption(qIdx, letter);
@@ -682,6 +693,7 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
   }
 
   updateClinicalRunBarUI();
+  markQuestionTransition();
 
   if (appState.clinicalRunState.mode === 'scroll') {
     renderClinicalScrollView();
@@ -717,6 +729,7 @@ window.switchClinicalRunMode = function(newMode) {
   appState.clinicalRunState.mode = newMode;
   setClinicalModePreference(newMode);
   updateClinicalRunBarUI();
+  markQuestionTransition();
 
   if (newMode === 'scroll') {
     renderClinicalScrollView();
@@ -892,6 +905,7 @@ function focusClinicalScrollCard(idx) {
   if (total === 0) return;
   const safeIdx = Math.max(0, Math.min(total - 1, idx));
   runState.currentIndex = safeIdx;
+  markQuestionTransition();
   if (typeof document.querySelectorAll === 'function') {
     document.querySelectorAll('.clinical-card.is-active-step').forEach(el => {
       el.classList.remove('is-active-step');
@@ -1316,6 +1330,7 @@ export function renderClinicalSequentialView() {
   const subQ = runState.subQuestions[runState.currentIndex];
   if (!subQ) return;
 
+  markQuestionTransition();
   appState.currentQuestion = subQ;
   updateArenaFlagButtonUI(subQ);
 

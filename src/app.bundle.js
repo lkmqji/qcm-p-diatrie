@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.7)
+// PédiaDrill Unified Client Bundle (v1.7.8)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -6944,7 +6944,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.7';
+const CURRENT_APP_VERSION = '1.7.8';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -9572,6 +9572,81 @@ const EXCLUDED_GESTURE_SELECTORS = [
 
 let quickGesturesInitialized = false;
 let quickGestureCallbacks = {};
+const QUESTION_TRANSITION_COOLDOWN_MS = 650;
+let lastQuestionTransitionAt = 0;
+let activeLeftTracker = null;
+let activeRightTracker = null;
+
+/**
+ * Marks the start of a question transition cooldown so accidental double-clicks
+ * or Enter presses immediately after a question change cannot auto-validate.
+ */
+function markQuestionTransition(now = Date.now()) {
+  const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  lastQuestionTransitionAt = safeNow;
+  activeLeftTracker?.reset();
+  activeRightTracker?.reset();
+  return lastQuestionTransitionAt;
+}
+
+/**
+ * Clears any active question transition cooldown (useful on view exit or tests).
+ */
+function resetQuestionTransitionCooldown() {
+  lastQuestionTransitionAt = 0;
+}
+
+/**
+ * Returns true while within the post-transition latency window (< cooldownMs).
+ */
+function isQuestionTransitionCooldownActive(
+  cooldownMs = QUESTION_TRANSITION_COOLDOWN_MS,
+  now = Date.now()
+) {
+  if (!lastQuestionTransitionAt || cooldownMs <= 0) return false;
+  const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  const elapsed = safeNow - lastQuestionTransitionAt;
+  return elapsed >= 0 && elapsed < cooldownMs;
+}
+
+/**
+ * Evaluates a pointer click on a QCM option against the post-transition cooldown
+ * and double-tap detector:
+ * - 'ignore': trailing double-click (detail >= 2) landed during cooldown -> skip toggle & submit.
+ * - 'double': confirmed double-tap outside cooldown -> ensure selected & submit.
+ * - 'single': normal single tap -> toggle selection only.
+ */
+function evaluateOptionTapAction({
+  tracker,
+  key,
+  x = 0,
+  y = 0,
+  detail = 1,
+  wasDrag = false,
+  quickGesturesEnabled = true,
+  cooldownMs = QUESTION_TRANSITION_COOLDOWN_MS,
+  now = Date.now()
+} = {}) {
+  if (isQuestionTransitionCooldownActive(cooldownMs, now)) {
+    tracker?.reset();
+    if (Number(detail) >= 2) {
+      return 'ignore';
+    }
+    return 'single';
+  }
+
+  if (quickGesturesEnabled && !wasDrag) {
+    const isDoubleTap = Boolean(tracker?.register(key, x, y, now)) || Number(detail) === 2;
+    if (isDoubleTap) {
+      tracker?.reset();
+      return 'double';
+    }
+  } else if (wasDrag) {
+    tracker?.reset();
+  }
+
+  return 'single';
+}
 
 /**
  * Pure double-tap / double-click detector based on target key, time delta, and pointer distance.
@@ -9789,6 +9864,8 @@ function initQuickGestures(callbacks = {}) {
 
   const rightTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
   const leftTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  activeRightTracker = rightTracker;
+  activeLeftTracker = leftTracker;
   let lastDownPos = null;
 
   const recordDown = (e) => {
@@ -10894,18 +10971,25 @@ function clinicalEnsureDelegatedListeners() {
         const wasDrag = Boolean(scrollDownPos && Math.hypot(x - scrollDownPos.x, y - scrollDownPos.y) > 8);
         scrollDownPos = null;
 
-        if (isQuickGesturesEnabled() && !wasDrag) {
-          const isDoubleTap = scrollOptionTapTracker.register(`${qIdx}:${letter}`, x, y) || (e.detail === 2);
-          if (isDoubleTap) {
-            scrollOptionTapTracker.reset();
-            ensureClinicalScrollOptionSelected(qIdx, letter);
-            closeSelectionTranslatePopover({ clearSelection: true });
-            e.stopPropagation();
-            window.validateClinicalCardSubQuestion(qIdx);
-            return;
-          }
-        } else if (wasDrag) {
-          scrollOptionTapTracker.reset();
+        const tapAction = evaluateOptionTapAction({
+          tracker: scrollOptionTapTracker,
+          key: `${qIdx}:${letter}`,
+          x,
+          y,
+          detail: e.detail,
+          wasDrag,
+          quickGesturesEnabled: isQuickGesturesEnabled()
+        });
+        if (tapAction === 'ignore') {
+          e.stopPropagation();
+          return;
+        }
+        if (tapAction === 'double') {
+          ensureClinicalScrollOptionSelected(qIdx, letter);
+          closeSelectionTranslatePopover({ clearSelection: true });
+          e.stopPropagation();
+          window.validateClinicalCardSubQuestion(qIdx);
+          return;
         }
 
         window.toggleClinicalScrollOption(qIdx, letter);
@@ -11476,6 +11560,7 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
   }
 
   updateClinicalRunBarUI();
+  markQuestionTransition();
 
   if (appState.clinicalRunState.mode === 'scroll') {
     renderClinicalScrollView();
@@ -11511,6 +11596,7 @@ window.switchClinicalRunMode = function(newMode) {
   appState.clinicalRunState.mode = newMode;
   setClinicalModePreference(newMode);
   updateClinicalRunBarUI();
+  markQuestionTransition();
 
   if (newMode === 'scroll') {
     renderClinicalScrollView();
@@ -11686,6 +11772,7 @@ function focusClinicalScrollCard(idx) {
   if (total === 0) return;
   const safeIdx = Math.max(0, Math.min(total - 1, idx));
   runState.currentIndex = safeIdx;
+  markQuestionTransition();
   if (typeof document.querySelectorAll === 'function') {
     document.querySelectorAll('.clinical-card.is-active-step').forEach(el => {
       el.classList.remove('is-active-step');
@@ -12110,6 +12197,7 @@ function renderClinicalSequentialView() {
   const subQ = runState.subQuestions[runState.currentIndex];
   if (!subQ) return;
 
+  markQuestionTransition();
   appState.currentQuestion = subQ;
   updateArenaFlagButtonUI(subQ);
 
@@ -14577,6 +14665,7 @@ function loadNextArenaQuestion() {
   appState.isEvaluating = false;
 
   if (appState.currentQuestion) {
+    markQuestionTransition();
     studyTracker.startQuestionTimer();
   }
 
@@ -14785,18 +14874,25 @@ function renderOptionsList(options) {
       const wasDrag = Boolean(downPos && Math.hypot(x - downPos.x, y - downPos.y) > 8);
       downPos = null;
 
-      if (isQuickGesturesEnabled() && !appState.isEvaluating && !wasDrag) {
-        const isDoubleTap = optionTapTracker.register(optId, x, y) || (e?.detail === 2);
-        if (isDoubleTap) {
-          optionTapTracker.reset();
-          ensureOptionSelected(item);
-          closeSelectionTranslatePopover({ clearSelection: true });
-          e?.stopPropagation?.();
-          handleSubmitQcm();
-          return;
-        }
-      } else if (wasDrag) {
-        optionTapTracker.reset();
+      const tapAction = evaluateOptionTapAction({
+        tracker: optionTapTracker,
+        key: optId,
+        x,
+        y,
+        detail: e?.detail,
+        wasDrag,
+        quickGesturesEnabled: isQuickGesturesEnabled() && !appState.isEvaluating
+      });
+      if (tapAction === 'ignore') {
+        e?.stopPropagation?.();
+        return;
+      }
+      if (tapAction === 'double') {
+        ensureOptionSelected(item);
+        closeSelectionTranslatePopover({ clearSelection: true });
+        e?.stopPropagation?.();
+        handleSubmitQcm();
+        return;
       }
 
       toggleOptionSelection(item);
@@ -22965,6 +23061,9 @@ function setupKeyboardShortcuts() {
       const activeEl = document.activeElement;
       if (activeEl && activeEl.id === 'arena-croq-input') {
         e.preventDefault();
+        if (isQuestionTransitionCooldownActive()) {
+          return;
+        }
         handleSubmitCroq();
         return;
       }
@@ -23183,10 +23282,23 @@ function setupKeyboardShortcuts() {
         const croqBtn = document.getElementById('btn-submit-croq');
         if (successBanner && successBanner.style.display !== 'none' && successBanner.style.display !== '') {
           loadNextArenaQuestion();
-        } else if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
-          handleSubmitQcm();
-        } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
-          handleSubmitCroq();
+        } else {
+          const isAdvancingClinical = Boolean(
+            appState.isClinicalRunActive &&
+            appState.clinicalRunState?.mode === 'sequential' &&
+            appState.clinicalRunState.cardEvaluations?.[appState.currentQuestion?.uid]
+          );
+          if (submitBtn && submitBtn.style.display !== 'none' && !submitBtn.disabled) {
+            if (!isAdvancingClinical && isQuestionTransitionCooldownActive()) {
+              return;
+            }
+            handleSubmitQcm();
+          } else if (croqBtn && croqBtn.style.display !== 'none' && !croqBtn.disabled) {
+            if (!isAdvancingClinical && isQuestionTransitionCooldownActive()) {
+              return;
+            }
+            handleSubmitCroq();
+          }
         }
       }
     }
