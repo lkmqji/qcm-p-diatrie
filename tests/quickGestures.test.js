@@ -114,9 +114,17 @@ test('resolveQuickGestureContext respects enabled toggle and active Arena/Modal 
   appState.isClinicalRunActive = false;
   appState.clinicalRunState = null;
 
-  // Before answering -> null
+  // Before answering -> arena-question (prev allowed, next disabled, .option-item excluded)
   appState.isCurrentQuestionAnswered = false;
-  assert.equal(resolveQuickGestureContext(), null);
+  let prePrevCalled = 0;
+  const ctxPre = resolveQuickGestureContext({
+    navigateToDistinctPreviousQuestion: () => { prePrevCalled++; }
+  });
+  assert.equal(ctxPre?.id, 'arena-question');
+  assert.equal(ctxPre?.next, null);
+  assert.deepEqual(ctxPre?.extraExcluded, ['.option-item']);
+  ctxPre.prev();
+  assert.equal(prePrevCalled, 1);
 
   // After answering -> arena-correction
   appState.isCurrentQuestionAnswered = true;
@@ -144,7 +152,7 @@ test('resolveQuickGestureContext respects enabled toggle and active Arena/Modal 
   assert.equal(errNextCalled, 1);
   errModal.style.display = 'none';
 
-  // Clinical sequential evaluated -> clinical-sequential-correction
+  // Clinical sequential (before and after evaluation) & Clinical scroll
   appState.isClinicalRunActive = true;
   appState.clinicalRunState = {
     mode: 'sequential',
@@ -152,9 +160,16 @@ test('resolveQuickGestureContext respects enabled toggle and active Arena/Modal 
     subQuestions: [{ uid: 'q1' }, { uid: 'q2' }],
     cardEvaluations: {}
   };
-  assert.equal(resolveQuickGestureContext(), null);
+  const ctxSeqPre = resolveQuickGestureContext();
+  assert.equal(ctxSeqPre?.id, 'clinical-sequential');
+  assert.deepEqual(ctxSeqPre?.extraExcluded, ['.option-item']);
   appState.clinicalRunState.cardEvaluations.q1 = { isEvaluated: true, isCorrect: true };
   assert.equal(resolveQuickGestureContext()?.id, 'clinical-sequential-correction');
+
+  appState.clinicalRunState.mode = 'scroll';
+  const ctxScroll = resolveQuickGestureContext();
+  assert.equal(ctxScroll?.id, 'clinical-scroll');
+  assert.deepEqual(ctxScroll?.extraExcluded, ['[data-clinical-opt="true"]']);
 
   // Exam sim active -> exam-sim with .exam-sim-option-item excluded
   appState.isClinicalRunActive = false;

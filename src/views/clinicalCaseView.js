@@ -7,7 +7,8 @@ import {
   getEffectiveArenaQuestion,
   getClinicalModePreference,
   setClinicalModePreference,
-  getDomViews
+  getDomViews,
+  isQuickGesturesEnabled
 } from '../state/appState.js';
 import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
@@ -26,7 +27,11 @@ import {
   openModal,
   closeModal
 } from '../utils/uiDialogs.js';
-import { hasActiveTextSelection } from '../utils/selectionTranslator.js';
+import {
+  hasActiveTextSelection,
+  closeSelectionTranslatePopover
+} from '../utils/selectionTranslator.js';
+import { createDoubleTapTracker } from '../utils/quickGestures.js';
 import { updateArenaDailyBadge } from './dashboardView.js';
 import { renderStatsUI } from './statsView.js';
 import {
@@ -56,6 +61,16 @@ function clinicalEnsureDelegatedListeners() {
   }
   clinicalDelegatedListenersBound = true;
 
+  const scrollOptionTapTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  let scrollDownPos = null;
+  const recordScrollOptDown = (e) => {
+    if (e && (e.button === undefined || e.button === 0) && e.target?.closest?.('[data-clinical-opt="true"]')) {
+      scrollDownPos = { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+  };
+  document.addEventListener('pointerdown', recordScrollOptDown);
+  document.addEventListener('mousedown', recordScrollOptDown);
+
   document.addEventListener('click', (e) => {
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
@@ -73,10 +88,32 @@ function clinicalEnsureDelegatedListeners() {
 
     const optEl = target.closest('[data-clinical-opt="true"]');
     if (optEl) {
-      if (hasActiveTextSelection()) return;
+      if (hasActiveTextSelection()) {
+        scrollOptionTapTracker.reset();
+        return;
+      }
       const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
       const letter = optEl.getAttribute('data-letter');
       if (Number.isFinite(qIdx) && letter) {
+        const x = e.clientX || 0;
+        const y = e.clientY || 0;
+        const wasDrag = Boolean(scrollDownPos && Math.hypot(x - scrollDownPos.x, y - scrollDownPos.y) > 8);
+        scrollDownPos = null;
+
+        if (isQuickGesturesEnabled() && !wasDrag) {
+          const isDoubleTap = scrollOptionTapTracker.register(`${qIdx}:${letter}`, x, y) || (e.detail === 2);
+          if (isDoubleTap) {
+            scrollOptionTapTracker.reset();
+            ensureClinicalScrollOptionSelected(qIdx, letter);
+            closeSelectionTranslatePopover();
+            e.stopPropagation();
+            window.validateClinicalCardSubQuestion(qIdx);
+            return;
+          }
+        } else if (wasDrag) {
+          scrollOptionTapTracker.reset();
+        }
+
         window.toggleClinicalScrollOption(qIdx, letter);
       }
       return;
@@ -111,6 +148,7 @@ function clinicalEnsureDelegatedListeners() {
     const optEl = target.closest('[data-clinical-opt="true"]');
     if (!optEl) return;
     e.preventDefault();
+    e.stopPropagation();
     const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
     const letter = optEl.getAttribute('data-letter');
     if (Number.isFinite(qIdx) && letter) {
@@ -1644,8 +1682,7 @@ export function renderClinicalScrollView() {
   refreshLucide(scrollContainer);
 }
 
-window.toggleClinicalScrollOption = function(qIdx, letter) {
-  if (hasActiveTextSelection()) return;
+function updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect = false } = {}) {
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
@@ -1667,13 +1704,22 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
   const lIdx = ans.selectedLetters.indexOf(letter);
   if (lIdx === -1) {
     ans.selectedLetters.push(letter);
-  } else {
+  } else if (!forceSelect) {
     ans.selectedLetters.splice(lIdx, 1);
   }
   ans.selectedLetters.sort();
 
   delete runState.cardEvaluations[subQ.uid];
   renderClinicalScrollView();
+}
+
+function ensureClinicalScrollOptionSelected(qIdx, letter) {
+  updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect: true });
+}
+
+window.toggleClinicalScrollOption = function(qIdx, letter) {
+  if (hasActiveTextSelection()) return;
+  updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect: false });
 };
 
 window.onClinicalScrollCroqInput = function(qIdx, text) {

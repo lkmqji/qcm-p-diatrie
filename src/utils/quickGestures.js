@@ -186,20 +186,33 @@ export function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     };
   }
 
-  // 5. Clinical Case Sequential mode (evaluated sub-question)
+  // 5. Clinical Case mode (Sequential before/after evaluation, and Scroll mode)
   if (appState.isClinicalRunActive && appState.clinicalRunState) {
+    if (appState.clinicalRunState.mode === 'scroll') {
+      return {
+        id: 'clinical-scroll',
+        containerSelector: '#view-arena',
+        extraExcluded: ['[data-clinical-opt="true"]'],
+        next: () => {
+          if (typeof window !== 'undefined') window.navClinicalScrollStep?.(1);
+        },
+        prev: () => {
+          if (typeof window !== 'undefined') window.navClinicalScrollStep?.(-1);
+        }
+      };
+    }
+
     if (appState.clinicalRunState.mode !== 'sequential') return null;
     const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
     const isEvaluated = Boolean(subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]);
-    if (!isEvaluated) return null;
+    const isLast = appState.clinicalRunState.currentIndex >= (appState.clinicalRunState.subQuestions?.length || 0) - 1;
 
-    const isLast = appState.clinicalRunState.currentIndex >= appState.clinicalRunState.subQuestions.length - 1;
     return {
-      id: 'clinical-sequential-correction',
+      id: isEvaluated ? 'clinical-sequential-correction' : 'clinical-sequential',
       containerSelector: '#view-arena',
-      extraExcluded: [],
+      extraExcluded: ['.option-item'],
       next: () => {
-        if (isLast) {
+        if (isEvaluated && isLast) {
           if (typeof window !== 'undefined') window.validateAllClinicalSubQuestions?.();
         } else if (typeof window !== 'undefined') {
           window.navClinicalSequentialStep?.(1);
@@ -216,13 +229,20 @@ export function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     return {
       id: 'arena-correction',
       containerSelector: '#view-arena',
-      extraExcluded: [],
+      extraExcluded: ['.option-item'],
       next: () => callbacks.loadNextArenaQuestion?.(),
       prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
     };
   }
 
-  return null;
+  // 7. Standard Arena unanswered question (allow Previous via double right-click; Next disabled)
+  return {
+    id: 'arena-question',
+    containerSelector: '#view-arena',
+    extraExcluded: ['.option-item'],
+    next: null,
+    prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
+  };
 }
 
 function isTargetInsideContext(target, ctx) {

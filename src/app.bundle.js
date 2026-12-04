@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.5)
+// PédiaDrill Unified Client Bundle (v1.7.6)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -6944,7 +6944,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.5';
+const CURRENT_APP_VERSION = '1.7.6';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -9506,20 +9506,33 @@ function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     };
   }
 
-  // 5. Clinical Case Sequential mode (evaluated sub-question)
+  // 5. Clinical Case mode (Sequential before/after evaluation, and Scroll mode)
   if (appState.isClinicalRunActive && appState.clinicalRunState) {
+    if (appState.clinicalRunState.mode === 'scroll') {
+      return {
+        id: 'clinical-scroll',
+        containerSelector: '#view-arena',
+        extraExcluded: ['[data-clinical-opt="true"]'],
+        next: () => {
+          if (typeof window !== 'undefined') window.navClinicalScrollStep?.(1);
+        },
+        prev: () => {
+          if (typeof window !== 'undefined') window.navClinicalScrollStep?.(-1);
+        }
+      };
+    }
+
     if (appState.clinicalRunState.mode !== 'sequential') return null;
     const subQ = appState.clinicalRunState.subQuestions?.[appState.clinicalRunState.currentIndex];
     const isEvaluated = Boolean(subQ && appState.clinicalRunState.cardEvaluations?.[subQ.uid]);
-    if (!isEvaluated) return null;
+    const isLast = appState.clinicalRunState.currentIndex >= (appState.clinicalRunState.subQuestions?.length || 0) - 1;
 
-    const isLast = appState.clinicalRunState.currentIndex >= appState.clinicalRunState.subQuestions.length - 1;
     return {
-      id: 'clinical-sequential-correction',
+      id: isEvaluated ? 'clinical-sequential-correction' : 'clinical-sequential',
       containerSelector: '#view-arena',
-      extraExcluded: [],
+      extraExcluded: ['.option-item'],
       next: () => {
-        if (isLast) {
+        if (isEvaluated && isLast) {
           if (typeof window !== 'undefined') window.validateAllClinicalSubQuestions?.();
         } else if (typeof window !== 'undefined') {
           window.navClinicalSequentialStep?.(1);
@@ -9536,13 +9549,20 @@ function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     return {
       id: 'arena-correction',
       containerSelector: '#view-arena',
-      extraExcluded: [],
+      extraExcluded: ['.option-item'],
       next: () => callbacks.loadNextArenaQuestion?.(),
       prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
     };
   }
 
-  return null;
+  // 7. Standard Arena unanswered question (allow Previous via double right-click; Next disabled)
+  return {
+    id: 'arena-question',
+    containerSelector: '#view-arena',
+    extraExcluded: ['.option-item'],
+    next: null,
+    prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
+  };
 }
 
 function isTargetInsideContext(target, ctx) {
@@ -10627,6 +10647,16 @@ function clinicalEnsureDelegatedListeners() {
   }
   clinicalDelegatedListenersBound = true;
 
+  const scrollOptionTapTracker = createDoubleTapTracker({ maxDelayMs: 480, maxDistPx: 36 });
+  let scrollDownPos = null;
+  const recordScrollOptDown = (e) => {
+    if (e && (e.button === undefined || e.button === 0) && e.target?.closest?.('[data-clinical-opt="true"]')) {
+      scrollDownPos = { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+  };
+  document.addEventListener('pointerdown', recordScrollOptDown);
+  document.addEventListener('mousedown', recordScrollOptDown);
+
   document.addEventListener('click', (e) => {
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
@@ -10644,10 +10674,32 @@ function clinicalEnsureDelegatedListeners() {
 
     const optEl = target.closest('[data-clinical-opt="true"]');
     if (optEl) {
-      if (hasActiveTextSelection()) return;
+      if (hasActiveTextSelection()) {
+        scrollOptionTapTracker.reset();
+        return;
+      }
       const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
       const letter = optEl.getAttribute('data-letter');
       if (Number.isFinite(qIdx) && letter) {
+        const x = e.clientX || 0;
+        const y = e.clientY || 0;
+        const wasDrag = Boolean(scrollDownPos && Math.hypot(x - scrollDownPos.x, y - scrollDownPos.y) > 8);
+        scrollDownPos = null;
+
+        if (isQuickGesturesEnabled() && !wasDrag) {
+          const isDoubleTap = scrollOptionTapTracker.register(`${qIdx}:${letter}`, x, y) || (e.detail === 2);
+          if (isDoubleTap) {
+            scrollOptionTapTracker.reset();
+            ensureClinicalScrollOptionSelected(qIdx, letter);
+            closeSelectionTranslatePopover();
+            e.stopPropagation();
+            window.validateClinicalCardSubQuestion(qIdx);
+            return;
+          }
+        } else if (wasDrag) {
+          scrollOptionTapTracker.reset();
+        }
+
         window.toggleClinicalScrollOption(qIdx, letter);
       }
       return;
@@ -10682,6 +10734,7 @@ function clinicalEnsureDelegatedListeners() {
     const optEl = target.closest('[data-clinical-opt="true"]');
     if (!optEl) return;
     e.preventDefault();
+    e.stopPropagation();
     const qIdx = parseInt(optEl.getAttribute('data-q-idx'), 10);
     const letter = optEl.getAttribute('data-letter');
     if (Number.isFinite(qIdx) && letter) {
@@ -12215,8 +12268,7 @@ function renderClinicalScrollView() {
   refreshLucide(scrollContainer);
 }
 
-window.toggleClinicalScrollOption = function(qIdx, letter) {
-  if (hasActiveTextSelection()) return;
+function updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect = false } = {}) {
   const runState = appState.clinicalRunState;
   if (!appState.isClinicalRunActive || !runState) return;
   const subQ = runState.subQuestions[qIdx];
@@ -12238,13 +12290,22 @@ window.toggleClinicalScrollOption = function(qIdx, letter) {
   const lIdx = ans.selectedLetters.indexOf(letter);
   if (lIdx === -1) {
     ans.selectedLetters.push(letter);
-  } else {
+  } else if (!forceSelect) {
     ans.selectedLetters.splice(lIdx, 1);
   }
   ans.selectedLetters.sort();
 
   delete runState.cardEvaluations[subQ.uid];
   renderClinicalScrollView();
+}
+
+function ensureClinicalScrollOptionSelected(qIdx, letter) {
+  updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect: true });
+}
+
+window.toggleClinicalScrollOption = function(qIdx, letter) {
+  if (hasActiveTextSelection()) return;
+  updateClinicalScrollOptionSelection(qIdx, letter, { forceSelect: false });
 };
 
 window.onClinicalScrollCroqInput = function(qIdx, text) {
