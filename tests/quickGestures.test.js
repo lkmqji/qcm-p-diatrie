@@ -135,6 +135,7 @@ test('resolveQuickGestureContext respects enabled toggle and active Arena/Modal 
     navigateToDistinctPreviousQuestion: () => { prevCalled++; }
   });
   assert.equal(ctxArena?.id, 'arena-correction');
+  assert.deepEqual(ctxArena?.extraExcluded, []);
   ctxArena.next();
   ctxArena.prev();
   assert.equal(nextCalled, 1);
@@ -164,7 +165,9 @@ test('resolveQuickGestureContext respects enabled toggle and active Arena/Modal 
   assert.equal(ctxSeqPre?.id, 'clinical-sequential');
   assert.deepEqual(ctxSeqPre?.extraExcluded, ['.option-item']);
   appState.clinicalRunState.cardEvaluations.q1 = { isEvaluated: true, isCorrect: true };
-  assert.equal(resolveQuickGestureContext()?.id, 'clinical-sequential-correction');
+  const ctxSeqPost = resolveQuickGestureContext();
+  assert.equal(ctxSeqPost?.id, 'clinical-sequential-correction');
+  assert.deepEqual(ctxSeqPost?.extraExcluded, []);
 
   appState.clinicalRunState.mode = 'scroll';
   const ctxScroll = resolveQuickGestureContext();
@@ -306,4 +309,52 @@ test('initQuickGestures maps double left-click to Next and double right-click to
   });
   assert.equal(preventedWhileSelected, 0);
   delete globalThis.window.getSelection;
+});
+
+test('isPointStrictlyOverTextGlyph hits only tight non-whitespace glyph rects and rejects nearby empty space', async () => {
+  setupMockEnv();
+  const { isPointStrictlyOverTextGlyph } = await import('../src/utils/selectionTranslator.js');
+
+  const textNode = {
+    nodeType: 3,
+    nodeValue: '  Mettre sous antipsychotiques  ',
+    parentElement: null
+  };
+  const optionItem = {
+    nodeType: 1,
+    childNodes: [textNode],
+    closest: () => null,
+    matches: () => false,
+    getBoundingClientRect: () => ({ left: 446, right: 1256, top: 1215, bottom: 1277, width: 810, height: 62 })
+  };
+  textNode.parentElement = optionItem;
+
+  let lastStart = -1;
+  let lastEnd = -1;
+  globalThis.document.createRange = () => ({
+    setStart(_n, s) { lastStart = s; },
+    setEnd(_n, e) { lastEnd = e; },
+    getClientRects: () => [{ left: 490, right: 720, top: 1234, bottom: 1256, width: 230, height: 22 }]
+  });
+
+  // Directly on rendered word glyphs -> true (with trimmed offsets 2..30)
+  assert.equal(isPointStrictlyOverTextGlyph(600, 1245, optionItem), true);
+  assert.equal(lastStart, 2);
+  assert.equal(lastEnd, 30);
+
+  // Far to the right in the empty space of .option-item (x=1155) -> false
+  assert.equal(isPointStrictlyOverTextGlyph(1155, 1245, optionItem), false);
+
+  // 15px to the right of the last word -> false
+  assert.equal(isPointStrictlyOverTextGlyph(735, 1245, optionItem), false);
+
+  // Inside excluded UI header (.clinical-case-header) -> false
+  const headerEl = {
+    nodeType: 1,
+    childNodes: [textNode],
+    closest: (sel) => sel === '.clinical-case-header' ? {} : null,
+    matches: () => false,
+    getBoundingClientRect: () => ({ left: 400, right: 1200, top: 300, bottom: 350, width: 800, height: 50 })
+  };
+  assert.equal(isPointStrictlyOverTextGlyph(600, 1245, headerEl), false);
 });

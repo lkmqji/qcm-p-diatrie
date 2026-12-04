@@ -1613,7 +1613,7 @@ export function renderOptionsList(options) {
         if (isDoubleTap) {
           optionTapTracker.reset();
           ensureOptionSelected(item);
-          closeSelectionTranslatePopover();
+          closeSelectionTranslatePopover({ clearSelection: true });
           e?.stopPropagation?.();
           handleSubmitQcm();
           return;

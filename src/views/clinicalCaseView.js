@@ -105,7 +105,7 @@ function clinicalEnsureDelegatedListeners() {
           if (isDoubleTap) {
             scrollOptionTapTracker.reset();
             ensureClinicalScrollOptionSelected(qIdx, letter);
-            closeSelectionTranslatePopover();
+            closeSelectionTranslatePopover({ clearSelection: true });
             e.stopPropagation();
             window.validateClinicalCardSubQuestion(qIdx);
             return;

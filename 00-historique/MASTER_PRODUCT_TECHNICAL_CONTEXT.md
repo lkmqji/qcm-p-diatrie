@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
 *Dernière mise à jour : 2026-12-03 21:54:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.6 / versionCode 43).*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.7 / versionCode 44).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 43, versionName 1.7.6)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 44, versionName 1.7.7)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -83,7 +83,7 @@ qcm-p-diatrie/
 │   │   └── appState.js                     # État global partagé, sessionStats, readingPrefs (thème/police/zen), customDailyGoal, modales
 │   ├── utils/
 │   │   ├── formatters.js                   # escapeHtml, sanitizeUrl, formatMedicalContent (whitelist médicale/URL), dates & debounce
-│   │   ├── selectionTranslator.js          # Bulle traduction (bouton fermer, mobile below-selection, scroll/resize, séquences async)
+│   │   ├── selectionTranslator.js          # Bulle traduction stricte sur glyphes (isPointStrictlyOverTextGlyph, anti-sélection fantôme)
 │   │   ├── quickGestures.js                # Gestes rapides souris/tactile (double-appui option+valider, double clic D/G Suivant/Précédent)
 │   │   └── uiDialogs.js                    # Pile de modales accessibles (openModal/closeModal), confirm danger, toasts empilés & confettis
 │   ├── views/
@@ -253,7 +253,7 @@ qcm-p-diatrie/
 - **Raccourcis Clavier & Gestes Rapides (`src/app.js`, `src/utils/quickGestures.js`, `#modal-shortcuts`)** :
   - `Ctrl/Cmd+K` : Recherche Globale ; `?` : Aide raccourcis ; `Échap` : fermeture contextuelle (modale au sommet / chatbox / bulle).
   - En Arène : `A`–`E` (cocher/décocher), `Entrée` (valider / continuer), `Ctrl/Cmd+Enter` (soumettre CROQ), `F` (favori), `S` (passer pour aujourd'hui), `Z` (mode Zen), `H` (révéler/masquer cours), `T` (afficher/masquer clichés), `Shift+E` (explication IA), `◀`/`▶` (historique 5 QCM ou navigation entre sous-questions de cas clinique en modes `sequential` et `scroll` avec surbrillance `.clinical-card.is-active-step`, y compris après lancement via `#clinical-uncleaned-badge`).
-  - **Gestes Rapides Souris / Tactile** (activés par défaut, réglables dans `#modal-settings` via `#btn-toggle-quick-gestures`, persistés en `pedia_quick_gestures_enabled`, backup v3 & Firestore) : priorité stricte et universelle à la sélection de texte (`hasActiveTextSelection()` préserve le double-clic/surlignage et le menu Copier sur `click` et `contextmenu` dans toute l'application — Arène active et corrigée via `.is-answered-readonly` sans `pointer-events: none`, Cas cliniques séquentiel/déroulant/pré-nettoyés, `#modal-error` et Concours Blanc) ; hors sélection de texte (espace vide / zone non sélectionnable), double-appui rapide (`≤ 480 ms`) sur une proposition QCM en Arène / Cas clinique séquentiel (`ensureOptionSelected` + `e.stopPropagation()` + `handleSubmitQcm`) et en Cas clinique déroulant (`ensureClinicalScrollOptionSelected` + `e.stopPropagation()` + `validateClinicalCardSubQuestion`), et en Arène (question active pour `prev`, correction pour `next`/`prev`) / `#modal-error` / historique / Cas clinique séquentiel (avant et après évaluation) / Cas clinique déroulant (`navClinicalScrollStep`) / `#modal-clinical-case-summary` / Concours Blanc actif (hors options `.option-item` / `[data-clinical-opt="true"]`) : **double clic gauche** = Suivant et **double clic droit** = Précédent (`navigateToDistinctPreviousQuestion()` sautant la question courante).
+  - **Gestes Rapides Souris / Tactile** (activés par défaut, réglables dans `#modal-settings` via `#btn-toggle-quick-gestures`, persistés en `pedia_quick_gestures_enabled`, backup v3 & Firestore) : hit-testing géométrique strict sur les glyphes de texte rendus (`isPointStrictlyOverTextGlyph()` via `Range.getClientRects()` dans `selectionTranslator.js` + `.option-text`/`.clinical-card-opt-text` en `flex: 0 1 auto`) empêchant toute sélection parasite ou ouverture de `.selection-translate-popover` lors d'un clic/double-clic dans le vide à proximité du texte, tout en préservant à 100 % le double-clic/surlignage appuyé directement sur un mot ; nettoyage anti-fantôme des timers/sélections au changement de question (`closeSelectionTranslatePopover({ clearSelection: true })`) ; hors glyphes de texte, double-appui rapide (`≤ 480 ms`) sur une proposition QCM non répondue en Arène / Cas clinique séquentiel (`ensureOptionSelected` + `handleSubmitQcm`) et en Cas clinique déroulant (`ensureClinicalScrollOptionSelected` + `validateClinicalCardSubQuestion`), et en Arène (question active pour `prev` hors `.option-item`, correction pour `next`/`prev` y compris sur `.option-item`) / `#modal-error` / historique / Cas clinique séquentiel (avant évaluation hors `.option-item`, après évaluation y compris sur `.option-item`) / Cas clinique déroulant (`navClinicalScrollStep`) / `#modal-clinical-case-summary` / Concours Blanc actif (hors `.exam-sim-option-item`) : **double clic gauche** = Suivant et **double clic droit** = Précédent (`navigateToDistinctPreviousQuestion()` sautant la question courante).
   - Raccourcis isolés lorsque une modale, un champ de saisie, le chatbox IA ou une touche modificatrice (`Ctrl`/`Meta`/`Alt`) est actif.
 
 ---
@@ -294,7 +294,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.6` (`versionCode 43`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.7.7` (`versionCode 44`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -319,5 +319,5 @@ qcm-p-diatrie/
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :
-  - **95 tests automatisés** (`node --test tests/*.test.js`) couvrant les 11 fichiers de tests (dont `quickGestures.test.js`) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n`, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 765 questions médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
+  - **96 tests automatisés** (`node --test tests/*.test.js`) couvrant les 11 fichiers de tests (dont `quickGestures.test.js`) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 765 questions médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
   - Validation complémentaire E2E en navigateur Chromium réel (Desktop `1440×900` & Mobile `390×844`, thèmes Sombre & Clair) : `0` erreur console, `0` erreur JS non gérée, `0 px` de débordement horizontal, `0` icône Lucide manquante.

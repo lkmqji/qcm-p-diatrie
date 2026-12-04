@@ -34,9 +34,18 @@ const EXCLUDED_SELECTION_SELECTORS = [
   '.chapter-title-badge.is-blurred',
   '.chatbox-chapter-blurred.is-blurred',
   '.arena-top-bar',
+  '.arena-session-hud',
   '.arena-actions-bar',
   '.clinical-run-bar',
+  '.clinical-sequential-stepper-wrap',
   '.clinical-scroll-master-actions',
+  '.clinical-case-header',
+  '.arena-explanation-header',
+  '.arena-success-banner',
+  '.arena-subquestion-badge',
+  '.option-letter',
+  '.clinical-card-opt-letter',
+  '.option-status-badge',
   '.modal-header',
   '.notebook-toolbar'
 ];
@@ -45,7 +54,10 @@ let isTranslatorInitialized = false;
 let popoverEl = null;
 let activeAbortController = null;
 let selectionDebounceTimer = null;
+let pointerUpTimer = null;
 let lastPointerUpAt = 0;
+let suppressSelectionUntil = 0;
+let lastMouseDownStartedOnGlyph = true;
 let selTransTranslateReqSeq = 0;
 let selTransAiReqSeq = 0;
 let selTransResizeRafId = null;
@@ -78,13 +90,146 @@ export function hasActiveTextSelection() {
   return Boolean(sel && !sel.isCollapsed && String(sel.toString() || '').trim().length > 0);
 }
 
+export function clearBrowserTextSelection() {
+  if (typeof window === 'undefined' || typeof window.getSelection !== 'function') return;
+  try {
+    const sel = window.getSelection();
+    if (sel && typeof sel.removeAllRanges === 'function') {
+      sel.removeAllRanges();
+    }
+  } catch {}
+}
+
+function doesTextNodeContainPoint(range, textNode, x, y) {
+  if (!textNode || textNode.nodeType !== 3) return false;
+  const raw = textNode.nodeValue || '';
+  if (!raw) return false;
+  const leadMatch = raw.match(/^\s*/);
+  const trailMatch = raw.match(/\s*$/);
+  const lead = leadMatch ? leadMatch[0].length : 0;
+  const trail = trailMatch ? trailMatch[0].length : 0;
+  const end = raw.length - trail;
+  if (lead >= end) return false;
+
+  try {
+    range.setStart(textNode, lead);
+    range.setEnd(textNode, end);
+    const rects = typeof range.getClientRects === 'function' ? range.getClientRects() : null;
+    if (!rects) return false;
+    for (let i = 0; i < rects.length; i++) {
+      const r = rects[i];
+      if (!r || r.width <= 0 || r.height <= 0) continue;
+      if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) {
+        return true;
+      }
+    }
+  } catch {}
+  return false;
+}
+
+/**
+ * Return true ONLY when (clientX, clientY) falls directly on actual rendered non-whitespace
+ * text glyphs (not in empty flex/block width, padding, margins, or UI headers).
+ */
+export function isPointStrictlyOverTextGlyph(clientX, clientY, target) {
+  if (typeof document === 'undefined' || typeof document.createRange !== 'function') {
+    return false;
+  }
+  const x = Number(clientX);
+  const y = Number(clientY);
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+
+  const el = getElementFromNode(target);
+  if (!el || typeof el.closest !== 'function') return false;
+  if (EXCLUDED_SELECTION_SELECTORS.some(sel => Boolean(el.closest(sel)))) {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+    const cs = window.getComputedStyle(el);
+    if (cs && (cs.userSelect === 'none' || cs.webkitUserSelect === 'none')) {
+      return false;
+    }
+  }
+
+  const range = document.createRange();
+
+  // 1. Fast check via browser caret hit-test
+  let caretNode = null;
+  if (typeof document.caretPositionFromPoint === 'function') {
+    const pos = document.caretPositionFromPoint(x, y);
+    caretNode = pos ? pos.offsetNode : null;
+  } else if (typeof document.caretRangeFromPoint === 'function') {
+    const cr = document.caretRangeFromPoint(x, y);
+    caretNode = cr ? cr.startContainer : null;
+  }
+  if (caretNode && caretNode.nodeType === 3) {
+    const caretEl = caretNode.parentElement;
+    if (
+      caretEl &&
+      typeof caretEl.closest === 'function' &&
+      !EXCLUDED_SELECTION_SELECTORS.some(sel => Boolean(caretEl.closest(sel))) &&
+      doesTextNodeContainPoint(range, caretNode, x, y)
+    ) {
+      return true;
+    }
+  }
+
+  // 2. Pruned subtree check on target element
+  let inspectedTextNodes = 0;
+  const checkSubtree = (node) => {
+    if (!node || inspectedTextNodes >= 64) return false;
+    if (node.nodeType === 3) {
+      inspectedTextNodes++;
+      return doesTextNodeContainPoint(range, node, x, y);
+    }
+    if (node.nodeType !== 1) return false;
+    if (typeof node.matches === 'function' && EXCLUDED_SELECTION_SELECTORS.some(sel => node.matches(sel))) {
+      return false;
+    }
+    if (typeof node.getBoundingClientRect === 'function') {
+      const box = node.getBoundingClientRect();
+      if (box && (box.width > 0 || box.height > 0)) {
+        if (x < box.left - 3 || x > box.right + 3 || y < box.top - 3 || y > box.bottom + 3) {
+          return false;
+        }
+      }
+    }
+    if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+      const ncs = window.getComputedStyle(node);
+      if (ncs && (ncs.userSelect === 'none' || ncs.webkitUserSelect === 'none')) {
+        return false;
+      }
+    }
+    const children = node.childNodes;
+    if (!children) return false;
+    for (let i = 0; i < children.length; i++) {
+      if (checkSubtree(children[i])) return true;
+    }
+    return false;
+  };
+
+  return checkSubtree(el);
+}
+
 export function isSelectionTranslatePopoverOpen() {
   return Boolean(translatorState.isOpen && popoverEl && popoverEl.style.display !== 'none');
 }
 
-export function closeSelectionTranslatePopover() {
+export function closeSelectionTranslatePopover({ clearSelection = false } = {}) {
   selTransTranslateReqSeq++;
   selTransAiReqSeq++;
+  if (pointerUpTimer) {
+    clearTimeout(pointerUpTimer);
+    pointerUpTimer = null;
+  }
+  if (selectionDebounceTimer) {
+    clearTimeout(selectionDebounceTimer);
+    selectionDebounceTimer = null;
+  }
+  if (clearSelection) {
+    suppressSelectionUntil = Date.now() + 160;
+    clearBrowserTextSelection();
+  }
   if (activeAbortController) {
     try { activeAbortController.abort(); } catch {}
     activeAbortController = null;
@@ -592,6 +737,15 @@ function processCurrentSelection() {
     return;
   }
 
+  if (Date.now() < suppressSelectionUntil) {
+    return;
+  }
+
+  if (!lastMouseDownStartedOnGlyph) {
+    closeSelectionTranslatePopover({ clearSelection: true });
+    return;
+  }
+
   if (typeof window === 'undefined' || typeof window.getSelection !== 'function') return;
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed) return;
@@ -634,10 +788,62 @@ export function initSelectionTranslator() {
   if (isTranslatorInitialized || typeof document === 'undefined') return;
   isTranslatorInitialized = true;
 
+  const onMouseDownCapture = (e) => {
+    if (!e || (e.button !== undefined && e.button !== 0)) return;
+    if (popoverEl && e.target && typeof popoverEl.contains === 'function' && popoverEl.contains(e.target)) {
+      lastMouseDownStartedOnGlyph = true;
+      return;
+    }
+
+    const el = getElementFromNode(e.target);
+    if (!el || typeof el.closest !== 'function' || typeof document.createRange !== 'function') {
+      lastMouseDownStartedOnGlyph = true;
+      return;
+    }
+
+    // Never interfere with native inputs, links, buttons, or editable elements
+    if (el.closest('input, textarea, select, button, a, label, summary, [contenteditable="true"], .selection-translate-popover')) {
+      lastMouseDownStartedOnGlyph = true;
+      return;
+    }
+
+    const inMedicalZone = MEDICAL_CONTENT_SELECTORS.some(sel => Boolean(el.closest(sel)));
+    if (!inMedicalZone) {
+      lastMouseDownStartedOnGlyph = true;
+      return;
+    }
+
+    const onGlyph = isPointStrictlyOverTextGlyph(e.clientX, e.clientY, el);
+    lastMouseDownStartedOnGlyph = onGlyph;
+
+    if (!onGlyph) {
+      const active = document.activeElement;
+      if (
+        active &&
+        typeof active.matches === 'function' &&
+        active.matches('input, textarea, select, [contenteditable="true"]')
+      ) {
+        active.blur?.();
+      }
+      closeSelectionTranslatePopover({ clearSelection: true });
+      e.preventDefault?.();
+    }
+  };
+
+  document.addEventListener('mousedown', onMouseDownCapture, true);
+  document.addEventListener('touchstart', () => {
+    lastMouseDownStartedOnGlyph = true;
+  }, { passive: true });
+
   const onPointerRelease = (e) => {
     if (e && e.target && popoverEl && popoverEl.contains(e.target)) return;
+    if (Date.now() < suppressSelectionUntil || !lastMouseDownStartedOnGlyph) return;
     lastPointerUpAt = Date.now();
-    setTimeout(processCurrentSelection, 20);
+    if (pointerUpTimer) clearTimeout(pointerUpTimer);
+    pointerUpTimer = setTimeout(() => {
+      pointerUpTimer = null;
+      processCurrentSelection();
+    }, 20);
   };
 
   document.addEventListener('mouseup', onPointerRelease);
@@ -645,9 +851,11 @@ export function initSelectionTranslator() {
 
   document.addEventListener('selectionchange', () => {
     if (!isHighlightTranslateEnabled()) return;
+    if (Date.now() < suppressSelectionUntil || !lastMouseDownStartedOnGlyph) return;
     if (selectionDebounceTimer) clearTimeout(selectionDebounceTimer);
     selectionDebounceTimer = setTimeout(() => {
       selectionDebounceTimer = null;
+      if (Date.now() < suppressSelectionUntil || !lastMouseDownStartedOnGlyph) return;
       // Avoid duplicate rapid trigger right after mouseup/touchend
       if (Date.now() - lastPointerUpAt < 180) return;
       const sel = typeof window !== 'undefined' && window.getSelection ? window.getSelection() : null;

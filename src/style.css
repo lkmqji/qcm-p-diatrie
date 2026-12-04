@@ -1617,7 +1617,7 @@ body.modal-open .arena-ai-floating-btn {
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--text-main);
-  flex: 1;
+  flex: 0 1 auto;
   user-select: text;
   -webkit-user-select: text;
 }
@@ -7139,7 +7139,7 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .clinical-card-opt-text {
-  flex: 1;
+  flex: 0 1 auto;
   user-select: text;
   -webkit-user-select: text;
 }
@@ -8453,6 +8453,7 @@ body.modal-open .arena-ai-floating-btn {
   justify-content: center;
   width: 28px;
   height: 28px;
+  margin-left: auto;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -8462,6 +8463,18 @@ body.modal-open .arena-ai-floating-btn {
   cursor: pointer;
   flex-shrink: 0;
   transition: var(--transition);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.clinical-case-header,
+.arena-explanation-header,
+.arena-success-banner,
+.option-letter,
+.clinical-card-opt-letter,
+.option-status-badge {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .btn-option-eliminate:hover,

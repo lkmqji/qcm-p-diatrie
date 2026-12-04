@@ -210,7 +210,7 @@ export function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     return {
       id: isEvaluated ? 'clinical-sequential-correction' : 'clinical-sequential',
       containerSelector: '#view-arena',
-      extraExcluded: ['.option-item'],
+      extraExcluded: isEvaluated ? [] : ['.option-item'],
       next: () => {
         if (isEvaluated && isLast) {
           if (typeof window !== 'undefined') window.validateAllClinicalSubQuestions?.();
@@ -229,7 +229,7 @@ export function resolveQuickGestureContext(callbacks = quickGestureCallbacks) {
     return {
       id: 'arena-correction',
       containerSelector: '#view-arena',
-      extraExcluded: ['.option-item'],
+      extraExcluded: [],
       next: () => callbacks.loadNextArenaQuestion?.(),
       prev: () => callbacks.navigateToDistinctPreviousQuestion?.()
     };
@@ -283,7 +283,7 @@ export function initQuickGestures(callbacks = {}) {
 
     e.preventDefault();
     if (rightTracker.register(ctx.id, e.clientX || 0, e.clientY || 0)) {
-      closeSelectionTranslatePopover();
+      closeSelectionTranslatePopover({ clearSelection: true });
       ctx.prev();
     }
   });
@@ -310,7 +310,7 @@ export function initQuickGestures(callbacks = {}) {
     const isNativeDouble = e.detail === 2;
     if (isTrackedDouble || isNativeDouble) {
       leftTracker.reset();
-      closeSelectionTranslatePopover();
+      closeSelectionTranslatePopover({ clearSelection: true });
       ctx.next();
     }
   });
