@@ -5849,6 +5849,1880 @@
     "media_urls": []
   },
   {
+    "uid": "psy_ecos_1_1.1",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.1",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.",
+    "question": "Dans quel cadre vous classez ces symptômes ? (RJ)",
+    "options": [
+      {
+        "id": 910001,
+        "letter": "A",
+        "text": "Crise d'hystérie",
+        "is_correct": false
+      },
+      {
+        "id": 910002,
+        "letter": "B",
+        "text": "Crise épileptique",
+        "is_correct": false
+      },
+      {
+        "id": 910003,
+        "letter": "C",
+        "text": "Dyskinésie aiguë",
+        "is_correct": true
+      },
+      {
+        "id": 910004,
+        "letter": "D",
+        "text": "Syndrome confusionnel",
+        "is_correct": false
+      },
+      {
+        "id": 910005,
+        "letter": "E",
+        "text": "Simulation",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Tableau typique de dyskinésie aiguë (dystonie aiguë) précoce survenant dans les 24-48h après introduction de neuroleptiques incisifs (Haldol) : torticolis, crises oculogyres, hypertonie, sans fièvre.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.2",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.2",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.",
+    "question": "Quel est le médicament à prescrire en urgence ? (RJ)",
+    "options": [
+      {
+        "id": 910006,
+        "letter": "A",
+        "text": "Clomipramine",
+        "is_correct": false
+      },
+      {
+        "id": 910007,
+        "letter": "B",
+        "text": "Trihexyphénidyle",
+        "is_correct": true
+      },
+      {
+        "id": 910008,
+        "letter": "C",
+        "text": "Carbamazépine",
+        "is_correct": false
+      },
+      {
+        "id": 910009,
+        "letter": "D",
+        "text": "Olanzapine",
+        "is_correct": false
+      },
+      {
+        "id": 910010,
+        "letter": "E",
+        "text": "Amitriptyline",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le trihexyphénidyle (Artane®) ou le tropatépine (Lepticur®) est un correcteur anticholinergique antiparkinsonien de choix en urgence. Attention : Clomipramine et Amitriptyline sont des antidépresseurs tricycliques.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.3",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.3",
+    "type": "QCM",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+    "question": "Quels sont les éléments sémiologiques actuels ? (RJ)",
+    "options": [
+      {
+        "id": 910011,
+        "letter": "A",
+        "text": "Syndrome confusionnel",
+        "is_correct": true
+      },
+      {
+        "id": 910012,
+        "letter": "B",
+        "text": "Symptômes neurovégétatifs",
+        "is_correct": true
+      },
+      {
+        "id": 910013,
+        "letter": "C",
+        "text": "Délire onirique",
+        "is_correct": false
+      },
+      {
+        "id": 910014,
+        "letter": "D",
+        "text": "Rigidité musculaire",
+        "is_correct": true
+      },
+      {
+        "id": 910015,
+        "letter": "E",
+        "text": "Automatisme mental",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "La désorientation temporo-spatiale correspond au syndrome confusionnel (A), la fièvre à 39 °C et les sueurs généralisées aux symptômes neurovégétatifs (B), et l'hypertonie extrapyramidale importante à la rigidité musculaire (D).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.4",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.4",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+    "question": "Quel est votre premier diagnostic ? (RJ)",
+    "options": [
+      {
+        "id": 910016,
+        "letter": "A",
+        "text": "Syndrome malin des neuroleptiques",
+        "is_correct": true
+      },
+      {
+        "id": 910017,
+        "letter": "B",
+        "text": "Thrombophlébite cérébrale",
+        "is_correct": false
+      },
+      {
+        "id": 910018,
+        "letter": "C",
+        "text": "Septicémie",
+        "is_correct": false
+      },
+      {
+        "id": 910019,
+        "letter": "D",
+        "text": "Dyskinésie tardive",
+        "is_correct": false
+      },
+      {
+        "id": 910020,
+        "letter": "E",
+        "text": "Encéphalite",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Urgence vitale à évoquer en priorité devant la triade : hyperthermie + rigidité extrapyramidale sévère + signes dysautonomiques/confusion chez un patient sous neuroleptiques (ici forme retard).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.5",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.5",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+    "question": "Quel examen complémentaire spécifique de diagnostic demandez-vous en premier ? (RJ)",
+    "options": [
+      {
+        "id": 910021,
+        "letter": "A",
+        "text": "Transaminases",
+        "is_correct": false
+      },
+      {
+        "id": 910022,
+        "letter": "B",
+        "text": "CPK",
+        "is_correct": true
+      },
+      {
+        "id": 910023,
+        "letter": "C",
+        "text": "NFS",
+        "is_correct": false
+      },
+      {
+        "id": 910024,
+        "letter": "D",
+        "text": "VS",
+        "is_correct": false
+      },
+      {
+        "id": 910025,
+        "letter": "E",
+        "text": "Ionogramme",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le dosage des CPK (créatine phosphokinase) montre une élévation majeure témoignant d'une rhabdomyolyse. La NFS peut montrer une hyperleucocytose, mais elle n'est pas spécifique.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.6",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.6",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+    "question": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+    "options": [
+      {
+        "id": 910026,
+        "letter": "A",
+        "text": "Délire de possession, persécution et d'influence",
+        "is_correct": false
+      },
+      {
+        "id": 910027,
+        "letter": "B",
+        "text": "Petit automatisme mental « commandement d'acte »",
+        "is_correct": false
+      },
+      {
+        "id": 910028,
+        "letter": "C",
+        "text": "Hallucination cénesthésique, visuelle et tactile",
+        "is_correct": false
+      },
+      {
+        "id": 910029,
+        "letter": "D",
+        "text": "Délire mystique et de grandeur",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Seules 4 options figurent sur le sujet. D est faux car il n'y a aucune idée de grandeur (mégalomanie) dans le texte. Nuance sur B : le « commandement d'actes » appartient en réalité au grand automatisme mental (moteur) plutôt qu'au petit automatisme mental.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.7",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.7",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+    "question": "Les caractéristiques du délire paranoïde : (RF)",
+    "options": [
+      {
+        "id": 910030,
+        "letter": "A",
+        "text": "Multi-thème",
+        "is_correct": false
+      },
+      {
+        "id": 910031,
+        "letter": "B",
+        "text": "Multi-mécanisme",
+        "is_correct": false
+      },
+      {
+        "id": 910032,
+        "letter": "C",
+        "text": "Structure non systématisée",
+        "is_correct": false
+      },
+      {
+        "id": 910033,
+        "letter": "D",
+        "text": "Adhésion totale au délire",
+        "is_correct": false
+      },
+      {
+        "id": 910034,
+        "letter": "E",
+        "text": "La durée est forcément plus de 06 mois",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Un délire paranoïde (polymorphe, non systématisé) peut durer moins de 6 mois (ex. bouffée délirante aiguë ou trouble schizophréniforme). Le critère de durée > 6 mois concerne le diagnostic de schizophrénie.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.8",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.8",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+    "question": "Le diagnostic est : (RJ)",
+    "options": [
+      {
+        "id": 910035,
+        "letter": "A",
+        "text": "Schizophrénie",
+        "is_correct": true
+      },
+      {
+        "id": 910036,
+        "letter": "B",
+        "text": "Personnalité schizoïde",
+        "is_correct": false
+      },
+      {
+        "id": 910037,
+        "letter": "C",
+        "text": "Trouble bipolaire",
+        "is_correct": false
+      },
+      {
+        "id": 910038,
+        "letter": "D",
+        "text": "Trouble anxieux",
+        "is_correct": false
+      },
+      {
+        "id": 910039,
+        "letter": "E",
+        "text": "Trouble de stress post-traumatique",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Syndrome délirant paranoïde riche (hallucinations multisensorielles, automatisme mental, thèmes de possession/influence/persécution) évoluant de façon chronique/récidivante.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.9",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.9",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+    "question": "Pour le traitement, allez-vous prescrire : (RJ)",
+    "options": [
+      {
+        "id": 910040,
+        "letter": "A",
+        "text": "Les neuroleptiques retards",
+        "is_correct": false
+      },
+      {
+        "id": 910041,
+        "letter": "B",
+        "text": "Les antipsychotiques de nouvelle génération",
+        "is_correct": true
+      },
+      {
+        "id": 910042,
+        "letter": "C",
+        "text": "Des antidépresseurs",
+        "is_correct": false
+      },
+      {
+        "id": 910043,
+        "letter": "D",
+        "text": "Des thymorégulateurs",
+        "is_correct": false
+      },
+      {
+        "id": 910044,
+        "letter": "E",
+        "text": "Des hypnotiques",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les antipsychotiques atypiques (nouvelle génération) sont indiqués en première intention pour leur meilleure tolérance neurologique. Les neuroleptiques retards sont formellement contre-indiqués après un antécédent de syndrome malin des neuroleptiques.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_1.10",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "1.10",
+    "type": "QCM",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+    "question": "À préciser au patient : (RF)",
+    "options": [
+      {
+        "id": 910045,
+        "letter": "A",
+        "text": "Les neuroleptiques retards sont contre-indiqués",
+        "is_correct": false
+      },
+      {
+        "id": 910046,
+        "letter": "B",
+        "text": "Le traitement n'est pas à vie",
+        "is_correct": true
+      },
+      {
+        "id": 910047,
+        "letter": "C",
+        "text": "Les antipsychotiques de nouvelle génération pour une bonne tolérance",
+        "is_correct": false
+      },
+      {
+        "id": 910048,
+        "letter": "D",
+        "text": "La prise en charge se doit régulière",
+        "is_correct": false
+      },
+      {
+        "id": 910049,
+        "letter": "E",
+        "text": "La psychoéducation n'est pas nécessaire",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Deux réponses fausses : le traitement d'une schizophrénie est au long cours (souvent à vie, B est faux) et la psychoéducation est indispensable pour l'alliance thérapeutique et la prévention des rechutes (E est faux).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.1",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.1",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+    "question": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+    "options": [
+      {
+        "id": 910050,
+        "letter": "A",
+        "text": "Insomnie matinale",
+        "is_correct": false
+      },
+      {
+        "id": 910051,
+        "letter": "B",
+        "text": "Syndrome confusionnel",
+        "is_correct": true
+      },
+      {
+        "id": 910052,
+        "letter": "C",
+        "text": "Syndrome de Cotard",
+        "is_correct": false
+      },
+      {
+        "id": 910053,
+        "letter": "D",
+        "text": "Ralentissement psychomoteur",
+        "is_correct": false
+      },
+      {
+        "id": 910054,
+        "letter": "E",
+        "text": "Syndrome dépressif",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Aucun signe de confusion mentale dans l'observation. Les autres éléments sont présents : réveil précoce à 2h (A), idées de négation d'organe/incurabilité évoquant un syndrome de Cotard (C), incapacité à travailler (D), tristesse et mal-être > 15 jours (E).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.2",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.2",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+    "question": "Quel est votre diagnostic ? (RJ)",
+    "options": [
+      {
+        "id": 910055,
+        "letter": "A",
+        "text": "Dépression masquée",
+        "is_correct": false
+      },
+      {
+        "id": 910056,
+        "letter": "B",
+        "text": "Trouble somatoforme",
+        "is_correct": false
+      },
+      {
+        "id": 910057,
+        "letter": "C",
+        "text": "Dépression mélancolique",
+        "is_correct": true
+      },
+      {
+        "id": 910058,
+        "letter": "D",
+        "text": "Bouffée délirante aiguë",
+        "is_correct": false
+      },
+      {
+        "id": 910059,
+        "letter": "E",
+        "text": "Schizophrénie désorganisée",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Épisode dépressif caractérisé sévère avec caractéristiques mélancoliques et psychotiques (douleur morale, insomnie matinale, amaigrissement important, idéations suicidaires, délire congruent à l'humeur de type Cotard).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.3",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.3",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+    "question": "Le risque suicidaire chez cette patiente est élevé, étant donné : (RF)",
+    "options": [
+      {
+        "id": 910060,
+        "letter": "A",
+        "text": "Le réveil à 2 h du matin",
+        "is_correct": false
+      },
+      {
+        "id": 910061,
+        "letter": "B",
+        "text": "Vécu de culpabilité",
+        "is_correct": false
+      },
+      {
+        "id": 910062,
+        "letter": "C",
+        "text": "Souffrance morale",
+        "is_correct": false
+      },
+      {
+        "id": 910063,
+        "letter": "D",
+        "text": "Les idées d'incurabilité",
+        "is_correct": false
+      },
+      {
+        "id": 910064,
+        "letter": "E",
+        "text": "L'injonction hallucinatoire",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Il n'y a aucune hallucination ni injonction hallucinatoire décrite dans ce cas clinique. Nuance : le vécu de culpabilité (B) n'est pas non plus mentionné explicitement dans le texte, mais E constitue l'intrus principal.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.4",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.4",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+    "question": "Quel est le traitement de choix chez cette patiente durant les deux premières semaines ? (RJ)",
+    "options": [
+      {
+        "id": 910065,
+        "letter": "A",
+        "text": "Cure de perfusion de clomipramine (Anafranil®)",
+        "is_correct": true
+      },
+      {
+        "id": 910066,
+        "letter": "B",
+        "text": "Benzodiazépines",
+        "is_correct": false
+      },
+      {
+        "id": 910067,
+        "letter": "C",
+        "text": "Inhibiteurs spécifiques de recapture de sérotonine et noradrénaline",
+        "is_correct": false
+      },
+      {
+        "id": 910068,
+        "letter": "D",
+        "text": "Antipsychotiques",
+        "is_correct": false
+      },
+      {
+        "id": 910069,
+        "letter": "E",
+        "text": "Thymorégulateurs",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Dans les épreuves classiques de psychiatrie pour une mélancolie sévère hospitalisée, la cure de perfusions de clomipramine (Anafranil®) est classiquement la réponse attendue (souvent associée à une benzodiazépine et/ou un antipsychotique vu le délire). En pratique contemporaine, les IRSNa (C) sont également utilisés en première intention.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.5",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.5",
+    "type": "QCM",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+    "question": "Quels sont les risques à craindre chez cette patiente durant les deux premières semaines ? (RJ)",
+    "options": [
+      {
+        "id": 910070,
+        "letter": "A",
+        "text": "Risque suicidaire",
+        "is_correct": true
+      },
+      {
+        "id": 910071,
+        "letter": "B",
+        "text": "Levée d'inhibition",
+        "is_correct": true
+      },
+      {
+        "id": 910072,
+        "letter": "C",
+        "text": "Hypotension artérielle",
+        "is_correct": true
+      },
+      {
+        "id": 910073,
+        "letter": "D",
+        "text": "Déshydratation",
+        "is_correct": true
+      },
+      {
+        "id": 910074,
+        "letter": "E",
+        "text": "La douleur morale",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les deux premières semaines sous antidépresseur sont critiques : risque de passage à l'acte suicidaire (A) favorisé par la levée d'inhibition psychomotrice (B) avant l'amélioration de l'humeur, hypotension artérielle orthostatique (C, typique sous tricycliques) et déshydratation/dénutrition liée au refus alimentaire (D).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.6",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.6",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+    "question": "Vers quel diagnostic ces données nouvelles orientent-elles ? (RJ)",
+    "options": [
+      {
+        "id": 910075,
+        "letter": "A",
+        "text": "Trouble schizo-affectif",
+        "is_correct": false
+      },
+      {
+        "id": 910076,
+        "letter": "B",
+        "text": "Trouble bipolaire",
+        "is_correct": true
+      },
+      {
+        "id": 910077,
+        "letter": "C",
+        "text": "Paraphrénie",
+        "is_correct": false
+      },
+      {
+        "id": 910078,
+        "letter": "D",
+        "text": "Schizophrénie dysthymique",
+        "is_correct": false
+      },
+      {
+        "id": 910079,
+        "letter": "E",
+        "text": "Trouble de la personnalité",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Trouble bipolaire de type I : alternance d'épisodes dépressifs caractérisés et d'au moins un épisode maniaque franc (> 7 jours et ayant nécessité une hospitalisation).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.7",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.7",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+    "question": "Quels sont les risques évolutifs de cette pathologie ? (RF)",
+    "options": [
+      {
+        "id": 910080,
+        "letter": "A",
+        "text": "Suicide",
+        "is_correct": false
+      },
+      {
+        "id": 910081,
+        "letter": "B",
+        "text": "Usage de substances",
+        "is_correct": false
+      },
+      {
+        "id": 910082,
+        "letter": "C",
+        "text": "Désinsertion familiale et professionnelle",
+        "is_correct": false
+      },
+      {
+        "id": 910083,
+        "letter": "D",
+        "text": "Évolution vers une psychose hallucinatoire chronique",
+        "is_correct": true
+      },
+      {
+        "id": 910084,
+        "letter": "E",
+        "text": "Les cycles rapides",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le trouble bipolaire n'évolue pas vers une psychose hallucinatoire chronique. En revanche, le suicide, les addictions, la désinsertion socioprofessionnelle et les cycles rapides (≥ 4 épisodes/an) sont des complications classiques.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.8",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.8",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+    "question": "Quels médicaments vous pourriez rajouter par la suite ? (RJ)",
+    "options": [
+      {
+        "id": 910085,
+        "letter": "A",
+        "text": "Un antidépresseur",
+        "is_correct": false
+      },
+      {
+        "id": 910086,
+        "letter": "B",
+        "text": "Un thymorégulateur",
+        "is_correct": true
+      },
+      {
+        "id": 910087,
+        "letter": "C",
+        "text": "Un antipsychotique",
+        "is_correct": false
+      },
+      {
+        "id": 910088,
+        "letter": "D",
+        "text": "Un anxiolytique",
+        "is_correct": false
+      },
+      {
+        "id": 910089,
+        "letter": "E",
+        "text": "Un hypnotique",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Un thymorégulateur (lithium, valproate, lamotrigine...) est indispensable comme traitement de fond pour prévenir les récidives thymiques et éviter un virage maniaque sous antidépresseur. Un antipsychotique atypique (C) peut aussi être associé pour les éléments délirants ou à visée thymorégulatrice.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.9",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.9",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+    "question": "Les troubles de l'humeur comprennent : (RJ)",
+    "options": [
+      {
+        "id": 910090,
+        "letter": "A",
+        "text": "La dépression majeure et un épisode maniaque",
+        "is_correct": true
+      },
+      {
+        "id": 910091,
+        "letter": "B",
+        "text": "Le trouble obsessionnel compulsif",
+        "is_correct": false
+      },
+      {
+        "id": 910092,
+        "letter": "C",
+        "text": "Le trouble phobique",
+        "is_correct": false
+      },
+      {
+        "id": 910093,
+        "letter": "D",
+        "text": "Le trouble panique",
+        "is_correct": false
+      },
+      {
+        "id": 910094,
+        "letter": "E",
+        "text": "L'état de stress post-traumatique",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les troubles de l'humeur (troubles thymiques) regroupent les troubles dépressifs et les troubles bipolaires. Les autres propositions appartiennent aux troubles anxieux, TOC et troubles liés aux traumatismes.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_1_2.10",
+    "chapterId": "ecos_1",
+    "chapterTitle": "ECOS 1",
+    "id": "2.10",
+    "type": "QCM",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Mai 2025",
+    "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+    "question": "Les antidépresseurs : (RF)",
+    "options": [
+      {
+        "id": 910095,
+        "letter": "A",
+        "text": "Ils sont indiqués dans le trouble anxiété généralisée",
+        "is_correct": false
+      },
+      {
+        "id": 910096,
+        "letter": "B",
+        "text": "Ils sont indiqués dans le trouble panique",
+        "is_correct": false
+      },
+      {
+        "id": 910097,
+        "letter": "C",
+        "text": "Ils sont contre-indiqués chez les sujets âgés",
+        "is_correct": true
+      },
+      {
+        "id": 910098,
+        "letter": "D",
+        "text": "Ils ont l'aptitude de créer une dépendance",
+        "is_correct": true
+      },
+      {
+        "id": 910099,
+        "letter": "E",
+        "text": "Ils ont un délai d'action de 02 à 3 semaines",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Deux affirmations fausses : les antidépresseurs ne sont pas contre-indiqués chez le sujet âgé (on privilégie les ISRS avec posologie adaptée, C est faux) et ils ne créent pas de dépendance pharmacologique (contrairement aux benzodiazépines, D est faux).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 1,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Les contre-indications des antidépresseurs tricycliques (RF) :",
+    "options": [
+      {
+        "id": 920001,
+        "letter": "A",
+        "text": "Un adénome de la prostate.",
+        "is_correct": false
+      },
+      {
+        "id": 920002,
+        "letter": "B",
+        "text": "Un glaucome par fermeture de l'angle.",
+        "is_correct": false
+      },
+      {
+        "id": 920003,
+        "letter": "C",
+        "text": "Une affection cardiaque évolutive.",
+        "is_correct": false
+      },
+      {
+        "id": 920004,
+        "letter": "D",
+        "text": "Maladie neurologique.",
+        "is_correct": true
+      },
+      {
+        "id": 920005,
+        "letter": "E",
+        "text": "Une maladie épileptique.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les tricycliques sont formellement contre-indiqués en cas de glaucome à angle fermé et d'adénome de la prostate (effets anticholinergiques), ainsi que dans les affections cardiaques évolutives (cardiotoxicité). L'épilepsie est une contre-indication relative/précaution (abaissement du seuil épileptogène). « Maladie neurologique » est trop vague et ne constitue pas une contre-indication générale.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_2",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 2,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Les effets secondaires possibles des antidépresseurs tricycliques (RF) :",
+    "options": [
+      {
+        "id": 920006,
+        "letter": "A",
+        "text": "Hypotension orthostatique.",
+        "is_correct": false
+      },
+      {
+        "id": 920007,
+        "letter": "B",
+        "text": "Constipation.",
+        "is_correct": false
+      },
+      {
+        "id": 920008,
+        "letter": "C",
+        "text": "Sécheresse de la bouche.",
+        "is_correct": false
+      },
+      {
+        "id": 920009,
+        "letter": "D",
+        "text": "Virage maniaque.",
+        "is_correct": false
+      },
+      {
+        "id": 920010,
+        "letter": "E",
+        "text": "Insuffisance rénale.",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Attention : piège fréquent sur la proposition D. Le virage maniaque, l'hypotension orthostatique (effet alpha-1 bloquant), la constipation et la sécheresse buccale (effets anticholinergiques) sont des effets indésirables classiques des tricycliques. Ils ne provoquent pas d'insuffisance rénale (ne pas confondre avec le lithium ou la rétention urinaire).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_3",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 3,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Toutes ces complications peuvent se voir dans l'état de stress post-traumatique, sauf :",
+    "options": [
+      {
+        "id": 920011,
+        "letter": "A",
+        "text": "Recours aux toxiques.",
+        "is_correct": false
+      },
+      {
+        "id": 920012,
+        "letter": "B",
+        "text": "Risque suicidaire.",
+        "is_correct": false
+      },
+      {
+        "id": 920013,
+        "letter": "C",
+        "text": "Décompensation dépressive.",
+        "is_correct": false
+      },
+      {
+        "id": 920014,
+        "letter": "D",
+        "text": "Troubles obsessionnels.",
+        "is_correct": true
+      },
+      {
+        "id": 920015,
+        "letter": "E",
+        "text": "Désinsertion sociale.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les complications évolutives classiques de l'ESPT sont la dépression, les conduites addictives (alcool/toxiques), le risque suicidaire et la désinsertion socioprofessionnelle. Les troubles obsessionnels ne font pas partie des complications classiques directes.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_4",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 4,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Les délires passionnels ont en commun : (RF)",
+    "options": [
+      {
+        "id": 920016,
+        "letter": "A",
+        "text": "Participation émotionnelle dominante.",
+        "is_correct": false
+      },
+      {
+        "id": 920017,
+        "letter": "B",
+        "text": "Postulat de base.",
+        "is_correct": false
+      },
+      {
+        "id": 920018,
+        "letter": "C",
+        "text": "Délire en réseau.",
+        "is_correct": true
+      },
+      {
+        "id": 920019,
+        "letter": "D",
+        "text": "Risque d'acte médico-légal.",
+        "is_correct": false
+      },
+      {
+        "id": 920020,
+        "letter": "E",
+        "text": "Intuition délirante.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les délires passionnels (érotomanie, jalousie, revendication) se développent « en secteur » à partir d'un postulat de base, avec une forte charge émotionnelle/passionnelle et un haut risque médico-légal. Le « délire en réseau » caractérise le délire d'interprétation (Sérieux et Capgras), et non les délires passionnels.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_5",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 5,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Le but de la prise en charge d'un trouble délirant (RF) :",
+    "options": [
+      {
+        "id": 920021,
+        "letter": "A",
+        "text": "Limiter la dégradation des fonctions cognitives.",
+        "is_correct": true
+      },
+      {
+        "id": 920022,
+        "letter": "B",
+        "text": "Limiter la dégradation du statut professionnel.",
+        "is_correct": false
+      },
+      {
+        "id": 920023,
+        "letter": "C",
+        "text": "Limiter la dégradation des relations sociales.",
+        "is_correct": false
+      },
+      {
+        "id": 920024,
+        "letter": "D",
+        "text": "Limiter la souffrance d'un proche.",
+        "is_correct": false
+      },
+      {
+        "id": 920025,
+        "letter": "E",
+        "text": "Diminuer l'exacerbation du délire.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Dans le trouble délirant persistant, il n'y a classiquement pas d'altération ni de dégradation des fonctions cognitives (contrairement aux syndromes démentiels).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_6",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 6,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "L'agitation (RF) :",
+    "options": [
+      {
+        "id": 920026,
+        "letter": "A",
+        "text": "Est une urgence psychiatrique par excellence.",
+        "is_correct": false
+      },
+      {
+        "id": 920027,
+        "letter": "B",
+        "text": "Les manifestations sont comportementales.",
+        "is_correct": false
+      },
+      {
+        "id": 920028,
+        "letter": "C",
+        "text": "La prise en charge comprend une dimension relationnelle.",
+        "is_correct": false
+      },
+      {
+        "id": 920029,
+        "letter": "D",
+        "text": "L'étiologie n'est jamais organique.",
+        "is_correct": true
+      },
+      {
+        "id": 920030,
+        "letter": "E",
+        "text": "Le traitement peut être aussi biologique.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Une cause organique (hypoglycémie, AVC, traumatisme crânien, intoxication, syndrome confusionnel, infection) doit toujours être recherchée et éliminée en priorité devant tout état d'agitation.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_7",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 7,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Le suicide (RF) :",
+    "options": [
+      {
+        "id": 920031,
+        "letter": "A",
+        "text": "Est une urgence médico-psychiatrique.",
+        "is_correct": false
+      },
+      {
+        "id": 920032,
+        "letter": "B",
+        "text": "La récidive impose la mise en place de mesures préventives.",
+        "is_correct": false
+      },
+      {
+        "id": 920033,
+        "letter": "C",
+        "text": "Le pronostic somatique et social est souvent préoccupant.",
+        "is_correct": false
+      },
+      {
+        "id": 920034,
+        "letter": "D",
+        "text": "Le suicidaire signale le risque de recours au suicide.",
+        "is_correct": false
+      },
+      {
+        "id": 920035,
+        "letter": "E",
+        "text": "Le suicidant est l'acte ébauché de l'idéation suicidaire.",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Définitions sémiologiques : le « suicidaire » est la personne qui présente des idées de suicide ou menace de passer à l'acte ; le « suicidant » est la personne qui vient de survivre à une tentative de suicide (et non l'acte ébauché).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_8",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 8,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "L'autisme (RF) :",
+    "options": [
+      {
+        "id": 920036,
+        "letter": "A",
+        "text": "La forme la plus typique et la plus complète de TED.",
+        "is_correct": false
+      },
+      {
+        "id": 920037,
+        "letter": "B",
+        "text": "Il n'y a jamais de difficultés de communication.",
+        "is_correct": true
+      },
+      {
+        "id": 920038,
+        "letter": "C",
+        "text": "Les difficultés sont dans les rapports sociaux.",
+        "is_correct": false
+      },
+      {
+        "id": 920039,
+        "letter": "D",
+        "text": "Avec un caractère restreint et répétitif des comportements.",
+        "is_correct": false
+      },
+      {
+        "id": 920040,
+        "letter": "E",
+        "text": "La prise en charge comprend un volet éducatif.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les troubles de la communication (verbale et non verbale) font partie intégrante de la triade autistique aux côtés des troubles des interactions sociales et des comportements restreints/répétitifs.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_9",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 9,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Le signalement de toute forme de maltraitance sur l'enfant et l'adolescent se fait en s'adressant (RF) :",
+    "options": [
+      {
+        "id": 920041,
+        "letter": "A",
+        "text": "Au médecin de la sécurité sociale.",
+        "is_correct": true
+      },
+      {
+        "id": 920042,
+        "letter": "B",
+        "text": "Directeur de l'hôpital.",
+        "is_correct": false
+      },
+      {
+        "id": 920043,
+        "letter": "C",
+        "text": "Délégué national de la protection de l'enfance.",
+        "is_correct": false
+      },
+      {
+        "id": 920044,
+        "letter": "D",
+        "text": "Gendarmerie.",
+        "is_correct": false
+      },
+      {
+        "id": 920045,
+        "letter": "E",
+        "text": "Juge des mineurs.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le médecin de la sécurité sociale n'est pas une instance de signalement de maltraitance. Selon le cadre juridique enseigné (ex. loi 15-12 en Algérie), le signalement s'adresse aux autorités compétentes : Délégué national à la protection de l'enfance (ONPPE), juge des mineurs/procureur, services de sécurité (police/gendarmerie), éventuellement transmis via le directeur de l'hôpital. Vérifier toutefois le libellé exact de votre cours concernant l'item B.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_10",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": 10,
+    "type": "QCU",
+    "is_croq": false,
+    "is_cas_clinique": false,
+    "session": "Décembre 2023",
+    "clinical_case": null,
+    "question": "Dans le cas de maltraitance envers les adolescents (RJ) :",
+    "options": [
+      {
+        "id": 920046,
+        "letter": "A",
+        "text": "Le traumatisme physique est fréquent.",
+        "is_correct": false
+      },
+      {
+        "id": 920047,
+        "letter": "B",
+        "text": "La révélation est aisée vu l'âge et la capacité de verbalisation.",
+        "is_correct": false
+      },
+      {
+        "id": 920048,
+        "letter": "C",
+        "text": "Le thérapeute doit hésiter avant de poser la question de violence.",
+        "is_correct": false
+      },
+      {
+        "id": 920049,
+        "letter": "D",
+        "text": "Le diagnostic est facile.",
+        "is_correct": false
+      },
+      {
+        "id": 920050,
+        "letter": "E",
+        "text": "La tentative de suicide (TS) peut être révélatrice.",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Chez l'adolescent, la révélation est souvent difficile (honte, silence, culpabilité) et le diagnostic complexe ; le clinicien doit oser aborder directement la question des violences. Une tentative de suicide ou des conduites à risque peuvent être le mode de révélation.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.1",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.1",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Un de ces symptômes n'existe pas dans l'observation de ce malade (RF) :",
+    "options": [
+      {
+        "id": 920051,
+        "letter": "A",
+        "text": "Délire mystique, de déni de filiation et de persécution.",
+        "is_correct": false
+      },
+      {
+        "id": 920052,
+        "letter": "B",
+        "text": "Automatisme mental à type de commandement d'acte.",
+        "is_correct": false
+      },
+      {
+        "id": 920053,
+        "letter": "C",
+        "text": "Sourire discordant.",
+        "is_correct": false
+      },
+      {
+        "id": 920054,
+        "letter": "D",
+        "text": "Signe du miroir.",
+        "is_correct": true
+      },
+      {
+        "id": 920055,
+        "letter": "E",
+        "text": "Sentiment de morcellement.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Sont présents dans le texte : délire mystique/persécution/filiation (A), commandement d'acte via les brûlures ordonnées par Dieu (B), sourire discordant devant son inquiétude (C) et vécu de morcellement corporel (« moitié de mon corps traîne par terre », E). Le signe du miroir n'est pas mentionné.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.2",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.2",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "L'exemple suivant « d'une voix monocorde douce, car il se dit ne plus avoir d'amygdales » est en rapport avec (RJ) :",
+    "options": [
+      {
+        "id": 920056,
+        "letter": "A",
+        "text": "Délire hypochondriaque.",
+        "is_correct": false
+      },
+      {
+        "id": 920057,
+        "letter": "B",
+        "text": "Rationalisme morbide.",
+        "is_correct": true
+      },
+      {
+        "id": 920058,
+        "letter": "C",
+        "text": "Petit négativisme.",
+        "is_correct": false
+      },
+      {
+        "id": 920059,
+        "letter": "D",
+        "text": "Hallucination cinesthésique.",
+        "is_correct": false
+      },
+      {
+        "id": 920060,
+        "letter": "E",
+        "text": "Hallucination visuelle.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le rationalisme morbide (Minkowski) correspond à un raisonnement pseudo-logique, absurde et coupé du réel visant à justifier un phénomène ou un comportement (ici expliquer sa voix monocorde par l'absence d'amygdales).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.3",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.3",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Les délires dans cette observation sont (RF) :",
+    "options": [
+      {
+        "id": 920061,
+        "letter": "A",
+        "text": "Polythématique et polymorphe.",
+        "is_correct": false
+      },
+      {
+        "id": 920062,
+        "letter": "B",
+        "text": "Essentiellement hallucinatoire.",
+        "is_correct": false
+      },
+      {
+        "id": 920063,
+        "letter": "C",
+        "text": "Non systématisé.",
+        "is_correct": false
+      },
+      {
+        "id": 920064,
+        "letter": "D",
+        "text": "Systématisé.",
+        "is_correct": true
+      },
+      {
+        "id": 920065,
+        "letter": "E",
+        "text": "Adhésion complète.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le délire paranoïde schizophrénique est typiquement flou, incohérent, polythématique, polymorphe dans ses mécanismes et NON systématisé.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.4",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.4",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Le diagnostic porté est celui de (RJ) :",
+    "options": [
+      {
+        "id": 920066,
+        "letter": "A",
+        "text": "Schizophrénie.",
+        "is_correct": true
+      },
+      {
+        "id": 920067,
+        "letter": "B",
+        "text": "Trouble de la personnalité schizoïde.",
+        "is_correct": false
+      },
+      {
+        "id": 920068,
+        "letter": "C",
+        "text": "Trouble bipolaire avec caractéristiques psychotiques.",
+        "is_correct": false
+      },
+      {
+        "id": 920069,
+        "letter": "D",
+        "text": "Épisode dépressif caractérisé.",
+        "is_correct": false
+      },
+      {
+        "id": 920070,
+        "letter": "E",
+        "text": "Trouble dissociatif.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Critères réunis : sujet jeune, évolution chronique > 6 mois (3 ans), rupture avec l'état antérieur (repli/baisse scolaire), syndrome dissociatif (discordance, rationalisme morbide, bizarreries) et syndrome délirant paranoïde avec hallucinations et automatisme mental.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.5",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.5",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Le traitement biologique préconisé est (RJ) :",
+    "options": [
+      {
+        "id": 920071,
+        "letter": "A",
+        "text": "Neuroleptiques incisifs et sédatifs.",
+        "is_correct": true
+      },
+      {
+        "id": 920072,
+        "letter": "B",
+        "text": "Antidépresseurs.",
+        "is_correct": false
+      },
+      {
+        "id": 920073,
+        "letter": "C",
+        "text": "Thymorégulateurs.",
+        "is_correct": false
+      },
+      {
+        "id": 920074,
+        "letter": "D",
+        "text": "Hypnotiques.",
+        "is_correct": false
+      },
+      {
+        "id": 920075,
+        "letter": "E",
+        "text": "Anxiolytiques.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "La prise en charge en phase aiguë d'une schizophrénie avec agitation et symptômes productifs (délire, hallucinations) repose en premier lieu sur les antipsychotiques/neuroleptiques (incisifs sur le délire/hallucinations et sédatifs sur l'agitation).",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.6",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.6",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Un antipsychotique est un psychotrope qui (RF) :",
+    "options": [
+      {
+        "id": 920076,
+        "letter": "A",
+        "text": "Crée un état d'indifférence psychomotrice.",
+        "is_correct": false
+      },
+      {
+        "id": 920077,
+        "letter": "B",
+        "text": "Est efficace sur les états d'agitation.",
+        "is_correct": false
+      },
+      {
+        "id": 920078,
+        "letter": "C",
+        "text": "A un effet cortical prédominant.",
+        "is_correct": true
+      },
+      {
+        "id": 920079,
+        "letter": "D",
+        "text": "Inhibe la synthèse de dopamine en bloquant les récepteurs dopaminergiques.",
+        "is_correct": false
+      },
+      {
+        "id": 920080,
+        "letter": "E",
+        "text": "Réduit progressivement les troubles psychotiques.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Selon les 5 critères classiques de Delay et Deniker, un neuroleptique possède une action SOUS-CORTICALE prédominante (et non corticale). Remarque pharmacologique sur D : en réalité, le blocage des récepteurs D2 bloque la transmission dopaminergique sans inhiber la synthèse, mais C est l'intrus classique attendu par rapport aux critères de Delay et Deniker.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.7",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.7",
+    "type": "QCM",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Les effets secondaires neurologiques des neuroleptiques sont (RF) :",
+    "options": [
+      {
+        "id": 920081,
+        "letter": "A",
+        "text": "L'épilepsie.",
+        "is_correct": false
+      },
+      {
+        "id": 920082,
+        "letter": "B",
+        "text": "Akathisie.",
+        "is_correct": false
+      },
+      {
+        "id": 920083,
+        "letter": "C",
+        "text": "Dystonie aiguë.",
+        "is_correct": false
+      },
+      {
+        "id": 920084,
+        "letter": "D",
+        "text": "Apathie.",
+        "is_correct": true
+      },
+      {
+        "id": 920085,
+        "letter": "E",
+        "text": "Mydriase.",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Note importante : le mot « neurologiques » a été ajouté à la main. L'épilepsie (abaissement du seuil), l'akathisie et la dystonie aiguë sont des effets neurologiques. L'apathie (D) est un effet PSYCHIQUE, et la mydriase (E) est un effet NEUROVÉGÉTATIF (anticholinergique). À noter : E n'est pas non plus un effet neurologique central/extrapyramidal.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.8",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.8",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "La dyskinésie précoce (RF) :",
+    "options": [
+      {
+        "id": 920086,
+        "letter": "A",
+        "text": "Plafonnement oculaire, protrusion de la langue et torticolis.",
+        "is_correct": false
+      },
+      {
+        "id": 920087,
+        "letter": "B",
+        "text": "Le syndrome excito-moteur paradoxal.",
+        "is_correct": false
+      },
+      {
+        "id": 920088,
+        "letter": "C",
+        "text": "Résulterait d'un blocage aigu nigrostriatal.",
+        "is_correct": false
+      },
+      {
+        "id": 920089,
+        "letter": "D",
+        "text": "Son traitement repose sur les anticholinergiques.",
+        "is_correct": false
+      },
+      {
+        "id": 920090,
+        "letter": "E",
+        "text": "Ne nécessite pas l'arrêt du traitement.",
+        "is_correct": true
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Les dyskinésies précoces (crises oculogyres, torticolis, protrusion linguale, syndrome excito-moteur) résultent d'un blocage dopaminergique nigrostriatal aigu et cèdent rapidement aux anticholinergiques injectables. Selon le cours, elles conduisent à réévaluer/suspendre ou changer le neuroleptique incriminé (d'où E comme réponse attendue). À noter qu'en pratique clinique, on peut parfois maintenir le traitement à dose réduite sous correcteur.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.9",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.9",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Dans le syndrome malin, on retrouve tous les signes sauf un :",
+    "options": [
+      {
+        "id": 920091,
+        "letter": "A",
+        "text": "Obnubilation.",
+        "is_correct": false
+      },
+      {
+        "id": 920092,
+        "letter": "B",
+        "text": "Labilité de l'humeur.",
+        "is_correct": true
+      },
+      {
+        "id": 920093,
+        "letter": "C",
+        "text": "Labilité tensionnelle.",
+        "is_correct": false
+      },
+      {
+        "id": 920094,
+        "letter": "D",
+        "text": "Rigidité.",
+        "is_correct": false
+      },
+      {
+        "id": 920095,
+        "letter": "E",
+        "text": "Hyperthermie.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Le syndrome malin des neuroleptiques associe classiquement : hyperthermie élevée, rigidité musculaire extrapyramidale, dysautonomie (labilité tensionnelle, tachycardie, sueurs) et troubles de la conscience (obnubilation/confusion), avec élévation des CPK. La « labilité de l'humeur » est un piège classique.",
+    "media_urls": []
+  },
+  {
+    "uid": "psy_ecos_2_1.10",
+    "chapterId": "ecos_2",
+    "chapterTitle": "ECOS 2",
+    "id": "1.10",
+    "type": "Cas clinique (QCM)",
+    "is_croq": false,
+    "is_cas_clinique": true,
+    "session": "Décembre 2023",
+    "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+    "question": "Les éléments de bon pronostic (RF) :",
+    "options": [
+      {
+        "id": 920096,
+        "letter": "A",
+        "text": "Le début tardif du trouble.",
+        "is_correct": false
+      },
+      {
+        "id": 920097,
+        "letter": "B",
+        "text": "La présence de personnalité prémorbide.",
+        "is_correct": true
+      },
+      {
+        "id": 920098,
+        "letter": "C",
+        "text": "Existence de symptômes délirants riches.",
+        "is_correct": false
+      },
+      {
+        "id": 920099,
+        "letter": "D",
+        "text": "Le début brutal.",
+        "is_correct": false
+      },
+      {
+        "id": 920100,
+        "letter": "E",
+        "text": "Troubles thymiques associés.",
+        "is_correct": false
+      }
+    ],
+    "croq_answer": "",
+    "explanation": "Attention : piège fréquent sur la proposition D. Dans la schizophrénie, un début brutal (D), tardif (A), riche en symptômes productifs/délirants (C) avec composante thymique (E) sont des facteurs de BON pronostic. À l'inverse, la présence d'une personnalité prémorbide pathologique (ex. schizoïde) est un facteur de MAUVAIS pronostic.",
+    "media_urls": []
+  },
+  {
     "uid": "psy_generalites_sur_le_developpement_de_l_enfant_1",
     "chapterId": "generalites_sur_le_developpement_de_l_enfant",
     "chapterTitle": "Généralités sur le développement de l'enfant",

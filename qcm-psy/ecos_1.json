@@ -1,0 +1,1088 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-05T18:43:07.754Z",
+  "app": "PediaDrill Importer",
+  "course": {
+    "title": "ECOS 1",
+    "module": "Psychiatrie",
+    "year": "5ème Année (DFASM2)",
+    "session": "Mai 2025",
+    "questions_count": 20
+  },
+  "questions": [
+    {
+      "id": "1.1",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.",
+      "question": "Dans quel cadre vous classez ces symptômes ? (RJ)",
+      "statement": "Dans quel cadre vous classez ces symptômes ? (RJ)",
+      "options": [
+        {
+          "id": 910001,
+          "text": "Crise d'hystérie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910002,
+          "text": "Crise épileptique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910003,
+          "text": "Dyskinésie aiguë",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 910004,
+          "text": "Syndrome confusionnel",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910005,
+          "text": "Simulation",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Tableau typique de dyskinésie aiguë (dystonie aiguë) précoce survenant dans les 24-48h après introduction de neuroleptiques incisifs (Haldol) : torticolis, crises oculogyres, hypertonie, sans fièvre.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.2",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.",
+      "question": "Quel est le médicament à prescrire en urgence ? (RJ)",
+      "statement": "Quel est le médicament à prescrire en urgence ? (RJ)",
+      "options": [
+        {
+          "id": 910006,
+          "text": "Clomipramine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910007,
+          "text": "Trihexyphénidyle",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910008,
+          "text": "Carbamazépine",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910009,
+          "text": "Olanzapine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910010,
+          "text": "Amitriptyline",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le trihexyphénidyle (Artane®) ou le tropatépine (Lepticur®) est un correcteur anticholinergique antiparkinsonien de choix en urgence. Attention : Clomipramine et Amitriptyline sont des antidépresseurs tricycliques.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.3",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+      "question": "Quels sont les éléments sémiologiques actuels ? (RJ)",
+      "statement": "Quels sont les éléments sémiologiques actuels ? (RJ)",
+      "options": [
+        {
+          "id": 910011,
+          "text": "Syndrome confusionnel",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910012,
+          "text": "Symptômes neurovégétatifs",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910013,
+          "text": "Délire onirique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910014,
+          "text": "Rigidité musculaire",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 910015,
+          "text": "Automatisme mental",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "La désorientation temporo-spatiale correspond au syndrome confusionnel (A), la fièvre à 39 °C et les sueurs généralisées aux symptômes neurovégétatifs (B), et l'hypertonie extrapyramidale importante à la rigidité musculaire (D).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.4",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+      "question": "Quel est votre premier diagnostic ? (RJ)",
+      "statement": "Quel est votre premier diagnostic ? (RJ)",
+      "options": [
+        {
+          "id": 910016,
+          "text": "Syndrome malin des neuroleptiques",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910017,
+          "text": "Thrombophlébite cérébrale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910018,
+          "text": "Septicémie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910019,
+          "text": "Dyskinésie tardive",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910020,
+          "text": "Encéphalite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Urgence vitale à évoquer en priorité devant la triade : hyperthermie + rigidité extrapyramidale sévère + signes dysautonomiques/confusion chez un patient sous neuroleptiques (ici forme retard).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.5",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.",
+      "question": "Quel examen complémentaire spécifique de diagnostic demandez-vous en premier ? (RJ)",
+      "statement": "Quel examen complémentaire spécifique de diagnostic demandez-vous en premier ? (RJ)",
+      "options": [
+        {
+          "id": 910021,
+          "text": "Transaminases",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910022,
+          "text": "CPK",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910023,
+          "text": "NFS",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910024,
+          "text": "VS",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910025,
+          "text": "Ionogramme",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le dosage des CPK (créatine phosphokinase) montre une élévation majeure témoignant d'une rhabdomyolyse. La NFS peut montrer une hyperleucocytose, mais elle n'est pas spécifique.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.6",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+      "question": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+      "statement": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+      "options": [
+        {
+          "id": 910026,
+          "text": "Délire de possession, persécution et d'influence",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910027,
+          "text": "Petit automatisme mental « commandement d'acte »",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910028,
+          "text": "Hallucination cénesthésique, visuelle et tactile",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910029,
+          "text": "Délire mystique et de grandeur",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Seules 4 options figurent sur le sujet. D est faux car il n'y a aucune idée de grandeur (mégalomanie) dans le texte. Nuance sur B : le « commandement d'actes » appartient en réalité au grand automatisme mental (moteur) plutôt qu'au petit automatisme mental.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.7",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+      "question": "Les caractéristiques du délire paranoïde : (RF)",
+      "statement": "Les caractéristiques du délire paranoïde : (RF)",
+      "options": [
+        {
+          "id": 910030,
+          "text": "Multi-thème",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910031,
+          "text": "Multi-mécanisme",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910032,
+          "text": "Structure non systématisée",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910033,
+          "text": "Adhésion totale au délire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910034,
+          "text": "La durée est forcément plus de 06 mois",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Un délire paranoïde (polymorphe, non systématisé) peut durer moins de 6 mois (ex. bouffée délirante aiguë ou trouble schizophréniforme). Le critère de durée > 6 mois concerne le diagnostic de schizophrénie.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.8",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+      "question": "Le diagnostic est : (RJ)",
+      "statement": "Le diagnostic est : (RJ)",
+      "options": [
+        {
+          "id": 910035,
+          "text": "Schizophrénie",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910036,
+          "text": "Personnalité schizoïde",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910037,
+          "text": "Trouble bipolaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910038,
+          "text": "Trouble anxieux",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910039,
+          "text": "Trouble de stress post-traumatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Syndrome délirant paranoïde riche (hallucinations multisensorielles, automatisme mental, thèmes de possession/influence/persécution) évoluant de façon chronique/récidivante.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.9",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+      "question": "Pour le traitement, allez-vous prescrire : (RJ)",
+      "statement": "Pour le traitement, allez-vous prescrire : (RJ)",
+      "options": [
+        {
+          "id": 910040,
+          "text": "Les neuroleptiques retards",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910041,
+          "text": "Les antipsychotiques de nouvelle génération",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910042,
+          "text": "Des antidépresseurs",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910043,
+          "text": "Des thymorégulateurs",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910044,
+          "text": "Des hypnotiques",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les antipsychotiques atypiques (nouvelle génération) sont indiqués en première intention pour leur meilleure tolérance neurologique. Les neuroleptiques retards sont formellement contre-indiqués après un antécédent de syndrome malin des neuroleptiques.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.10",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Patient âgé de 30 ans, traité par Chlorpromazine (Largactil®) et Halopéridol (Haldol®) depuis 24 heures pour troubles du comportement à type d'hétéroagressivité. À la 24ème heure, on a noté l'apparition d'un torticolis, une hypertonie des membres et des crises oculogyres. La température est normale, ainsi que le reste de l'examen clinique.\n\nPhase 2 — Évolution clinique : Au bout de quelque temps, l'évolution étant favorable, le patient est mis sous neuroleptiques retard. Un matin, il est retrouvé par sa famille avec une température à 39 °C, une désorientation temporo-spatiale, une hypertonie importante extrapyramidale et des sueurs généralisées.\n\nPhase 3 — Suite de l'observation : Concernant l'histoire de la maladie actuelle, ce patient se dit « avoir fait un pacte avec le diable », qui lui « ordonne tous faits et gestes », persuadé qu'il s'est « matérialisé devant lui », il « l'effleure souvent comme un courant d'air ». Il ressent des « sensations orgasmiques dans ses appareils génitaux externes », il dit « qu'il veut sa perte », que « sa vie est sous son emprise ». À savoir qu'il a déjà présenté d'autres épisodes similaires, nécessitant une hospitalisation en milieu psychiatrique.",
+      "question": "À préciser au patient : (RF)",
+      "statement": "À préciser au patient : (RF)",
+      "options": [
+        {
+          "id": 910045,
+          "text": "Les neuroleptiques retards sont contre-indiqués",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910046,
+          "text": "Le traitement n'est pas à vie",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910047,
+          "text": "Les antipsychotiques de nouvelle génération pour une bonne tolérance",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910048,
+          "text": "La prise en charge se doit régulière",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910049,
+          "text": "La psychoéducation n'est pas nécessaire",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Deux réponses fausses : le traitement d'une schizophrénie est au long cours (souvent à vie, B est faux) et la psychoéducation est indispensable pour l'alliance thérapeutique et la prévention des rechutes (E est faux).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.1",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+      "question": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+      "statement": "Quels sont les éléments sémiologiques de cette observation ? (RF)",
+      "options": [
+        {
+          "id": 910050,
+          "text": "Insomnie matinale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910051,
+          "text": "Syndrome confusionnel",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910052,
+          "text": "Syndrome de Cotard",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910053,
+          "text": "Ralentissement psychomoteur",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910054,
+          "text": "Syndrome dépressif",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Aucun signe de confusion mentale dans l'observation. Les autres éléments sont présents : réveil précoce à 2h (A), idées de négation d'organe/incurabilité évoquant un syndrome de Cotard (C), incapacité à travailler (D), tristesse et mal-être > 15 jours (E).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.2",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+      "question": "Quel est votre diagnostic ? (RJ)",
+      "statement": "Quel est votre diagnostic ? (RJ)",
+      "options": [
+        {
+          "id": 910055,
+          "text": "Dépression masquée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910056,
+          "text": "Trouble somatoforme",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910057,
+          "text": "Dépression mélancolique",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 910058,
+          "text": "Bouffée délirante aiguë",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910059,
+          "text": "Schizophrénie désorganisée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Épisode dépressif caractérisé sévère avec caractéristiques mélancoliques et psychotiques (douleur morale, insomnie matinale, amaigrissement important, idéations suicidaires, délire congruent à l'humeur de type Cotard).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.3",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+      "question": "Le risque suicidaire chez cette patiente est élevé, étant donné : (RF)",
+      "statement": "Le risque suicidaire chez cette patiente est élevé, étant donné : (RF)",
+      "options": [
+        {
+          "id": 910060,
+          "text": "Le réveil à 2 h du matin",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910061,
+          "text": "Vécu de culpabilité",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910062,
+          "text": "Souffrance morale",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910063,
+          "text": "Les idées d'incurabilité",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910064,
+          "text": "L'injonction hallucinatoire",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Il n'y a aucune hallucination ni injonction hallucinatoire décrite dans ce cas clinique. Nuance : le vécu de culpabilité (B) n'est pas non plus mentionné explicitement dans le texte, mais E constitue l'intrus principal.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.4",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+      "question": "Quel est le traitement de choix chez cette patiente durant les deux premières semaines ? (RJ)",
+      "statement": "Quel est le traitement de choix chez cette patiente durant les deux premières semaines ? (RJ)",
+      "options": [
+        {
+          "id": 910065,
+          "text": "Cure de perfusion de clomipramine (Anafranil®)",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910066,
+          "text": "Benzodiazépines",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910067,
+          "text": "Inhibiteurs spécifiques de recapture de sérotonine et noradrénaline",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910068,
+          "text": "Antipsychotiques",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910069,
+          "text": "Thymorégulateurs",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Dans les épreuves classiques de psychiatrie pour une mélancolie sévère hospitalisée, la cure de perfusions de clomipramine (Anafranil®) est classiquement la réponse attendue (souvent associée à une benzodiazépine et/ou un antipsychotique vu le délire). En pratique contemporaine, les IRSNa (C) sont également utilisés en première intention.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.5",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.",
+      "question": "Quels sont les risques à craindre chez cette patiente durant les deux premières semaines ? (RJ)",
+      "statement": "Quels sont les risques à craindre chez cette patiente durant les deux premières semaines ? (RJ)",
+      "options": [
+        {
+          "id": 910070,
+          "text": "Risque suicidaire",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910071,
+          "text": "Levée d'inhibition",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910072,
+          "text": "Hypotension artérielle",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 910073,
+          "text": "Déshydratation",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 910074,
+          "text": "La douleur morale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les deux premières semaines sous antidépresseur sont critiques : risque de passage à l'acte suicidaire (A) favorisé par la levée d'inhibition psychomotrice (B) avant l'amélioration de l'humeur, hypotension artérielle orthostatique (C, typique sous tricycliques) et déshydratation/dénutrition liée au refus alimentaire (D).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.6",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+      "question": "Vers quel diagnostic ces données nouvelles orientent-elles ? (RJ)",
+      "statement": "Vers quel diagnostic ces données nouvelles orientent-elles ? (RJ)",
+      "options": [
+        {
+          "id": 910075,
+          "text": "Trouble schizo-affectif",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910076,
+          "text": "Trouble bipolaire",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910077,
+          "text": "Paraphrénie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910078,
+          "text": "Schizophrénie dysthymique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910079,
+          "text": "Trouble de la personnalité",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Trouble bipolaire de type I : alternance d'épisodes dépressifs caractérisés et d'au moins un épisode maniaque franc (> 7 jours et ayant nécessité une hospitalisation).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.7",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+      "question": "Quels sont les risques évolutifs de cette pathologie ? (RF)",
+      "statement": "Quels sont les risques évolutifs de cette pathologie ? (RF)",
+      "options": [
+        {
+          "id": 910080,
+          "text": "Suicide",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910081,
+          "text": "Usage de substances",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910082,
+          "text": "Désinsertion familiale et professionnelle",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910083,
+          "text": "Évolution vers une psychose hallucinatoire chronique",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 910084,
+          "text": "Les cycles rapides",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le trouble bipolaire n'évolue pas vers une psychose hallucinatoire chronique. En revanche, le suicide, les addictions, la désinsertion socioprofessionnelle et les cycles rapides (≥ 4 épisodes/an) sont des complications classiques.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.8",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+      "question": "Quels médicaments vous pourriez rajouter par la suite ? (RJ)",
+      "statement": "Quels médicaments vous pourriez rajouter par la suite ? (RJ)",
+      "options": [
+        {
+          "id": 910085,
+          "text": "Un antidépresseur",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910086,
+          "text": "Un thymorégulateur",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 910087,
+          "text": "Un antipsychotique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910088,
+          "text": "Un anxiolytique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910089,
+          "text": "Un hypnotique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Un thymorégulateur (lithium, valproate, lamotrigine...) est indispensable comme traitement de fond pour prévenir les récidives thymiques et éviter un virage maniaque sous antidépresseur. Un antipsychotique atypique (C) peut aussi être associé pour les éléments délirants ou à visée thymorégulatrice.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.9",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+      "question": "Les troubles de l'humeur comprennent : (RJ)",
+      "statement": "Les troubles de l'humeur comprennent : (RJ)",
+      "options": [
+        {
+          "id": 910090,
+          "text": "La dépression majeure et un épisode maniaque",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 910091,
+          "text": "Le trouble obsessionnel compulsif",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910092,
+          "text": "Le trouble phobique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 910093,
+          "text": "Le trouble panique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 910094,
+          "text": "L'état de stress post-traumatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les troubles de l'humeur (troubles thymiques) regroupent les troubles dépressifs et les troubles bipolaires. Les autres propositions appartiennent aux troubles anxieux, TOC et troubles liés aux traumatismes.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "2.10",
+      "case_id": 2,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Mai 2025",
+      "clinical_case": "Madame A., 45 ans, amenée aux urgences pour des idéations suicidaires. Elle présente un mal-être profond, une tristesse. Elle se sent découragée, incapable de remplir les tâches de son travail. Malgré les bilans normaux, elle souffre de troubles digestifs difficiles à décrire, elle ne peut pas s'alimenter, avec un amaigrissement important. Elle se réveille à 2 h du matin sous l'emprise de ruminations anxieuses. Ces jours-là, elle est convaincue qu'elle a un cancer, puisque son estomac ne digère plus rien et que sa maladie est incurable. Au fond, elle souhaite rejoindre son mari, décédé il y a 4 ans. L'épisode dure plus de 15 jours.\n\nPhase 2 — Évolution clinique : La famille de la patiente révèle qu'elle a déjà souffert d'un état identique il y a douze ans. Un an après la mort de son mari, elle a été hospitalisée pour un état d'excitation psychomotrice, tachypsychie et logorrhée intarissable comprenant l'agressivité, l'insomnie et des achats excessifs de vêtements. L'épisode a duré plus de 10 jours.",
+      "question": "Les antidépresseurs : (RF)",
+      "statement": "Les antidépresseurs : (RF)",
+      "options": [
+        {
+          "id": 910095,
+          "text": "Ils sont indiqués dans le trouble anxiété généralisée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 910096,
+          "text": "Ils sont indiqués dans le trouble panique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 910097,
+          "text": "Ils sont contre-indiqués chez les sujets âgés",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 910098,
+          "text": "Ils ont l'aptitude de créer une dépendance",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 910099,
+          "text": "Ils ont un délai d'action de 02 à 3 semaines",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Deux affirmations fausses : les antidépresseurs ne sont pas contre-indiqués chez le sujet âgé (on privilégie les ISRS avec posologie adaptée, C est faux) et ils ne créent pas de dépendance pharmacologique (contrairement aux benzodiazépines, D est faux).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Mai 2025",
+          "ECOS 1"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 1",
+        "series": "ECOS Psychiatrie"
+      }
+    }
+  ]
+}

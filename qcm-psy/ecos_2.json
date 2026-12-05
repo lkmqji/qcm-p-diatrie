@@ -1,0 +1,1094 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-05T18:43:07.788Z",
+  "app": "PediaDrill Importer",
+  "course": {
+    "title": "ECOS 2",
+    "module": "Psychiatrie",
+    "year": "5ème Année (DFASM2)",
+    "session": "Décembre 2023",
+    "questions_count": 20
+  },
+  "questions": [
+    {
+      "id": 1,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Les contre-indications des antidépresseurs tricycliques (RF) :",
+      "statement": "Les contre-indications des antidépresseurs tricycliques (RF) :",
+      "options": [
+        {
+          "id": 920001,
+          "text": "Un adénome de la prostate.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920002,
+          "text": "Un glaucome par fermeture de l'angle.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920003,
+          "text": "Une affection cardiaque évolutive.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920004,
+          "text": "Maladie neurologique.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920005,
+          "text": "Une maladie épileptique.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les tricycliques sont formellement contre-indiqués en cas de glaucome à angle fermé et d'adénome de la prostate (effets anticholinergiques), ainsi que dans les affections cardiaques évolutives (cardiotoxicité). L'épilepsie est une contre-indication relative/précaution (abaissement du seuil épileptogène). « Maladie neurologique » est trop vague et ne constitue pas une contre-indication générale.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 2,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Les effets secondaires possibles des antidépresseurs tricycliques (RF) :",
+      "statement": "Les effets secondaires possibles des antidépresseurs tricycliques (RF) :",
+      "options": [
+        {
+          "id": 920006,
+          "text": "Hypotension orthostatique.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920007,
+          "text": "Constipation.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920008,
+          "text": "Sécheresse de la bouche.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920009,
+          "text": "Virage maniaque.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920010,
+          "text": "Insuffisance rénale.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Attention : piège fréquent sur la proposition D. Le virage maniaque, l'hypotension orthostatique (effet alpha-1 bloquant), la constipation et la sécheresse buccale (effets anticholinergiques) sont des effets indésirables classiques des tricycliques. Ils ne provoquent pas d'insuffisance rénale (ne pas confondre avec le lithium ou la rétention urinaire).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 3,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Toutes ces complications peuvent se voir dans l'état de stress post-traumatique, sauf :",
+      "statement": "Toutes ces complications peuvent se voir dans l'état de stress post-traumatique, sauf :",
+      "options": [
+        {
+          "id": 920011,
+          "text": "Recours aux toxiques.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920012,
+          "text": "Risque suicidaire.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920013,
+          "text": "Décompensation dépressive.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920014,
+          "text": "Troubles obsessionnels.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920015,
+          "text": "Désinsertion sociale.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les complications évolutives classiques de l'ESPT sont la dépression, les conduites addictives (alcool/toxiques), le risque suicidaire et la désinsertion socioprofessionnelle. Les troubles obsessionnels ne font pas partie des complications classiques directes.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 4,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Les délires passionnels ont en commun : (RF)",
+      "statement": "Les délires passionnels ont en commun : (RF)",
+      "options": [
+        {
+          "id": 920016,
+          "text": "Participation émotionnelle dominante.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920017,
+          "text": "Postulat de base.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920018,
+          "text": "Délire en réseau.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 920019,
+          "text": "Risque d'acte médico-légal.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920020,
+          "text": "Intuition délirante.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les délires passionnels (érotomanie, jalousie, revendication) se développent « en secteur » à partir d'un postulat de base, avec une forte charge émotionnelle/passionnelle et un haut risque médico-légal. Le « délire en réseau » caractérise le délire d'interprétation (Sérieux et Capgras), et non les délires passionnels.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 5,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Le but de la prise en charge d'un trouble délirant (RF) :",
+      "statement": "Le but de la prise en charge d'un trouble délirant (RF) :",
+      "options": [
+        {
+          "id": 920021,
+          "text": "Limiter la dégradation des fonctions cognitives.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 920022,
+          "text": "Limiter la dégradation du statut professionnel.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920023,
+          "text": "Limiter la dégradation des relations sociales.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920024,
+          "text": "Limiter la souffrance d'un proche.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920025,
+          "text": "Diminuer l'exacerbation du délire.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Dans le trouble délirant persistant, il n'y a classiquement pas d'altération ni de dégradation des fonctions cognitives (contrairement aux syndromes démentiels).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 6,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "L'agitation (RF) :",
+      "statement": "L'agitation (RF) :",
+      "options": [
+        {
+          "id": 920026,
+          "text": "Est une urgence psychiatrique par excellence.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920027,
+          "text": "Les manifestations sont comportementales.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920028,
+          "text": "La prise en charge comprend une dimension relationnelle.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920029,
+          "text": "L'étiologie n'est jamais organique.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920030,
+          "text": "Le traitement peut être aussi biologique.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Une cause organique (hypoglycémie, AVC, traumatisme crânien, intoxication, syndrome confusionnel, infection) doit toujours être recherchée et éliminée en priorité devant tout état d'agitation.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 7,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Le suicide (RF) :",
+      "statement": "Le suicide (RF) :",
+      "options": [
+        {
+          "id": 920031,
+          "text": "Est une urgence médico-psychiatrique.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920032,
+          "text": "La récidive impose la mise en place de mesures préventives.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920033,
+          "text": "Le pronostic somatique et social est souvent préoccupant.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920034,
+          "text": "Le suicidaire signale le risque de recours au suicide.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920035,
+          "text": "Le suicidant est l'acte ébauché de l'idéation suicidaire.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Définitions sémiologiques : le « suicidaire » est la personne qui présente des idées de suicide ou menace de passer à l'acte ; le « suicidant » est la personne qui vient de survivre à une tentative de suicide (et non l'acte ébauché).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 8,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "L'autisme (RF) :",
+      "statement": "L'autisme (RF) :",
+      "options": [
+        {
+          "id": 920036,
+          "text": "La forme la plus typique et la plus complète de TED.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920037,
+          "text": "Il n'y a jamais de difficultés de communication.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 920038,
+          "text": "Les difficultés sont dans les rapports sociaux.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920039,
+          "text": "Avec un caractère restreint et répétitif des comportements.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920040,
+          "text": "La prise en charge comprend un volet éducatif.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les troubles de la communication (verbale et non verbale) font partie intégrante de la triade autistique aux côtés des troubles des interactions sociales et des comportements restreints/répétitifs.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 9,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Le signalement de toute forme de maltraitance sur l'enfant et l'adolescent se fait en s'adressant (RF) :",
+      "statement": "Le signalement de toute forme de maltraitance sur l'enfant et l'adolescent se fait en s'adressant (RF) :",
+      "options": [
+        {
+          "id": 920041,
+          "text": "Au médecin de la sécurité sociale.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 920042,
+          "text": "Directeur de l'hôpital.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920043,
+          "text": "Délégué national de la protection de l'enfance.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920044,
+          "text": "Gendarmerie.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920045,
+          "text": "Juge des mineurs.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le médecin de la sécurité sociale n'est pas une instance de signalement de maltraitance. Selon le cadre juridique enseigné (ex. loi 15-12 en Algérie), le signalement s'adresse aux autorités compétentes : Délégué national à la protection de l'enfance (ONPPE), juge des mineurs/procureur, services de sécurité (police/gendarmerie), éventuellement transmis via le directeur de l'hôpital. Vérifier toutefois le libellé exact de votre cours concernant l'item B.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": 10,
+      "case_id": null,
+      "is_croq": false,
+      "is_cas_clinique": false,
+      "session": "Décembre 2023",
+      "clinical_case": null,
+      "question": "Dans le cas de maltraitance envers les adolescents (RJ) :",
+      "statement": "Dans le cas de maltraitance envers les adolescents (RJ) :",
+      "options": [
+        {
+          "id": 920046,
+          "text": "Le traumatisme physique est fréquent.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920047,
+          "text": "La révélation est aisée vu l'âge et la capacité de verbalisation.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920048,
+          "text": "Le thérapeute doit hésiter avant de poser la question de violence.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920049,
+          "text": "Le diagnostic est facile.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920050,
+          "text": "La tentative de suicide (TS) peut être révélatrice.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Chez l'adolescent, la révélation est souvent difficile (honte, silence, culpabilité) et le diagnostic complexe ; le clinicien doit oser aborder directement la question des violences. Une tentative de suicide ou des conduites à risque peuvent être le mode de révélation.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "QCU",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.1",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Un de ces symptômes n'existe pas dans l'observation de ce malade (RF) :",
+      "statement": "Un de ces symptômes n'existe pas dans l'observation de ce malade (RF) :",
+      "options": [
+        {
+          "id": 920051,
+          "text": "Délire mystique, de déni de filiation et de persécution.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920052,
+          "text": "Automatisme mental à type de commandement d'acte.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920053,
+          "text": "Sourire discordant.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920054,
+          "text": "Signe du miroir.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920055,
+          "text": "Sentiment de morcellement.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Sont présents dans le texte : délire mystique/persécution/filiation (A), commandement d'acte via les brûlures ordonnées par Dieu (B), sourire discordant devant son inquiétude (C) et vécu de morcellement corporel (« moitié de mon corps traîne par terre », E). Le signe du miroir n'est pas mentionné.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.2",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "L'exemple suivant « d'une voix monocorde douce, car il se dit ne plus avoir d'amygdales » est en rapport avec (RJ) :",
+      "statement": "L'exemple suivant « d'une voix monocorde douce, car il se dit ne plus avoir d'amygdales » est en rapport avec (RJ) :",
+      "options": [
+        {
+          "id": 920056,
+          "text": "Délire hypochondriaque.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920057,
+          "text": "Rationalisme morbide.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 920058,
+          "text": "Petit négativisme.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920059,
+          "text": "Hallucination cinesthésique.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920060,
+          "text": "Hallucination visuelle.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le rationalisme morbide (Minkowski) correspond à un raisonnement pseudo-logique, absurde et coupé du réel visant à justifier un phénomène ou un comportement (ici expliquer sa voix monocorde par l'absence d'amygdales).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.3",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Les délires dans cette observation sont (RF) :",
+      "statement": "Les délires dans cette observation sont (RF) :",
+      "options": [
+        {
+          "id": 920061,
+          "text": "Polythématique et polymorphe.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920062,
+          "text": "Essentiellement hallucinatoire.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920063,
+          "text": "Non systématisé.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920064,
+          "text": "Systématisé.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920065,
+          "text": "Adhésion complète.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le délire paranoïde schizophrénique est typiquement flou, incohérent, polythématique, polymorphe dans ses mécanismes et NON systématisé.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.4",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Le diagnostic porté est celui de (RJ) :",
+      "statement": "Le diagnostic porté est celui de (RJ) :",
+      "options": [
+        {
+          "id": 920066,
+          "text": "Schizophrénie.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 920067,
+          "text": "Trouble de la personnalité schizoïde.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920068,
+          "text": "Trouble bipolaire avec caractéristiques psychotiques.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920069,
+          "text": "Épisode dépressif caractérisé.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920070,
+          "text": "Trouble dissociatif.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Critères réunis : sujet jeune, évolution chronique > 6 mois (3 ans), rupture avec l'état antérieur (repli/baisse scolaire), syndrome dissociatif (discordance, rationalisme morbide, bizarreries) et syndrome délirant paranoïde avec hallucinations et automatisme mental.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.5",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Le traitement biologique préconisé est (RJ) :",
+      "statement": "Le traitement biologique préconisé est (RJ) :",
+      "options": [
+        {
+          "id": 920071,
+          "text": "Neuroleptiques incisifs et sédatifs.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 920072,
+          "text": "Antidépresseurs.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920073,
+          "text": "Thymorégulateurs.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920074,
+          "text": "Hypnotiques.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920075,
+          "text": "Anxiolytiques.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "La prise en charge en phase aiguë d'une schizophrénie avec agitation et symptômes productifs (délire, hallucinations) repose en premier lieu sur les antipsychotiques/neuroleptiques (incisifs sur le délire/hallucinations et sédatifs sur l'agitation).",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.6",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Un antipsychotique est un psychotrope qui (RF) :",
+      "statement": "Un antipsychotique est un psychotrope qui (RF) :",
+      "options": [
+        {
+          "id": 920076,
+          "text": "Crée un état d'indifférence psychomotrice.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920077,
+          "text": "Est efficace sur les états d'agitation.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920078,
+          "text": "A un effet cortical prédominant.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 920079,
+          "text": "Inhibe la synthèse de dopamine en bloquant les récepteurs dopaminergiques.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920080,
+          "text": "Réduit progressivement les troubles psychotiques.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Selon les 5 critères classiques de Delay et Deniker, un neuroleptique possède une action SOUS-CORTICALE prédominante (et non corticale). Remarque pharmacologique sur D : en réalité, le blocage des récepteurs D2 bloque la transmission dopaminergique sans inhiber la synthèse, mais C est l'intrus classique attendu par rapport aux critères de Delay et Deniker.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.7",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Les effets secondaires neurologiques des neuroleptiques sont (RF) :",
+      "statement": "Les effets secondaires neurologiques des neuroleptiques sont (RF) :",
+      "options": [
+        {
+          "id": 920081,
+          "text": "L'épilepsie.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920082,
+          "text": "Akathisie.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920083,
+          "text": "Dystonie aiguë.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920084,
+          "text": "Apathie.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 920085,
+          "text": "Mydriase.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Note importante : le mot « neurologiques » a été ajouté à la main. L'épilepsie (abaissement du seuil), l'akathisie et la dystonie aiguë sont des effets neurologiques. L'apathie (D) est un effet PSYCHIQUE, et la mydriase (E) est un effet NEUROVÉGÉTATIF (anticholinergique). À noter : E n'est pas non plus un effet neurologique central/extrapyramidal.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.8",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "La dyskinésie précoce (RF) :",
+      "statement": "La dyskinésie précoce (RF) :",
+      "options": [
+        {
+          "id": 920086,
+          "text": "Plafonnement oculaire, protrusion de la langue et torticolis.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920087,
+          "text": "Le syndrome excito-moteur paradoxal.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 920088,
+          "text": "Résulterait d'un blocage aigu nigrostriatal.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920089,
+          "text": "Son traitement repose sur les anticholinergiques.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920090,
+          "text": "Ne nécessite pas l'arrêt du traitement.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Les dyskinésies précoces (crises oculogyres, torticolis, protrusion linguale, syndrome excito-moteur) résultent d'un blocage dopaminergique nigrostriatal aigu et cèdent rapidement aux anticholinergiques injectables. Selon le cours, elles conduisent à réévaluer/suspendre ou changer le neuroleptique incriminé (d'où E comme réponse attendue). À noter qu'en pratique clinique, on peut parfois maintenir le traitement à dose réduite sous correcteur.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.9",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Dans le syndrome malin, on retrouve tous les signes sauf un :",
+      "statement": "Dans le syndrome malin, on retrouve tous les signes sauf un :",
+      "options": [
+        {
+          "id": 920091,
+          "text": "Obnubilation.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920092,
+          "text": "Labilité de l'humeur.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 920093,
+          "text": "Labilité tensionnelle.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920094,
+          "text": "Rigidité.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920095,
+          "text": "Hyperthermie.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Le syndrome malin des neuroleptiques associe classiquement : hyperthermie élevée, rigidité musculaire extrapyramidale, dysautonomie (labilité tensionnelle, tachycardie, sueurs) et troubles de la conscience (obnubilation/confusion), avec élévation des CPK. La « labilité de l'humeur » est un piège classique.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    },
+    {
+      "id": "1.10",
+      "case_id": 1,
+      "is_croq": false,
+      "is_cas_clinique": true,
+      "session": "Décembre 2023",
+      "clinical_case": "Monsieur L. A., âgé de 23 ans, est hospitalisé en psychiatrie pour trouble du comportement avec instabilité psychomotrice, cris, vociférations, déambulation et conduite d'opposition en milieu familial. Excellent élève jusqu'en 1ère S, il changea ses attitudes envers son entourage, en retraite solitaire pour étudier des livres religieux. Un début des troubles qui remonte à 03 années avec la notion de deux hospitalisations. Au cours de l'entretien, il rapporte à sa mère que les gens sont des hypocrites et qu'ils lui veulent du mal, aussi que la maison est habitée par une possession diabolique. Il demande à sa mère de ne pas porter le hidjab, car les gens dehors sont tous des frères et sœurs et des enfants d'Adam. Aussi, depuis plusieurs jours, il n'arrête pas de crier et de réciter des versets coraniques, car il est sûr d'être le prophète et le messager d'Allah. D'une voix monocorde car il n'a plus ses amygdales, il se dit ne pas être le fils de ces personnes étrangères à lui. Il dit voir des anges... mais aussi des diables. L'examen clinique montre des brûlures de cigarettes au niveau de la face de la langue : « je me brûle la langue à chaque fois que Dieu me le demande, pour me purifier de mes péchés ». Il se dit inquiet car « la moitié de mon corps traîne par terre » (il sourit à ce moment).",
+      "question": "Les éléments de bon pronostic (RF) :",
+      "statement": "Les éléments de bon pronostic (RF) :",
+      "options": [
+        {
+          "id": 920096,
+          "text": "Le début tardif du trouble.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 920097,
+          "text": "La présence de personnalité prémorbide.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 920098,
+          "text": "Existence de symptômes délirants riches.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 920099,
+          "text": "Le début brutal.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 920100,
+          "text": "Troubles thymiques associés.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "croq_answer": null,
+      "explanation": "Attention : piège fréquent sur la proposition D. Dans la schizophrénie, un début brutal (D), tardif (A), riche en symptômes productifs/délirants (C) avec composante thymique (E) sont des facteurs de BON pronostic. À l'inverse, la présence d'une personnalité prémorbide pathologique (ex. schizoïde) est un facteur de MAUVAIS pronostic.",
+      "media_urls": [],
+      "metadata": {
+        "tags": [
+          "Décembre 2023",
+          "ECOS 2"
+        ],
+        "type": "Cas clinique (QCM)",
+        "module": "Psychiatrie - ECOS 2",
+        "series": "ECOS Psychiatrie"
+      }
+    }
+  ]
+}

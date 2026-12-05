@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.8)
+// PédiaDrill Unified Client Bundle (v1.7.9)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -95,15 +95,15 @@ const MEDICAL_YEARS = [
     shortTitle: "5ème Année",
     cycle: "Pathologie Médicale & Chirurgicale II",
     modulesCount: 6,
-    coursesCount: 211,
-    qcmCount: 9535,
+    coursesCount: 213,
+    qcmCount: 9575,
     modules: [
       { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1904, available: true, uidPrefix: "" },
       { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false, uidPrefix: "locomoteur_5_" },
       { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false, uidPrefix: "gynecologie_5_" },
       { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false, uidPrefix: "urologie_nephro_5_" },
       { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false, uidPrefix: "endocrinologie_5_" },
-      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 20, qcm: 861, available: true, uidPrefix: "psy_" }
+      { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 22, qcm: 901, available: true, uidPrefix: "psy_" }
     ]
   },
   {
@@ -6944,7 +6944,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.8';
+const CURRENT_APP_VERSION = '1.7.9';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -11144,6 +11144,8 @@ function buildClinicalCaseContext(question) {
     curIdx = found !== -1 ? found : 0;
   }
 
+  const activeCaseStatement = (subQuestions[curIdx]?.clinical_case || caseStatement || '').trim();
+
   const curNum = curIdx + 1;
   const totalCount = subQuestions.length;
   const casePrefix = appState.clinicalRunState ? appState.clinicalRunState.casePrefix : (String(question.id || '').split('.')[0] || '');
@@ -11203,7 +11205,7 @@ Explication : ${expText}
   return {
     isClinicalCase: true,
     casePrefix,
-    caseStatement,
+    caseStatement: activeCaseStatement,
     currentNum: curNum,
     totalCount,
     chronologySummary: lines.join('\n')
@@ -11527,9 +11529,10 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
   const preferredMode = getClinicalModePreference();
   const modCtx = resolveAiModuleContext(currentQ);
   appState.isClinicalRunActive = true;
+  const fullCaseStatement = (subQuestions[subQuestions.length - 1]?.clinical_case || currentQ.clinical_case || '').trim();
   appState.clinicalRunState = {
     casePrefix,
-    caseStatement: currentQ.clinical_case.trim(),
+    caseStatement: fullCaseStatement,
     chapterId: currentQ.chapterId || null,
     chapterTitle: currentQ.chapterTitle || modCtx.defaultChapter,
     subQuestions,
@@ -12201,6 +12204,12 @@ function renderClinicalSequentialView() {
   appState.currentQuestion = subQ;
   updateArenaFlagButtonUI(subQ);
 
+  const clinicalTextEl = document.getElementById('arena-clinical-case-text');
+  if (clinicalTextEl) {
+    const stepCase = (subQ.clinical_case || runState.caseStatement || '').trim();
+    if (stepCase) clinicalTextEl.innerHTML = formatMedicalContent(stepCase);
+  }
+
   const total = runState.subQuestions.length;
   const curNum = runState.currentIndex + 1;
   if (subBadge && subBadgeText) {
@@ -12341,11 +12350,38 @@ function renderClinicalScrollView() {
   if (!scrollContainer) return;
   scrollContainer.style.display = 'flex';
 
+  const clinicalTextEl = document.getElementById('arena-clinical-case-text');
+  if (clinicalTextEl) {
+    const initialCase = (runState.subQuestions[0]?.clinical_case || runState.caseStatement || '').trim();
+    if (initialCase) clinicalTextEl.innerHTML = formatMedicalContent(initialCase);
+  }
+
   const total = runState.subQuestions.length;
   let cardsHtml = '';
 
   runState.subQuestions.forEach((sq, idx) => {
     const qNum = idx + 1;
+    let progressiveCaseBannerHtml = '';
+    if (idx > 0) {
+      const prevCase = String(runState.subQuestions[idx - 1]?.clinical_case || '').trim();
+      const curCase = String(sq.clinical_case || '').trim();
+      if (curCase && curCase !== prevCase) {
+        const deltaText = (prevCase && curCase.startsWith(prevCase))
+          ? curCase.slice(prevCase.length).trim()
+          : curCase;
+        if (deltaText) {
+          progressiveCaseBannerHtml = `
+            <div class="clinical-case-box" style="margin:6px 0 2px;">
+              <div class="clinical-case-title">
+                <i data-lucide="stethoscope" style="width:13px;height:13px;"></i>
+                <span>Suite de l'observation clinique (à partir de Q${qNum})</span>
+              </div>
+              <div>${formatMedicalContent(deltaText)}</div>
+            </div>
+          `;
+        }
+      }
+    }
     const savedAns = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
     const evalData = runState.cardEvaluations[sq.uid] || null;
     const isPreCleaned = !!evalData?.isPreCleaned;
@@ -12508,6 +12544,7 @@ function renderClinicalScrollView() {
         </div>`;
 
     cardsHtml += `
+      ${progressiveCaseBannerHtml}
       <div class="clinical-card ${cardExtraClass}" id="clinical-card-${idx}" data-question-uid="${escapeHtml(sq.uid || '')}">
         <div class="clinical-card-header">
           <div class="clinical-card-qnum">
@@ -13174,12 +13211,12 @@ function renderClinicalCaseHistoryView(historyEntry) {
     }
   }
 
-  const clinicalBox = document.getElementById('arena-clinical-case-box');
+  const clinicalBox = document.getElementById('arena-clinical-case') || document.getElementById('arena-clinical-case-box');
   const clinicalText = document.getElementById('arena-clinical-case-text');
   const clinicalActions = document.getElementById('arena-clinical-actions');
   const clinicalAccordion = document.getElementById('arena-clinical-questions-accordion');
   if (clinicalBox && clinicalText) {
-    clinicalText.innerHTML = formatMedicalContent(historyEntry.caseStatement || '');
+    clinicalText.innerHTML = formatMedicalContent((subQ.clinical_case || historyEntry.caseStatement || '').trim());
     clinicalBox.style.display = 'block';
   }
   if (clinicalActions) clinicalActions.style.display = 'none';

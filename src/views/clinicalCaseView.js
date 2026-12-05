@@ -277,6 +277,8 @@ export function buildClinicalCaseContext(question) {
     curIdx = found !== -1 ? found : 0;
   }
 
+  const activeCaseStatement = (subQuestions[curIdx]?.clinical_case || caseStatement || '').trim();
+
   const curNum = curIdx + 1;
   const totalCount = subQuestions.length;
   const casePrefix = appState.clinicalRunState ? appState.clinicalRunState.casePrefix : (String(question.id || '').split('.')[0] || '');
@@ -336,7 +338,7 @@ Explication : ${expText}
   return {
     isClinicalCase: true,
     casePrefix,
-    caseStatement,
+    caseStatement: activeCaseStatement,
     currentNum: curNum,
     totalCount,
     chronologySummary: lines.join('\n')
@@ -660,9 +662,10 @@ function launchClinicalCaseRun({ onlyUncleaned = false } = {}) {
   const preferredMode = getClinicalModePreference();
   const modCtx = resolveAiModuleContext(currentQ);
   appState.isClinicalRunActive = true;
+  const fullCaseStatement = (subQuestions[subQuestions.length - 1]?.clinical_case || currentQ.clinical_case || '').trim();
   appState.clinicalRunState = {
     casePrefix,
-    caseStatement: currentQ.clinical_case.trim(),
+    caseStatement: fullCaseStatement,
     chapterId: currentQ.chapterId || null,
     chapterTitle: currentQ.chapterTitle || modCtx.defaultChapter,
     subQuestions,
@@ -1334,6 +1337,12 @@ export function renderClinicalSequentialView() {
   appState.currentQuestion = subQ;
   updateArenaFlagButtonUI(subQ);
 
+  const clinicalTextEl = document.getElementById('arena-clinical-case-text');
+  if (clinicalTextEl) {
+    const stepCase = (subQ.clinical_case || runState.caseStatement || '').trim();
+    if (stepCase) clinicalTextEl.innerHTML = formatMedicalContent(stepCase);
+  }
+
   const total = runState.subQuestions.length;
   const curNum = runState.currentIndex + 1;
   if (subBadge && subBadgeText) {
@@ -1474,11 +1483,38 @@ export function renderClinicalScrollView() {
   if (!scrollContainer) return;
   scrollContainer.style.display = 'flex';
 
+  const clinicalTextEl = document.getElementById('arena-clinical-case-text');
+  if (clinicalTextEl) {
+    const initialCase = (runState.subQuestions[0]?.clinical_case || runState.caseStatement || '').trim();
+    if (initialCase) clinicalTextEl.innerHTML = formatMedicalContent(initialCase);
+  }
+
   const total = runState.subQuestions.length;
   let cardsHtml = '';
 
   runState.subQuestions.forEach((sq, idx) => {
     const qNum = idx + 1;
+    let progressiveCaseBannerHtml = '';
+    if (idx > 0) {
+      const prevCase = String(runState.subQuestions[idx - 1]?.clinical_case || '').trim();
+      const curCase = String(sq.clinical_case || '').trim();
+      if (curCase && curCase !== prevCase) {
+        const deltaText = (prevCase && curCase.startsWith(prevCase))
+          ? curCase.slice(prevCase.length).trim()
+          : curCase;
+        if (deltaText) {
+          progressiveCaseBannerHtml = `
+            <div class="clinical-case-box" style="margin:6px 0 2px;">
+              <div class="clinical-case-title">
+                <i data-lucide="stethoscope" style="width:13px;height:13px;"></i>
+                <span>Suite de l'observation clinique (à partir de Q${qNum})</span>
+              </div>
+              <div>${formatMedicalContent(deltaText)}</div>
+            </div>
+          `;
+        }
+      }
+    }
     const savedAns = runState.userAnswers[sq.uid] || { selectedLetters: [], isCroq: !!sq.is_croq, croqText: '' };
     const evalData = runState.cardEvaluations[sq.uid] || null;
     const isPreCleaned = !!evalData?.isPreCleaned;
@@ -1641,6 +1677,7 @@ export function renderClinicalScrollView() {
         </div>`;
 
     cardsHtml += `
+      ${progressiveCaseBannerHtml}
       <div class="clinical-card ${cardExtraClass}" id="clinical-card-${idx}" data-question-uid="${escapeHtml(sq.uid || '')}">
         <div class="clinical-card-header">
           <div class="clinical-card-qnum">
@@ -2307,12 +2344,12 @@ export function renderClinicalCaseHistoryView(historyEntry) {
     }
   }
 
-  const clinicalBox = document.getElementById('arena-clinical-case-box');
+  const clinicalBox = document.getElementById('arena-clinical-case') || document.getElementById('arena-clinical-case-box');
   const clinicalText = document.getElementById('arena-clinical-case-text');
   const clinicalActions = document.getElementById('arena-clinical-actions');
   const clinicalAccordion = document.getElementById('arena-clinical-questions-accordion');
   if (clinicalBox && clinicalText) {
-    clinicalText.innerHTML = formatMedicalContent(historyEntry.caseStatement || '');
+    clinicalText.innerHTML = formatMedicalContent((subQ.clinical_case || historyEntry.caseStatement || '').trim());
     clinicalBox.style.display = 'block';
   }
   if (clinicalActions) clinicalActions.style.display = 'none';

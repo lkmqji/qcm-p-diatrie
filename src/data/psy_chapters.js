@@ -24,6 +24,18 @@ window.PSY_CHAPTERS = [
     "croqCount": 0
   },
   {
+    "id": "ecos_1",
+    "title": "ECOS 1",
+    "count": 20,
+    "croqCount": 0
+  },
+  {
+    "id": "ecos_2",
+    "title": "ECOS 2",
+    "count": 20,
+    "croqCount": 0
+  },
+  {
     "id": "generalites_sur_le_developpement_de_l_enfant",
     "title": "Généralités sur le développement de l'enfant",
     "count": 27,

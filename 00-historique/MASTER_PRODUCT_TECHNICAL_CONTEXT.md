@@ -1,11 +1,11 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-04 21:02:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.8 / versionCode 45).*
+*Dernière mise à jour : 2026-12-05 21:00:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.9 / versionCode 46).*
 
 ---
 
 ## 1. Vision du Produit & Résumé Exécutif
-**PédiaDrill** est une Progressive Web App (PWA) médicale autonome et une application Android native (Capacitor 8) d'entraînement intensif au concours de résidanat et aux examens de 5ème année de médecine (multi-modules : **Pédiatrie & Chirurgie Pédiatrique** — 35 cours / **1 904 QCM/CROQ**, et **Psychiatrie & Pédopsychiatrie** — 20 cours / **861 QCM/CROQ**, soit **2 765 questions** assainies et prêtes hors-ligne). Elle combine :
+**PédiaDrill** est une Progressive Web App (PWA) médicale autonome et une application Android native (Capacitor 8) d'entraînement intensif au concours de résidanat et aux examens de 5ème année de médecine (multi-modules : **Pédiatrie & Chirurgie Pédiatrique** — 35 cours / **1 904 QCM/CROQ**, et **Psychiatrie & Pédopsychiatrie** — 22 cours & séries incluant `ECOS 1` et `ECOS 2` / **901 QCM/CROQ**, soit **2 805 questions** assainies et prêtes hors-ligne). Elle combine :
 1. **Un moteur de répétition espacée adaptatif (Spaced Repetition System)** calibré pour l'ancrage mnésique concours avec plafonnement dynamique à 10 paliers, pénalités d'erreurs dégressives, retrait sécurisé par `uid`, mise en sommeil journalière sans pénalité, favoris (`flaggedQuestions`), perles cliniques personnelles (`personalNotes`) et tombstones de notes supprimées (`dismissedNoteUids`).
 2. **Des modes d'entraînement ciblés & un mode Concours Blanc chronométré** :
    - 6 modes de drill ciblés sur le Dashboard (*Tout*, *Mes fautes*, *Favoris*, *Cas cliniques*, *CROQ*, *Jamais vues*) avec compteurs en direct et CTA dynamique.
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 45, versionName 1.7.8)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 46, versionName 1.7.9)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -61,13 +61,13 @@ qcm-p-diatrie/
 │       ├── lucide.min.js                   # Lucide Icons UMD local (offline-first)
 │       └── confetti.browser.min.js         # Canvas Confetti local compacté (-25%, vérifié vm.Script)
 ├── public/                                 # Assets statiques publics
-├── qcm-psy/                                # Fichiers sources JSON assainis des 20 cours de psychiatrie (861 QCM)
+├── qcm-psy/                                # Fichiers sources JSON assainis des 22 cours & séries ECOS de psychiatrie (901 QCM)
 ├── src/
 │   ├── data/
 │   │   ├── chapters.js / chapters.json     # 35 chapitres de pédiatrie (parité 100% .json <-> .js)
 │   │   ├── questions.js / questions.json   # 1 904 questions de pédiatrie assainies & dédoublonnées
-│   │   ├── psy_chapters.js / .json         # 20 chapitres de psychiatrie (parité 100% .json <-> .js)
-│   │   └── psy_questions.js / .json        # 861 questions de psychiatrie assainies & dédoublonnées
+│   │   ├── psy_chapters.js / .json         # 22 chapitres/séries de psychiatrie dont ECOS 1 & ECOS 2 (parité 100% .json <-> .js)
+│   │   └── psy_questions.js / .json        # 901 questions de psychiatrie assainies & dédoublonnées
 │   ├── services/
 │   │   ├── moduleCatalog.js                # Cursus (6 années, 46 modules), uidPrefix dynamique, getExamCountdown DST-safe
 │   │   ├── storageScope.js                 # Partitionnement par module + énumération complète pour sauvegardes v3
@@ -98,7 +98,7 @@ qcm-p-diatrie/
 │   ├── app.js                              # Orchestrateur, raccourcis clavier complets, sauvegarde/restauration v3 & backButton Android
 │   ├── app.bundle.js                       # Bundle client IIFE unifié assemblé par build-bundle.cjs (22 modules ES)
 │   └── style.css                           # Design System complet (Thème Sombre + Thème Clair, 3 échelles police, Zen, mobile 40-44px)
-├── tests/                                  # Suite de 86 tests automatisés (`npm test` -> `node --test tests/*.test.js`)
+├── tests/                                  # Suite de 98 tests automatisés (`npm test` -> `node --test tests/*.test.js`)
 │   ├── helpers/mockDom.js                  # Simulation DOM & localStorage sans dépendance externe
 │   ├── formatters.test.js                  # Échappement XSS, sanitizeUrl, formatMedicalContent médical/URL, debounce (9 tests)
 │   ├── gemini.test.js                      # Sécurité 0 clé, x-goog-api-key, 404/429, quarantaines, JSON CROQ, localEvaluateCroq, logs cap (15 tests)
@@ -106,7 +106,8 @@ qcm-p-diatrie/
 │   ├── syncAndCatalog.test.js              # Catalogue 6 ans, uidPrefix, DST countdown, storageScope, serverTimestamp, mergeStates, dismissedNoteUids & UpdateService (11 tests)
 │   ├── translateService.test.js            # Préférences, chunks longs, préservation \n\n, sync Firestore & garde sélection (8 tests)
 │   ├── studyAndLessonTracker.test.js       # StudyTracker DST/invariants/lecture seule/goal & LessonTracker timer global/tombstones/isolation (10 tests)
-│   ├── dataIntegrity.test.js               # Intégrité 100% des 2 banques (parité .json/.js, 0 doublon, 0 orphelin, 0 HTML/ctrl/null) (7 tests)
+│   ├── quickGestures.test.js               # Gestes rapides souris/tactile, contextes Arène/Cas cliniques/Concours Blanc & cooldown 650 ms (11 tests)
+│   ├── dataIntegrity.test.js               # Intégrité 100% des 2 banques + ECOS 1 & ECOS 2 (parité .json/.js, 0 doublon, 0 orphelin, 0 HTML/ctrl/null) (8 tests)
 │   └── bundleAndViews.test.js              # Intégrité bundle prod, 0 alert/confirm/onclick/unscoped Lucide, PWA, thème clair, modales & flux UI (9 tests)
 ├── vendor/                                 # Miroir racine des vendors locaux pour Vercel
 ├── icon-192.png / icon-512.png             # Icônes PWA PNG racine
@@ -190,6 +191,7 @@ qcm-p-diatrie/
   - **Modale d'erreur `#modal-error`** : ouverte via `openModal(..., { initialFocusSelector: '.modal-content', onClose: closeErrorModalAndContinue })` avec `tabindex="-1"` sur `.modal-content` pour que `Espace` fasse défiler l'explication tandis que `Entrée`/`Échap`/clic ferment proprement.
 - **Cas Cliniques (`clinicalCaseView.js`)** :
   - Modes **Séquentiel**, **Déroulant** (tout-en-un) et **« À nettoyer seulement »** (`#clinical-uncleaned-badge` : pré-remplissage en lecture seule des questions déjà maîtrisées `isPreCleaned: true`). En mode Séquentiel (actif ou historique), le stepper (`#arena-clinical-sequential-stepper` via `ensureClinicalSequentialStepper()`) est positionné en haut juste avant `#arena-subquestion-badge` / `#arena-question-text`.
+  - **Support natif des cas cliniques progressifs multi-parties** (ex: `ECOS 1`) : mise à jour dynamique sans spoiler de `#arena-clinical-case-text` à chaque étape en mode Séquentiel et dans l'Historique, insertion automatique d'un encart d'évolution clinique intercalé avant la sous-question correspondante en mode Déroulant, et transmission de l'énoncé progressif exact au Tuteur IA (`buildClinicalCaseContext`).
   - Verrou anti-double-soumission `appState.isValidatingCase` en `try/finally`.
   - Répartition proportionnelle du temps écoulé et enregistrement de **toutes** les sous-questions évaluées (justes et fausses) dans `studyTracker.recordAnswer(..., perQuestionSec)` + `appState.sessionStats`.
   - Règle SRS « Tout ou Rien » sur les sous-questions ciblées (`targetUids`), modale bilan `#modal-clinical-case-summary` avec garde anti-réponse IA obsolète (`dataset.summaryToken`), et confirmation avant abandon d'un cas clinique en cours lors d'un changement de vue.
@@ -294,7 +296,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.8` (`versionCode 45`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.7.9` (`versionCode 46`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -319,5 +321,5 @@ qcm-p-diatrie/
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :
-  - **97 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 suites de tests (dont `quickGestures.test.js` avec couverture du cooldown de 650 ms) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 765 questions médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
+  - **98 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 suites de tests (dont `quickGestures.test.js` avec couverture du cooldown de 650 ms) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 805 questions médicales dont `ECOS 1` et `ECOS 2` (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
   - Validation complémentaire E2E en navigateur Chromium réel (Desktop `1440×900` & Mobile `390×844`, thèmes Sombre & Clair) : `0` erreur console, `0` erreur JS non gérée, `0 px` de débordement horizontal, `0` icône Lucide manquante.

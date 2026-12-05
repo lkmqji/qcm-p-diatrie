@@ -229,4 +229,29 @@ describe('Medical Question Bank Data Integrity (Pédiatrie & Psychiatrie)', () =
       assert.deepEqual(literalNullHits, [], `${ds.label}: literal "null" text found`);
     }
   });
+
+  it('includes ECOS 1 and ECOS 2 series in Psychiatrie with complete options, correct answers, and explanations', () => {
+    const psy = loaded.find(ds => ds.moduleId === 'psychiatrie');
+    assert.ok(psy, 'Psychiatrie dataset must be loaded');
+
+    const ecos1Chapter = psy.chapters.find(c => c.id === 'ecos_1');
+    const ecos2Chapter = psy.chapters.find(c => c.id === 'ecos_2');
+    assert.deepEqual(ecos1Chapter, { id: 'ecos_1', title: 'ECOS 1', count: 20, croqCount: 0 });
+    assert.deepEqual(ecos2Chapter, { id: 'ecos_2', title: 'ECOS 2', count: 20, croqCount: 0 });
+
+    const ecos1Qs = psy.questions.filter(q => q.chapterId === 'ecos_1');
+    const ecos2Qs = psy.questions.filter(q => q.chapterId === 'ecos_2');
+    assert.equal(ecos1Qs.length, 20);
+    assert.equal(ecos2Qs.length, 20);
+    assert.equal(ecos1Qs.filter(q => q.is_cas_clinique).length, 20);
+    assert.equal(ecos2Qs.filter(q => !q.is_cas_clinique).length, 10);
+    assert.equal(ecos2Qs.filter(q => q.is_cas_clinique).length, 10);
+
+    for (const q of [...ecos1Qs, ...ecos2Qs]) {
+      assert.ok(Array.isArray(q.options) && q.options.length >= 4, `${q.uid}: must have >= 4 options`);
+      assert.ok(q.options.some(o => o.is_correct), `${q.uid}: must have at least 1 correct option`);
+      assert.ok(typeof q.explanation === 'string' && q.explanation.trim().length > 10, `${q.uid}: must have explanation`);
+      assert.ok(/\((?:RJ|RF)\)/i.test(q.question) || /\bsauf\b/i.test(q.question), `${q.uid}: must clearly state RJ/RF/sauf`);
+    }
+  });
 });

@@ -75,6 +75,8 @@ files.forEach(f => {
 
     const clinicalCaseText = q.clinical_case ? cleanMedicalText(q.clinical_case) : null;
 
+    const sessionText = q.session ? cleanMedicalText(q.session) : '';
+
     return {
       uid: `psy_${chapterId}_${q.id || (idx + 1)}`,
       chapterId: chapterId,
@@ -83,6 +85,7 @@ files.forEach(f => {
       type: qType,
       is_croq: isCroq,
       is_cas_clinique: !!q.is_cas_clinique,
+      ...(sessionText ? { session: sessionText } : {}),
       clinical_case: clinicalCaseText,
       question: questionText,
       options: options,
