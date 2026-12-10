@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.7.9)
+// PédiaDrill Unified Client Bundle (v1.8.0)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -95,12 +95,12 @@ const MEDICAL_YEARS = [
     shortTitle: "5ème Année",
     cycle: "Pathologie Médicale & Chirurgicale II",
     modulesCount: 6,
-    coursesCount: 213,
-    qcmCount: 9575,
+    coursesCount: 212,
+    qcmCount: 10068,
     modules: [
       { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1904, available: true, uidPrefix: "" },
       { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false, uidPrefix: "locomoteur_5_" },
-      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false, uidPrefix: "gynecologie_5_" },
+      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 43, qcm: 2470, available: true, uidPrefix: "gyneco_" },
       { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false, uidPrefix: "urologie_nephro_5_" },
       { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false, uidPrefix: "endocrinologie_5_" },
       { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 22, qcm: 901, available: true, uidPrefix: "psy_" }
@@ -1112,6 +1112,17 @@ function resolveAiModuleContext(question = null) {
     };
   }
 
+  if (modId === 'gynecologie_5') {
+    return {
+      moduleId: 'gynecologie_5',
+      moduleName: 'Gynécologie - Obstétrique',
+      specialtyTitle: 'gynécologie et obstétrique',
+      tutorTitle: 'Tuteur IA Gynécologie',
+      defaultChapter: 'Gynécologie Générale',
+      populationContext: "les données cliniques, l'âge gestationnel (SA), les classifications (FIGO, Bishop) et les dépistages"
+    };
+  }
+
   const title = (modMeta && modMeta.title) ? modMeta.title : 'Pédiatrie & Chirurgie Pédiatrique';
   const shortName = modId === 'pediatrie' ? 'Pédiatrie' : title;
   return {
@@ -2113,12 +2124,14 @@ let lastQuestionsListRef = null;
 let globalQuestionsIndexMap = null;
 let globalPediaRef = null;
 let globalPsyRef = null;
+let globalGynecoRef = null;
 let globalDatasetsRef = null;
 
 function invalidateGlobalQuestionsIndex() {
   globalQuestionsIndexMap = null;
   globalPediaRef = null;
   globalPsyRef = null;
+  globalGynecoRef = null;
   globalDatasetsRef = null;
 }
 
@@ -2126,12 +2139,14 @@ function ensureGlobalQuestionsIndex() {
   if (typeof window === 'undefined') return null;
   const pedia = Array.isArray(window.PEDIA_QUESTIONS) ? window.PEDIA_QUESTIONS : null;
   const psy = Array.isArray(window.PSY_QUESTIONS) ? window.PSY_QUESTIONS : null;
+  const gyneco = Array.isArray(window.GYNECO_QUESTIONS) ? window.GYNECO_QUESTIONS : null;
   const extra = (window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') ? window.MODULE_DATASETS : null;
 
   if (
     globalQuestionsIndexMap &&
     globalPediaRef === pedia &&
     globalPsyRef === psy &&
+    globalGynecoRef === gyneco &&
     globalDatasetsRef === extra
   ) {
     return globalQuestionsIndexMap;
@@ -2150,6 +2165,12 @@ function ensureGlobalQuestionsIndex() {
       if (q && q.uid) map.set(q.uid, q);
     }
   }
+  if (gyneco) {
+    for (let i = 0; i < gyneco.length; i++) {
+      const q = gyneco[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
   if (extra) {
     for (const ds of Object.values(extra)) {
       if (ds && Array.isArray(ds.questions)) {
@@ -2164,6 +2185,7 @@ function ensureGlobalQuestionsIndex() {
   globalQuestionsIndexMap = map;
   globalPediaRef = pedia;
   globalPsyRef = psy;
+  globalGynecoRef = gyneco;
   globalDatasetsRef = extra;
   return map;
 }
@@ -2205,7 +2227,7 @@ function hydrateNote(note, questionsList = []) {
   const resolvedMod = resolveModuleIdForQuestionUid(note.questionUid, getActiveModuleId());
   const defaultChapter = resolvedMod === 'psychiatrie'
     ? 'Psychiatrie Générale'
-    : 'Pédiatrie Générale';
+    : (resolvedMod === 'gynecologie_5' ? 'Gynécologie Générale' : 'Pédiatrie Générale');
 
   if (!q) {
     return {
@@ -2395,7 +2417,9 @@ class QueueEngine {
           ? (q.croq_answer || '')
           : (q.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
 
-        const defaultChap = activeMod === 'psychiatrie' ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
+        const defaultChap = activeMod === 'psychiatrie'
+          ? 'Psychiatrie Générale'
+          : (activeMod === 'gynecologie_5' ? 'Gynécologie Générale' : 'Pédiatrie Générale');
         const chapTitle = q.chapterTitle || defaultChap;
         const expText = (q.explanation && q.explanation.trim())
           ? q.explanation.trim()
@@ -3381,7 +3405,7 @@ ${expText}`;
     this.saveState();
     const modIds = typeof getBackupModuleIds === 'function'
       ? getBackupModuleIds()
-      : ['pediatrie', 'psychiatrie'];
+      : ['pediatrie', 'psychiatrie', 'gynecologie_5'];
 
     const readJsonKey = (key, fallback) => {
       try {
@@ -3811,9 +3835,10 @@ function isRealAiAttempt(attempt) {
 }
 
 function resolveDefaultChapter(moduleId) {
-  return normalizeModuleId(moduleId) === 'psychiatrie'
-    ? 'Psychiatrie Générale'
-    : 'Pédiatrie Générale';
+  const norm = normalizeModuleId(moduleId);
+  if (norm === 'psychiatrie') return 'Psychiatrie Générale';
+  if (norm === 'gynecologie_5') return 'Gynécologie Générale';
+  return 'Pédiatrie Générale';
 }
 
 function readModuleScopedDrillMeta(moduleId, deps = {}) {
@@ -4953,6 +4978,16 @@ function identifySessionModule(sess, fallbackMod = 'pediatrie') {
     }
   }
 
+  // 2. Check gynecologie chapters
+  if (typeof window !== 'undefined' && Array.isArray(window.GYNECO_CHAPTERS)) {
+    if (chId && window.GYNECO_CHAPTERS.some(c => c.id === chId && c.id !== 'autres')) {
+      return 'gynecologie_5';
+    }
+    if (name && window.GYNECO_CHAPTERS.some(c => c.title && c.title.trim().toLowerCase() === name && c.id !== 'autres')) {
+      return 'gynecologie_5';
+    }
+  }
+
   // 2. Check pediatrie chapters
   if (typeof window !== 'undefined' && Array.isArray(window.PEDIA_CHAPTERS)) {
     if (chId && window.PEDIA_CHAPTERS.some(c => c.id === chId)) {
@@ -5388,7 +5423,9 @@ class LessonTracker {
 
       if (!map.has(key)) {
         const modMeta = typeof findModuleById === 'function' ? findModuleById(modId) : null;
-        const moduleTitle = modId === 'psychiatrie' ? 'Psychiatrie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId));
+        const moduleTitle = modId === 'psychiatrie'
+          ? 'Psychiatrie'
+          : (modId === 'gynecologie_5' ? 'Gynécologie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId)));
         map.set(key, {
           lessonName: sess.lessonName.trim(),
           chapterId: sess.chapterId || null,
@@ -6944,7 +6981,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.7.9';
+const CURRENT_APP_VERSION = '1.8.0';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -8337,6 +8374,12 @@ function getDatasetForModule(moduleId) {
         chapters: window.PSY_CHAPTERS
       };
     }
+    if (modId === 'gynecologie_5' && window.GYNECO_QUESTIONS && window.GYNECO_CHAPTERS) {
+      return {
+        questions: window.GYNECO_QUESTIONS,
+        chapters: window.GYNECO_CHAPTERS
+      };
+    }
     return {
       questions: window.PEDIA_QUESTIONS || [],
       chapters: window.PEDIA_CHAPTERS || []
@@ -9211,6 +9254,10 @@ function resolveQuestionByUidLocal(uid) {
     }
     if (Array.isArray(window.PSY_QUESTIONS)) {
       const found = window.PSY_QUESTIONS.find(q => q && q.uid === uid);
+      if (found) return found;
+    }
+    if (Array.isArray(window.GYNECO_QUESTIONS)) {
+      const found = window.GYNECO_QUESTIONS.find(q => q && q.uid === uid);
       if (found) return found;
     }
   }
@@ -13493,6 +13540,8 @@ function findQuestionAcrossDatasets(uid) {
   if (!q && typeof window !== 'undefined') {
     if (uid.startsWith('psy_') && Array.isArray(window.PSY_QUESTIONS)) {
       q = window.PSY_QUESTIONS.find(x => x.uid === uid) || null;
+    } else if (uid.startsWith('gyneco_') && Array.isArray(window.GYNECO_QUESTIONS)) {
+      q = window.GYNECO_QUESTIONS.find(x => x.uid === uid) || null;
     } else if (Array.isArray(window.PEDIA_QUESTIONS)) {
       q = window.PEDIA_QUESTIONS.find(x => x.uid === uid) || null;
     }
@@ -16139,7 +16188,7 @@ function groupNotesByChapterAndQuestion(notes) {
 
   notes.forEach(note => {
     const fullQ = notebookFindQuestion(note.questionUid);
-    const noteCtx = note.questionUid && note.questionUid.startsWith('psy_')
+    const noteCtx = note.questionUid && (note.questionUid.startsWith('psy_') || note.questionUid.startsWith('gyneco_'))
       ? resolveAiModuleContext({ uid: note.questionUid })
       : null;
     const noteChapFallback = noteCtx ? noteCtx.defaultChapter : defaultGeneralChap;
@@ -18847,6 +18896,9 @@ function getModuleDisplayMeta(modId) {
   if (modId === 'psychiatrie' || modId === 'psychiatrie_5') {
     return { title: found?.title || 'Psychiatrie', shortTitle: 'Psy', pillClass: 'mod-psy' };
   }
+  if (modId === 'gynecologie_5') {
+    return { title: found?.title || 'Gynécologie', shortTitle: 'Gynéco', pillClass: 'mod-gyneco' };
+  }
   if (modId === 'pediatrie') {
     return { title: found?.title || 'Pédiatrie', shortTitle: 'Pédia', pillClass: 'mod-pedia' };
   }
@@ -18878,9 +18930,13 @@ function buildLessonQcmMasteryMap(modId) {
   if (modId === activeModId) {
     questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
   } else if (typeof window !== 'undefined') {
-    questions = (modId === 'psychiatrie' || modId === 'psychiatrie_5')
-      ? (window.PSY_QUESTIONS || [])
-      : (window.PEDIA_QUESTIONS || []);
+    if (modId === 'psychiatrie' || modId === 'psychiatrie_5') {
+      questions = window.PSY_QUESTIONS || [];
+    } else if (modId === 'gynecologie_5') {
+      questions = window.GYNECO_QUESTIONS || [];
+    } else {
+      questions = window.PEDIA_QUESTIONS || [];
+    }
   }
   const statsObj = readLessonModuleStats(modId);
 
@@ -19448,6 +19504,7 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
 
   const pediaChs = ((typeof window !== 'undefined' && window.PEDIA_CHAPTERS) || appState.allChapters || []).map(c => ({ ...c, moduleId: 'pediatrie', moduleTitle: 'Pédiatrie' }));
   const psyChs = ((typeof window !== 'undefined' && window.PSY_CHAPTERS) || []).map(c => ({ ...c, moduleId: 'psychiatrie', moduleTitle: 'Psychiatrie' }));
+  const gynecoChs = ((typeof window !== 'undefined' && window.GYNECO_CHAPTERS) || []).map(c => ({ ...c, moduleId: 'gynecologie_5', moduleTitle: 'Gynécologie' }));
 
   let displayChapters = [];
   if (filterMod === 'pediatrie') {
@@ -19456,12 +19513,15 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
   } else if (filterMod === 'psychiatrie') {
     displayChapters = psyChs;
     if (titleEl) titleEl.textContent = `Couverture Psychiatrie (${psyChs.length} Chapitres)`;
+  } else if (filterMod === 'gynecologie_5') {
+    displayChapters = gynecoChs;
+    if (titleEl) titleEl.textContent = `Couverture Gynécologie (${gynecoChs.length} Chapitres)`;
   } else if (filterMod !== 'all') {
     const activeMod = findModuleById(filterMod);
     displayChapters = (appState.allChapters || []).map(c => ({ ...c, moduleId: filterMod, moduleTitle: activeMod?.title || filterMod }));
     if (titleEl) titleEl.textContent = `Couverture ${activeMod?.title || filterMod} (${displayChapters.length} Chapitres)`;
   } else {
-    displayChapters = [...pediaChs, ...psyChs];
+    displayChapters = [...pediaChs, ...psyChs, ...gynecoChs];
     if (titleEl) titleEl.textContent = `Couverture du Programme (${displayChapters.length} Chapitres)`;
   }
 
@@ -19556,6 +19616,15 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
         </div>
         <div class="matrix-group-badges">
           ${psyChs.map((ch, idx) => renderChapterBadge(ch, idx)).join('')}
+        </div>
+      </div>
+      <div class="matrix-module-group" style="margin-top:14px;">
+        <div class="matrix-group-title">
+          <span class="session-module-pill mod-gyneco">Gynécologie</span>
+          <span>Programme Gynécologie (${gynecoChs.length} cours)</span>
+        </div>
+        <div class="matrix-group-badges">
+          ${gynecoChs.map((ch, idx) => renderChapterBadge(ch, idx)).join('')}
         </div>
       </div>
     `;

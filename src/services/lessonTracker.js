@@ -44,6 +44,16 @@ export function identifySessionModule(sess, fallbackMod = 'pediatrie') {
     }
   }
 
+  // 2. Check gynecologie chapters
+  if (typeof window !== 'undefined' && Array.isArray(window.GYNECO_CHAPTERS)) {
+    if (chId && window.GYNECO_CHAPTERS.some(c => c.id === chId && c.id !== 'autres')) {
+      return 'gynecologie_5';
+    }
+    if (name && window.GYNECO_CHAPTERS.some(c => c.title && c.title.trim().toLowerCase() === name && c.id !== 'autres')) {
+      return 'gynecologie_5';
+    }
+  }
+
   // 2. Check pediatrie chapters
   if (typeof window !== 'undefined' && Array.isArray(window.PEDIA_CHAPTERS)) {
     if (chId && window.PEDIA_CHAPTERS.some(c => c.id === chId)) {
@@ -479,7 +489,9 @@ export class LessonTracker {
 
       if (!map.has(key)) {
         const modMeta = typeof findModuleById === 'function' ? findModuleById(modId) : null;
-        const moduleTitle = modId === 'psychiatrie' ? 'Psychiatrie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId));
+        const moduleTitle = modId === 'psychiatrie'
+          ? 'Psychiatrie'
+          : (modId === 'gynecologie_5' ? 'Gynécologie' : (modId === 'pediatrie' ? 'Pédiatrie' : (modMeta?.title || modId)));
         map.set(key, {
           lessonName: sess.lessonName.trim(),
           chapterId: sess.chapterId || null,

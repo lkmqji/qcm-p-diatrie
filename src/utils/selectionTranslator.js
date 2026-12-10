@@ -610,6 +610,10 @@ function resolveQuestionByUidLocal(uid) {
       const found = window.PSY_QUESTIONS.find(q => q && q.uid === uid);
       if (found) return found;
     }
+    if (Array.isArray(window.GYNECO_QUESTIONS)) {
+      const found = window.GYNECO_QUESTIONS.find(q => q && q.uid === uid);
+      if (found) return found;
+    }
   }
   return null;
 }

@@ -1,0 +1,155 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:17.213Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Ménopause et anomalies",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178009813_e7bdfp7",
+    "questions_count": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332229,
+          "text": "Le THM combiné œstroprogestatif n'augmente jamais le risque de cancer du sein.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332230,
+          "text": "Le sur-risque lié au THM combiné est avéré au-delà de 5 ans d'utilisation et persiste plusieurs années après l'arrêt.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332231,
+          "text": "Le sur-risque disparaît immédiatement dans les 24 heures qui suivent l'interruption du traitement.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332232,
+          "text": "Le THM chez la femme hystérectomisée (œstrogènes seuls) est le schéma le plus cancérigène pour le sein.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332233,
+          "text": "Le THM est formellement indiqué pour réduire le risque de cancer du sein chez les patientes mutées BRCA1.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Ménopause et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 878,
+        "native_case_id": null
+      },
+      "question": "Concernant le Traitement Hormonal de la Ménopause (THM) et le risque de cancer du sein : (Cocher la réponse juste)",
+      "course_id": 878,
+      "has_media": true,
+      "statement": "Concernant le Traitement Hormonal de la Ménopause (THM) et le risque de cancer du sein : (Cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178009813_e7bdfp7/session_1792178009813_e7bdfp7_q_1_0_img_0.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178009813_e7bdfp7/session_1792178009813_e7bdfp7_q_1_0_img_1.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car le THM combiné œstroprogestatif augmente le risque de cancer du sein, cette élévation étant directement proportionnelle à la durée d'utilisation.B. vrai, car les données épidémiologiques démontrent que le sur-risque de cancer du sein sous THM combiné devient significatif au-delà de 5 ans d'utilisation et diminue progressivement après l'arrêt pour persister encore plusieurs années.C. faux, car la régression du sur-risque mammaire s'effectue très lentement sur plusieurs années après l'interruption du traitement et ne disparaît aucunement en 24 heures.D. faux, car l'œstrogénothérapie seule (utilisée chez la femme hystérectomisée) présente un impact mammaire nettement moindre (voire neutre) comparativement au schéma combiné œstroprogestatif qui est le plus à risque pour le sein.E. faux, car la présence d'une mutation BRCA1 (haut risque tumoral) constitue une contre-indication ou une situation à très haut risque et en aucun cas une indication préventive au THM, ce dernier n'ayant aucun effet protecteur sur la glande mammaire. Supposition utile : La prescription du THM doit respecter la règle de la « dose minimale efficace pour la durée la plus courte possible » (idéalement < 5 ans) chez la femme ménopausée symptomatique sans contre-indications. Chez la femme non hystérectomisée, l'adjonction d'un progestatif (au moins 12 à 14 jours par mois) à l'œstrogène a pour but exclusif de prévenir le risque d'hyperplasie et de cancer de l'endomètre induit par l'hyperœstrogénie relative.",
+      "original_id": 68046,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car le THM combiné œstroprogestatif augmente le risque de cancer du sein, cette élévation étant directement proportionnelle à la durée d'utilisation.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car les données épidémiologiques démontrent que le sur-risque de cancer du sein sous THM combiné devient significatif au-delà de 5 ans d'utilisation et diminue progressivement après l'arrêt pour persister encore plusieurs années.<img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178009813_e7bdfp7/session_1792178009813_e7bdfp7_q_1_0_img_0.webp\"></p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car la régression du sur-risque mammaire s'effectue très lentement sur plusieurs années après l'interruption du traitement et ne disparaît aucunement en 24 heures.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car l'œstrogénothérapie seule (utilisée chez la femme hystérectomisée) présente un impact mammaire nettement moindre (voire neutre) comparativement au schéma combiné œstroprogestatif qui est le plus à risque pour le sein.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car la présence d'une mutation BRCA1 (haut risque tumoral) constitue une contre-indication ou une situation à très haut risque et en aucun cas une indication préventive au THM, ce dernier n'ayant aucun effet protecteur sur la glande mammaire.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> <img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178009813_e7bdfp7/session_1792178009813_e7bdfp7_q_1_0_img_1.webp\">La prescription du THM doit respecter la règle de la « dose minimale efficace pour la durée la plus courte possible » (idéalement &lt; 5 ans) chez la femme ménopausée symptomatique sans contre-indications. Chez la femme non hystérectomisée, l'adjonction d'un progestatif (au moins 12 à 14 jours par mois) à l'œstrogène a pour but exclusif de prévenir le risque d'hyperplasie et de cancer de l'endomètre induit par l'hyperœstrogénie relative.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279670,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279671,
+          "text": "1.2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279672,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279673,
+          "text": "1.2.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279674,
+          "text": "1.4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Ménopause et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 878,
+        "native_case_id": null
+      },
+      "question": "Parmi les symptômes suivants observes après la ménopause, lesquels doivent rechercher un cancer de l’endomètre ? RJ\n1- Métrorragie.\n2- Adénopathie inguinale.\n3- Hydrorrhée.\n4- Polype accouché par le col.\n5- Leucorrhée avec brulures vaginales.",
+      "course_id": 878,
+      "has_media": false,
+      "statement": "Parmi les symptômes suivants observes après la ménopause, lesquels doivent rechercher un cancer de l’endomètre ? RJ\n1- Métrorragie.\n2- Adénopathie inguinale.\n3- Hydrorrhée.\n4- Polype accouché par le col.\n5- Leucorrhée avec brulures vaginales.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "E. VRAI : VRAI : Toute métrorragie post-ménopausique doit faire suspecter en premier lieu un cancer de l’endomètre jusqu’à preuve du contraire.FAUX : Une adénopathie inguinale n’est pas un signe évocateur du cancer de l’endomètre ; elle oriente plutôt vers une pathologie vulvaire ou infectieuse.VRAI : La présence d’un polype accouché par le col peut révéler un cancer développé sur polype endométrial, donc nécessite une exploration histologique.FAUX : Les leucorrhées avec brûlures vaginales sont plutôt d’origine infectieuse ou atrophique, non spécifiques d’un cancer de l’endomètre.",
+      "original_id": 56930,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>E. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : </p><ol><li><span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Toute <span style=\"color: rgb(230, 0, 0);\">métrorragie post-ménopausique</span> doit faire suspecter en premier lieu un cancer de l’endomètre jusqu’à preuve du contraire.</li><li><span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Une adénopathie inguinale n’est pas un signe évocateur du cancer de l’endomètre ; elle oriente plutôt vers une <span style=\"color: rgb(255, 153, 0);\">pathologie vulvaire ou infectieuse.</span></li><li><br></li><li><span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La présence d’un polype accouché par le col peut révéler un cancer développé sur polype endométrial, donc nécessite une exploration histologique.</li><li><span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Les leucorrhées avec brûlures vaginales sont plutôt <em style=\"color: rgb(255, 153, 0);\">d’origine infectieuse ou atrophique</em>, non spécifiques d’un cancer de l’endomètre.</li></ol><p><br></p>"
+    }
+  ]
+}

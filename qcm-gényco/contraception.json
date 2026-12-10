@@ -1,0 +1,3525 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:17.481Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Contraception",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178049628_fu12m7o",
+    "questions_count": 51
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313311,
+          "text": "Contraception combinée OP 4eme génération",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313312,
+          "text": "Contraception combinée OP 3eme génération",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313313,
+          "text": "Contraception combinée OP 2eme génération",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 313314,
+          "text": "Contraception microprogestative",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313315,
+          "text": "Patch hormonal contraceptif",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "une jeune femme sans antécédents particuliers consulte pour prescription de contraception hormonale quelle est la contraception de première intention (RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "une jeune femme sans antécédents particuliers consulte pour prescription de contraception hormonale quelle est la contraception de première intention (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-FauxLes pilules de 4ème génération contiennent des progestatifs comme la drosperinone ou le nomégestrol.-Elles sont associées à un risque thromboembolique veineux (TEV) plus élevé.-Elles ne sont pas recommandées en première intention chez une femme sans facteur de risque particulier.B-Faux.Les pilules de 3ème génération (désogestrel, gestodène) augmentent également le risque de TEV par rapport à la 2ème génération.Certains pays les ont retirées ou les utilisent en deuxième intention.C-VraiLes pilules de 2ème génération contiennent du lévonorgestrel (et parfois de la norgestimate).-Elles sont associées au plus bas risque thromboembolique parmi les œstroprogestatifs.-Elles sont recommandées comme contraception de première intention chez une femme sans antécédents particuliersD-FauxIndications:En cas de contre-indication aux œstrogènes (HTA, migraine avec aura, antécédent de TEV, allaitement, etc.)Chez les femmes > 35 ans tabagiqueE-FauxLe patch contraceptif (œstroprogestatif transdermique) est efficace, mais :Risque TEV similaire ou légèrement supérieur aux pilules de 3ème génération.Moins bien toléré (irritations cutanées, décollement).Coût plus élevé.",
+      "original_id": 64155,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">A-Faux</strong></p><p>Les pilules de<span style=\"background-color: rgb(255, 235, 204);\"> 4ème génération</span> contiennent des <strong>progestatifs</strong> comme la <span style=\"background-color: rgb(255, 255, 102);\">drosperinone</span> ou le <span style=\"background-color: rgb(255, 255, 102);\">nomégestrol</span>.</p><p>-Elles sont associées à un risque thromboembolique veineux (<strong>TEV</strong>) plus élevé.</p><p>-Elles ne sont pas recommandées en première intention chez une femme sans facteur de risque particulier.</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">B-Faux.</strong></p><p>Les pilules de <span style=\"background-color: rgb(250, 204, 204);\">3ème génération</span> (<span style=\"background-color: rgb(255, 255, 102);\">désogestrel</span>, <span style=\"background-color: rgb(255, 255, 102);\">gestodène</span>) augmentent également le risque de TEV par rapport à la 2ème génération.</p><p>Certains pays les ont retirées ou les utilisent en deuxième intention.</p><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">C-Vrai</strong></p><p>Les pilules de <span style=\"background-color: rgb(255, 255, 204);\">2ème génération </span>contiennent du <span style=\"background-color: rgb(255, 255, 102);\">lévonorgestrel</span> (et parfois de la norgestimate).</p><p>-Elles sont associées au plus <strong>bas risque thromboembolique </strong>parmi les œstroprogestatifs.</p><p>-Elles sont recommandées comme contraception de première intention chez une femme sans antécédents particuliers</p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">D-Faux</strong></p><p>Indications:</p><ul><li>En cas de contre-indication aux œstrogènes (HTA, migraine avec aura, antécédent de TEV, allaitement, etc.)</li><li>Chez les femmes &gt; 35 ans tabagique</li></ul><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">E-Faux</strong></p><p>Le patch contraceptif (œstroprogestatif transdermique) est efficace, mais :</p><ul><li>Risque TEV similaire ou légèrement supérieur aux pilules de 3ème génération.</li><li>Moins bien toléré (irritations cutanées, décollement).</li><li>Coût plus élevé.</li></ul><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313296,
+          "text": "(a+b+c+d+e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313297,
+          "text": "(b+c+d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313298,
+          "text": "(b+c)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 313299,
+          "text": "(c+d)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313300,
+          "text": "(b)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "la fréquence de ces cancers est augmentée chez les patientes BRCA1\na. cancer du col de l'utérus\nb. cancer du sein\nc. cancer de l'ovaire\nd. cancer de l'endomètre\ne. cancer de la vulve",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "la fréquence de ces cancers est augmentée chez les patientes BRCA1\na. cancer du col de l'utérus\nb. cancer du sein\nc. cancer de l'ovaire\nd. cancer de l'endomètre\ne. cancer de la vulve",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 64152,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313291,
+          "text": "(a+b+c+d+e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313292,
+          "text": "(a+b+c+d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313293,
+          "text": "(b+c+d+e)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 313294,
+          "text": "(c+d)",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 313295,
+          "text": "(e)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "l'implant contraceptif:\na. doit être pose pendant les règles\nb. est valable au maximum 2 ans\nc. peut être responsable de spanioménorhées\nd. peut être responsable de saignement continu\ne. est contre indiqué si la patiente est hypertendue",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "l'implant contraceptif:\na. doit être pose pendant les règles\nb. est valable au maximum 2 ans\nc. peut être responsable de spanioménorhées\nd. peut être responsable de saignement continu\ne. est contre indiqué si la patiente est hypertendue",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "a-FauxL'idéal est de le poser dans les 5 premiers jours du cycle (règles) pour une contraception immédiate.b-FauxL'implant contraceptif à l'etonogestrel (Nexplanon) est autorisé pour 3 ans (voire 5 ans selon certaines études).L'implant à la lévonorgestrel (Jadelle) dure 5 ans.c-VraiSpanioménorrhée = règles espacées (cycles longs > 35 jours).L'implant, par son effet progestatif, modifie l'endomètre et peut entraîner des cycles longs (oligoménorrhée) ou une aménorrhée.d-VraiLe motif d'arrêt le plus fréquent de l'implant est le saignement irrégulier (spotting) ou continu (métrorragies prolongées).e-Faux-L'implant progestatif (etonogestrel, lévonorgestrel) n'est pas contre-indiqué dans l'hypertension artérielle.-Les contraceptifs combinés (œstroprogestatifs) sont contre-indiqués en cas d'HTA non contrôlée.-Les progestatifs seuls (implant, DIU au lévonorgestrel, pilule progestative) sont sans risque sur la pression artérielle.",
+      "original_id": 64151,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">a-Faux</strong></p><p>L'idéal est de le poser dans les <strong>5 premiers jours </strong>du cycle (règles) pour une contraception immédiate.</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">b-Faux</strong></p><p>L'implant contraceptif à <strong>l'etonogestrel</strong> (Nexplanon) est autorisé pour <span style=\"color: rgb(255, 153, 0);\">3 ans</span> (voire 5 ans selon certaines études).</p><ul><li>L'implant à la <strong>lévonorgestrel</strong> (Jadelle) dure <span style=\"color: rgb(255, 153, 0);\">5 ans</span>.</li></ul><p><br></p><p><strong style=\"background-color: rgb(204, 232, 204); color: rgb(0, 138, 0);\">c-Vrai</strong></p><p>Spanioménorrhée = règles espacées (cycles longs &gt; 35 jours).</p><p>L'implant, par son<strong> effet progestatif</strong>, modifie l'endomètre et peut entraîner des cycles longs (oligoménorrhée) ou une aménorrhée.</p><p><br></p><p><strong style=\"background-color: rgb(204, 232, 204); color: rgb(0, 138, 0);\">d-Vrai</strong></p><p>Le motif d'arrêt le plus fréquent de l'implant est le <strong>saignement irrégulier</strong> (spotting) ou <strong>continu</strong> (métrorragies prolongées).</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">e-Faux</strong></p><p>-L'implant <strong>progestatif</strong> (etonogestrel, lévonorgestrel) n'est <strong>pas contre-indiqué </strong>dans <strong>l'hypertension artérielle</strong>.</p><p>-Les contraceptifs combinés (<strong>œstroprogestatifs</strong>) sont contre-indiqués en cas <span style=\"background-color: rgb(255, 255, 204);\">d'HTA non contrôlée.</span></p><p>-Les <strong>progestatifs seuls</strong> (implant, DIU au lévonorgestrel, pilule progestative) sont<strong> sans risque</strong> sur la pression artérielle.</p><p><br></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305504,
+          "text": "B+c+d",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305505,
+          "text": "C+d+e",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 305506,
+          "text": "A+c+d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305507,
+          "text": "A+b+e",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305508,
+          "text": "A+c+e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Concernant les dispositifs intra-utérins (DIU) : (RF)\na. Le DIU au cuivre est plus efficace que la micropilule progestative en pratique courante\nb. Le DIU hormonal (lévonorgestrel) diminue le flux menstruel\nc. Le DIU au cuivre est abortif \nd. L'utérus bi cicatriciel est une contre-indication absolue au stérilet \ne. Le DIU hormonal trouve une place dans la contraception d'urgence",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Concernant les dispositifs intra-utérins (DIU) : (RF)\na. Le DIU au cuivre est plus efficace que la micropilule progestative en pratique courante\nb. Le DIU hormonal (lévonorgestrel) diminue le flux menstruel\nc. Le DIU au cuivre est abortif \nd. L'utérus bi cicatriciel est une contre-indication absolue au stérilet \ne. Le DIU hormonal trouve une place dans la contraception d'urgence",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est B (c+d+e).C , faux : Le DIU n'est pas abortif ; il agit principalement en empêchant la fécondation (action du cuivre sur les spermatozoides) et la nidation.D , faux : L'utérus cicatriciel est une contre-indication relative (et non absolue) ; seule la cicatrice corporéale est mentionnée comme risque, pas la cicatrice isthmique classique. E, faux : Le DIU hormonal n'est pas utilisé en contraception d'urgence ; seul le DIU au cuivre possède cette indication. A , vrai : Selon l'indice de Pearl, le DIU est effectivement plus efficace en pratique courante que les microprogestatifs. B , vrai: Le DIU hormonal provoque une atrophie de l'endomètre, ce qui diminue le flux menstruel",
+      "original_id": 62507,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1771675710.7245.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est B (c+d+e).</strong></p><p><strong>C , faux</strong> : Le DIU n'est pas abortif ; il agit principalement en empêchant la fécondation (action du cuivre sur les spermatozoides) et la nidation.</p><p><strong>D , faux </strong>: L'utérus cicatriciel est une contre-indication relative (et non absolue) ; seule la cicatrice corporéale est mentionnée comme risque, pas la cicatrice isthmique classique.&nbsp;</p><p><strong>E, faux</strong> : Le DIU hormonal n'est pas utilisé en contraception d'urgence ; seul le DIU au cuivre possède cette indication.</p><p><br></p><p><strong>&nbsp;A , vrai</strong> : Selon l'indice de Pearl, le DIU est effectivement plus efficace en pratique courante que les microprogestatifs.</p><p><strong>&nbsp;B , vrai</strong>: Le DIU hormonal provoque une atrophie de l'endomètre, ce qui diminue le flux menstruel</p><p><br></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305824,
+          "text": "Peuvent prévenir les IST",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305825,
+          "text": "Agissent par toxicité directe sur les spermatozoïdes",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305826,
+          "text": "Sont inactivées par le savon",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305827,
+          "text": "Peuvent se présenter sous forme d'éponges.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305828,
+          "text": "Sont efficaces pendant 24H",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les spermicides(RF)",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Les spermicides(RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse fausse est E : l'efficacité des spermicides est limitée dans le temps et dure environ 3 heures après l'application, et non 24 heures.A,vrai : Bien que le préservatif soit le seul moyen efficace contre les IST, les spermicides possèdent un certain effet antibactérien B, vrai : Ils agissent par toxicité directe en détruisant les spermatozoïdesC,vrai : Il est classiquement admis que le savon inactive les spermicides ( l'usage clinique recommande d'éviter le savon juste après l'acte).D , vrai : Ils existent sous diverses formes : crèmes, ovules, mousses, tampons ou éponges ",
+      "original_id": 62574,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1771699504.8767.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">La réponse fausse est E </strong>: l'efficacité des spermicides est limitée dans le temps et dure environ 3 heures après l'application, et non 24 heures.</p><p><strong>A,vrai</strong> : Bien que le préservatif soit le seul moyen efficace contre les IST, les spermicides possèdent un certain effet antibactérien&nbsp;</p><p><strong>B, vrai</strong> : Ils agissent par toxicité directe en détruisant les spermatozoïdes</p><p><strong>C,vrai </strong>: Il est classiquement admis que le savon inactive les spermicides ( l'usage clinique recommande d'éviter le savon juste après l'acte).</p><p><strong>D , vrai</strong> : Ils existent sous diverses formes : crèmes, ovules, mousses, tampons ou éponges&nbsp;</p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305494,
+          "text": "A+b+c",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305495,
+          "text": "A+b+c+d",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305496,
+          "text": "A+c+d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305497,
+          "text": "A+b+e",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 305498,
+          "text": "A+c+c+d+e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Concernant l'implant contraceptif sous-cutané : (RJ)\na. Sa durée d'action est de 03 ans\nb. Il bloque l'ovulation grâce à l'étonogestrel \nc. Son efficacité est étroitement liée à la bonne observance de la patiente\nd. Il est contre-indiqué chez une femme obèse avec risque thrombo-embolique \ne. Des spottings fréquents sont souvent rapportés",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Concernant l'implant contraceptif sous-cutané : (RJ)\na. Sa durée d'action est de 03 ans\nb. Il bloque l'ovulation grâce à l'étonogestrel \nc. Son efficacité est étroitement liée à la bonne observance de la patiente\nd. Il est contre-indiqué chez une femme obèse avec risque thrombo-embolique \ne. Des spottings fréquents sont souvent rapportés",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est D (a+b+e).A , vrai : Sa durée d'action est bien de 3 ans B, vrai : Il contient de l'étonogestrel qui bloque l'ovulation.E, vrai : Des spottings (petits saignements irréguliers) sont des effets secondaires fréquents des méthodes uniquement progestatives.C,faux : Contrairement à la pilule, son efficacité ne dépend pas de l'observance de la patiente puisqu'il délivre l'hormone en continu sans intervention nécessaire.D,faux : Il n'est pas contre-indiqué en cas de risque thrombo-embolique ; au contraire, les progestatifs seuls sont souvent indiqués quand les oestrogènes sont contre-indiqués pour cette raison. ",
+      "original_id": 62505,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est D (a+b+e).</strong></p><p><strong>A , vrai </strong>: Sa durée d'action est bien de 3 ans&nbsp;</p><p><strong>B, vrai </strong>: Il contient de l'étonogestrel qui bloque l'ovulation.</p><p><strong>E, vrai </strong>: Des spottings (petits saignements irréguliers) sont des effets secondaires fréquents des méthodes uniquement progestatives.</p><p><br></p><p><strong>C,faux</strong> : Contrairement à la pilule, son efficacité ne dépend pas de l'observance de la patiente puisqu'il délivre l'hormone en continu sans intervention nécessaire.</p><p><strong>D,faux</strong> : Il n'est pas contre-indiqué en cas de risque thrombo-embolique ; au contraire, les progestatifs seuls sont souvent indiqués quand les oestrogènes sont contre-indiqués pour cette raison.&nbsp;</p><p><br></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279944,
+          "text": "Implant contraceptif sous cutané",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279945,
+          "text": "Un dispositif intra utérin au levonorgestrel",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279946,
+          "text": "Une méthode barrière",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279947,
+          "text": "Un dispositif intra utérin au cuivre",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279948,
+          "text": "Une pillule micro progestative non stop",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Le meilleur moyen de contraception chez une femme jeune traitée pour cancer du sein est : RJ",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Le meilleur moyen de contraception chez une femme jeune traitée pour cancer du sein est : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "D. VRAI : Le meilleur moyen de contraception chez une femme jeune traitée pour un cancer du sein est une méthode non hormonale comme le dispositif intra-utérin au cuivre (DIU ou stérilet au cuivre) ou les méthodes mécaniques comme le préservatif. ﻿﻿La contraception hormonale combinée (pilule, implant, etc.) est généralement contre-indiquée en raison du risque de survenue du cancer du sein, surtout en cas de traitement hormonal",
+      "original_id": 57118,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1761516078.2419.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : </p><p><span style=\"color: rgb(10, 10, 10);\">Le meilleur moyen de contraception chez une femme jeune </span><strong style=\"color: rgb(255, 153, 0);\">traitée pour un cancer du sein</strong><span style=\"color: rgb(10, 10, 10);\"> est&nbsp;une méthode non hormonale comme le </span><strong style=\"color: rgb(230, 0, 0);\">dispositif intra-utérin au cuivre</strong><span style=\"color: rgb(10, 10, 10);\"> (DIU ou stérilet au cuivre) ou les méthodes mécaniques comme le préservatif.&nbsp;</span></p><p><span style=\"color: rgb(10, 10, 10);\"><span class=\"ql-cursor\">﻿﻿</span>La contraception hormonale combinée (pilule, implant, etc.) est généralement contre-indiquée en raison du risque de survenue du cancer du sein, surtout en cas de traitement hormonal</span></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279161,
+          "text": "Les infections génitales hautes.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279162,
+          "text": "Cardiopathies valvulaires.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279163,
+          "text": "Cancer du sein.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279164,
+          "text": "Myome intra cavitaire.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279165,
+          "text": "Malformation utérine.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les contres indications des dispositifs intra utérins en cuivre (RF)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les contres indications des dispositifs intra utérins en cuivre (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C. FAUX :  Le cancer du sein n’est pas une contre-indication au DIU au cuivre (contrairement au DIU hormonal)Le meilleur moyen de contraception chez une femme jeune traitée pour un cancer du sein est une méthode non hormonale comme le dispositif intra-utérin au cuivre (DIU ou stérilet au cuivre) ou les méthodes mécaniques comme le préservatif. ﻿﻿La contraception hormonale combinée (pilule, implant, etc.) est généralement contre-indiquée en raison du risque de survenue du cancer du sein, surtout en cas de traitement hormonal",
+      "original_id": 56830,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : </p><p> Le <strong>cancer du sein</strong> n’est <strong style=\"color: rgb(230, 0, 0);\">pas une contre-indication</strong> au DIU au cuivre (<span style=\"background-color: rgb(255, 255, 0);\">contrairement au DIU hormonal)</span></p><p><br></p><p><span style=\"color: rgb(10, 10, 10);\">Le meilleur moyen de contraception chez une femme jeune </span><strong style=\"color: rgb(255, 153, 0);\">traitée pour un cancer du sein</strong><span style=\"color: rgb(10, 10, 10);\"> est&nbsp;une méthode non hormonale comme le </span><strong style=\"color: rgb(230, 0, 0);\">dispositif intra-utérin au cuivre</strong><span style=\"color: rgb(10, 10, 10);\"> (DIU ou stérilet au cuivre) ou les méthodes mécaniques</span><span style=\"color: rgb(10, 10, 10); background-color: rgb(204, 232, 204);\"> comme le préservatif.&nbsp;</span></p><p><span style=\"color: rgb(10, 10, 10);\">﻿﻿La contraception hormonale combinée (pilule, implant, etc.)</span><strong style=\"color: rgb(10, 10, 10);\"> est généralement contre-indiquée en raison du risque de survenue du cancer du sein, surtout en cas de traitement hormonal</strong></p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "Résidanat Alger 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 256676,
+          "text": "Rifampicine.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 256677,
+          "text": "Phénytoine.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 256678,
+          "text": "Phénobarbital.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 256679,
+          "text": "Dihydroergotamine.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 256680,
+          "text": "Kétoprofène",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Contraception",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La propriété anti-contraceptive d'une pilule oestro-progestative mini-dosée peut être altérée par : (Cochez la réponse fausse)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La propriété anti-contraceptive d'une pilule oestro-progestative mini-dosée peut être altérée par : (Cochez la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "ABC- Vrai, Sont des inducteurs enzymatiques l'association est déconseillée voir contre indiquée. ",
+      "original_id": 51754,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">ABC- Vrai,</strong> Sont des inducteurs enzymatiques l'association est déconseillée voir contre indiquée. </p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252195,
+          "text": "Intolérance aux hydrates de carbone",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252196,
+          "text": "Migraine sans Aura",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 252197,
+          "text": "HTA",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252198,
+          "text": "Une hyperlipémie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252199,
+          "text": "Un antécédent personnel de cancer mammaire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La contraception orale par oestroprogestatifs est contre-indiquée quand existe : (RF)",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "La contraception orale par oestroprogestatifs est contre-indiquée quand existe : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B- Faux, Migraine avec aura. ",
+      "original_id": 50962,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1724791959.4142.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(230, 0, 0);\">B- Faux</strong>, Migraine <strong style=\"background-color: rgb(250, 204, 204);\">avec</strong> aura. </p>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227981,
+          "text": "(a-b-c-d)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227982,
+          "text": "(a-b-d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227983,
+          "text": "(a-b)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227984,
+          "text": "(b-c-d)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227985,
+          "text": "(a-c)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Contre-indications absolues aux microprogestatives (RJ):\na. Antécédent cancer de l'endomètre\nb. Antécédent d'embolie pulmonaire\nc. Hépatite B chronique\nd. Lupus érythémateux systémique\ne. Allaitement maternel",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Contre-indications absolues aux microprogestatives (RJ):\na. Antécédent cancer de l'endomètre\nb. Antécédent d'embolie pulmonaire\nc. Hépatite B chronique\nd. Lupus érythémateux systémique\ne. Allaitement maternel",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "BD- Faux, La contraception par progestatifs n'augmente par le risque thrombo-embolique (au contraire des oestrop-pregestative). Donc seulement une accident thrombo-embolique EN COURS contre indique leurs prise par précaution. E- Faux, La contraception par progestatifs est la méthode de choix dans le post-partum. ",
+      "original_id": 46255,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">BD- Faux,</strong><strong> </strong>La contraception par progestatifs n'augmente par le risque thrombo-embolique (au contraire des oestrop-pregestative). Donc seulement une accident thrombo-embolique EN COURS contre indique leurs prise par précaution. </p><p><strong style=\"color: rgb(230, 0, 0);\">E- Faux,</strong> La contraception par progestatifs est la méthode de choix dans le post-partum. </p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227849,
+          "text": "(a-b-c-d)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227850,
+          "text": "(a-b)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227851,
+          "text": "(b-c-d)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227852,
+          "text": "(b-c)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227853,
+          "text": "(e)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quel bilan biologique pour une femme de 25 ans sans tares avant de donner une pilule oestro-progestative:(RJ)\na. Formule numération sanguine\nb. Glycémie à jeun\nc. Bilan hépatique.\nd. Bilan lipidique\ne. Aucun",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Quel bilan biologique pour une femme de 25 ans sans tares avant de donner une pilule oestro-progestative:(RJ)\na. Formule numération sanguine\nb. Glycémie à jeun\nc. Bilan hépatique.\nd. Bilan lipidique\ne. Aucun",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Avant de prescrire une pilule œstro-progestative, il faut tout d’abord :- Un interrogatoire détaillé : Recherche les CI ++.- Un examen clinique complet- Bilan sanguin : Chez une femme sans antécédent personnel ou familial de maladie métabolique ou thromboembolique, qui ne fume pas et dont l'examen clinique est normal, il n'y a pas lieu de faire de bilan biologique avant la prescription d'une contraception hormonale. Celui-ci pourra être réalisé 3 à 6 mois après le début de la contraception hormonale. Il comporte la détermination du cholestérol total, des triglycérides et de la glycémie à jeun.",
+      "original_id": 46228,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1710794751.3853.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Avant de prescrire une pilule œstro-progestative, il faut tout d’abord :</p><p><strong>- Un interrogatoire détaillé : Recherche les CI ++.</strong></p><p><strong>- Un examen clinique complet</strong></p><p><strong>- Bilan sanguin </strong>: Chez une femme sans antécédent personnel ou familial de maladie métabolique ou thromboembolique, qui ne fume pas et dont l'examen clinique est normal,<strong style=\"background-color: rgb(204, 232, 204);\"> il n'y a pas lieu de faire de bilan biologique avant la prescription d'une contraception hormonale</strong>. Celui-ci pourra être réalisé <u>3 à 6 mois après</u> le début de la contraception hormonale. Il comporte la détermination du cholestérol total, des triglycérides et de la glycémie à jeun.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213209,
+          "text": "1.3.4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 213210,
+          "text": "1.2.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 213211,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213212,
+          "text": "1.2.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213213,
+          "text": "Toutes ces propositions",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La Contraception oestroprogestative englobe : la RJ\n1. La pilule classique minidosée \n2. L'implant sous-cutané\n3. L'anneau vaginal\n4. Le patch transdermique\n5. La contraception Injectable",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La Contraception oestroprogestative englobe : la RJ\n1. La pilule classique minidosée \n2. L'implant sous-cutané\n3. L'anneau vaginal\n4. Le patch transdermique\n5. La contraception Injectable",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La Contraception oestroprogestative englobe :La pilule classique minidosée L'anneau vaginalLe patch transdermiqueRemarque : L'implant sous-cutané délivre en continu une faible dose d’un progestatif,",
+      "original_id": 43377,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(240, 102, 102);\">La Contraception oestroprogestative englobe :</strong></p><ul><li>La pilule classique minidosée </li><li>L'anneau vaginal</li><li>Le patch transdermique</li></ul><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\"><em><u>Remarque :</u></em></strong> <em>L'implant sous-cutané délivre en continu une faible dose d’un progestatif,</em></p><p><br></p>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P3 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136109,
+          "text": "Un préservatif féminin",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136110,
+          "text": "Une pilule oestro-progestative normodosée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136111,
+          "text": "Un dispositif intra-utérin au cuivre",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136112,
+          "text": "Une pilule micro-progestative en non stop",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136113,
+          "text": "Un système intra-utérin au lévonorgestrel (SIU-LNG)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Chez une patiente âgée de 44ans, paucipar sans antécédents médicaux notables, suivie en consultation pour hémorragie utérine-fonctionnelle et désireuse d’une contraception, vous lui proposez : RJ",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Chez une patiente âgée de 44ans, paucipar sans antécédents médicaux notables, suivie en consultation pour hémorragie utérine-fonctionnelle et désireuse d’une contraception, vous lui proposez : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Un système intra-utérin au lévonorgestrel (SIU-LNG) est le meilleur moyen contraceptif à utiliser dans ce cas car : \n- Permet une contraception efficace\n- Traitement de l'hémorragie utérine fonctionnelle\n\n-La pilule oestro-progestative normodosée risque d'aggraver l'hémorragie \n-La pilule micro-progestative n'est pas efficace à 100%",
+      "original_id": 27668,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Un système intra-utérin au lévonorgestrel (SIU-LNG) est le meilleur moyen contraceptif à utiliser dans ce cas car : \n- Permet une contraception efficace\n- Traitement de l'hémorragie utérine fonctionnelle\n\n-La pilule oestro-progestative normodosée risque d'aggraver l'hémorragie \n-La pilule micro-progestative n'est pas efficace à 100%"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136084,
+          "text": "Les microprogestatifs sont la contraception de choix dans le post-partum",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136085,
+          "text": "Les oestroprogestatifs ne sont pas conseillés en cas d’allaitement",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136086,
+          "text": "Le dispositif intra-utérin ou les microprogestatifs sont les 2 modes de contraception de choix en cas de diabète",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136087,
+          "text": "La contraception oestroprogestative est adaptée dans le cadre d’un lupus",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136088,
+          "text": "Une contraception par dispositif intra-utérin sera préférée à une contraception hormonale au cours du traitement pour une tuberculose",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelle contraception proposez-vous dans les situations suivantes ? RF",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quelle contraception proposez-vous dans les situations suivantes ? RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "AB Vrai, Contraception du post-partum : ■ Méthode barrière ■ Méthode médicalisée : (HAS 2019) - DIU : à partir de 4 semaines post-accouchement - OP : • Si allaitement : > 6 mois post-accouchement • Pas d'allaitement : à partir de 42 jours post-accouchement) - Micro progestatif / Implants : à partir de 21 joursE- Vrai, Car parmi les médicaments du traitement pour une tuberculeuse on a la rifampicine : un inducteur enzymatique qui diminue l'efficacité du traitement contraceptif. Contre-indications de la Contraception oestro-progestative :\n•\tAccidents thrombo-embolique : AVC, phlébite, Embolie pulmonaire, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus",
+      "original_id": 27663,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">AB Vrai,</strong> <span style=\"color: rgb(0, 0, 0);\">Contraception du post-partum : </span></p><p><span style=\"color: rgb(0, 0, 0);\">■ Méthode barrière </span></p><p><span style=\"color: rgb(0, 0, 0);\">■ Méthode médicalisée : </span><strong style=\"color: rgb(0, 0, 0);\">(</strong><strong style=\"color: rgb(0, 0, 0); background-color: rgb(255, 255, 204);\">HAS 2019</strong><strong style=\"color: rgb(0, 0, 0);\">)</strong><span style=\"color: rgb(0, 0, 0);\"> </span></p><p><span style=\"color: rgb(0, 0, 0);\">- DIU : à partir de 4 semaines post-accouchement </span></p><p><span style=\"color: rgb(0, 0, 0);\">- OP : </span></p><p><span style=\"color: rgb(0, 0, 0);\">• Si allaitement : &gt; 6 mois post-accouchement </span></p><p><span style=\"color: rgb(0, 0, 0);\">• Pas d'allaitement : à partir de 42 jours post-accouchement) </span></p><p><span style=\"color: rgb(0, 0, 0); background-color: rgb(204, 232, 204);\">- Micro progestatif / Implants : à partir de 21 jours</span></p><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">E- Vrai, </strong>Car parmi les médicaments du traitement pour une tuberculeuse on a la rifampicine : un inducteur enzymatique qui diminue l'efficacité du traitement contraceptif. </p><p><br></p><p>Contre-indications de la Contraception oestro-progestative :\n•\tAccidents thrombo-embolique : AVC, phlébite, Embolie pulmonaire, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse &gt; 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus</p>"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136089,
+          "text": "1-2-3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136090,
+          "text": "4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136091,
+          "text": "2-3-4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136092,
+          "text": "1",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136093,
+          "text": "3",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les propositions exactes concernant le dispositif intra-utérine ? RJ\n\n1 Il ne constitue jamais une méthode contraceptive de première intention\n2 C’est une contraception de courte durée d’action\n3 Il ne peut pas être posé par une sage-femme\n4 Peut être recommandé en première intention pour le traitement des métrorragies fonctionnelles",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Quelles sont les propositions exactes concernant le dispositif intra-utérine ? RJ\n\n1 Il ne constitue jamais une méthode contraceptive de première intention\n2 C’est une contraception de courte durée d’action\n3 Il ne peut pas être posé par une sage-femme\n4 Peut être recommandé en première intention pour le traitement des métrorragies fonctionnelles",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27664,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694358110.8959.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136094,
+          "text": "Ils ont les mêmes contre-indications que les oestroprogestatifs",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136095,
+          "text": "Ils peuvent entrainer des troubles du cycle parfois mal tolérés",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136096,
+          "text": "Ils ont d’une manière générale une moins bonne tolérance à l’oubli",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136097,
+          "text": "La micropilule doit-être prise tous les jours même pendant les règles",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136098,
+          "text": "Les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les propositions exactes concernant les modes de contraception par progestatifs seuls ? RF",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quelles sont les propositions exactes concernant les modes de contraception par progestatifs seuls ? RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La contraception progestative : présente, \n-Action sur la glaire\n-sur l’endomètre \n-et inhibition de l’ovulation \n\nPossible : \n-chez les femmes ayant une CI aux oestro-progestatifs \n-chez la femme qui allaite\n\nLes microprogestatifs :\n-Doivent être pris tous les jours sans interruption\n-Oubli de plus de 3 heures (12 h pour le désogestrel) entraine perte d’efficacité\n- Les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine par ralentissement du transit tubaire\n- Ils peuvent entrainer des troubles du cycle parfois mal tolérés",
+      "original_id": 27665,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La contraception progestative : présente, \n-Action sur la glaire\n-sur l’endomètre \n-et inhibition de l’ovulation \n\nPossible : \n-chez les femmes ayant une CI aux oestro-progestatifs \n-chez la femme qui allaite\n\nLes microprogestatifs :\n-Doivent être pris tous les jours sans interruption\n-Oubli de plus de 3 heures (12 h pour le désogestrel) entraine perte d’efficacité\n- Les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine par ralentissement du transit tubaire\n- Ils peuvent entrainer des troubles du cycle parfois mal tolérés"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136099,
+          "text": "Il peut constituer une méthode contraceptive de première intention pour certaines femmes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136100,
+          "text": "C’est une contraception de longue durée d’action (5 ans environ)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136101,
+          "text": "Il peut être posé par une sage-femme",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136102,
+          "text": "Le DIU au cuivre fait partie de la contraception d’urgence",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136103,
+          "text": "Le DIU au cuivre peut être recommandé en première intention pour le traitement des métrorragies fonctionnelles",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelle est la proposition fausse concernant le dispositif intra-utérin ?",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Quelle est la proposition fausse concernant le dispositif intra-utérin ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au 3ème jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27666,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694358178.1969.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au 3ème jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136104,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136105,
+          "text": "1.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136106,
+          "text": "2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136107,
+          "text": "2.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136108,
+          "text": "4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les propositions exactes concernant les méthodes contraceptives ?\n1 L’implant sous-cutané (progestatif) est une contraception avec l’indice de Pearl le plus bas\n2 La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 L’implant sous cutané, le patch et l’anneau font partie des méthodes contraceptives uniquement à base de progestatifs\n4 Il n’existe qu’un seul type de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d’efficacité équivalente par rapport aux autres modes de contraception",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quelles sont les propositions exactes concernant les méthodes contraceptives ?\n1 L’implant sous-cutané (progestatif) est une contraception avec l’indice de Pearl le plus bas\n2 La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 L’implant sous cutané, le patch et l’anneau font partie des méthodes contraceptives uniquement à base de progestatifs\n4 Il n’existe qu’un seul type de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d’efficacité équivalente par rapport aux autres modes de contraception",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Faux, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité",
+      "original_id": 27667,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Faux, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "Résidanat Alger 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136154,
+          "text": "Un fibrome sous-séreux pédiculé (type 7 de la FIGO)",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136155,
+          "text": "Une endométrite",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136156,
+          "text": "Un polype de l’endomètre",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136157,
+          "text": "Un avortement précoce",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136158,
+          "text": "Une grossesse extra-utérine",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Devant des métrorragies survenant chez une femme porteuse d’un stérilet, tous ces diagnostics sont envisageables (1RF)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Devant des métrorragies survenant chez une femme porteuse d’un stérilet, tous ces diagnostics sont envisageables (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite",
+      "original_id": 27677,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite</p>"
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137067,
+          "text": "1,2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137068,
+          "text": "2,3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137069,
+          "text": "1,3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137070,
+          "text": "2,5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137071,
+          "text": "1,4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quels sont les deux premiers diagnostics à évoquer chez une femme de 35 ans porteuse de DIU en place depuis 18 mois se plaignant de douleurs pelviennes et de métrorragies : RJ\n\n1 Expulsion de DIU\n2 Perforation utérine\n3 GEU\n4 Infection génitale haute\n5 Actinomycose génitale",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quels sont les deux premiers diagnostics à évoquer chez une femme de 35 ans porteuse de DIU en place depuis 18 mois se plaignant de douleurs pelviennes et de métrorragies : RJ\n\n1 Expulsion de DIU\n2 Perforation utérine\n3 GEU\n4 Infection génitale haute\n5 Actinomycose génitale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les deux premiers diagnostics à évoquer devant des douleurs pelviennes + métrorragies chez une femme porteuse de DIU sont : \n- La grossesse extra-utérine\n- Expulsion du DIU",
+      "original_id": 27861,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les deux premiers diagnostics à évoquer devant des douleurs pelviennes + métrorragies chez une femme porteuse de DIU sont : \n- La grossesse extra-utérine\n- Expulsion du DIU"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136129,
+          "text": "un estrogène seul à forte dose",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136130,
+          "text": "un estrogène seul à faible dose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136131,
+          "text": "un progestatif seul à forte dose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136132,
+          "text": "un progestatif seul à faible dose",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136133,
+          "text": "association d'un œstrogène avec un progestatif.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "la pilule contraceptive hormonale peut être composé de : (1RF)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "la pilule contraceptive hormonale peut être composé de : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "la pilule contraceptive hormonale peut être composé de : \n-un estrogène seul à faible dose\n-un progestatif seul à forte dose\n-un progestatif seul à faible dose\n-association d'un œstrogène avec un progestatif.",
+      "original_id": 27672,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "la pilule contraceptive hormonale peut être composé de : \n-un estrogène seul à faible dose\n-un progestatif seul à forte dose\n-un progestatif seul à faible dose\n-association d'un œstrogène avec un progestatif."
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136114,
+          "text": "Avant la prescription",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136115,
+          "text": "1 mois après la prise de pilule",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136116,
+          "text": "3 mois après la prise de pilule",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136117,
+          "text": "9 mois après la prise de pilule",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136118,
+          "text": "Tous les ans",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Une jeune femmes qui ne fume pas et qui n'a pas d'antécédents médico-chirurgicaux personnels et familiaux particuliers, la prescription de la pillule oesteo-progestative nécessite un bilan biologique : RJ",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Une jeune femmes qui ne fume pas et qui n'a pas d'antécédents médico-chirurgicaux personnels et familiaux particuliers, la prescription de la pillule oesteo-progestative nécessite un bilan biologique : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Un bilan métabolique doit être réalisé : \n- Avant la prescription de la pillule oestro-progestatif (si antécedents)\n- 3 mois après la prescription\n- Puis tout les ans",
+      "original_id": 27669,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Un bilan métabolique doit être réalisé : \n- Avant la prescription de la pillule oestro-progestatif (si antécedents)\n- 3 mois après la prescription\n- Puis tout les ans"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136124,
+          "text": "Multiparité",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136125,
+          "text": "Cervicite",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136126,
+          "text": "Fibrome intra cavitaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136127,
+          "text": "Malformation utérine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136128,
+          "text": "Maladie de Wilson",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La mise en place d’un stérilet cuivré est contre indiqué en cas de : RF",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "La mise en place d’un stérilet cuivré est contre indiqué en cas de : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mise en place d’un stérilet cuivré est contre indiqué en cas de : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre-\n-Nulliparité",
+      "original_id": 27671,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694359054.7609.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mise en place d’un stérilet cuivré est contre indiqué en cas de : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre-\n-Nulliparité"
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136134,
+          "text": "Acné",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136135,
+          "text": "Métrorragies de 2ème partie du cycle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136136,
+          "text": "État dépressif",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136137,
+          "text": "Mastose",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136138,
+          "text": "Jambes lourdes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La prescription d’une pilule normodosée mais avec un climat trop oestrogénique peut entrainer certains troubles d'adaptation et même certains états pathologiques, lequel (lesquels) parmi les suivants ?RF",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La prescription d’une pilule normodosée mais avec un climat trop oestrogénique peut entrainer certains troubles d'adaptation et même certains états pathologiques, lequel (lesquels) parmi les suivants ?RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Une pilule normodosée avec un climat trop oestrogénique induit : \n-Métrorragies de 2ème partie du cycle\n-État dépressif\n-Mastose\n-Jambes lourdes\n\n(Remarque : L'acné est favorisé par les androgènes)",
+      "original_id": 27673,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Une pilule normodosée avec un climat trop oestrogénique induit : \n-Métrorragies de 2ème partie du cycle\n-État dépressif\n-Mastose\n-Jambes lourdes\n\n(Remarque : L'acné est favorisé par les androgènes)"
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136119,
+          "text": "Du 5 ième au 25 ième jour du cycle normal",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136120,
+          "text": "Du 10 ième au 25 ième jour du cycle normal",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136121,
+          "text": "Pendant 28 jours à partir du 3ième jour des règles précédentes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136122,
+          "text": "Par période de 21 jours entrecoupées d'arrêt de 7 jours",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136123,
+          "text": "En continu, y compris pendant les règles",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les oestro-progestatifs sont utilisés en contraception : la RJ",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les oestro-progestatifs sont utilisés en contraception : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "-Les oestro-progestatifs sont utilisés en contraception par période de 21 jours entrecoupées d'arrêt de 7 jours\n-Les macroprogestatifs sont prescrits en discontinue, de j5 ou j10 à j25\n-Les microprogestatifs doivent être pris tous les jours sans interruption",
+      "original_id": 27670,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "-Les oestro-progestatifs sont utilisés en contraception par période de 21 jours entrecoupées d'arrêt de 7 jours\n-Les macroprogestatifs sont prescrits en discontinue, de j5 ou j10 à j25\n-Les microprogestatifs doivent être pris tous les jours sans interruption"
+    },
+    {
+      "id": 27,
+      "tags": [
+        "P3 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136144,
+          "text": "1+3+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136145,
+          "text": "2+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136146,
+          "text": "2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136147,
+          "text": "1+2+4",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136148,
+          "text": "3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "﻿Les propositions exactes concernant les méthodes contraceptives : (Réponse juste)\n\n1 L'implant sous-cutané (progestatif) est une des contraceptions avec l'indice de Peart le plus bas\n2 La pilule, le patch et l'anneau font partie des méthodes contraceptives oestroprogestative\n3 L'implant sous cutané, le patch et I'anneau font partie des méthodes contraceptives uniquement a base de progestatifs .\n4 II existe plusieurs types de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d'efficacité équivalente par rapport aux autres modes de contraception",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "﻿Les propositions exactes concernant les méthodes contraceptives : (Réponse juste)\n\n1 L'implant sous-cutané (progestatif) est une des contraceptions avec l'indice de Peart le plus bas\n2 La pilule, le patch et l'anneau font partie des méthodes contraceptives oestroprogestative\n3 L'implant sous cutané, le patch et I'anneau font partie des méthodes contraceptives uniquement a base de progestatifs .\n4 II existe plusieurs types de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d'efficacité équivalente par rapport aux autres modes de contraception",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Vrai, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité",
+      "original_id": 27675,
+      "clinical_case": null,
+      "display_title": "Question 27",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Vrai, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité"
+    },
+    {
+      "id": 28,
+      "tags": [
+        "P1 2020",
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136139,
+          "text": "De stimuler la production de LH",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136140,
+          "text": "De stimuler le fonctionnement de la gonade femelle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136141,
+          "text": "D'inhiber le fonctionnement de l'hypophyse",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136142,
+          "text": "D’inhiber le fonctionnement de l'hypothalamus",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136143,
+          "text": "De stimuler le fonctionnement de l'hypophyse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020",
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les hormones artificielles contenues dans la pilule combinée ont pour effet : (1RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les hormones artificielles contenues dans la pilule combinée ont pour effet : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les hormones artificielles contenues dans la pilule combinée ont pour effet d''inhiber le fonctionnement de l'hypophyse",
+      "original_id": 27674,
+      "clinical_case": null,
+      "display_title": "Question 28",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les hormones artificielles contenues dans la pilule combinée ont pour effet d''inhiber le fonctionnement de l'hypophyse"
+    },
+    {
+      "id": 29,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136149,
+          "text": "Aux hormones contenues dans la pilule combinée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136150,
+          "text": "A l’augmentation de la concentration des œstrogènes et progestérone",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136151,
+          "text": "A une chute du taux de FSH et LH",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136152,
+          "text": "A l’arrêt de la pilule",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136153,
+          "text": "A la destruction de la muqueuse vaginale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La prise de pilule œstro-progestative se fait pendant 21 jours suivis de 7 jours d’arrêt. Le déclanchement des règles chez une femme qui prend ce type de pilule est dû : (cocher la réponse juste)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La prise de pilule œstro-progestative se fait pendant 21 jours suivis de 7 jours d’arrêt. Le déclanchement des règles chez une femme qui prend ce type de pilule est dû : (cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les hormones artificielles contenues dans la pilule combinée ont pour effet d''inhiber le fonctionnement de l'hypophyse\nLa prise de pilule œstro-progestative se fait pendant 21 jours suivis de 7 jours d’arrêt. Le déclanchement des règles chez une femme qui prend ce type de pilule est dû à l’arrêt de la pilule",
+      "original_id": 27676,
+      "clinical_case": null,
+      "display_title": "Question 29",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les hormones artificielles contenues dans la pilule combinée ont pour effet d''inhiber le fonctionnement de l'hypophyse\nLa prise de pilule œstro-progestative se fait pendant 21 jours suivis de 7 jours d’arrêt. Le déclanchement des règles chez une femme qui prend ce type de pilule est dû à l’arrêt de la pilule"
+    },
+    {
+      "id": 30,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136159,
+          "text": "Condom masculin + ovules spermicides",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136160,
+          "text": "Microprogestatifs en non-stop",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136161,
+          "text": "Dispositif intra-utérin au lévonorgestrel",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136162,
+          "text": "L’implant contraceptif",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136163,
+          "text": "Le dispositif intra-utérin au cuivre",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "﻿La meilleure contraception à proposer à une patiente jeune traité pour cancer du sein est : (1RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "﻿La meilleure contraception à proposer à une patiente jeune traité pour cancer du sein est : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La contraception hormonal est contre-indiquée chez une patiente ayant comme antécédent un cancer du sein On opte pour un dispositif intra-utérin en cuivre",
+      "original_id": 27678,
+      "clinical_case": null,
+      "display_title": "Question 30",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La contraception hormonal est contre-indiquée chez une patiente ayant comme antécédent un cancer du sein On opte pour un dispositif intra-utérin en cuivre"
+    },
+    {
+      "id": 31,
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136169,
+          "text": "D'inhiber le fonctionnement de l'hypophyse",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136170,
+          "text": "De stimuler la production de LH",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136171,
+          "text": "De stimuler la production de FSH",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136172,
+          "text": "D'inhiber le fonctionnement de l'hypothalamus",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136173,
+          "text": "De stimuler le fonctionnement de la gonade femelle",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les effets des hormones artificielles contenues dans la pilule combinée sont : (1RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les effets des hormones artificielles contenues dans la pilule combinée sont : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les effets des hormones artificielles contenues dans la pilule combinée sont d'inhiber le fonctionnement de l'hypophyse",
+      "original_id": 27680,
+      "clinical_case": null,
+      "display_title": "Question 31",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les effets des hormones artificielles contenues dans la pilule combinée sont d'inhiber le fonctionnement de l'hypophyse"
+    },
+    {
+      "id": 32,
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136179,
+          "text": "Infections génitales à répétition",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136180,
+          "text": "Maladies psychiatriques",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136181,
+          "text": "Rétrécissement Mitral",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136182,
+          "text": "Allaitement prolongé",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136183,
+          "text": "Antécédent de phlébite pelvienne récente",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les contre-indications absolues aux microprogestatifs sont : (réponse juste)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les contre-indications absolues aux microprogestatifs sont : (réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contre-indications absolues aux microprogestatifs sont les antécédent de phlébite pelvienne récente\nLes microprogestatifs sont indiqués en cas de contre-indication à la pilule oestro-progestative, et chez la femme allaitante",
+      "original_id": 27682,
+      "clinical_case": null,
+      "display_title": "Question 32",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les contre-indications absolues aux microprogestatifs sont les antécédent de phlébite pelvienne récente\nLes microprogestatifs sont indiqués en cas de contre-indication à la pilule oestro-progestative, et chez la femme allaitante"
+    },
+    {
+      "id": 33,
+      "tags": [
+        "P3 2019",
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136194,
+          "text": "D'intolérance aux hydrates de carbone",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136195,
+          "text": "D'HTA",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136196,
+          "text": "De listériose",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136197,
+          "text": "D'une hyperlipémie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136198,
+          "text": "D'antécédent de cancer au sein",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La contraception orale par œstro-progestatifs est contre-indiquée en cas : 1RF",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La contraception orale par œstro-progestatifs est contre-indiquée en cas : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Contre-indications de la contraception orale par œstro-progestatifs : \n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus",
+      "original_id": 27685,
+      "clinical_case": null,
+      "display_title": "Question 33",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "Contre-indications de la contraception orale par œstro-progestatifs : \n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus"
+    },
+    {
+      "id": 34,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136174,
+          "text": "Ils ont les mêmes contre-indications que les œstroprogestatifs",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136175,
+          "text": "Ils peuvent entraîner des troubles du cycle parfois mal tolérés",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136176,
+          "text": "Ils ont d'une manière générale une moins bonne tolérance à l'oubli",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136177,
+          "text": "la micropilule doit-être prise tous les jours même pendant les règles.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136178,
+          "text": "les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les propositions exactes concernant les modes de contraception par progestatifs seuls ? (Cochez la réponse fausse)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quelles sont les propositions exactes concernant les modes de contraception par progestatifs seuls ? (Cochez la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La contraception progestative : présente, \n-Action sur la glaire\n-sur l’endomètre \n-et inhibition de l’ovulation \n\nPossible : \n-chez les femmes ayant une CI aux oestro-progestatifs \n-chez la femme qui allaite\n\nLes microprogestatifs :\n-Doivent être pris tous les jours sans interruption\n-Oubli de plus de 3 heures (12 h pour le désogestrel) entraine perte d’efficacité\n- Les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine par ralentissement du transit tubaire\n- Ils peuvent entrainer des troubles du cycle parfois mal tolérés",
+      "original_id": 27681,
+      "clinical_case": null,
+      "display_title": "Question 34",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "La contraception progestative : présente, \n-Action sur la glaire\n-sur l’endomètre \n-et inhibition de l’ovulation \n\nPossible : \n-chez les femmes ayant une CI aux oestro-progestatifs \n-chez la femme qui allaite\n\nLes microprogestatifs :\n-Doivent être pris tous les jours sans interruption\n-Oubli de plus de 3 heures (12 h pour le désogestrel) entraine perte d’efficacité\n- Les microprogestatifs font partie des facteurs de risque de grossesse extra-utérine par ralentissement du transit tubaire\n- Ils peuvent entrainer des troubles du cycle parfois mal tolérés"
+    },
+    {
+      "id": 35,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136164,
+          "text": "avant la prescription",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136165,
+          "text": "un mois après la prise de pilule",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136166,
+          "text": "trois mois après la pilule",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136167,
+          "text": "six mois après la prise de pilule.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136168,
+          "text": "tous les ans",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Pour une jeune femme qui ne fume pas et qui n'a pas d'antécédents médicaux, chirurgicaux personnels et familiaux particuliers, la prescription de la pilule œstroprogesatative nécessite un bilan biologique :(1RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Pour une jeune femme qui ne fume pas et qui n'a pas d'antécédents médicaux, chirurgicaux personnels et familiaux particuliers, la prescription de la pilule œstroprogesatative nécessite un bilan biologique :(1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Un bilan métabolique doit être réalisé : \n- Avant la prescription de la pillule oestro-progestatif (si antécedents)\n- 3 mois après la prescription\n- Puis tout les ans",
+      "original_id": 27679,
+      "clinical_case": null,
+      "display_title": "Question 35",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Un bilan métabolique doit être réalisé : \n- Avant la prescription de la pillule oestro-progestatif (si antécedents)\n- 3 mois après la prescription\n- Puis tout les ans"
+    },
+    {
+      "id": 36,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136184,
+          "text": "1,3,5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136185,
+          "text": "2,3,4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136186,
+          "text": "2,3,5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136187,
+          "text": "1,2,4",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136188,
+          "text": "3,4,5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les propositions exactes concernant les méthodes contraceptives : (1RJ)\n\n1 L'implant sous-cutané (progestatif) est une des contraceptions avec l'indice de Pearl le plus bas.\n2 La pilule, le patch et l'anneau font partie des méthodes contraceptives œstroprogestative\n3 L'implant sous cutané, le patch et l'anneau font partie des méthodes contraceptives uniquement à base de progestatifs.\n4 Il existe plusieurs types de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d'efficacité équivalente par rapport aux autres modes de contraception",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les propositions exactes concernant les méthodes contraceptives : (1RJ)\n\n1 L'implant sous-cutané (progestatif) est une des contraceptions avec l'indice de Pearl le plus bas.\n2 La pilule, le patch et l'anneau font partie des méthodes contraceptives œstroprogestative\n3 L'implant sous cutané, le patch et l'anneau font partie des méthodes contraceptives uniquement à base de progestatifs.\n4 Il existe plusieurs types de dispositif intra-utérin (DIU)\n5 Les méthodes naturelles de contraception sont d'efficacité équivalente par rapport aux autres modes de contraception",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Vrai, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité",
+      "original_id": 27683,
+      "clinical_case": null,
+      "display_title": "Question 36",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Vrai, les progestatifs ont l'indice de Pearl le plus bas\n2 : Vrai, La pilule, le patch et l’anneau font partie des méthodes contraceptives œstroprogestative\n3 : Faux, voire la remarque précédente\n4 : Vrai, Il existe un DIU en cuivre, et DIU au lévonorgestrel\n5 : Faux, Les méthodes naturelles de contraception sont de faible efficacité"
+    },
+    {
+      "id": 37,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136189,
+          "text": "1,3,5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136190,
+          "text": "2,3,4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136191,
+          "text": "2,3,5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136192,
+          "text": "1,3,4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136193,
+          "text": "3,4,5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Contraception",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La proposition exacte concernant le dispositif intra-utérin est : (Réponse juste)\n\n1 Il ne constitue Jamais une méthode contraceptive de première intention\n2 C'est une contraception de longue durée d'action (5 ans environ)\n3 Il peut être posé par une sage-femme\n4 Le DIU à la progestérone a une meilleure efficacité que le DIU au cuivre\n5 Le DIU au cuivre peut être recommandé en première intention pour le traitement des métrorragies fonctionnelles",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "La proposition exacte concernant le dispositif intra-utérin est : (Réponse juste)\n\n1 Il ne constitue Jamais une méthode contraceptive de première intention\n2 C'est une contraception de longue durée d'action (5 ans environ)\n3 Il peut être posé par une sage-femme\n4 Le DIU à la progestérone a une meilleure efficacité que le DIU au cuivre\n5 Le DIU au cuivre peut être recommandé en première intention pour le traitement des métrorragies fonctionnelles",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27684,
+      "clinical_case": null,
+      "display_title": "Question 37",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694362184.7899.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 38,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136199,
+          "text": "Le premier jour des règles",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136200,
+          "text": "Le dernier jour des règles",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136201,
+          "text": "Le jour de l'ovulation",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136202,
+          "text": "Sept jours après l'ovulation",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136203,
+          "text": "Deux jours avant les règles",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quels (s) jours du cycle recommande-t-on habituellement de poser un stérilet ?",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Quels (s) jours du cycle recommande-t-on habituellement de poser un stérilet ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27686,
+      "clinical_case": null,
+      "display_title": "Question 38",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694362281.5869.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 39,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136204,
+          "text": "1+2+4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136205,
+          "text": "1+2+3+5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136206,
+          "text": "1+3+4+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136207,
+          "text": "2+3+1+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136208,
+          "text": "1+2+3+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Devant des métrorragies survenant chez une femme porteuse d'un DIU, indiquez le (les) diagnostic(s) envisageable(s):\n\n1 GEU\n2 Avortement spontané\n3 Salpingite\n4 Fibrome sous-séreux\n5 Endométrite.",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Devant des métrorragies survenant chez une femme porteuse d'un DIU, indiquez le (les) diagnostic(s) envisageable(s):\n\n1 GEU\n2 Avortement spontané\n3 Salpingite\n4 Fibrome sous-séreux\n5 Endométrite.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite ou salpingite",
+      "original_id": 27687,
+      "clinical_case": null,
+      "display_title": "Question 39",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite ou salpingite"
+    },
+    {
+      "id": 40,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136209,
+          "text": "D'une pilule classique combinée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136210,
+          "text": "D'une pilule minidosée combinée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136211,
+          "text": "D'une pilule séquentielle",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136212,
+          "text": "D'une pilule minidosée biphasique",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136213,
+          "text": "D'une micropilule",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La composition d'un œstro-progestatif est la suivante : \n- Les 7 premiers comprimés contiennent 30 mcg d'Ethinyl-œstradiol \n- Les 14 autres comprimés, 40 mcg d'Ethinyl-œstradiol \n- La dose du progestatif reste constante. \nS'agit-il ?",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La composition d'un œstro-progestatif est la suivante : \n- Les 7 premiers comprimés contiennent 30 mcg d'Ethinyl-œstradiol \n- Les 14 autres comprimés, 40 mcg d'Ethinyl-œstradiol \n- La dose du progestatif reste constante. \nS'agit-il ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Une pilule minidosée biphasique comporte : \n- Les 7 premiers comprimés contiennent 30 mcg d'Ethinyl-œstradiol \n- Les 14 autres comprimés, 40 mcg d'Ethinyl-œstradiol",
+      "original_id": 27688,
+      "clinical_case": null,
+      "display_title": "Question 40",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Une pilule minidosée biphasique comporte : \n- Les 7 premiers comprimés contiennent 30 mcg d'Ethinyl-œstradiol \n- Les 14 autres comprimés, 40 mcg d'Ethinyl-œstradiol"
+    },
+    {
+      "id": 41,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136224,
+          "text": "Exclusion INH",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136225,
+          "text": "Exclusion Rifampicine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136226,
+          "text": "Arrêt de toute contraception",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136227,
+          "text": "Autre méthode contraceptive après avis spécialisé",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136228,
+          "text": "Diminution des doses de pilule œstroprogestative",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Quel(s) conseil(s) donnez-vous à une femme mariée de 25 ans prenant une pilule contraceptive œstroprogestative minidosée et devant recevoir une triple antibiothérapie antituberculeuse (INH, Rifampicine, Ethambutol)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Quel(s) conseil(s) donnez-vous à une femme mariée de 25 ans prenant une pilule contraceptive œstroprogestative minidosée et devant recevoir une triple antibiothérapie antituberculeuse (INH, Rifampicine, Ethambutol)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Il faut opter pour une autre méthode contraceptive après avis spécialisé, pour éviter les interactions médicamenteuses",
+      "original_id": 27691,
+      "clinical_case": null,
+      "display_title": "Question 41",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Il faut opter pour une autre méthode contraceptive après avis spécialisé, pour éviter les interactions médicamenteuses"
+    },
+    {
+      "id": 42,
+      "tags": [
+        "P3 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136219,
+          "text": "Grossesse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136220,
+          "text": "Infection génitale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136221,
+          "text": "Béance cervico-isthmique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136222,
+          "text": "Malformation utérine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136223,
+          "text": "Cancer du sein",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Parmi les contres indications du DIU au cuivre : (1RF)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Parmi les contres indications du DIU au cuivre : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27690,
+      "clinical_case": null,
+      "display_title": "Question 42",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 43,
+      "tags": [
+        "P3 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136214,
+          "text": "Efficacité",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136215,
+          "text": "Innocuité",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136216,
+          "text": "Acceptabilité",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136217,
+          "text": "Permanente",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136218,
+          "text": "Réversibilité",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Contraception",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les critères de la contraception : (1RF)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Les critères de la contraception : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les 5 Critères de choix d’une méthode contraceptive : \n-Efficacité : Évaluée par l’indice de PEARL : c’est le nombre moyen de grossesses non planifiées pour 100 femmes après 12 mois d’utilisation d’une méthode de contraception donnée : \n.Efficace <5 %\n.Très efficace si <2 %\n.Relativement efficace si < 10%\n.Peu efficace si > 10%\n-Innocuité : le risque doit être réduit au minimum\n-Réversibilité : c’est la définition même de la contraception\n-L’acceptabilité : sur le plan physique et psychique par la femme et le couple\n-Le cout : la moins coûteuse",
+      "original_id": 27689,
+      "clinical_case": null,
+      "display_title": "Question 43",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les 5 Critères de choix d’une méthode contraceptive : \n-Efficacité : Évaluée par l’indice de PEARL : c’est le nombre moyen de grossesses non planifiées pour 100 femmes après 12 mois d’utilisation d’une méthode de contraception donnée : \n.Efficace <5 %\n.Très efficace si <2 %\n.Relativement efficace si < 10%\n.Peu efficace si > 10%\n-Innocuité : le risque doit être réduit au minimum\n-Réversibilité : c’est la définition même de la contraception\n-L’acceptabilité : sur le plan physique et psychique par la femme et le couple\n-Le cout : la moins coûteuse"
+    },
+    {
+      "id": 44,
+      "tags": [
+        "Rattrapage 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136229,
+          "text": "Antécédent de kyste lutéinique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136230,
+          "text": "Adénome hypophysaire",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136231,
+          "text": "Endométriose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136232,
+          "text": "Hyperplasie de l’endomètre",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136233,
+          "text": "Toutes ces propositions sont vraies",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Parmi les circonstances suivantes laquelle est une contre indication à la contraception œstroprogestative",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Parmi les circonstances suivantes laquelle est une contre indication à la contraception œstroprogestative",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 27692,
+      "clinical_case": null,
+      "display_title": "Question 44",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 45,
+      "tags": [
+        "Résidanat Alger 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136252,
+          "text": "Une HTA mal-équilibrée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136253,
+          "text": "Une phlébite",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136254,
+          "text": "Un âge supérieur à 45 ans",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136255,
+          "text": "La présence d'antécédent de cancer mammaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136256,
+          "text": "Toutes les propositions sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La contraception orale par œstroprogestatifs est contre-indiquée devant : (Cochez la réponse juste)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La contraception orale par œstroprogestatifs est contre-indiquée devant : (Cochez la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Contre-indications de la contraception orale par œstroprogestatifs :\n •\tUn âge supérieur à 45 ans\n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus",
+      "original_id": 27697,
+      "clinical_case": null,
+      "display_title": "Question 45",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Contre-indications de la contraception orale par œstroprogestatifs :\n •\tUn âge supérieur à 45 ans\n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus"
+    },
+    {
+      "id": 46,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136234,
+          "text": "Il faut quel soit acceptable",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136235,
+          "text": "N’est pas réversible",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136236,
+          "text": "Nécessite une consultation pré contraceptif",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136237,
+          "text": "Ne nécessite pas de suivie particulier",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "La prescription de contraceptifs impose un certain nombre de critère : (La ou les RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "La prescription de contraceptifs impose un certain nombre de critère : (La ou les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les 5 Critères de choix d’une méthode contraceptive : \n-Efficacité : Évaluée par l’indice de PEARL : c’est le nombre moyen de grossesses non planifiées pour 100 femmes après 12 mois d’utilisation d’une méthode de contraception donnée : \n.Efficace <5 %\n.Très efficace si <2 %\n.Relativement efficace si < 10%\n.Peu efficace si > 10%\n-Innocuité : le risque doit être réduit au minimum\n-Réversibilité : c’est la définition même de la contraception\n-L’acceptabilité : sur le plan physique et psychique par la femme et le couple\n-Le cout : la moins coûteuse\n\n Nécessite une consultation pré contraceptif et un suivi particulier",
+      "original_id": 27693,
+      "clinical_case": null,
+      "display_title": "Question 46",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les 5 Critères de choix d’une méthode contraceptive : \n-Efficacité : Évaluée par l’indice de PEARL : c’est le nombre moyen de grossesses non planifiées pour 100 femmes après 12 mois d’utilisation d’une méthode de contraception donnée : \n.Efficace <5 %\n.Très efficace si <2 %\n.Relativement efficace si < 10%\n.Peu efficace si > 10%\n-Innocuité : le risque doit être réduit au minimum\n-Réversibilité : c’est la définition même de la contraception\n-L’acceptabilité : sur le plan physique et psychique par la femme et le couple\n-Le cout : la moins coûteuse\n\n Nécessite une consultation pré contraceptif et un suivi particulier"
+    },
+    {
+      "id": 47,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136238,
+          "text": "Grossesse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136239,
+          "text": "Infection génitale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136240,
+          "text": "Béance cervico-isthmique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136241,
+          "text": "Asthme",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136242,
+          "text": "Cancer du sein",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Parmi les contres indications du DIU au cuivre (Les RF)",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Parmi les contres indications du DIU au cuivre (Les RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27694,
+      "clinical_case": null,
+      "display_title": "Question 47",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694362768.368.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 48,
+      "tags": [
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136243,
+          "text": "Antécédent de salpingite récente",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136244,
+          "text": "Cardiopathie valvulaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136245,
+          "text": "Nulliparité",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136246,
+          "text": "Malformation utérine",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Parmi ces quatre propositions, la (lesquelles) constitue(nt) une contre-indication la pose d'un dispositif intra-utérin (les RJ)",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Parmi ces quatre propositions, la (lesquelles) constitue(nt) une contre-indication la pose d'un dispositif intra-utérin (les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27695,
+      "clinical_case": null,
+      "display_title": "Question 48",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694362790.2428.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    },
+    {
+      "id": 49,
+      "tags": [
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136247,
+          "text": "Une migration du stérilet",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136248,
+          "text": "Une salpingite",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136249,
+          "text": "Un fibrome sous muqueux",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136250,
+          "text": "Un avortement spontané",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136251,
+          "text": "Une grossesse extra-utérine",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Contraception",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Devant des métrorragies survenant chez une femme porteuse d'un stérilet, indiquez parmi les suivants, le(s) diagnostic(s) envisageable(s: (les RJ)",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Devant des métrorragies survenant chez une femme porteuse d'un stérilet, indiquez parmi les suivants, le(s) diagnostic(s) envisageable(s: (les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite ou salpingite",
+      "original_id": 27696,
+      "clinical_case": null,
+      "display_title": "Question 49",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies à évoquer devant des métrorragies chez une femme porteuse d'un stérilet sont,\n- GEU\n- Avortement précoce\n- Polype de l'endomètre \n- Perforation utérine\n- Expulsion du DIU \n- Fibrome utérin sous-muqueux \n- Endométrite ou salpingite"
+    },
+    {
+      "id": 50,
+      "tags": [
+        "Résidanat Alger 2016"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136257,
+          "text": "1-2-3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136258,
+          "text": "1-2-4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136259,
+          "text": "1-4-5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136260,
+          "text": "3-4-5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136261,
+          "text": "1-2-5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2016"
+        ],
+        "type": "QCU",
+        "year": 2016,
+        "module": "Gynécologie - Contraception",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Une contraception orale oestroprogestative : cochez la réponse juste\n\n1 Multiplie le risque de thrombose veineuse profonde\n2 Est contre indiquée en cas d'antécédents personnels de thrombose veineuse profonde\n3 N'est pas contre indiquée en cas d'antécédents familiaux de thrombose veineuse profonde\n4 Associée au tabac ne majore pas le risque thrombo- embolique\n5 Le risque thrombogéne est dose dépendant et apparait plus faible avec la pilule minidosée",
+      "course_id": 880,
+      "has_media": false,
+      "statement": "Une contraception orale oestroprogestative : cochez la réponse juste\n\n1 Multiplie le risque de thrombose veineuse profonde\n2 Est contre indiquée en cas d'antécédents personnels de thrombose veineuse profonde\n3 N'est pas contre indiquée en cas d'antécédents familiaux de thrombose veineuse profonde\n4 Associée au tabac ne majore pas le risque thrombo- embolique\n5 Le risque thrombogéne est dose dépendant et apparait plus faible avec la pilule minidosée",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Contre-indications de la contraception orale oestroprogestative : \n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus\n\nLe risque thrombogéne est dose dépendant et apparait plus faible avec la pilule minidosée",
+      "original_id": 27698,
+      "clinical_case": null,
+      "display_title": "Question 50",
+      "question_year": 2016,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Contre-indications de la contraception orale oestroprogestative : \n•\tAccidents thrombo-embolique : AVC, phlébite, EP, IDM  +++++\n•\tTrombophilie \n•\tmigraines avec aura\n•\tHTA\n•\tHyperlipidémie avérée\n•\tKc du sein et de l’endomètre\n•\tTabac : fumeuse > 35 ans\n•\tDiabète mal equilibré\n•\tSyndrôme métabolique\n•\tAdénome ou carcinome hépatique, Ice hépatique, Hépatite virale en cours, cholestase hépatique…\n•\tIRC\n•\tLupus\n\nLe risque thrombogéne est dose dépendant et apparait plus faible avec la pilule minidosée"
+    },
+    {
+      "id": 51,
+      "tags": [
+        "Résidanat Alger 2016"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136262,
+          "text": "1-2-3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136263,
+          "text": "1-3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136264,
+          "text": "2-4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136265,
+          "text": "4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136266,
+          "text": "1-2-3-4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2016"
+        ],
+        "type": "QCU",
+        "year": 2016,
+        "module": "Gynécologie - Contraception",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 880,
+        "native_case_id": null
+      },
+      "question": "Les contrindications à la pose d’un dispositif intra-utérin sont: cochez la réponse juste\n\n1 Antécédents de salpingite récente\n2 Cardiopathie valvulaire\n3 Nulliparité\n4 Malformation utérine",
+      "course_id": 880,
+      "has_media": true,
+      "statement": "Les contrindications à la pose d’un dispositif intra-utérin sont: cochez la réponse juste\n\n1 Antécédents de salpingite récente\n2 Cardiopathie valvulaire\n3 Nulliparité\n4 Malformation utérine",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité",
+      "original_id": 27699,
+      "clinical_case": null,
+      "display_title": "Question 51",
+      "question_year": 2016,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694362973.8914.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le dispositif intra-utérin : C'est un moyen contraceptif de longue durée (5ans) , peut être placée par une sage-femme ou gynécologue au dernier jour du cycle\n. Indications: \n-Souhait de la femme\n-Multigeste\n-Appareil génital sain\n-Vie sexuelle stable\n- Traitement des hémorragies utérines fonctionnelles (Un système intra-utérin au lévonorgestrel)\n\n.Contre-indications : \n-Grossesse\n-Infections pelviennes aigues\n-ATCD de GEU\n-Malformations utérines\n-Fibromes, polypes\n-Valvulopathies à risque d’endocardite\n-Maladie de Wilson, hyperSensibilité au cuivre\n-Nulliparité"
+    }
+  ]
+}

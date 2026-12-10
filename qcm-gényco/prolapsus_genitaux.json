@@ -1,0 +1,428 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:14.189Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Prolapsus génitaux",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792177039599_dudvq7d",
+    "questions_count": 6
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 287936,
+          "text": "Colposcytogramme",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 287937,
+          "text": "IRM dynamique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 287938,
+          "text": "Examen clinique sous valves",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 287939,
+          "text": "Bilan urodynamique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 287940,
+          "text": "Questionnaire de symptômes (PFDI)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "4. Chez une femme consultant pour un prolapsus quelle est la meilleure évaluation anatomique ? (RJ",
+      "course_id": 867,
+      "has_media": false,
+      "statement": "4. Chez une femme consultant pour un prolapsus quelle est la meilleure évaluation anatomique ? (RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C. VRAI •\tLe diagnostic du prolapsus est essentiellement clinique•\tPermet d’apprécier le degré du prolapsus et les étages concernés•\tL’examen de la valve antérieur permet de mettre en évidence la colpocèle postérieure, et la valve postérieure pour mettre en évidence la colpocèle antérieure•\tÉvalue la béance vulvaire•\tÉvalue la distance ano-vulvaire•\tTR pour mettre en évidence une elytrocèle ainsi que la tonicité des sphincters•\tÉvalue l’existence ou pas d’une incontinence urinaire d’effort ou pas•\tEn cas d’incontinence d’effort associée, il est recommandé d’effectuer la manœuvre de Bonney, qui consiste en relevant l’urètre par 2 doigts vaginaux. Si cette manœuvre réduit l’IUE cela signifie que la chirurgie préventive de l’hyper mobilité du col vésicale aura de bon résultats",
+      "original_id": 58806,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> </p><p><br></p><p>•\tLe diagnostic du prolapsus est essentiellement <span style=\"color: rgb(255, 153, 0);\">clinique</span></p><p>•\tPermet d’apprécier le degré du prolapsus et <span style=\"color: rgb(153, 51, 255);\">les étages concernés</span></p><p>•\tL’examen de la valve antérieur permet de mettre en évidence la colpocèle postérieure, et la valve postérieure pour mettre en évidence la colpocèle antérieure</p><p>•\tÉvalue la béance vulvaire</p><p>•\tÉvalue la distance ano-vulvaire</p><p>•\tTR pour mettre en évidence une elytrocèle ainsi que la tonicité des sphincters</p><p>•\tÉvalue l’existence ou pas d’une incontinence urinaire d’effort ou pas</p><p>•\tEn cas d’incontinence d’effort associée, il est recommandé d’effectuer la manœuvre de Bonney, qui consiste en relevant l’urètre par 2 doigts vaginaux. Si cette manœuvre réduit l’IUE cela signifie que la chirurgie préventive de l’hyper mobilité du col vésicale aura de bon résultats</p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252215,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252216,
+          "text": "1.2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 252217,
+          "text": "1.2.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252218,
+          "text": "2.4",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 252219,
+          "text": "2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "A Propos du prolapsus génital, les propositions suivantes sont justes : (RJ)\n1- Le saignement par irritation est un symptôme typique \n2- L'obésité est un facteur de risque couramment associé au prolapsus \n3- Le traitement chirurgical est systématique \n4- L'examen clinique gynécologique évalue la sévérité du prolapsus \n5- L'incontinence urinaire est constante",
+      "course_id": 867,
+      "has_media": false,
+      "statement": "A Propos du prolapsus génital, les propositions suivantes sont justes : (RJ)\n1- Le saignement par irritation est un symptôme typique \n2- L'obésité est un facteur de risque couramment associé au prolapsus \n3- Le traitement chirurgical est systématique \n4- L'examen clinique gynécologique évalue la sévérité du prolapsus \n5- L'incontinence urinaire est constante",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50966,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227946,
+          "text": "La saillie du rectum dans le vagin est appelée rectocèle.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227947,
+          "text": "La saillie de la vessie dans le vagin est appelée cystocèle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227948,
+          "text": "La saillie du col dans le vagin est appelée colpocèle",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 227949,
+          "text": "La saillie de l'utérus dans le vagin est appelée Hystérocèle",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227950,
+          "text": "La saillie du Cul de sac de Douglas dans le vagin est applée Elytrocèle.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "A propos des troubles de la statique pelvienne (RF)",
+      "course_id": 867,
+      "has_media": true,
+      "statement": "A propos des troubles de la statique pelvienne (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le prolapsus génital de la femme, communément appelé par « la chute d’organes » peut se définir comme une hernie dans la cavité vaginale dans laquelle s’engagent un ou plusieurs éléments du contenu pelvien.Les organes des trois compartiments du pelvis peuvent être concernés :- En avant, colpocèle (paroi vaginale) antérieure, cystocèle (vessie) ;- Compartiment moyen : l’utérus (hystéroptose) ou le fond vaginal (prolapsus du fond vaginal) si la patiente a eu une ablation de l’utérus ;- En arrière, colpocèle postérieure qui peut contenir le rectum (rectocèle) ou le cul-de-sac périto-néal (élytrocèle) avec le contenu abdominal (intestin, épiploon).",
+      "original_id": 46248,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1710856021.1081.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Le prolapsus génital de la femme, communément appelé par « la chute d’organes » peut se définir comme une hernie dans la cavité vaginale dans laquelle s’engagent un ou plusieurs éléments du contenu pelvien.</p><p>Les organes des trois compartiments du pelvis peuvent être concernés :</p><p><strong>- En avan</strong>t, <span style=\"background-color: rgb(250, 204, 204);\">colpocèle (paroi vaginale)</span> antérieure, <span style=\"background-color: rgb(204, 232, 204);\">cystocèle (vessie) ;</span></p><p><strong>- Compartiment moyen : </strong><span style=\"background-color: rgb(204, 232, 204);\">l’utérus (hystéroptose)</span> ou le fond vaginal (prolapsus du fond vaginal) si la patiente a eu une ablation de l’utérus ;</p><p><strong>- En arrière</strong>, colpocèle postérieure qui peut conteni<span style=\"background-color: rgb(204, 232, 204);\">r le rectum (rectocèle)</span> ou<span style=\"background-color: rgb(204, 232, 204);\"> le cul-de-sac périto-néal (élytrocèle) </span>avec le contenu abdominal (intestin, épiploon).</p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114504,
+          "text": "En avant: colpocèle antérieure contenant la vessie, Compartiment moyen : colpocèle moyenne contenant l'utérus En arrière: colpocèle postérieure contenant le rectum",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114505,
+          "text": "En avant : colpocèle antérieur contenant l'utérus Compartiment moyen : colpocèle moyenne contenant la vessie En arrière : colpocèle postérieure contenant le rectum",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114506,
+          "text": "En avant : colpocèle antérieure contenant la vessie. Compartiment moyen: hystéroptose. En arrière: colpocèle postérieure contenant le cul de sac postérieur",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114507,
+          "text": "En avant : colpocèle antérieure contenant la vessie. Compartiment moyen: hystéroptose ou prolapsus du dôme vaginal en cas d'hystérectomie antérieure. En arrière : colpocèle postérieure contenant le rectum",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 114508,
+          "text": "En avant : colpocèle antérieure contenant la vessie Compartiment moyen : contenant l'utérus et le vagin En arrière : colpocèle postérieure contenant le rectum, le péritoine et les anses",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "Les organes des 3 compartiments concernés par le prolapsus génital chez la femme sont: (cochez la réponse juste)",
+      "course_id": 867,
+      "has_media": true,
+      "statement": "Les organes des 3 compartiments concernés par le prolapsus génital chez la femme sont: (cochez la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les organes des trois compartiments du pelvis peuvent être concernés par le prolapsus génital chez la femme : \n\tEn avant, colpocèle (paroi vaginale) antérieure, cystocèle (vessie) ; \n\tCompartiment moyen : l’utérus (hystéroptose) ou le fond vaginal (prolapsus du fond vaginal) si la patiente a eu une ablation de l’utérus ; \n\tEn arrière, colpocèle postérieure qui peut contenir le rectum (rectocèle) ou le cul-de-sac périto-néal (élytrocèle) avec le contenu abdominal (intestin, épiploon).",
+      "original_id": 23300,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692912835.9719.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Les organes des trois compartiments du pelvis peuvent être concernés par le prolapsus génital chez la femme : \n\tEn avant, colpocèle (paroi vaginale) antérieure, cystocèle (vessie) ; \n\tCompartiment moyen : l’utérus (hystéroptose) ou le fond vaginal (prolapsus du fond vaginal) si la patiente a eu une ablation de l’utérus ; \n\tEn arrière, colpocèle postérieure qui peut contenir le rectum (rectocèle) ou le cul-de-sac périto-néal (élytrocèle) avec le contenu abdominal (intestin, épiploon)."
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115269,
+          "text": "STADE I: le prolapsus n'arrivant pas jusqu'à la vulve STADE II: le prolapsus arrivant jusqu'à la vulve STADE III le prolapsus dépasse l'orifice vulvaire",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 115270,
+          "text": "STADE I: prolapsus n'arrivant pas jusqu'à l'orifice vulvaire STADE II: prolapsus dépassant l'orifice vulvaire STADE III prolapsus extériorisé",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115271,
+          "text": "STADE I: pas de prolapsus STADE II: prolapsus atteignant l'orifice vulvaire STADE III: prolapsus dépassant vulvaire l'orifice",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115272,
+          "text": "STADE I : pas de prolapsus STADE II: prolapsus n'atteignant pas l'orifice vulvaire STADE III: prolapsus atteignant l'orifice vulvaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115273,
+          "text": "Aucunes de ces réponses",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "la classification française du prolapsus (cochez la réponse juste)",
+      "course_id": 867,
+      "has_media": true,
+      "statement": "la classification française du prolapsus (cochez la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La classification française : consiste en une stadification par rapport à la vulve pour chacun des éléments anatomiques,\n•\tstade I : Prolapsus n'arrivant pas jusqu'à l'orifice vulvaire.\n•\tstade II : Prolapsus arrivant jusqu'à l'orifice vulvaire, mais ne le dépassant pas.\n•\tstade III : Prolapsus dépassant l'orifice vulvaire (on parle de « prolapsus extériorisé »).",
+      "original_id": 23454,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692912895.0018.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La classification française : consiste en une stadification par rapport à la vulve pour chacun des éléments anatomiques,\n•\tstade I : Prolapsus n'arrivant pas jusqu'à l'orifice vulvaire.\n•\tstade II : Prolapsus arrivant jusqu'à l'orifice vulvaire, mais ne le dépassant pas.\n•\tstade III : Prolapsus dépassant l'orifice vulvaire (on parle de « prolapsus extériorisé »)."
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137172,
+          "text": "Colpo-cystogramme",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137173,
+          "text": "IRM dynamique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137174,
+          "text": "Examen clinique sous valves",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137175,
+          "text": "Bilan urodynamique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137176,
+          "text": "Questionnaire de symptômes (PFDI)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Prolapsus génitaux",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 867,
+        "native_case_id": null
+      },
+      "question": "Chez une femme consultant pour un prolapsus, quelle est la meilleure évaluation anatomique ?",
+      "course_id": 867,
+      "has_media": true,
+      "statement": "Chez une femme consultant pour un prolapsus, quelle est la meilleure évaluation anatomique ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "•\tLe diagnostic du prolapsus est essentiellement clinique\n•\tPermet d’apprécier le degré du prolapsus et les étages concernés\n•\tL’examen de la valve antérieur permet de mettre en évidence la colpocèle postérieure, et la valve postérieure pour mettre en évidence la colpocèle antérieure\nManœuvre de la valve postérieure\tManœuvre de la valve antérieure\n•\tÉvalue la béance vulvaire\n•\tÉvalue la distance ano-vulvaire\n•\tTR pour mettre en évidence une elytrocèle ainsi que la tonicité des sphincters\n•\tÉvalue l’existence ou pas d’une incontinence urinaire d’effort ou pas\n•\tEn cas d’incontinence d’effort associée, il est recommandé d’effectuer la manœuvre de Bonney, qui consiste en relevant l’urètre par 2 doigts vaginaux. Si cette manœuvre réduit l’IUE cela signifie que la chirurgie préventive de l’hyper mobilité du col vésicale aura de bon résultats",
+      "original_id": 27882,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692913096.4197.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>•\tLe diagnostic du prolapsus est essentiellement clinique\n•\tPermet d’apprécier le degré du prolapsus et les étages concernés\n•\tL’examen de la valve antérieur permet de mettre en évidence la colpocèle postérieure, et la valve postérieure pour mettre en évidence la colpocèle antérieure\nManœuvre de la valve postérieure\tManœuvre de la valve antérieure\n•\tÉvalue la béance vulvaire\n•\tÉvalue la distance ano-vulvaire\n•\tTR pour mettre en évidence une elytrocèle ainsi que la tonicité des sphincters\n•\tÉvalue l’existence ou pas d’une incontinence urinaire d’effort ou pas\n•\tEn cas d’incontinence d’effort associée, il est recommandé d’effectuer la manœuvre de Bonney, qui consiste en relevant l’urètre par 2 doigts vaginaux. Si cette manœuvre réduit l’IUE cela signifie que la chirurgie préventive de l’hyper mobilité du col vésicale aura de bon résultats"
+    }
+  ]
+}

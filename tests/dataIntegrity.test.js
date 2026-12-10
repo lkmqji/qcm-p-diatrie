@@ -34,6 +34,17 @@ const DATASETS = [
     chaptersJs: 'psy_chapters.js',
     chaptersGlobal: 'PSY_CHAPTERS',
     expectedPrefix: 'psy_'
+  },
+  {
+    moduleId: 'gynecologie_5',
+    label: 'Gynécologie',
+    questionsJson: 'gyneco_questions.json',
+    questionsJs: 'gyneco_questions.js',
+    questionsGlobal: 'GYNECO_QUESTIONS',
+    chaptersJson: 'gyneco_chapters.json',
+    chaptersJs: 'gyneco_chapters.js',
+    chaptersGlobal: 'GYNECO_CHAPTERS',
+    expectedPrefix: 'gyneco_'
   }
 ];
 
@@ -52,7 +63,7 @@ function loadJsGlobalData(filename, globalProp) {
 const ASCII_CONTROL_CHAR_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 const RAW_HTML_TAG_RE = /<\/?(?:p|b|i|u|br|div|span|strong|em|ul|ol|li|h[1-6]|table|tr|td|th|font|script|style)\b[^>]*>/i;
 
-describe('Medical Question Bank Data Integrity (Pédiatrie & Psychiatrie)', () => {
+describe('Medical Question Bank Data Integrity (Pédiatrie, Psychiatrie & Gynécologie)', () => {
   const loaded = DATASETS.map(ds => ({
     ...ds,
     questions: loadJsonData(ds.questionsJson),
@@ -102,7 +113,7 @@ describe('Medical Question Bank Data Integrity (Pédiatrie & Psychiatrie)', () =
 
         if (ds.expectedPrefix) {
           if (!q.uid.startsWith(ds.expectedPrefix)) badPrefixes.push(q.uid);
-        } else if (q.uid.startsWith('psy_')) {
+        } else if (q.uid.startsWith('psy_') || q.uid.startsWith('gyneco_')) {
           badPrefixes.push(q.uid);
         }
       }

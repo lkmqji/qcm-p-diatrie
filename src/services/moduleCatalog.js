@@ -90,12 +90,12 @@ export const MEDICAL_YEARS = [
     shortTitle: "5ème Année",
     cycle: "Pathologie Médicale & Chirurgicale II",
     modulesCount: 6,
-    coursesCount: 213,
-    qcmCount: 9575,
+    coursesCount: 212,
+    qcmCount: 10068,
     modules: [
       { id: "pediatrie", title: "Pédiatrie & Chirurgie Pédiatrique", courses: 35, qcm: 1904, available: true, uidPrefix: "" },
       { id: "locomoteur_5", title: "Appareil Locomoteur (Ortho & Rhumato)", courses: 47, qcm: 2089, available: false, uidPrefix: "locomoteur_5_" },
-      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 44, qcm: 1977, available: false, uidPrefix: "gynecologie_5_" },
+      { id: "gynecologie_5", title: "Gynécologie - Obstétrique", courses: 43, qcm: 2470, available: true, uidPrefix: "gyneco_" },
       { id: "urologie_nephro_5", title: "Urologie & Néphrologie", courses: 42, qcm: 1789, available: false, uidPrefix: "urologie_nephro_5_" },
       { id: "endocrinologie_5", title: "Endocrinologie - Diabétologie", courses: 23, qcm: 915, available: false, uidPrefix: "endocrinologie_5_" },
       { id: "psychiatrie", title: "Psychiatrie & Pédopsychiatrie", courses: 22, qcm: 901, available: true, uidPrefix: "psy_" }

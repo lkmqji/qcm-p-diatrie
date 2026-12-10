@@ -1,0 +1,706 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:12.429Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Délivrance normale et pathologique",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792176646484_o5lpgnj",
+    "questions_count": 10
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288171,
+          "text": "Fond utérin au-dessus de l'ombilic",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288172,
+          "text": "Saignement vulvaire minime",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288173,
+          "text": "Allongement de la portion du cordon en extra-vulvaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288174,
+          "text": "Le déplissement du SI entraine la remontée du cordon",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288175,
+          "text": "Réapparition des contractions utérines",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "50. Lors de la délivrance, les signes cliniques du décollement placentaire sont : (RF)",
+      "course_id": 863,
+      "has_media": false,
+      "statement": "50. Lors de la délivrance, les signes cliniques du décollement placentaire sont : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : Lors de la délivrance, une fois le placenta décollé et descendu dans le segment inférieur, il refoule le corps utérin vers le haut. On observe alors une remontée du fond utérin au-dessus de l'ombilic, signe classique de décollement.B. VRAI : Un saignement vulvaire minime accompagne souvent la phase de décollement placentaire suite à la rupture des vaisseaux utéro-placentaires.C. VRAI : L'allongement de la portion du cordon à la vulve est l'un des signes du décollement.D. VRAI : Le signe de Küstner est positif lorsque, lors d'une pression sus-pubienne (remontée manuelle de l'utérus), le cordon ne remonte pas. E. FAUX :les contractions n'est pas un signe clinique certain de décollement placentaire. Elles sont le moteur du décollement, ",
+      "original_id": 58853,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Lors de la délivrance, une fois le placenta décollé et descendu dans le segment inférieur, il refoule le corps utérin vers le haut. On observe alors une remontée du fond utérin au-dessus de l'ombilic, <span style=\"color: rgb(153, 51, 255);\">signe classique de décollement.</span></p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Un saignement vulvaire minime accompagne souvent la phase de décollement placentaire suite à la rupture des vaisseaux utéro-placentaires.</p><p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L'allongement de la portion du cordon à la vulve est l'un des signes du décollement.</p><p>D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Le signe de Küstner est <span style=\"color: rgb(255, 153, 0);\">positif</span> lorsque, lors d'une pression sus-pubienne (remontée manuelle de l'utérus), le cordon ne remonte pas. </p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> :les contractions n'est pas un signe clinique certain de décollement placentaire. Elles sont le moteur du décollement, </p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279934,
+          "text": "1.2.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279935,
+          "text": "1.4.5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279936,
+          "text": "1.3.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279937,
+          "text": "2.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279938,
+          "text": "2.3",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "L’hémorragie de la délivrance : RJ\n1- Est une urgence obstétricale imprévisible dont la prise en charge est multidisciplinaire\n2- La délivrance est en mode de Baudelocque prédispose plus à une HDD qu’un mode Duncan\n3- Le diagnostic est clinique et échographique\n4- Peut se compliquer d’une infertilité secondaire suite à un syndrome de Sheehan\n5- Une surveillance armée des parturientes en post partum est essentielle pour un diagnostic et une prise en charge précoce afin d’améliore le pronostic",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "L’hémorragie de la délivrance : RJ\n1- Est une urgence obstétricale imprévisible dont la prise en charge est multidisciplinaire\n2- La délivrance est en mode de Baudelocque prédispose plus à une HDD qu’un mode Duncan\n3- Le diagnostic est clinique et échographique\n4- Peut se compliquer d’une infertilité secondaire suite à un syndrome de Sheehan\n5- Une surveillance armée des parturientes en post partum est essentielle pour un diagnostic et une prise en charge précoce afin d’améliore le pronostic",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1- VRAI : L’hémorragie de la délivrance (HDD) est une urgence obstétricale majeure, souvent imprévisible, nécessitant une prise en charge rapide et multidisciplinaire (obstétricien, anesthésiste, réanimateur, sage-femme, transfusion)2- FAUX : C’est le mode de délivrance de Duncan (et non Baudelocque) qui prédispose davantage à une hémorragie3- FAUX : Le diagnostic est avant tout clinique, basé sur :la quantité de sang perdu (>500 mL ),les signes de choc,la vérification de la délivrance et de l’utérus. - L’échographie peut aider secondairement à rechercher une rétention placentaire, mais ce n’est pas un critère diagnostique principal.4- VRAI : Une HDD sévère peut provoquer une ischémie hypophysaire entraînant un syndrome de Sheehan, responsable d’une insuffisance hypophysaire secondaire → aménorrhée, infertilité, agalactie 5- VRAI : Une surveillance post-partum rigoureuse (surveillance de la tonicité utérine, des saignements, du pouls et de la tension) permet une détection précoce de l’hémorragie et améliore le pronostic vital et fonctionnel.",
+      "original_id": 57116,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1761513038.8785.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>1- <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : L’hémorragie de la délivrance (<strong>HDD</strong>) est <strong>une </strong><strong style=\"color: rgb(255, 153, 0);\">urgence obstétricale majeure</strong>, souvent <strong>imprévisible</strong>, nécessitant une <strong>prise en charge rapide et multidisciplinaire</strong> (obstétricien, anesthésiste, réanimateur, sage-femme, transfusion)</p><p>2- <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : C’est <strong>le mode de délivrance de </strong><strong style=\"background-color: rgb(255, 255, 0);\">Duncan</strong> (et non Baudelocque) qui <strong>prédispose davantage à une hémorragie</strong></p><p>3- <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Le <strong>diagnostic est</strong><strong style=\"background-color: rgb(204, 232, 204);\"> avant tout clinique</strong>, basé sur :</p><ul><li>la <strong>quantité de sang perdu</strong> (&gt;500 mL ),</li><li>les <strong>signes de choc</strong>,</li><li>la <strong>vérification de la délivrance</strong> et de l’utérus.</li></ul><p> - <strong>L’échographie</strong> peut aider <strong style=\"color: rgb(107, 36, 178);\">secondairement</strong> à rechercher une rétention placentaire, mais <strong>ce n’est pas un critère diagnostique principal</strong>.</p><p>4- <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Une HDD sévère peut provoquer une <strong style=\"color: rgb(161, 0, 0);\">ischémie hypophysaire</strong> entraînant un <strong>syndrome de Sheehan</strong>, responsable d’une <strong>insuffisance hypophysaire secondaire</strong> →<em> aménorrhée, infertilité, agalactie </em></p><p>5- <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Une <strong>surveillance post-partum <u>rigoureuse</u></strong> (surveillance de la tonicité utérine, des saignements, du pouls et de la tension) permet une <strong style=\"color: rgb(230, 0, 0);\">détection précoce</strong><span style=\"color: rgb(230, 0, 0);\"> </span>de l’hémorragie et <strong>améliore le pronostic vital et fonctionnel</strong>.</p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213174,
+          "text": "Une révision utérine obligatoire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 213176,
+          "text": "Une radioembolisation des artères utérines",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 213177,
+          "text": "Une révision sous-valves du vagin et du col utérin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213178,
+          "text": "Un massage utérin continu avec sondage urinaire obligatoire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227585,
+          "text": "Délivrance artificielle si non faite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Après réanimation première devant une Hémorragie de la délivrance, le traitement obstétrical comportera : la RF",
+      "course_id": 863,
+      "has_media": false,
+      "statement": "Après réanimation première devant une Hémorragie de la délivrance, le traitement obstétrical comportera : la RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Après réanimation première devant une Hémorragie de la délivrance, le traitement obstétrical comportera : Une révision sous-valves du vagin et du col utérinUne révision utérine obligatoire Délivrance artificielle si non faiteUn massage utérin continu avec sondage urinaire obligatoireSi échec du traitement obstétrical on passera au traitement chirurgical :  Ligatures vasculaires ou dévascularisation utérine Hystérectomie d’hémostase",
+      "original_id": 43370,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Après réanimation première devant une Hémorragie de la délivrance,<strong> le traitement obstétrical comportera : </strong></p><ul><li>Une révision sous-valves du vagin et du col utérin</li><li>Une révision utérine obligatoire </li><li>Délivrance artificielle si non faite</li><li>Un massage utérin continu avec sondage urinaire obligatoire</li></ul><p>Si échec du traitement obstétrical on passera au <strong>traitement chirurgical : </strong></p><ul><li> Ligatures vasculaires ou dévascularisation utérine </li><li>Hystérectomie d’hémostase</li></ul>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213169,
+          "text": "Une contraction utérine normale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 213170,
+          "text": "Une coagulation sanguine normale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 213171,
+          "text": "Une vacuité utérine totale",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213172,
+          "text": "Une rétraction utérine normale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213173,
+          "text": "Toutes ces propositions",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Une délivrance Normale implique : la RJ",
+      "course_id": 863,
+      "has_media": false,
+      "statement": "Une délivrance Normale implique : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail La délivrance physiologique évolue en 3 phases : 1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque, a) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta, b) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement 2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin. a) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique, b) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques. 3/- L'hémostase : Assurée par : a) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard. b) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide",
+      "original_id": 43369,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail La délivrance physiologique évolue en 3 phases : 1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque, a) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta, b) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement 2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin. a) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique, b) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques. 3/- L'hémostase : Assurée par : a) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard. b) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide</p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136580,
+          "text": "une contraction utérine normale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136581,
+          "text": "un placenta normal et normalement inséré",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136582,
+          "text": "une vacuité utérine parfaite",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136583,
+          "text": "une coagulation sanguine normale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136584,
+          "text": "toutes ces propositions sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "pour que la Délivrance se déroule normalement. Il faut : la RJ",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "pour que la Délivrance se déroule normalement. Il faut : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide",
+      "original_id": 27763,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692829258.3609.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide</p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136590,
+          "text": "La délivrance survient en même temps que l'expulsion du fœtus",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136591,
+          "text": "Le décollement du placenta est favorisé par la survenue d’un hématome rétro-placentaire physiologique après l'expulsion au moment de la reprise des contractions.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136592,
+          "text": "Une délivrance mode Duncan concerne plus souvent les placentas bas insérés",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136593,
+          "text": "En fin de grossesse certains facteurs de coagulation sont augmentés.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136594,
+          "text": "L’hémostase est assurée grâce à la ligature vivante de Pinard",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "La délivrance normale :(cocher la réponse fausse)",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "La délivrance normale :(cocher la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide",
+      "original_id": 27765,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692829291.2277.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P2 2018",
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136693,
+          "text": "Rétraction utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136694,
+          "text": "Décollement placentaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136695,
+          "text": "Migration du placenta",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136696,
+          "text": "Expulsion du délivre",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136697,
+          "text": "Relâchement du globe utérin",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018",
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P2 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Les étapes de la délivrance sont : 1RF",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "Les étapes de la délivrance sont : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide",
+      "original_id": 27786,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692829314.8663.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136722,
+          "text": "Un tonus utérin normal",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136723,
+          "text": "Clivage utéroplacentaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136724,
+          "text": "Bonne hémostase",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136725,
+          "text": "Expulsion du foetus",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136726,
+          "text": "Un bassin perméable",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Les conditions d'une délivrance normale sont : 1RF",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "Les conditions d'une délivrance normale sont : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide",
+      "original_id": 27792,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692829347.4615.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail\nLa délivrance physiologique évolue en 3 phases : \n1/- La phase de décollement : le décollement est dépendant de la rétraction utérine qui le prépare, et de la contraction utérine, qui le provoque,\na) la rétraction utérine : phénomène passif caractérisé par la diminution du volume de l’utérus après expulsion du foetus, elle est compensée par l’augmentation d’épaisseur de ses parois, sauf au niveau de la zone placentaire qui reste mince, il en résulte un enchatonnement, physiologique du placenta,\nb) la contraction utérine : c’est un phénomène actif, la contraction provoque un clivage de la caduque (jonction des couches superficielles et profondes de l'endomètre), ouvrant le sinus veineux et déterminant des foyers hémorragiques qui forment l’hématome retro placentaire physiologique , qui a son tour, aide à parfaire le décollement\n2/- La phase d'expulsion : sous l’influence des contractions utérines puis de son propre poids, le placenta tombe dans le segment inferieure qui se déplisse, soulevant le corps utérin.\na) Le mode de délivrance de Baudelocque : les membranes se décollent du fond vers le segment inferieure de manière homogène, le placenta se présentera à la vulve, la face foetale première, ce mode intéresse classiquement les placentas à insertion normale ou fundique,\nb) Le mode de délivrance Duncan : dans ce mode le clivage placentaire est suivie d’une migration par glissement le long de la paroi, le décollement est asymétrique, le placenta se présente à la vulve face maternelle première, ce mode concerne les placentas bas insérés, ils sont plus hémorragiques.\n3/- L'hémostase : Assurée par :\na) la rétraction utérine : un phénomène mécanique. Les vaisseaux sont étreints et obturés par la contraction active des fibres musculaires lisses appelée ligatures vivantes de pinard.\nb) La thrombose vasculaire : phénomène biologique, la thromboplastine placentaire et tissulaire est libérée massivement lors de la délivrance, accélérant la thrombino formation permettant une coagulation rapide"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136727,
+          "text": "Délivrance artificielle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136728,
+          "text": "Délivrance naturelle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136729,
+          "text": "Délivrance dirigée",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136730,
+          "text": "Délivrance spontanée",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136731,
+          "text": "Délivrance instrumentale",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Les différents types de délivrance sont : 1RF",
+      "course_id": 863,
+      "has_media": true,
+      "statement": "Les différents types de délivrance sont : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "4 types de délivrance : \n- La délivrance spontanée. Sans aucune aide extérieure, le placenta se retire comme son nom l'indique de manière spontanée. ...\n-La délivrance naturelle. Ce type de délivrance s'effectue sans avoir recours à des médicaments ou encore à certains traitements. Toutefois, une traction modérée du cordon et une compression du fond utérin resteront nécessaire au bon déroulement de cette étape.\n-La délivrance dirigée. Contrairement aux deux différents types que nous venons de voir, ici, la délivrance est dirigée médicalement. Pour cela, l'équipe médicale va avoir recours à une injection d'ocytocine synthétique. L'objectif est de réduire la perte de sang et d'aider la jeune maman à accélérer le déroulement de la délivrance pendant l'accouchement. Bien entendu, il s'agit de réduire de manière drastique le risque d'hémorragie.\n-La délivrance artificielle. Pour finir, cette dernière méthode consiste à séparer manuellement le placenta de l'utérus. Elle s'applique dans une situation d'urgence, à savoir dans un cas d'hémorragie. Pour faire simple, cela se produit lorsque le placenta n'est que partiellement retiré, coincé ou logé dans l'utérus, et ce, dans les 30 minutes suivant l'accouchement.",
+      "original_id": 27793,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692830325.067.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>4 types de délivrance : \n- La délivrance spontanée. Sans aucune aide extérieure, le placenta se retire comme son nom l'indique de manière spontanée. ...\n-La délivrance naturelle. Ce type de délivrance s'effectue sans avoir recours à des médicaments ou encore à certains traitements. Toutefois, une traction modérée du cordon et une compression du fond utérin resteront nécessaire au bon déroulement de cette étape.\n-La délivrance dirigée. Contrairement aux deux différents types que nous venons de voir, ici, la délivrance est dirigée médicalement. Pour cela, l'équipe médicale va avoir recours à une injection d'ocytocine synthétique. L'objectif est de réduire la perte de sang et d'aider la jeune maman à accélérer le déroulement de la délivrance pendant l'accouchement. Bien entendu, il s'agit de réduire de manière drastique le risque d'hémorragie.\n-La délivrance artificielle. Pour finir, cette dernière méthode consiste à séparer manuellement le placenta de l'utérus. Elle s'applique dans une situation d'urgence, à savoir dans un cas d'hémorragie. Pour faire simple, cela se produit lorsque le placenta n'est que partiellement retiré, coincé ou logé dans l'utérus, et ce, dans les 30 minutes suivant l'accouchement."
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136703,
+          "text": "La délivrance naturelle doit se faire au maximum dans les 15' après l'expulsion du foetus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136704,
+          "text": "La révision utérine est contre-indiquée chez une femme qui a déjà eu une césarienne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136705,
+          "text": "La découverte d'un placenta découronné à l'examen impose une révision utérine",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136706,
+          "text": "En absence de décollement placentaire rapide il faut faire une traction sur le cordon",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136707,
+          "text": "Il n'y a jamais de contraction utérine lors de la délivrance",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Délivrance normale et pathologique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 863,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes concernant la délivrance, laquelle (lesquelles) est (sont) exacte(s) :",
+      "course_id": 863,
+      "has_media": false,
+      "statement": "Parmi les propositions suivantes concernant la délivrance, laquelle (lesquelles) est (sont) exacte(s) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Faux, la délivrance naturelle doit se faire au maximum dans les 30 minutes après l'expulsion du foetus \n2 : Faux, la révision utérine n'est pas contre-indiquée chez une femme césarisée \n3 : Vrai, La découverte d'un placenta découronné (Placenta expulsé sans ses membranes) impose la réalisation d'une révision utérine \n4 : Faux, la traction sur le cordon est un facteur favorisant l'hémorragie de la délivrance, avec risque d'inversion utérine \n5 : Faux, une bonne contraction utérine fait partie des conditions de la délivrance",
+      "original_id": 27788,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Faux, la délivrance naturelle doit se faire au maximum dans les 30 minutes après l'expulsion du foetus \n2 : Faux, la révision utérine n'est pas contre-indiquée chez une femme césarisée \n3 : Vrai, La découverte d'un placenta découronné (Placenta expulsé sans ses membranes) impose la réalisation d'une révision utérine \n4 : Faux, la traction sur le cordon est un facteur favorisant l'hémorragie de la délivrance, avec risque d'inversion utérine \n5 : Faux, une bonne contraction utérine fait partie des conditions de la délivrance"
+    }
+  ]
+}

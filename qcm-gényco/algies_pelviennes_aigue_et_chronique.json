@@ -1,0 +1,1666 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:18.183Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Algies pelviennes aigue et chronique",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178161733_lx6icdf",
+    "questions_count": 24
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 331904,
+          "text": "Antécédent personnel d'HTA non équilibrée sous monothérapie.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 331905,
+          "text": "Antécédent familial d'embolie pulmonaire chez la sœur à 35 ans.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 331906,
+          "text": "Antécédent familial de cancer du sein chez la mère à 35 ans.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 331907,
+          "text": "Présence d'un IMC à 31 kg/m².",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 331908,
+          "text": "Présence d'un tabagisme à 10 cigarettes/jour.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une patiente âgée de 28 ans souhaiterait une contraception par pilule œstroprogestative. Les contre-indications formelles sont : (Cocher la réponse juste)",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "Une patiente âgée de 28 ans souhaiterait une contraception par pilule œstroprogestative. Les contre-indications formelles sont : (Cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178161733_lx6icdf/session_1792178161733_lx6icdf_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. vrai, car une hypertension artérielle non équilibrée ou non contrôlée constitue une contre-indication absolue (formelle) à la contraception œstroprogestative en raison du risque majeur d'accidents vasculaires et thromboemboliques.B. faux, car l'antécédent familial de thrombose invite à la recherche d'une thrombophilie sous-jacente, mais seul l'antécédent personnel de maladie thromboembolique ou une thrombophilie avérée représente une contre-indication formelle directe.C. faux, car seul l'antécédent personnel de cancer du sein est une contre-indication absolue aux œstroprogestatifs ; un antécédent familial isolé n'interdit pas la prescription de la pilule combinée chez la femme jeune.D. faux, car une obésité isolée (IMC = 31 kg/m²) chez une femme de 28 ans (< 35 ans) constitue une contre-indication relative et non absolue ; elle ne devient absolue qu'en présence d'autres facteurs de risque cardiovasculaires associés.E. faux, car chez une femme âgée de 28 ans (moins de 35 ans), un tabagisme à 10 cigarettes/jour est une contre-indication relative ; le tabagisme devient une contre-indication absolue uniquement après l'âge de 35 ans. Supposition utile : Les contre-indications absolues (formelles) de la contraception œstroprogestative comprennent : les antécédents personnels de thrombose veineuse ou artérielle (ou thrombophilie connue), l'HTA sévère ou non contrôlée, le diabète compliqué d'angiopathie ou évoluant depuis plus de 20 ans, le tabagisme après 35 ans, les migraines avec aura, les cancers hormonodépendants personnels (sein, endomètre) et les affections hépatiques sévères ou évolutives.",
+      "original_id": 67981,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">A. vrai,</strong> car une hypertension artérielle non équilibrée ou non contrôlée constitue une contre-indication absolue (formelle) à la contraception œstroprogestative en raison du risque majeur d'accidents vasculaires et thromboemboliques.</p><p><strong style=\"color: rgb(229, 72, 58);\">B. faux,</strong> car l'antécédent familial de thrombose invite à la recherche d'une thrombophilie sous-jacente, mais seul l'antécédent personnel de maladie thromboembolique ou une thrombophilie avérée représente une contre-indication formelle directe.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car seul l'antécédent personnel de cancer du sein est une contre-indication absolue aux œstroprogestatifs ; un antécédent familial isolé n'interdit pas la prescription de la pilule combinée chez la femme jeune.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car une obésité isolée (IMC = 31 kg/m²) chez une femme de 28 ans (&lt; 35 ans) constitue une contre-indication relative et non absolue ; elle ne devient absolue qu'en présence d'autres facteurs de risque cardiovasculaires associés.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car chez une femme âgée de 28 ans (moins de 35 ans), un tabagisme à 10 cigarettes/jour est une contre-indication relative ; le tabagisme devient une contre-indication absolue uniquement après l'âge de 35 ans.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178161733_lx6icdf/session_1792178161733_lx6icdf_q_1_0_img_0.webp\"> Les contre-indications absolues (formelles) de la contraception œstroprogestative comprennent : les antécédents personnels de thrombose veineuse ou artérielle (ou thrombophilie connue), l'HTA sévère ou non contrôlée, le diabète compliqué d'angiopathie ou évoluant depuis plus de 20 ans, le tabagisme après 35 ans, les migraines avec aura, les cancers hormonodépendants personnels (sein, endomètre) et les affections hépatiques sévères ou évolutives.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279799,
+          "text": "Douleurs pelviennes aigues",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279800,
+          "text": "Syndrome péritonéal",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279801,
+          "text": "Hémopéritoine",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279802,
+          "text": "Taux élevé de beta HCG",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279803,
+          "text": "Choc hypovolèmique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Dans la rupture d’un kyste ovarien, les signes suivants peuvent exister ? RF",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Dans la rupture d’un kyste ovarien, les signes suivants peuvent exister ? RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : La douleur pelvienne aiguë est le signe principal d’une rupture de kyste ovarien, souvent brutale et unilatérale. B. VRAI : Un syndrome péritonéal (contracture, défense) peut apparaître lorsque le contenu du kyste irrite le péritoine. C. VRAI : Une rupture hémorragique peut entraîner un hémopéritoine visible à l’échographie ou confirmé en coelioscopie. D. FAUX : Le taux de β-HCG est non élevé car il ne s’agit pas d’une grossesse ; une β-HCG élevée oriente plutôt vers une grossesse extra-utérine. E. VRAI : En cas d’hémopéritoine abondant, un choc hypovolémique peut survenir, nécessitant une prise en charge urgente.",
+      "original_id": 57089,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : La <strong>douleur pelvienne aiguë</strong> est <span style=\"background-color: rgb(255, 255, 0);\">le signe principal </span>d’une <strong>rupture de kyste ovarien</strong>, souvent brutale et unilatérale.</p><p> B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Un <strong>syndrome péritonéal</strong> (contracture, défense) peut apparaître lorsque le contenu du kyste irrite le péritoine.</p><p> C. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Une <strong>rupture hémorragique</strong> peut entraîner un <strong>hémopéritoine</strong> visible à l’échographie ou confirmé en coelioscopie.</p><p> D. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Le <strong>taux de β-HCG</strong> est non élevé car il ne s’agit pas d’une grossesse ; <span style=\"background-color: rgb(255, 255, 204);\">une β-HCG élevée oriente plutôt vers une </span><strong style=\"background-color: rgb(255, 255, 204);\">grossesse extra-utérine</strong><span style=\"background-color: rgb(255, 255, 204);\">.</span></p><p> E. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : En cas d’hémopéritoine abondant, un <strong>choc hypovolémique</strong> peut survenir, nécessitant une prise en charge urgente.</p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279720,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279721,
+          "text": "1.2.3.5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279722,
+          "text": "1.2.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279723,
+          "text": "1.2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279724,
+          "text": "1.3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Quels sont les diagnostics à éliminer en urgence devant un syndrome douloureux pelvien aigu ? RJ\n1- L’appendicite aigue\n2- La grossesse extra utérine\n3- Le pyélonéphrite aigue\n4- Le syndrome de Hugh Fitz Curtis\n5- La torsion d’annexe",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Quels sont les diagnostics à éliminer en urgence devant un syndrome douloureux pelvien aigu ? RJ\n1- L’appendicite aigue\n2- La grossesse extra utérine\n3- Le pyélonéphrite aigue\n4- Le syndrome de Hugh Fitz Curtis\n5- La torsion d’annexe",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "4- FAUX : Syndrome de Fitz-Hugh-Curtis--> Il s’agit d’une complication chronique d’une infection génitale haute (péritonite périhépatique). Ce n’est pas une urgence chirurgicale immédiate, contrairement aux causes précédentes.",
+      "original_id": 56940,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>4- <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : </p><p><strong>Syndrome de Fitz-Hugh-Curtis</strong></p><p>--&gt; Il s’agit d’une <strong>complication chronique</strong> d’une infection génitale haute (péritonite périhépatique). Ce n’est <strong style=\"background-color: rgb(255, 255, 0);\">pas une urgence chirurgicale</strong> immédiate, contrairement aux causes précédentes.</p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279715,
+          "text": "Dosage FNS CRP",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279725,
+          "text": "Dosage beta HCG",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279726,
+          "text": "Echographie pelvienne",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279727,
+          "text": "TDM pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279728,
+          "text": "IRM pelvienne",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Quel est le premier examen devant un syndrome douloureux pelvien aigu fébrile? RJ",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Quel est le premier examen devant un syndrome douloureux pelvien aigu fébrile? RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B. VRAI : Le dosage des β-HCG est le premier examen à réaliser, car il permet d’éliminer en urgence une grossesse extra-utérine (GEU),D. FAUX — La TDM pelvienne n’est indiquée qu’en cas de doute diagnostique",
+      "original_id": 56939,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Le dosage des β-HCG est le premier examen à réaliser, car il permet <strong style=\"color: rgb(255, 153, 0);\">d’éliminer en urgence</strong> une grossesse extra-utérine (GEU),</p><p>D. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> — La TDM pelvienne n’est indiquée qu’en cas de doute diagnostique</p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115244,
+          "text": "se manifeste par des douleurs violentes et intolérables",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115245,
+          "text": "peut céder spontanément",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 115246,
+          "text": "la palpation abdominale est très douloureuse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115247,
+          "text": "on trouve une défense en regard de la torsion",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115248,
+          "text": "il existe un risque de nécrose de l'ovaire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "la torsion d'annexe (RF)",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "la torsion d'annexe (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le diagnostic de torsion d'annexe est évoqué devant un tableau abdominal aigu (nausées, vomissements, défense abdominale voir contracture)  avec comme signes d'orientation :\n-Notion de kyste de l'ovaire \n-Douleur unilatérale irradiant vers la cuisse      \n- Présence à l'examen clinique d'une défense en regard de la torsion, très douloureuse                                        \n-vue sous cœlioscopie\n- C'est une urgence diagnostique et thérapeutique car il existe un risque de nécrose de l'ovaire (dan les 6 heures) \n-A l'échographie : confirme le diagnostic de kyste ovarien remanié par la torsion",
+      "original_id": 23449,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693929119.9967.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le diagnostic de torsion d'annexe est évoqué devant un tableau abdominal aigu (nausées, vomissements, défense abdominale voir contracture)  avec comme signes d'orientation :\n-Notion de kyste de l'ovaire \n-Douleur unilatérale irradiant vers la cuisse      \n- Présence à l'examen clinique d'une défense en regard de la torsion, très douloureuse                                        \n-vue sous cœlioscopie\n- C'est une urgence diagnostique et thérapeutique car il existe un risque de nécrose de l'ovaire (dan les 6 heures) \n-A l'échographie : confirme le diagnostic de kyste ovarien remanié par la torsion"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136982,
+          "text": "1-2-5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136983,
+          "text": "2-3-4-5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136984,
+          "text": "1-2-4-5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136985,
+          "text": "2-3-5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136986,
+          "text": "1-3-4-5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une hémorragie peu abondante sur une aménorrhée de 8 semaines peut être due à : RJ\n1 Hématome décidual marginal\n2 Placenta prævia\n3 Fausse couche spontanée précoce\n4 Grossesse extra utérine\n5 Mole hydatiforme",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une hémorragie peu abondante sur une aménorrhée de 8 semaines peut être due à : RJ\n1 Hématome décidual marginal\n2 Placenta prævia\n3 Fausse couche spontanée précoce\n4 Grossesse extra utérine\n5 Mole hydatiforme",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les causes d'hémorragie du T1 sont : \n- Gravidiques : Avortement, grossesse extra-utérine, mole hydatiforme, hématome décidual marginal\n- Non gravidiques : polype, cancer du col ...",
+      "original_id": 27844,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les causes d'hémorragie du T1 sont : \n- Gravidiques : Avortement, grossesse extra-utérine, mole hydatiforme, hématome décidual marginal\n- Non gravidiques : polype, cancer du col ..."
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136967,
+          "text": "Cancer de l’endomètre",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136968,
+          "text": "Cancer du col",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136969,
+          "text": "Fibrome utérin",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136970,
+          "text": "Cancer de la trompe",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136971,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "parmi les étiologies des métrorragies post ménopausiques on retrouve : cochez la RF",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "parmi les étiologies des métrorragies post ménopausiques on retrouve : cochez la RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des métrorragies post-ménopausiques sont : \n- Hyperplasie de l'endomètre\n- Cancer de l'endomètre \n- Cancer du col utérin \n- Cancer de la trompe \nRemarque : Le fibrome utérin survient souvent en période péri-ménopausique",
+      "original_id": 27841,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies des métrorragies post-ménopausiques sont : \n- Hyperplasie de l'endomètre\n- Cancer de l'endomètre \n- Cancer du col utérin \n- Cancer de la trompe \nRemarque : Le fibrome utérin survient souvent en période péri-ménopausique"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136987,
+          "text": "Une adénomyose",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136988,
+          "text": "Un fibrome utérin en nécrobiose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136989,
+          "text": "Une salpingite aigue",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136990,
+          "text": "Une hématocèle enkystée",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136991,
+          "text": "Toutes ces propositions sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "le 1er diagnostic à évoquer chez une patiente âgée de 25ans bien contraceptée, consulte pour douleur pelviennes aigues évoluant depuis 05 jours associées à des leucorrhées sales et abondantes dans un contexte fébrile est : la RJ",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "le 1er diagnostic à évoquer chez une patiente âgée de 25ans bien contraceptée, consulte pour douleur pelviennes aigues évoluant depuis 05 jours associées à des leucorrhées sales et abondantes dans un contexte fébrile est : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite aiguë est l'infection de l'une ou des deux trompes utérines. Se manifeste cliniquement par : Des douleurs pelviennes, fièvre, leucorrhées pathologiques",
+      "original_id": 27845,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite aiguë est l'infection de l'une ou des deux trompes utérines. Se manifeste cliniquement par : Des douleurs pelviennes, fièvre, leucorrhées pathologiques"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "Résidanat Alger 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136292,
+          "text": "1-2-5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136293,
+          "text": "1-3-4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136294,
+          "text": "2-3-5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136295,
+          "text": "1-3-5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136296,
+          "text": "2-3-4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une patiente 2ème geste, aux antécédents d’une césarienne et d’un avortement, se plaint de douleurs pelviennes chroniques (DPC), vous rattachez ses DPC à (1RJ)\n\n1 Isthmocèle\n2 Cloison utérine\n3 Endométriose\n4 Kyste ovarien\n5 Synéchie totale",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une patiente 2ème geste, aux antécédents d’une césarienne et d’un avortement, se plaint de douleurs pelviennes chroniques (DPC), vous rattachez ses DPC à (1RJ)\n\n1 Isthmocèle\n2 Cloison utérine\n3 Endométriose\n4 Kyste ovarien\n5 Synéchie totale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n\nRemarque : L'isthmocèle est caractérisée plutôt par une sensation de pesanteur et la cloison utérine et la synéchie totale sont caractérisées par des douleurs cycliques.",
+      "original_id": 27705,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n\nRemarque : L'isthmocèle est caractérisée plutôt par une sensation de pesanteur et la cloison utérine et la synéchie totale sont caractérisées par des douleurs cycliques.</p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136267,
+          "text": "1+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136268,
+          "text": "1+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136269,
+          "text": "3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136270,
+          "text": "2+3",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136271,
+          "text": "3+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "La torsion d'un kyste de l'ovaire : RJ\n\n1 Est une complication chronique\n2 Est une urgence chirurgicale\n3 S’accompagne de douleur pelvienne aigue est violente\n4 Cède aux antalgiques\n5 Une annexectomie en urgence indispensable",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "La torsion d'un kyste de l'ovaire : RJ\n\n1 Est une complication chronique\n2 Est une urgence chirurgicale\n3 S’accompagne de douleur pelvienne aigue est violente\n4 Cède aux antalgiques\n5 Une annexectomie en urgence indispensable",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le diagnostic de torsion d'annexe est évoqué devant un tableau abdominal aigu (nausées, vomissements, défense abdominale voir contracture)  avec comme signes d'orientation :\n-Notion de kyste de l'ovaire \n-Douleur unilatérale irradiant vers la cuisse      \n- Présence à l'examen clinique d'une défense en regard de la torsion, très douloureuse                                        \n-vue sous cœlioscopie\n- C'est une urgence diagnostique et thérapeutique car il existe un risque de nécrose de l'ovaire (dan les 6 heures) \n-A l'échographie : confirme le diagnostic de kyste ovarien remanié par la torsion",
+      "original_id": 27700,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693929612.8357.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le diagnostic de torsion d'annexe est évoqué devant un tableau abdominal aigu (nausées, vomissements, défense abdominale voir contracture)  avec comme signes d'orientation :\n-Notion de kyste de l'ovaire \n-Douleur unilatérale irradiant vers la cuisse      \n- Présence à l'examen clinique d'une défense en regard de la torsion, très douloureuse                                        \n-vue sous cœlioscopie\n- C'est une urgence diagnostique et thérapeutique car il existe un risque de nécrose de l'ovaire (dan les 6 heures) \n-A l'échographie : confirme le diagnostic de kyste ovarien remanié par la torsion"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136272,
+          "text": "Endométriose superficielle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136273,
+          "text": "Syndrome de Master et Allen",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136274,
+          "text": "Fibrome utérin en position antérieure",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136275,
+          "text": "Ovaires micropolykistique (SOPK)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136276,
+          "text": "Aucune des propositions",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Patiente âgée de 34 ans G3P3 au ATCD accouchement traumatique d’un gros enfant, consulte pour douleur pelvienne permanente, exagérée à la fatigue et à la station debout. Il existe une dyspareunie très pénible, avec une douleur permanente persistant plusieurs heures après le rapport sexuel. Quel est le diagnostic le plus probable ?",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Patiente âgée de 34 ans G3P3 au ATCD accouchement traumatique d’un gros enfant, consulte pour douleur pelvienne permanente, exagérée à la fatigue et à la station debout. Il existe une dyspareunie très pénible, avec une douleur permanente persistant plusieurs heures après le rapport sexuel. Quel est le diagnostic le plus probable ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Syndrome de Masters et Allen est à évoqué devant : \n-Douleurs pelviennes orthostatiques\n-Déficit sévère des moyens de fixité utérins\n-Due à des traumatismes obstétricaux\n-Mobilité anormale du col de l’utérus par rapport au corps utérin",
+      "original_id": 27701,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Syndrome de Masters et Allen est à évoqué devant : \n-Douleurs pelviennes orthostatiques\n-Déficit sévère des moyens de fixité utérins\n-Due à des traumatismes obstétricaux\n-Mobilité anormale du col de l’utérus par rapport au corps utérin"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136277,
+          "text": "(124)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136278,
+          "text": "(135)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136279,
+          "text": "(123)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136280,
+          "text": "(234)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136281,
+          "text": "(345)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "﻿Une algie pelvienne chronique périodique peut relever : (RJ)\n\n1 d'une dysménorrhée (organique ou fonctionnelle)\n2 d'une dystrophie ovarienne\n3 de l'endométriose (endométriose externe ou adénomyose)\n4 d'une tumeur pelvienne\n5 d'une névralgie du nerf honteux ou pudendale",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "﻿Une algie pelvienne chronique périodique peut relever : (RJ)\n\n1 d'une dysménorrhée (organique ou fonctionnelle)\n2 d'une dystrophie ovarienne\n3 de l'endométriose (endométriose externe ou adénomyose)\n4 d'une tumeur pelvienne\n5 d'une névralgie du nerf honteux ou pudendale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les Algies pelviennes cycliques :  Trois problèmes dominent ce groupe : \nLes Dysménorrhées (organiques ou fonctionnelles)\nL'endométriose\nLes dystrophies ovariennes",
+      "original_id": 27702,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les Algies pelviennes cycliques :  Trois problèmes dominent ce groupe : \nLes Dysménorrhées (organiques ou fonctionnelles)\nL'endométriose\nLes dystrophies ovariennes"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P2 2020",
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136282,
+          "text": "Caractérisée par sa survenue dès l'apparition des premières règles",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136283,
+          "text": "Peut être la conséquence d'une endométriose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136284,
+          "text": "Peut être causé par une dystrophie ovarienne macropolykystique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136285,
+          "text": "Peut être du a une sténose cervical secondaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136286,
+          "text": "Est caractérisée par sa survenue à distance des premières règles",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020",
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2 / P4",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une dysménorrhée secondaire : (1RF)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une dysménorrhée secondaire : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les dysménorrhées secondaires organiques (survenant plus tardivement au-delà du 3ème jour des règles et s'aggrave progressivement, surviennent à distance des premières règles) le plus souvent rattachées á une étiologie organique : La survenue à distance des premières règles, de douleur apparition récente, progressivement croissante. Les signes associés orientent vers certaines étiologies :\n-Des ménorragies douloureuses évoquant l’adénomyose\n-Dysménorrhée tardive ou dyspareunie une endométriose \n-les autres étiologies possibles sont : une dystrophie ovarienne ; une sténose cervicale ; une malformation génitale congénitale ; les séquelles d’infections génitales ; un kyste de l’ovaire ; un fibrome utérin ; les varices pelviennes.",
+      "original_id": 27703,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2 / P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les dysménorrhées secondaires organiques (survenant plus tardivement au-delà du 3ème jour des règles et s'aggrave progressivement, surviennent à distance des premières règles) le plus souvent rattachées á une étiologie organique : La survenue à distance des premières règles, de douleur apparition récente, progressivement croissante. Les signes associés orientent vers certaines étiologies :\n-Des ménorragies douloureuses évoquant l’adénomyose\n-Dysménorrhée tardive ou dyspareunie une endométriose \n-les autres étiologies possibles sont : une dystrophie ovarienne ; une sténose cervicale ; une malformation génitale congénitale ; les séquelles d’infections génitales ; un kyste de l’ovaire ; un fibrome utérin ; les varices pelviennes."
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136287,
+          "text": "une désinsertion utérine d'origine traumatique obstétricale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136288,
+          "text": "une notion de dyspareunie profonde",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136289,
+          "text": "une hypermobilité du corps utérin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136290,
+          "text": "une rétroversion douloureuse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136291,
+          "text": "la notion d'une exacerbation de la douleur pelvienne en décubitus ventral",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Dans le syndrome de Masters et Allen on retrouve : (RF)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Dans le syndrome de Masters et Allen on retrouve : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Syndrome de Masters et Allen est à évoqué devant : \n-Douleurs pelviennes orthostatiques (aggravation de la douleur en position debout) \n-Déficit sévère des moyens de fixité utérins\n-Due à des traumatismes obstétricaux\n-Mobilité anormale du col de l’utérus par rapport au corps utérin",
+      "original_id": 27704,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Syndrome de Masters et Allen est à évoqué devant : \n-Douleurs pelviennes orthostatiques (aggravation de la douleur en position debout) \n-Déficit sévère des moyens de fixité utérins\n-Due à des traumatismes obstétricaux\n-Mobilité anormale du col de l’utérus par rapport au corps utérin"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P2 2020",
+        "Rattrapage 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136297,
+          "text": "Le plus souvent rattachée à une étiologie organique",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136298,
+          "text": "Le plus souvent sans cause organique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136299,
+          "text": "Débute avec les premières règles",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136300,
+          "text": "Assez semblable d'un cycle à l'autre sans tendance à l'aggravation",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136301,
+          "text": "Répond rare favorablement aux antiprostaglandines (AINS) et aux œstroprogestatifs",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020",
+          "Rattrapage 2017"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P2 / Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une dysménorrhée primaire est : (Réponse fausse)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une dysménorrhée primaire est : (Réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les dysménorrhées primaires fonctionnelles (dés apparition des premières règles) le plus souvent sans cause organique (fonctionnelles) : la douleur débute avec le premier jour des régles et dure 1 á 3 jours, elle est de siège pelvien avec irradiation fréquente vers le dos, le sacrum, le périnée. Elles sont assez semblables ďun cycle à ľ autre sans tendance à ľ aggravation.\n-Les prostaglandines(AINS) sont efficaces dans 90% des cas \n-Une contraception œstroprogestative peut également être utilisée  \n-La cœlioscopie est indiquée pour rechercher une cause organique si la douleur résiste au traitement médical.",
+      "original_id": 27706,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2 / Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Les dysménorrhées primaires fonctionnelles (dés apparition des premières règles) le plus souvent sans cause organique (fonctionnelles) : la douleur débute avec le premier jour des régles et dure 1 á 3 jours, elle est de siège pelvien avec irradiation fréquente vers le dos, le sacrum, le périnée. Elles sont assez semblables ďun cycle à ľ autre sans tendance à ľ aggravation.\n-Les prostaglandines(AINS) sont efficaces dans 90% des cas \n-Une contraception œstroprogestative peut également être utilisée  \n-La cœlioscopie est indiquée pour rechercher une cause organique si la douleur résiste au traitement médical."
+    },
+    {
+      "id": 16,
+      "tags": [
+        "Résidanat Alger 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136302,
+          "text": "Séquelles d'une infection génitale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136303,
+          "text": "Un trouble de la statique pelvienne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136304,
+          "text": "Une pathologie algogène",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136305,
+          "text": "Une tumeur pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136306,
+          "text": "Une dysménorrhée essentielle",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une algie pelvienne chronique non périodique peut être la conséquence de : (Cocher la réponse fausse)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une algie pelvienne chronique non périodique peut être la conséquence de : (Cocher la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n- Les causes extra-génitales ; douleurs ostéo-musculaires, des douleurs d'origine digestives, des causes urinaires\n- Psychogène\n(Remarque : dysménorrhée est caractérisée par des douleurs périodiques)",
+      "original_id": 27707,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n- Les causes extra-génitales ; douleurs ostéo-musculaires, des douleurs d'origine digestives, des causes urinaires\n- Psychogène\n(Remarque : dysménorrhée est caractérisée par des douleurs périodiques)"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "Rattrapage 2017",
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136307,
+          "text": "séquelles d'une infection génitale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136308,
+          "text": "une rétroversion utérine douloureuse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136309,
+          "text": "un syndrome de Masters et Allen",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136310,
+          "text": "un cancer pelvien",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136311,
+          "text": "une torsion de kyste ovarien",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2017",
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Rattrapage / P4",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une algie pelvienne chronique non périodique peut être la conséquence de : (Réponse fausse)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une algie pelvienne chronique non périodique peut être la conséquence de : (Réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n- Les causes extra-génitales ; douleurs ostéo-musculaires, des douleurs d'origine digestives, des causes urinaires\n- Psychogène\n(Remarque : La torsion de kyste ovarien est caractérisée par des douleurs pelviennes aiguës)",
+      "original_id": 27708,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage / P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies des algies pelviennes chroniques sont : \n-Endométriose\n-Adénomyome \n-Séquelle d'infection (salpingite) \n-Malposition utérine (Rétroversion, syndrome de Masters et Allen)\n-Congestion pelvienne \n- Les causes extra-génitales ; douleurs ostéo-musculaires, des douleurs d'origine digestives, des causes urinaires\n- Psychogène\n(Remarque : La torsion de kyste ovarien est caractérisée par des douleurs pelviennes aiguës)"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "Rattrapage 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136312,
+          "text": "Une GEU",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136313,
+          "text": "Une appendicite",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136314,
+          "text": "Une torsion de kyste ovarien",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136315,
+          "text": "Une salpingite",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136316,
+          "text": "Toutes ces propositions",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Quels diagnostics soulevez-vous chez une jeune fille âgée de 20 ans qui présente des douleurs pelviennes évoluant depuis 6 heures intenses et non calmées par les antalgiques : 1 Réponse juste",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Quels diagnostics soulevez-vous chez une jeune fille âgée de 20 ans qui présente des douleurs pelviennes évoluant depuis 6 heures intenses et non calmées par les antalgiques : 1 Réponse juste",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des algies pelviennes aiguës sont : \n- Grossesse extra-utérine\n- Avortement\n- Torsion d'annexe\n- Rupture d'un kyste de l'ovaire\n- Hémorragie intra-kystique\n- Nécrobiose aseptique de fibrome\n- Torsion d'un fibrome \n- Infections génitales hautes (salpingite, endométrite) \n- Causes extra-gynécologiques : \n.Appendicite.\n.Sigmoïdite.\n.Pyélonéphrite.\n.Colique néphrétique.\n.Occlusion intestinale aiguë.\n.Colite spasmodique",
+      "original_id": 27709,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies des algies pelviennes aiguës sont : \n- Grossesse extra-utérine\n- Avortement\n- Torsion d'annexe\n- Rupture d'un kyste de l'ovaire\n- Hémorragie intra-kystique\n- Nécrobiose aseptique de fibrome\n- Torsion d'un fibrome \n- Infections génitales hautes (salpingite, endométrite) \n- Causes extra-gynécologiques : \n.Appendicite.\n.Sigmoïdite.\n.Pyélonéphrite.\n.Colique néphrétique.\n.Occlusion intestinale aiguë.\n.Colite spasmodique"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136317,
+          "text": "d’une dysménorrhée organique ou fonctionnelle",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136318,
+          "text": "d’une dystrophie ovarienne",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136319,
+          "text": "d'une adénomyose",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136320,
+          "text": "d'une endométriose externe",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Une algie pelvienne chronique périodique peut relever : (Les RJ)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Une algie pelvienne chronique périodique peut relever : (Les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les Algies pelviennes cycliques :  Trois problèmes dominent ce groupe : \nLes Dysménorrhées (organiques ou fonctionnelles)\nL'endométriose externe ou interne (adénomyose) \nLes dystrophies ovariennes",
+      "original_id": 27710,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les Algies pelviennes cycliques :  Trois problèmes dominent ce groupe : \nLes Dysménorrhées (organiques ou fonctionnelles)\nL'endométriose externe ou interne (adénomyose) \nLes dystrophies ovariennes"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136321,
+          "text": "Une GEU",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136322,
+          "text": "Une appendicite",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136323,
+          "text": "Une torsion d’annexe",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136324,
+          "text": "Une colique néphrétique",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": null
+      },
+      "question": "Quels diagnostics soulevez-vous chez une jeune fille de 17 ans qui présente des douleurs pelviennes évoluant depuis 3 heures, intenses et non calmées par les antalgiques (Les RJ)",
+      "course_id": 881,
+      "has_media": false,
+      "statement": "Quels diagnostics soulevez-vous chez une jeune fille de 17 ans qui présente des douleurs pelviennes évoluant depuis 3 heures, intenses et non calmées par les antalgiques (Les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les étiologies des algies pelviennes aiguës sont : \n- Grossesse extra-utérine\n- Avortement\n- Torsion d'annexe\n- Rupture d'un kyste de l'ovaire\n- Hémorragie intra-kystique\n- Nécrobiose aseptique de fibrome\n- Torsion d'un fibrome \n- Infections génitales hautes (salpingite, endométrite) \n- Causes extra-gynécologiques : \n.Appendicite.\n.Sigmoïdite.\n.Pyélonéphrite.\n.Colique néphrétique.\n.Occlusion intestinale aiguë.\n.Colite spasmodique",
+      "original_id": 27711,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les étiologies des algies pelviennes aiguës sont : \n- Grossesse extra-utérine\n- Avortement\n- Torsion d'annexe\n- Rupture d'un kyste de l'ovaire\n- Hémorragie intra-kystique\n- Nécrobiose aseptique de fibrome\n- Torsion d'un fibrome \n- Infections génitales hautes (salpingite, endométrite) \n- Causes extra-gynécologiques : \n.Appendicite.\n.Sigmoïdite.\n.Pyélonéphrite.\n.Colique néphrétique.\n.Occlusion intestinale aiguë.\n.Colite spasmodique"
+    },
+    {
+      "id": "21.1",
+      "tags": [
+        "Résidanat Alger"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137232,
+          "text": "1+2+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137233,
+          "text": " 1+2+4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137234,
+          "text": " 2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137235,
+          "text": "1+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137236,
+          "text": " 1+2+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2011,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": 375
+      },
+      "question": "Quels éléments cliniques permettent d'éliminer pratiquement une salpingite ? (Cochez l'association juste)\n1 La découverte d'une masse dans le cul de sac latéral droit.\n2 L'absence de fièvre.\n3 Le mode de contraception adopté.\n4 La glaire cervicale translucide et filante.\n5 La forte douleur retrouvée au toucher vaginal.",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "Quels éléments cliniques permettent d'éliminer pratiquement une salpingite ? (Cochez l'association juste)\n1 La découverte d'une masse dans le cul de sac latéral droit.\n2 L'absence de fièvre.\n3 Le mode de contraception adopté.\n4 La glaire cervicale translucide et filante.\n5 La forte douleur retrouvée au toucher vaginal.",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique",
+      "original_id": 27894,
+      "clinical_case": "Mme. A. W. âgée de 25 ans consulte en urgence devant l'apparition d'une douleur violente droite avec nausées et vomissements. Il n'existe pas de fièvre. Elle est porteuse d'un dispositif intra-utérin (DIU). Cette douleur a démarré progressivement, irradiant vers la cuisse. A la palpation de l'abdomen, il existe une défense au niveau de la fosse iliaque droite et les fosses lombaires sont libres et souples. La glaire cervicale est translucide et filante. Au toucher vaginal, l'utérus est de taille normale, sensible à la mobilisation, on perçoit une masse de 04 à 05 cm très douloureuse au niveau du cul de sac latéral droit.",
+      "display_title": "Question 21 - Question 1",
+      "question_year": 2011,
+      "native_case_id": 375,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694177517.5391.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique</p>"
+    },
+    {
+      "id": "21.2",
+      "tags": [
+        "Résidanat Alger"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137237,
+          "text": "Fibrome sous-séreux pédicule.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137238,
+          "text": "Colique néphrétique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137239,
+          "text": " Torsion d'annexe.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137240,
+          "text": " Grossesse extra-utérine.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137241,
+          "text": " Toutes les propositions sont justes.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2011,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": 375
+      },
+      "question": "Quel diagnostic évoquez-vous en premier chez cette patiente ? (Cochez la réponse juste)",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "Quel diagnostic évoquez-vous en premier chez cette patiente ? (Cochez la réponse juste)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique",
+      "original_id": 27895,
+      "clinical_case": "Mme. A. W. âgée de 25 ans consulte en urgence devant l'apparition d'une douleur violente droite avec nausées et vomissements. Il n'existe pas de fièvre. Elle est porteuse d'un dispositif intra-utérin (DIU). Cette douleur a démarré progressivement, irradiant vers la cuisse. A la palpation de l'abdomen, il existe une défense au niveau de la fosse iliaque droite et les fosses lombaires sont libres et souples. La glaire cervicale est translucide et filante. Au toucher vaginal, l'utérus est de taille normale, sensible à la mobilisation, on perçoit une masse de 04 à 05 cm très douloureuse au niveau du cul de sac latéral droit.",
+      "display_title": "Question 21 - Question 2",
+      "question_year": 2011,
+      "native_case_id": 375,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694177517.5391.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique</p>"
+    },
+    {
+      "id": "21.3",
+      "tags": [
+        "Résidanat Alger"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137242,
+          "text": "Lithiase urétérale.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137243,
+          "text": "Fibrome calcifié.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137244,
+          "text": "Kyste dermoïde.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137245,
+          "text": "Adénopathie calcifiée.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137246,
+          "text": " Toutes ces propositions sont justes.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2011,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": 375
+      },
+      "question": "Sur le cliché de l'abdomen sans préparation, il existe une calcification de 01 cm se projetant au niveau du pelvis, de quoi peut-il s'agir?  (Cochez la réponse juste)",
+      "course_id": 881,
+      "has_media": true,
+      "statement": "Sur le cliché de l'abdomen sans préparation, il existe une calcification de 01 cm se projetant au niveau du pelvis, de quoi peut-il s'agir?  (Cochez la réponse juste)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique",
+      "original_id": 27896,
+      "clinical_case": "Mme. A. W. âgée de 25 ans consulte en urgence devant l'apparition d'une douleur violente droite avec nausées et vomissements. Il n'existe pas de fièvre. Elle est porteuse d'un dispositif intra-utérin (DIU). Cette douleur a démarré progressivement, irradiant vers la cuisse. A la palpation de l'abdomen, il existe une défense au niveau de la fosse iliaque droite et les fosses lombaires sont libres et souples. La glaire cervicale est translucide et filante. Au toucher vaginal, l'utérus est de taille normale, sensible à la mobilisation, on perçoit une masse de 04 à 05 cm très douloureuse au niveau du cul de sac latéral droit.",
+      "display_title": "Question 21 - Question 3",
+      "question_year": 2011,
+      "native_case_id": 375,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694177517.5391.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique</p>"
+    },
+    {
+      "id": "21.4",
+      "tags": [
+        "Résidanat Alger"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137247,
+          "text": "1+2+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137248,
+          "text": "2+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137249,
+          "text": " 2+3+5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137250,
+          "text": "1+2+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137251,
+          "text": " 1+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2011,
+        "module": "Gynécologie - Algies pelviennes aigue et chronique",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 881,
+        "native_case_id": 375
+      },
+      "question": " Quelle est votre conduite à tenir dans l'immédiat?  (Cochez l'association juste)\n\n1 Laparotomie en urgence.\n2 Demander un bilan comprenant le dosage de l'hormone ß-HCG.\n3 Exploration cœlioscopique.\n4 Retrait immédiat du DIU.\n5 Prescription d'antalgiques.",
+      "course_id": 881,
+      "has_media": true,
+      "statement": " Quelle est votre conduite à tenir dans l'immédiat?  (Cochez l'association juste)\n\n1 Laparotomie en urgence.\n2 Demander un bilan comprenant le dosage de l'hormone ß-HCG.\n3 Exploration cœlioscopique.\n4 Retrait immédiat du DIU.\n5 Prescription d'antalgiques.",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique",
+      "original_id": 27897,
+      "clinical_case": "Mme. A. W. âgée de 25 ans consulte en urgence devant l'apparition d'une douleur violente droite avec nausées et vomissements. Il n'existe pas de fièvre. Elle est porteuse d'un dispositif intra-utérin (DIU). Cette douleur a démarré progressivement, irradiant vers la cuisse. A la palpation de l'abdomen, il existe une défense au niveau de la fosse iliaque droite et les fosses lombaires sont libres et souples. La glaire cervicale est translucide et filante. Au toucher vaginal, l'utérus est de taille normale, sensible à la mobilisation, on perçoit une masse de 04 à 05 cm très douloureuse au niveau du cul de sac latéral droit.",
+      "display_title": "Question 21 - Question 4",
+      "question_year": 2011,
+      "native_case_id": 375,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694177517.5391.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Les arguments qui nous permettent d'éliminer une salpingite sont,\n- Absence de signes généraux d'infection génitale haute (fièvre)\n- Absence de leucorrhées pathologiques (La glaire cervicale translucide et filante)\n- Présence d'une masse dans le cul de sac latéral droit\n\nRéponse 02 : Le premier diagnostic à évoquer est : La torsion d'annexe du fait de,\n- Présence d'un tableau abdominal chirurgical (nausées, vomissements, douleur)\n- Douleur violente brutale au niveau de la fosse iliaque droite\n- Présence d'une masse au niveau du cul de sac latéral droit \n\nRéponse 03 : Une calcification peut s'agir de,\n- Lithiase uréterale\n- Fibrome calcifié\n- Kyste dermoide (tumeur bénigne de l'ovaire)\n- Adénopathie cacifiée\n\nRéponse 04 : La torsion d'annexe est une urgence chirurgicale car risque de nécrose de l'ovaire (6h). La chirurgie se fait par détorsion par voie cœlioscopique. Un bilan pré-opératoire avec dosage de la B-HCG est nécessaire ainsi qu'un traitement symptomatique</p>"
+    }
+  ]
+}

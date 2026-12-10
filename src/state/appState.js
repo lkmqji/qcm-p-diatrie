@@ -69,6 +69,12 @@ export function getDatasetForModule(moduleId) {
         chapters: window.PSY_CHAPTERS
       };
     }
+    if (modId === 'gynecologie_5' && window.GYNECO_QUESTIONS && window.GYNECO_CHAPTERS) {
+      return {
+        questions: window.GYNECO_QUESTIONS,
+        chapters: window.GYNECO_CHAPTERS
+      };
+    }
     return {
       questions: window.PEDIA_QUESTIONS || [],
       chapters: window.PEDIA_CHAPTERS || []

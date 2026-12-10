@@ -195,6 +195,8 @@ export function findQuestionAcrossDatasets(uid) {
   if (!q && typeof window !== 'undefined') {
     if (uid.startsWith('psy_') && Array.isArray(window.PSY_QUESTIONS)) {
       q = window.PSY_QUESTIONS.find(x => x.uid === uid) || null;
+    } else if (uid.startsWith('gyneco_') && Array.isArray(window.GYNECO_QUESTIONS)) {
+      q = window.GYNECO_QUESTIONS.find(x => x.uid === uid) || null;
     } else if (Array.isArray(window.PEDIA_QUESTIONS)) {
       q = window.PEDIA_QUESTIONS.find(x => x.uid === uid) || null;
     }

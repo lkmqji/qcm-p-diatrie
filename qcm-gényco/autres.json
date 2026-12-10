@@ -1,0 +1,2360 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:31.022Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Autres",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1796921815241_4hi88cz",
+    "questions_count": 34
+  },
+  "questions": [
+    {
+      "id": "1.1",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288016,
+          "text": "Auscultation cardiaque non faite",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288017,
+          "text": "Toucher rectal non fait",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288018,
+          "text": "Examen des seins oublié",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 288019,
+          "text": "Examen des aires ganglionnaires oublié",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288020,
+          "text": "Mise à jour du FCU non faite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "20. Quelle insuffisance majeure comporte cet examen clinique : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "20. Quelle insuffisance majeure comporte cet examen clinique : (RJ)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58822,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 1",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.2",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288021,
+          "text": "Spanioménorrhée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288022,
+          "text": "Polyménorrhée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288023,
+          "text": "Cryptoménorrhée",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288024,
+          "text": "Hyperménorrhée",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 288025,
+          "text": "Aucune de ces propositions",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "21. Le trouble du cycle menstruel rapporté par la patiente correspond à : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "21. Le trouble du cycle menstruel rapporté par la patiente correspond à : (RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58823,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 2",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.3",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288026,
+          "text": "Une grossesse de 12 SA",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288027,
+          "text": "Un sarcome du corps utérin",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288028,
+          "text": "Une tumeur ovarienne",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288029,
+          "text": "Une tumeur desmoïde pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288030,
+          "text": " Un leiomyofibrome utérin",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "22. Quel diagnostic probable retenez vous en vous basant sur votre conclusion clinique : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "22. Quel diagnostic probable retenez vous en vous basant sur votre conclusion clinique : (RJ)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58824,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 3",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.4",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288031,
+          "text": "a",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288032,
+          "text": "a-b",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288033,
+          "text": "a-b-c",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288034,
+          "text": "a-b-d",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 288035,
+          "text": "a-b-d-e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "23. Quel facteur de risque principal identifiez-vous chez cette patiente : (RJ)\nA. son âge\nB. sa nulliparité\nC. son obésité\nD. son infertilité primaire\nE. son origine ethnique\n",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "23. Quel facteur de risque principal identifiez-vous chez cette patiente : (RJ)\nA. son âge\nB. sa nulliparité\nC. son obésité\nD. son infertilité primaire\nE. son origine ethnique\n",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58825,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 4",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.5",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288036,
+          "text": "Échographie pelvienne",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 288037,
+          "text": "Écho sonographie pelvienne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288038,
+          "text": "TDM pelvien",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288039,
+          "text": "IRM pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288040,
+          "text": "HyCoSy",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "24. Quel examen par échographie de première intention réalisez-vous pour étayer le diagnostic : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "24. Quel examen par échographie de première intention réalisez-vous pour étayer le diagnostic : (RJ)",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58826,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 5",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.6",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288041,
+          "text": "a-c",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 288042,
+          "text": "a-b-e",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288043,
+          "text": "a-c-e",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288044,
+          "text": "a-c-d",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288045,
+          "text": "a-e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "25. Pour étayer l'origine de cette pâleur cutanéo-muqueuse vous pratiquez ? (RJ)\nA. Hémogramme\nB. Myélogramme\nC. Ferritinine\nD. Transferrine\nE. Frottis sanguin\n",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "25. Pour étayer l'origine de cette pâleur cutanéo-muqueuse vous pratiquez ? (RJ)\nA. Hémogramme\nB. Myélogramme\nC. Ferritinine\nD. Transferrine\nE. Frottis sanguin\n",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58827,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 6",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.7",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288046,
+          "text": "2FIGO",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288047,
+          "text": "5FIGO",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288048,
+          "text": "3FIGO",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288049,
+          "text": "2-5FIGO",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 288050,
+          "text": "4FIGO",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "26. Un examen d'imagerie retrouve une tumeur bien limitée de 13 cm devant la cavité, vous la classez : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "26. Un examen d'imagerie retrouve une tumeur bien limitée de 13 cm devant la cavité, vous la classez : (RJ)",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58828,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 7",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.8",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288051,
+          "text": " Expectative dans l'attente de sa Ménopaus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288052,
+          "text": "Un traitement hormonal de trois mois par Agonistes de la LH-RH",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288053,
+          "text": "Une myomectomie simple",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 288054,
+          "text": "Une hystérectomie subtotale inter-annexielle",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288055,
+          "text": "Une hystérectomie totale avec conservation ovarienne",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "27. Quelle option thérapeutique vous parait licite ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "27. Quelle option thérapeutique vous parait licite ? (RJ)",
+      "sub_index": 8,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58829,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 8",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.9",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288056,
+          "text": "Une biopsie cervicale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288057,
+          "text": "Un FCU au mieux couplé à un test HPV-HR",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 288058,
+          "text": "Une électrocoagulation du col utérin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288059,
+          "text": "Une colposcopie d'emblée",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288060,
+          "text": "Une œstrogénothérapie locale à visée trophique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "28. Que proposez-vous devant la rougeur cervicale diffuse : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "28. Que proposez-vous devant la rougeur cervicale diffuse : (RJ)",
+      "sub_index": 9,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58830,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 9",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.10",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288061,
+          "text": "a-b-c-d-e",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 288062,
+          "text": "b-c-d",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288063,
+          "text": "b-c-d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288064,
+          "text": "b-d",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288065,
+          "text": "c-d",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "29. Parmi les complications courantes dans ce cas, vous retenez : (RJ)\nA. la dégénérescence kystique\nB. la pollakiurie\nC. la constipation\nD. l'infertilité\nE. la nécrobiose aseptique",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "29. Parmi les complications courantes dans ce cas, vous retenez : (RJ)\nA. la dégénérescence kystique\nB. la pollakiurie\nC. la constipation\nD. l'infertilité\nE. la nécrobiose aseptique",
+      "sub_index": 10,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58831,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 10",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.11",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288066,
+          "text": "IgM",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288067,
+          "text": "IgA",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288068,
+          "text": "IgG",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 288069,
+          "text": "IgE",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288070,
+          "text": "IgG+IgM",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "30. Quel type d'immunoglobuline est impliqué dans la destruction des hématies fœtales : (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "30. Quel type d'immunoglobuline est impliqué dans la destruction des hématies fœtales : (RJ)",
+      "sub_index": 11,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58832,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 11",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "1.12",
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": 1,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288071,
+          "text": "a-b-c",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288072,
+          "text": "b-c-d",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 288073,
+          "text": "a-c-d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288074,
+          "text": " c-d-e",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288075,
+          "text": "b-c-d-e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2026,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1904
+      },
+      "question": "31. Quels éléments orientent vers une tumeur ovarienne maligne : (RJ)\nA. Kyste uniloculaire, paroi fine, anéchogène de 9cm\nB. Masse complexe avec végétations endokystiques\nC. Ascite associée\nD. Masse solide 90% femme ménopausée\nE. Contenu hyperéchogène avec cône d'ombre",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "31. Quels éléments orientent vers une tumeur ovarienne maligne : (RJ)\nA. Kyste uniloculaire, paroi fine, anéchogène de 9cm\nB. Masse complexe avec végétations endokystiques\nC. Ascite associée\nD. Masse solide 90% femme ménopausée\nE. Contenu hyperéchogène avec cône d'ombre",
+      "sub_index": 12,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "null",
+      "original_id": 58833,
+      "clinical_case": "Une patiente âgée de 44 ans originaire de Jijel GOP0 (divorcée pour raison d'infertilité), de groupe sanguin AB Rhésus négatif, sans antécédents pathologiques notables se présente en consultation de gynécologie pour Syndrome de masse pelvienne( sensation de ventre lourd) accompagné d'un allongement de la période menstruelle, passant de 05 jours à 08 jours depuis 01 an, le tout associé à une asthénie profonde .\r\nExamen physique à j10 du Cycle : état général moyen, pãleur cutanéo-muqueuse+++, TA=9.5 / 6 mmHg, FC=100 bpm, T'=37°, Poids=60 kg pour une taille de1m60, la palpation sus - pubienne retrouve une masse ferme indolore, à contours bosselés simulant une grossesse de 03mois. Au spéculum: le col aspiré est le siège d'une rougeur diffuse avec petit saignement au contact, la muqueuse vaginale est humide et saine. Toucher vaginal associé au palper abdominal retrouve un col court ferme et fermé surmonté d'un corps globuleux très ferme bosselé indolore à la mobilisation dont la taille avoisine un utérus gravide de 12 SA, les culs-de-sac vaginaux sont libres et souples",
+      "display_title": "Question 1 - Question 12",
+      "question_year": 2026,
+      "native_case_id": 1904,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "null"
+    },
+    {
+      "id": "2.1",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279385,
+          "text": "Diabète gestationnel.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279386,
+          "text": " Intolérance au Glucose.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279387,
+          "text": "Diabète de type II.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279388,
+          "text": "Hyperinsulinisme",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279389,
+          "text": "Aucune pathologie.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Quel est le diagnostic ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quel est le diagnostic ? (RJ)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56873,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 1",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.2",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279390,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279391,
+          "text": "1.2.3.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279392,
+          "text": "1.2.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279393,
+          "text": "3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279394,
+          "text": "1.3.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Quelle conduite à tenir ? (RJ)\n1- Lettre en diabétologie.\n2- Glycémies pré et post prandiaux.\n3- Anti diabétiques oraux.\n4- Insuline.\n5- Régime diabétique.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quelle conduite à tenir ? (RJ)\n1- Lettre en diabétologie.\n2- Glycémies pré et post prandiaux.\n3- Anti diabétiques oraux.\n4- Insuline.\n5- Régime diabétique.",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56874,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 2",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.3",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279395,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279396,
+          "text": "1.2.3.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279397,
+          "text": "1.3.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279398,
+          "text": "3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279399,
+          "text": "1.3.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "À 32 SA la patiente se présente pour contractions utérines douloureuses irrégulières, vous réalisez ? (RJ)\n1- Echographie obstétrique.\n2- Hyperglycémie provoquée par voie orale.\n3- Echographie du col de l'utérus.\n4- FNS CRP.\n5- ECBU-PV.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "À 32 SA la patiente se présente pour contractions utérines douloureuses irrégulières, vous réalisez ? (RJ)\n1- Echographie obstétrique.\n2- Hyperglycémie provoquée par voie orale.\n3- Echographie du col de l'utérus.\n4- FNS CRP.\n5- ECBU-PV.",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56875,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 3",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.4",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279400,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279401,
+          "text": "1.2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279402,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279403,
+          "text": "1.2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279404,
+          "text": "1",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "• TA 135/85 \n• Chimie des urines G++,leuco+, nitrites-\n• Echo fœtus au 98ème percentile et hydramnios important /\n• Col à 17mm / doigtier souillé de sang.\n• ERCF CU régulières et bon relâchement intercalaire \n- Quel est votre diagnostic ? (RJ)\n1- Diabète déséquilibré.\n2- Menace d'accouchement prématuré.\n3- Atrésie de l'œsophage chez le fœtus.\n4- Hématome rétro placentaire.\n5- Infection urinaire.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "• TA 135/85 \n• Chimie des urines G++,leuco+, nitrites-\n• Echo fœtus au 98ème percentile et hydramnios important /\n• Col à 17mm / doigtier souillé de sang.\n• ERCF CU régulières et bon relâchement intercalaire \n- Quel est votre diagnostic ? (RJ)\n1- Diabète déséquilibré.\n2- Menace d'accouchement prématuré.\n3- Atrésie de l'œsophage chez le fœtus.\n4- Hématome rétro placentaire.\n5- Infection urinaire.",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56876,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 4",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.5",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279405,
+          "text": "1.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279406,
+          "text": "2.4.5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279407,
+          "text": "3.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279408,
+          "text": "2.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279409,
+          "text": "3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Quelle est votre conduite à tenir ? (RJ)\n1- Surveillance accouchement.\n2- Tocolyse et hospitalisation.\n3- Tocolyse en ambulatoire.\n4- Corticothérapie.\n5- Antibiothérapie.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quelle est votre conduite à tenir ? (RJ)\n1- Surveillance accouchement.\n2- Tocolyse et hospitalisation.\n3- Tocolyse en ambulatoire.\n4- Corticothérapie.\n5- Antibiothérapie.",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56877,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 5",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.6",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279410,
+          "text": "Menace d'accouchement prématuré.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279411,
+          "text": "Pyélonéphrite",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279412,
+          "text": "Listériose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279413,
+          "text": "Chorioamniotite",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279414,
+          "text": "Acidocétose diabétique compliquée.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "La patiente revient à 33 SA et 5j pour « liquide qui coule depuis 48h », l'examen retrouve une T 38.9°C, des CU régulières et le col est ouvert à deux doigts larges, nausées vomissements, Vous craignez une ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "La patiente revient à 33 SA et 5j pour « liquide qui coule depuis 48h », l'examen retrouve une T 38.9°C, des CU régulières et le col est ouvert à deux doigts larges, nausées vomissements, Vous craignez une ? (RJ)",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56878,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 6",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.7",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279415,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279416,
+          "text": "1.2.3.4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279417,
+          "text": "1.2.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279418,
+          "text": "1.3.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279419,
+          "text": "1.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Quels examens complémentaires ? (RJ)\n1- FNS.\n2- Enregistrement du rythme cardiaque fœtal.\n3- Echographie du col.\n4- CRP.\n5- Test à la fibronectine.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quels examens complémentaires ? (RJ)\n1- FNS.\n2- Enregistrement du rythme cardiaque fœtal.\n3- Echographie du col.\n4- CRP.\n5- Test à la fibronectine.",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56879,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 7",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.8",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279420,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279421,
+          "text": "1.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279422,
+          "text": "1.4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279423,
+          "text": "1.3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279424,
+          "text": "1.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Quelle est votre prise en charge ? (RJ)\n1- Antibiothérapie.\n2- Tocolyse.\n3- Corticothérapie.\n4- Accouchement rapide.\n5- Césarienne en urgence.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quelle est votre prise en charge ? (RJ)\n1- Antibiothérapie.\n2- Tocolyse.\n3- Corticothérapie.\n4- Accouchement rapide.\n5- Césarienne en urgence.",
+      "sub_index": 8,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56880,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 8",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.9",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279425,
+          "text": " C3G + aminosides.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279426,
+          "text": " C3G + aminosides + métronidazole.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279427,
+          "text": "C3G",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279428,
+          "text": "C1G",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279429,
+          "text": "C1G + aminosides.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Les antibiotiques prescrits sont ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Les antibiotiques prescrits sont ? (RJ)",
+      "sub_index": 9,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56881,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 9",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "2.10",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 2,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279430,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279431,
+          "text": "3.4.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279432,
+          "text": "3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279433,
+          "text": "2.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279434,
+          "text": "3.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1827
+      },
+      "question": "Après accouchement la fièvre persiste, vous craignez ? (RJ)\n1- Une embolie pulmonaire.\n2- Une thrombophlébite.\n3- Une endométrite.\n4- Abcès mammaire.\n5- Un abcès périnéal.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Après accouchement la fièvre persiste, vous craignez ? (RJ)\n1- Une embolie pulmonaire.\n2- Une thrombophlébite.\n3- Une endométrite.\n4- Abcès mammaire.\n5- Un abcès périnéal.",
+      "sub_index": 10,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56882,
+      "clinical_case": "G1P0,39 ans , IMC 32 enceinte de 9 SA, se présente avec un bilan \r\n• Glycémie à jeun : 1.28\r\n• Hb 11.9\r\n• Plaquettes 233000\r\n• Toxoplasmose+ \r\n• Rubéole +\r\n• VIH-",
+      "display_title": "Question 2 - Question 10",
+      "question_year": 2025,
+      "native_case_id": 1827,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.1",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279485,
+          "text": " D'une menace d'accouchement prématuré.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279486,
+          "text": "D'un hématome décidual basal.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279487,
+          "text": "D'un hématome décidual marginal.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279488,
+          "text": " D'un placenta praevia hémorragique.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279489,
+          "text": "Aucune réponse n'est juste.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "D'un hématome décidual marginal.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "D'un hématome décidual marginal.",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56893,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 1",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.2",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279490,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279491,
+          "text": "1.3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279492,
+          "text": "2.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279493,
+          "text": "2.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279494,
+          "text": "1.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Quelle sera votre conduite à tenir ? (RJ)\n1- Faire une échographie pelvienne.\n2- Réaliser une rupture large des membranes.\n3- Demander un taux de BHCG plasmatique.\n4- Faire un bilan biologique (groupage + FNS + bilan d'hémostase).\n5- Faire un ERCF.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quelle sera votre conduite à tenir ? (RJ)\n1- Faire une échographie pelvienne.\n2- Réaliser une rupture large des membranes.\n3- Demander un taux de BHCG plasmatique.\n4- Faire un bilan biologique (groupage + FNS + bilan d'hémostase).\n5- Faire un ERCF.",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56894,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 2",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.3",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279495,
+          "text": "1.2.5",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 279496,
+          "text": "1.2.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279497,
+          "text": "1.2.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279498,
+          "text": "1.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279499,
+          "text": "1.2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Parmi ces tableaux cliniques les quels sont compatibles avec les données cliniques de la patiente (RJ).\n1- Grossesse gémellaire avec lyse d'un jumeau.\n2- Grossesse molaire.\n3- Grossesse extra utérine.\n4- Rétention d'œuf mort.\n5- Grossesse hétérotopique.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Parmi ces tableaux cliniques les quels sont compatibles avec les données cliniques de la patiente (RJ).\n1- Grossesse gémellaire avec lyse d'un jumeau.\n2- Grossesse molaire.\n3- Grossesse extra utérine.\n4- Rétention d'œuf mort.\n5- Grossesse hétérotopique.",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56895,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 3",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.4",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279500,
+          "text": "1.3.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279501,
+          "text": "3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279502,
+          "text": "1.2.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279503,
+          "text": "1.2.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279504,
+          "text": "3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Échographie pelvienne :\nUtérus augmente de volume de 120/98 mm avec image hétérogène en son sein sans écho embryonnaire, image latéro-utérine droite anéchogène arrondie de 45mm, pas d'épanchement pelvien le BHCG à 560 000 UI \nHb : 11.5g/dl, plaquettes : 305000, TP : 100%, fibrogène à 04 g, groupage A Rh positif.\nQu'elle sera votre attitude ?(RJ).\n1- Hospitalisation de la patiente.\n2- Réaliser un bilan thyroïdien.\n3- Marqueurs tumoraux.\n4- Faire un téléthorax.\n5- Consultation de pré anesthésie.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Échographie pelvienne :\nUtérus augmente de volume de 120/98 mm avec image hétérogène en son sein sans écho embryonnaire, image latéro-utérine droite anéchogène arrondie de 45mm, pas d'épanchement pelvien le BHCG à 560 000 UI \nHb : 11.5g/dl, plaquettes : 305000, TP : 100%, fibrogène à 04 g, groupage A Rh positif.\nQu'elle sera votre attitude ?(RJ).\n1- Hospitalisation de la patiente.\n2- Réaliser un bilan thyroïdien.\n3- Marqueurs tumoraux.\n4- Faire un téléthorax.\n5- Consultation de pré anesthésie.",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56896,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 4",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.5",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279505,
+          "text": "D'une rupture du kyste hémorragique.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279506,
+          "text": "D'un avortement en cours hémorragique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279507,
+          "text": "D'un avortement molaire hémorragique.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279508,
+          "text": "D'une GEU rompue.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279509,
+          "text": "D'une lyse précoce d'une grossesse intra utérine.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Quelques heures plus tard la patiente présente des métrorragies abondantes avec signes périphériques de choc.\nToucher vaginal : col post, long, mou et ouvert à l'OCI, MTR abondantes mêlées à des vésicules.\nIl s'agit ? (RJ).",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Quelques heures plus tard la patiente présente des métrorragies abondantes avec signes périphériques de choc.\nToucher vaginal : col post, long, mou et ouvert à l'OCI, MTR abondantes mêlées à des vésicules.\nIl s'agit ? (RJ).",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56897,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 5",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.6",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279510,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279511,
+          "text": "1.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279512,
+          "text": "1.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279513,
+          "text": "2.3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279514,
+          "text": "1.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Qu'elle sera votre conduite à tenir ? (Rj).\n1- Remplissage vasculaire.\n2- Réaliser une laparotomie en urgence.\n3- Réaliser une hystérectomie d'hémostase.\n4- Faire un curetage aspiratif échoguidé.\n5- Admettre une perfusion de synthronon.",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Qu'elle sera votre conduite à tenir ? (Rj).\n1- Remplissage vasculaire.\n2- Réaliser une laparotomie en urgence.\n3- Réaliser une hystérectomie d'hémostase.\n4- Faire un curetage aspiratif échoguidé.\n5- Admettre une perfusion de synthronon.",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56898,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 6",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.7",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279515,
+          "text": "Un choriocarcinome.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279516,
+          "text": "Un résidu molaire.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279517,
+          "text": "Une mole invasive.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279518,
+          "text": "Une grossesse intercurrente.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279519,
+          "text": "Des suites molaires défavorables.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "02 jours après, la patiente sort contre avis médical.\n03 mois plus tard elle reconsulte vu la réapparition de métrorragies avec réascensionne du taux de BHCG.\nQuel est le premier diagnostic à éliminer ? (RJ).",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "02 jours après, la patiente sort contre avis médical.\n03 mois plus tard elle reconsulte vu la réapparition de métrorragies avec réascensionne du taux de BHCG.\nQuel est le premier diagnostic à éliminer ? (RJ).",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56899,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 7",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.8",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279520,
+          "text": " Faire une échographie pelvienne.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 279521,
+          "text": "Faire une hystéroscopie diagnostique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279522,
+          "text": "Réaliser un curetage.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279523,
+          "text": "Faire une IRM pelvienne.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279524,
+          "text": "Faire un scanner thoracique.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "Qu'elle sera votre attitude ?(RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "Qu'elle sera votre attitude ?(RJ)",
+      "sub_index": 8,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56900,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 8",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.9",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279525,
+          "text": "Curetage aspiratif car risque de tumeurs trophoblastiques gestationnelles.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279526,
+          "text": " Perfusion de syntocinon.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279527,
+          "text": "Administration de prostaglandines.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279528,
+          "text": "Surveillance de la grossesse.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279529,
+          "text": "Injection de méthotréxate.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "L'échographie pelvienne objective : présence d'un sac gestationnel en intra utérin avec un embryon vivant en son sein AC +correspondant à 07 semaines de grossesse.\nQuelle sera votre attitude ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "L'échographie pelvienne objective : présence d'un sac gestationnel en intra utérin avec un embryon vivant en son sein AC +correspondant à 07 semaines de grossesse.\nQuelle sera votre attitude ? (RJ)",
+      "sub_index": 9,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56901,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 9",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": "3.10",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 3,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279530,
+          "text": "De volume normal.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279531,
+          "text": "Qu'il est augmenté de taille comme un mois de grossesse.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279532,
+          "text": " Qu'il est augmenté de taille comme deux mois de grossesse.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279533,
+          "text": "Qu'il est augmenté de taille comme trois mois de grossesse.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279534,
+          "text": "Qu'il dépasse l'ombilic.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": 1829
+      },
+      "question": "La taille d'une Pamplemousse de l'utérus signifie qu'il est ? (RJ)",
+      "course_id": 1328,
+      "has_media": false,
+      "statement": "La taille d'une Pamplemousse de l'utérus signifie qu'il est ? (RJ)",
+      "sub_index": 10,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " ",
+      "original_id": 56902,
+      "clinical_case": "Madame F.S âgée de 40 originaire et demeurant à Boussaada de passage sur Alger sans profession, mariée depuis 15 ans sous contraception dite naturelle, consulte pour troubler du cycle menstruel depuis quelques mois.\r\nL’examen clinique chez la patiente objective : bon état général, apyrétique, eupnéique, TA : 14/10 mmhg, poids 90kg, taille : 1m59, T° : 37.2°,OMI : +++, Ex. des seins sans particularités.\r\nExamen sous spéculum: col violacé, MTR d'origine endo-utérinée de petite abondance.\r\nToucher vaginal combiné au palpé abdominal: col post, long mou admettant le doigt à l'OCE, OCI fermé surmonté d'un utérus ramolli globuleux de la taille d'une pomplemousse, CDS latéral droit comblé par une masse rénitente d'environ 4cm de diamètre.",
+      "display_title": "Question 3 - Question 10",
+      "question_year": 2025,
+      "native_case_id": 1829,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p> </p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279126,
+          "text": "Sommet mal fléchi, synciput, le sous-occipito-frontal.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279127,
+          "text": "ommet mal fléchi, lambda, le sous-occipito-bregmatique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279128,
+          "text": "Face, menton, le présterno-syncipital.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 284572,
+          "text": "Front, Bregma, l’occipito-frontal.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 284573,
+          "text": "Siège complet, sacrum, le sacro prétibial.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": null
+      },
+      "question": "Choisir la correspondance juste entre :  la présentation, son repère et son diamètre d’engagement : (RJ)",
+      "course_id": 1328,
+      "has_media": true,
+      "statement": "Choisir la correspondance juste entre :  la présentation, son repère et son diamètre d’engagement : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A- Faux, Sommet bien fléchi - Lambda - Sous-occipito-bregmatique.C- Faux, Face - Menton - Sous-mento-bregmatique D- Faux, Front, Bregma - Syncipito-mentonnier ",
+      "original_id": 56823,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1761911121.5524.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(230, 0, 0);\">A- Faux,</strong> Sommet bien fléchi - Lambda - Sous-occipito-bregmatique.</p><p><strong style=\"color: rgb(230, 0, 0);\">C- Faux,</strong> Face - Menton - Sous-<strong>mento</strong>-bregmatique&nbsp;</p><p><strong style=\"color: rgb(230, 0, 0);\">D- Faux,</strong> Front, Bregma - Syncipito-mentonnier&nbsp;</p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262262,
+          "text": "(abc)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262263,
+          "text": "(cde)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262264,
+          "text": "(bcd)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 262265,
+          "text": "(ade)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262266,
+          "text": "(abcde)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Autres",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 1328,
+        "native_case_id": null
+      },
+      "question": "Diagnostic évoquée devant une douleur pelvienne droite aigue latéralisée à droite au T1 : (RJ)\na. GEU\nb. Corps jaune hémorragique\nc. Torsion ovarienne\nd. Sigmoïdite\ne. Mole hydatiforme",
+      "course_id": 1328,
+      "has_media": true,
+      "statement": "Diagnostic évoquée devant une douleur pelvienne droite aigue latéralisée à droite au T1 : (RJ)\na. GEU\nb. Corps jaune hémorragique\nc. Torsion ovarienne\nd. Sigmoïdite\ne. Mole hydatiforme",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "D- Vrai, La sigmoïdite diverticulaire peut être responsable d'une douleur pelvienne. ",
+      "original_id": 53337,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1739298332.3802.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">D- Vrai,</strong> La sigmoïdite diverticulaire peut être responsable d'une douleur pelvienne. </p><p><br></p>"
+    }
+  ]
+}

@@ -20,6 +20,17 @@ export function resolveAiModuleContext(question = null) {
     };
   }
 
+  if (modId === 'gynecologie_5') {
+    return {
+      moduleId: 'gynecologie_5',
+      moduleName: 'Gynécologie - Obstétrique',
+      specialtyTitle: 'gynécologie et obstétrique',
+      tutorTitle: 'Tuteur IA Gynécologie',
+      defaultChapter: 'Gynécologie Générale',
+      populationContext: "les données cliniques, l'âge gestationnel (SA), les classifications (FIGO, Bishop) et les dépistages"
+    };
+  }
+
   const title = (modMeta && modMeta.title) ? modMeta.title : 'Pédiatrie & Chirurgie Pédiatrique';
   const shortName = modId === 'pediatrie' ? 'Pédiatrie' : title;
   return {

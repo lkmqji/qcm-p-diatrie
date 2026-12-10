@@ -5707,6 +5707,12 @@ body.modal-open .arena-ai-floating-btn {
   border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
+.session-module-pill.mod-gyneco {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
 .lesson-module-pills .course-pill-btn {
   font-size: 0.72rem;
   padding: 3px 9px;
@@ -12756,6 +12762,7 @@ body.arena-zen-mode .arena-top-bar {
                   <button type="button" class="course-pill-btn" data-mod="all">Tous</button>
                   <button type="button" class="course-pill-btn active" data-mod="pediatrie">Pédiatrie</button>
                   <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie</button>
+                  <button type="button" class="course-pill-btn" data-mod="gynecologie_5">Gynécologie</button>
                 </div>
               </div>
               <div class="lesson-distribution-list" id="lesson-distribution-container">
@@ -12772,9 +12779,10 @@ body.arena-zen-mode .arena-top-bar {
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                   <div class="course-tracker-pills lesson-module-pills" id="lesson-matrix-module-filter">
-                    <button type="button" class="course-pill-btn" data-mod="all">Tous (55)</button>
+                    <button type="button" class="course-pill-btn" data-mod="all">Tous (100)</button>
                     <button type="button" class="course-pill-btn active" data-mod="pediatrie">Pédiatrie (35)</button>
-                    <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie (20)</button>
+                    <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie (22)</button>
+                    <button type="button" class="course-pill-btn" data-mod="gynecologie_5">Gynécologie (43)</button>
                   </div>
                   <div class="heatmap-legend lesson-matrix-legend">
                     <span class="legend-label">0h</span>
@@ -12802,7 +12810,8 @@ body.arena-zen-mode .arena-top-bar {
               <div class="course-tracker-pills lesson-module-pills" id="lesson-summary-module-filter">
                 <button type="button" class="course-pill-btn" data-mod="all">Tous les cours</button>
                 <button type="button" class="course-pill-btn active" data-mod="pediatrie">Pédiatrie (35)</button>
-                <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie (20)</button>
+                <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie (22)</button>
+                <button type="button" class="course-pill-btn" data-mod="gynecologie_5">Gynécologie (43)</button>
               </div>
             </div>
             <div class="lesson-table-container" id="lesson-summary-table-container">
@@ -12821,6 +12830,7 @@ body.arena-zen-mode .arena-top-bar {
                 <button type="button" class="course-pill-btn" data-mod="all">Tous les cours</button>
                 <button type="button" class="course-pill-btn active" data-mod="pediatrie">Pédiatrie</button>
                 <button type="button" class="course-pill-btn" data-mod="psychiatrie">Psychiatrie</button>
+                <button type="button" class="course-pill-btn" data-mod="gynecologie_5">Gynécologie</button>
               </div>
             </div>
             <div class="lesson-sessions-list" id="lesson-sessions-list">
@@ -13597,9 +13607,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.7.9</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.0</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.7.9</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.0</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>

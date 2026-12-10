@@ -93,6 +93,9 @@ function getModuleDisplayMeta(modId) {
   if (modId === 'psychiatrie' || modId === 'psychiatrie_5') {
     return { title: found?.title || 'Psychiatrie', shortTitle: 'Psy', pillClass: 'mod-psy' };
   }
+  if (modId === 'gynecologie_5') {
+    return { title: found?.title || 'Gynécologie', shortTitle: 'Gynéco', pillClass: 'mod-gyneco' };
+  }
   if (modId === 'pediatrie') {
     return { title: found?.title || 'Pédiatrie', shortTitle: 'Pédia', pillClass: 'mod-pedia' };
   }
@@ -124,9 +127,13 @@ function buildLessonQcmMasteryMap(modId) {
   if (modId === activeModId) {
     questions = Array.isArray(appState.allQuestions) ? appState.allQuestions : [];
   } else if (typeof window !== 'undefined') {
-    questions = (modId === 'psychiatrie' || modId === 'psychiatrie_5')
-      ? (window.PSY_QUESTIONS || [])
-      : (window.PEDIA_QUESTIONS || []);
+    if (modId === 'psychiatrie' || modId === 'psychiatrie_5') {
+      questions = window.PSY_QUESTIONS || [];
+    } else if (modId === 'gynecologie_5') {
+      questions = window.GYNECO_QUESTIONS || [];
+    } else {
+      questions = window.PEDIA_QUESTIONS || [];
+    }
   }
   const statsObj = readLessonModuleStats(modId);
 
@@ -694,6 +701,7 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
 
   const pediaChs = ((typeof window !== 'undefined' && window.PEDIA_CHAPTERS) || appState.allChapters || []).map(c => ({ ...c, moduleId: 'pediatrie', moduleTitle: 'Pédiatrie' }));
   const psyChs = ((typeof window !== 'undefined' && window.PSY_CHAPTERS) || []).map(c => ({ ...c, moduleId: 'psychiatrie', moduleTitle: 'Psychiatrie' }));
+  const gynecoChs = ((typeof window !== 'undefined' && window.GYNECO_CHAPTERS) || []).map(c => ({ ...c, moduleId: 'gynecologie_5', moduleTitle: 'Gynécologie' }));
 
   let displayChapters = [];
   if (filterMod === 'pediatrie') {
@@ -702,12 +710,15 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
   } else if (filterMod === 'psychiatrie') {
     displayChapters = psyChs;
     if (titleEl) titleEl.textContent = `Couverture Psychiatrie (${psyChs.length} Chapitres)`;
+  } else if (filterMod === 'gynecologie_5') {
+    displayChapters = gynecoChs;
+    if (titleEl) titleEl.textContent = `Couverture Gynécologie (${gynecoChs.length} Chapitres)`;
   } else if (filterMod !== 'all') {
     const activeMod = findModuleById(filterMod);
     displayChapters = (appState.allChapters || []).map(c => ({ ...c, moduleId: filterMod, moduleTitle: activeMod?.title || filterMod }));
     if (titleEl) titleEl.textContent = `Couverture ${activeMod?.title || filterMod} (${displayChapters.length} Chapitres)`;
   } else {
-    displayChapters = [...pediaChs, ...psyChs];
+    displayChapters = [...pediaChs, ...psyChs, ...gynecoChs];
     if (titleEl) titleEl.textContent = `Couverture du Programme (${displayChapters.length} Chapitres)`;
   }
 
@@ -802,6 +813,15 @@ function renderLessonChaptersMatrix(filterMod = lessonMatrixModuleFilter) {
         </div>
         <div class="matrix-group-badges">
           ${psyChs.map((ch, idx) => renderChapterBadge(ch, idx)).join('')}
+        </div>
+      </div>
+      <div class="matrix-module-group" style="margin-top:14px;">
+        <div class="matrix-group-title">
+          <span class="session-module-pill mod-gyneco">Gynécologie</span>
+          <span>Programme Gynécologie (${gynecoChs.length} cours)</span>
+        </div>
+        <div class="matrix-group-badges">
+          ${gynecoChs.map((ch, idx) => renderChapterBadge(ch, idx)).join('')}
         </div>
       </div>
     `;

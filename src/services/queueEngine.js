@@ -59,12 +59,14 @@ let lastQuestionsListRef = null;
 let globalQuestionsIndexMap = null;
 let globalPediaRef = null;
 let globalPsyRef = null;
+let globalGynecoRef = null;
 let globalDatasetsRef = null;
 
 export function invalidateGlobalQuestionsIndex() {
   globalQuestionsIndexMap = null;
   globalPediaRef = null;
   globalPsyRef = null;
+  globalGynecoRef = null;
   globalDatasetsRef = null;
 }
 
@@ -72,12 +74,14 @@ function ensureGlobalQuestionsIndex() {
   if (typeof window === 'undefined') return null;
   const pedia = Array.isArray(window.PEDIA_QUESTIONS) ? window.PEDIA_QUESTIONS : null;
   const psy = Array.isArray(window.PSY_QUESTIONS) ? window.PSY_QUESTIONS : null;
+  const gyneco = Array.isArray(window.GYNECO_QUESTIONS) ? window.GYNECO_QUESTIONS : null;
   const extra = (window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') ? window.MODULE_DATASETS : null;
 
   if (
     globalQuestionsIndexMap &&
     globalPediaRef === pedia &&
     globalPsyRef === psy &&
+    globalGynecoRef === gyneco &&
     globalDatasetsRef === extra
   ) {
     return globalQuestionsIndexMap;
@@ -96,6 +100,12 @@ function ensureGlobalQuestionsIndex() {
       if (q && q.uid) map.set(q.uid, q);
     }
   }
+  if (gyneco) {
+    for (let i = 0; i < gyneco.length; i++) {
+      const q = gyneco[i];
+      if (q && q.uid) map.set(q.uid, q);
+    }
+  }
   if (extra) {
     for (const ds of Object.values(extra)) {
       if (ds && Array.isArray(ds.questions)) {
@@ -110,6 +120,7 @@ function ensureGlobalQuestionsIndex() {
   globalQuestionsIndexMap = map;
   globalPediaRef = pedia;
   globalPsyRef = psy;
+  globalGynecoRef = gyneco;
   globalDatasetsRef = extra;
   return map;
 }
@@ -151,7 +162,7 @@ export function hydrateNote(note, questionsList = []) {
   const resolvedMod = resolveModuleIdForQuestionUid(note.questionUid, getActiveModuleId());
   const defaultChapter = resolvedMod === 'psychiatrie'
     ? 'Psychiatrie Générale'
-    : 'Pédiatrie Générale';
+    : (resolvedMod === 'gynecologie_5' ? 'Gynécologie Générale' : 'Pédiatrie Générale');
 
   if (!q) {
     return {
@@ -341,7 +352,9 @@ export class QueueEngine {
           ? (q.croq_answer || '')
           : (q.options || []).filter(o => o.is_correct).map(o => `${o.letter}. ${o.text}`).join(' | ');
 
-        const defaultChap = activeMod === 'psychiatrie' ? 'Psychiatrie Générale' : 'Pédiatrie Générale';
+        const defaultChap = activeMod === 'psychiatrie'
+          ? 'Psychiatrie Générale'
+          : (activeMod === 'gynecologie_5' ? 'Gynécologie Générale' : 'Pédiatrie Générale');
         const chapTitle = q.chapterTitle || defaultChap;
         const expText = (q.explanation && q.explanation.trim())
           ? q.explanation.trim()
@@ -1327,7 +1340,7 @@ ${expText}`;
     this.saveState();
     const modIds = typeof getBackupModuleIds === 'function'
       ? getBackupModuleIds()
-      : ['pediatrie', 'psychiatrie'];
+      : ['pediatrie', 'psychiatrie', 'gynecologie_5'];
 
     const readJsonKey = (key, fallback) => {
       try {

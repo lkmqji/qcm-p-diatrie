@@ -1,0 +1,2478 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:09.123Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Cycle menstruel normal et anomalies",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792175870990_z556tg9",
+    "questions_count": 36
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 331909,
+          "text": "1+2+3+ 4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 331910,
+          "text": "1+2+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 331911,
+          "text": "1+2+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 331912,
+          "text": "1+3+4",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 331913,
+          "text": "2+3+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes, laquelle ou lesquelles sont exactes ? (Cocher la réponse juste)\na. L'ovulation survient environ 34 à 36 heures après le début du pic de LH.\nb. Le pic de LH est déclenché par un rétrocontrôle négatif de l'estradiol.\nc. La durée de la phase lutéale est relativement constante, environ 14 jours.\nd. La sécrétion de progestérone par le corps jaune dépend de la LH.\ne. Le taux de FSH est maximal en milieu de phase lutéale.",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Parmi les propositions suivantes, laquelle ou lesquelles sont exactes ? (Cocher la réponse juste)\na. L'ovulation survient environ 34 à 36 heures après le début du pic de LH.\nb. Le pic de LH est déclenché par un rétrocontrôle négatif de l'estradiol.\nc. La durée de la phase lutéale est relativement constante, environ 14 jours.\nd. La sécrétion de progestérone par le corps jaune dépend de la LH.\ne. Le taux de FSH est maximal en milieu de phase lutéale.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1. vrai, car l'ovulation survient environ 34 à 36 heures après le début du pic sécrétoire de LH.2. faux, car le pic pré-ovulatoire de LH est déclenché par un rétrocontrôle positif (et non négatif) exercé par des taux élevés d'œstradiol (> 200 pg/mL) maintenus pendant au moins 48 heures en fin de phase folliculaire.3. vrai, car la durée de la phase lutéale est constante et fixe à 14 jours (liée à la durée de vie physiologique du corps jaune), quelle que soit la durée totale du cycle menstruel.4. vrai, car la transformation du follicule de De Graaf déhiscent en corps jaune et la stimulation de sa sécrétion de progestérone dépendent de la LH.5. faux, car le taux de FSH est bas en milieu de phase lutéale sous l'effet du rétrocontrôle négatif exercé par la progestérone, l'œstradiol et l'inhibine A ; la FSH est à son niveau maximal en début de phase folliculaire (recrutement) et lors du pic pré-ovulatoire. Supposition utile :) La fixité de la phase lutéale à 14 jours est la règle fondamentale permettant de calculer la date d'ovulation quel que soit le rythme du cycle (Jour d'ovulation = Longueur du cycle - 14 jours). Sur le plan biologique, la sécrétion maximale de progestérone par le corps jaune se situe au 8e jour post-ovulatoire (J21 d'un cycle de 28 jours), constituant le moment idéal pour doser la progestéronémie et confirmer le caractère ovulatoire du cycle.",
+      "original_id": 67982,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1794757695.1564.svg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(31, 174, 91);\">1. vrai,</strong> car l'ovulation survient environ 34 à 36 heures après le début du pic sécrétoire de LH.</p><p><strong style=\"color: rgb(229, 72, 58);\">2. faux,</strong> car le pic pré-ovulatoire de LH est déclenché par un rétrocontrôle <strong>positif</strong> (et non négatif) exercé par des taux élevés d'œstradiol (&gt; 200 pg/mL) maintenus pendant au moins 48 heures en fin de phase folliculaire.</p><p><strong style=\"color: rgb(31, 174, 91);\">3. vrai,</strong> car la durée de la phase lutéale est constante et fixe à 14 jours (liée à la durée de vie physiologique du corps jaune), quelle que soit la durée totale du cycle menstruel.</p><p><strong style=\"color: rgb(31, 174, 91);\">4. vrai,</strong> car la transformation du follicule de De Graaf déhiscent en corps jaune et la stimulation de sa sécrétion de progestérone dépendent de la LH.</p><p><strong style=\"color: rgb(229, 72, 58);\">5. faux,</strong> car le taux de FSH est bas en milieu de phase lutéale sous l'effet du rétrocontrôle négatif exercé par la progestérone, l'œstradiol et l'inhibine A ; la FSH est à son niveau maximal en début de phase folliculaire (recrutement) et lors du pic pré-ovulatoire.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :)</strong><span style=\"color: rgb(124, 58, 237);\"> La fixité de la phase lutéale à 14 jours est la règle fondamentale permettant de calculer la date d'ovulation quel que soit le rythme du cycle (Jour d'ovulation = Longueur du cycle - 14 jours). Sur le plan biologique, la sécrétion maximale de progestérone par le corps jaune se situe au 8e jour post-ovulatoire (J21 d'un cycle de 28 jours), constituant le moment idéal pour doser la progestéronémie et confirmer le caractère ovulatoire du cycle.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Residanat 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 329215,
+          "text": "L'inhibine B est sécrétée par les cellules de la granulosa et freine la FSH.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 329216,
+          "text": "La progestérone exerce un rétrocontrôle négatif sur LH et FSH.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 329217,
+          "text": "L'inhibine A est sécrétée par le corps jaune.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 329218,
+          "text": "Les androgènes thécaux participent à la synthèse d'estradiol.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 329219,
+          "text": "La GnRH est sécrétée de manière continue par l'hypothalamus.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Residanat 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Concernant les effets hormonaux sur le cycle menstruel : (Cocher la réponse fausse)",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Concernant les effets hormonaux sur le cycle menstruel : (Cocher la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_2_1_img_0.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_2_1_img_1.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A.Vrai, l’inhibine B est une hormone peptidique produite par les cellules de la granulosa des follicules en croissance. Elle exerce un rétrocontrôle négatif sur la sécrétion de FSH par l'antéhypophyse.﻿﻿B.Vrai, En phase lutéale, le corps jaune sécrète de la progestérone (et des œstrogènes) qui exercent un rétrocontrôle négatif sur l'axe hypothalamo-hypophysaire, inhibant la sécrétion de LH et de FSH.Ce mécanisme empêche le développement de nouveaux follicules pendant la phase lutéale.C.Vrai, L'inhibine A est produite par le follicule pré-ovulatoire puis par le corps jaune. Elle est le marqueur de la phase lutéale et joue un rôle dans le rétrocontrôle négatif de la FSH.D.Vrai, les cellules de la thèque interne produisent des androgènes (sous l'effet de la LH), qui sont ensuite aromatisés en œstradiol par les cellules de la granulosa (sous l'effet de la FSH).E.Faux, la GnRH est sécrétée de manière pulsatile (et non continue) par les neurones hypothalamiques.Cette hormone commande la sécrétion de FSH (Hormone Folliculo-Stimulante) et de LH (Hormone Lutéinisante) par I'hypophyse.",
+      "original_id": 67425,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">A.Vrai, </strong><strong style=\"color: rgb(161, 0, 0);\">l’inhibine B </strong>est une hormone peptidique produite par les <strong>cellules de la granulosa</strong> des follicules en croissance. Elle exerce un <strong>rétrocontrôle négatif</strong> sur la sécrétion de <span style=\"color: rgb(107, 36, 178);\">FSH</span> par l'antéhypophyse.</p><p><span style=\"background-color: rgb(255, 235, 204);\"><span class=\"ql-cursor\">﻿﻿</span></span></p><p><strong style=\"color: rgb(0, 138, 0);\">B.Vrai, </strong>En phase lutéale, le corps jaune sécrète de la <strong style=\"background-color: rgb(255, 255, 204);\">progestérone</strong> (et des œstrogènes) qui exercent un <strong>rétrocontrôle négatif</strong> sur <u>l'axe hypothalamo-hypophysaire</u>, inhibant la sécrétion de <span style=\"color: rgb(0, 71, 178);\">LH</span> et de <span style=\"color: rgb(107, 36, 178);\">FSH</span>.</p><p>Ce mécanisme empêche le développement de nouveaux follicules pendant la phase lutéale.</p><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">C.Vrai, </strong><strong style=\"color: rgb(178, 107, 0);\">L'inhibine A</strong> est produite par le <strong>follicule pré-ovulatoire </strong>puis par le <strong>corps jaune</strong>. Elle est le <span style=\"background-color: rgb(255, 235, 204);\">marqueur de la phase lutéale </span>et joue un rôle dans le rétrocontrôle négatif de la FSH.</p><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">D.Vrai, </strong>les cellules de la thèque interne produisent des <strong>androgènes</strong> (sous l'effet de la <span style=\"color: rgb(0, 71, 178);\">LH</span>), qui sont ensuite aromatisés en œstradiol par les cellules de la granulosa (sous l'effet de la <span style=\"color: rgb(107, 36, 178);\">FSH</span>).</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">E.Faux</strong>, la GnRH est sécrétée de <strong style=\"background-color: rgb(255, 255, 102);\">manière pulsatile</strong> (et non continue) par les neurones <strong>hypothalamiques</strong>.</p><p>Cette hormone commande la sécrétion de <strong style=\"color: rgb(107, 36, 178);\">FSH</strong> (Hormone Folliculo-Stimulante) et de <strong style=\"color: rgb(0, 71, 178);\">LH</strong> (Hormone Lutéinisante) par I'hypophyse.<img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_2_1_img_0.webp\"></p><p><br></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_2_1_img_1.webp\"></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 287941,
+          "text": "a-b-c-d-e",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 287942,
+          "text": "a-b-e",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 287943,
+          "text": "b-c-e",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 287944,
+          "text": "a-b-c-d",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 287945,
+          "text": "a-b-d-e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "5. Concernant les effets hormonaux sur le cycle menstruel ? (RJ)\nA. L'inhibine B est sécrétée par les cellules de la granulosa et freine la FSH\nB. La progestérone exerce un rétrocontrôle négatif sur LH et FSH\nC. L'inhibine A est sécrétée par le corps jaune\nD. Les androgènes thécaux participent à la synthèse d'estradiol\nE. La GnRH est sécrétée de manière continue par l'hypothalamus",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "5. Concernant les effets hormonaux sur le cycle menstruel ? (RJ)\nA. L'inhibine B est sécrétée par les cellules de la granulosa et freine la FSH\nB. La progestérone exerce un rétrocontrôle négatif sur LH et FSH\nC. L'inhibine A est sécrétée par le corps jaune\nD. Les androgènes thécaux participent à la synthèse d'estradiol\nE. La GnRH est sécrétée de manière continue par l'hypothalamus",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : L'inhibine B est sécrétée par les cellules de la granulosa pendant la phase folliculaire et freine spécifiquement la sécrétion de FSH via un rétrocontrôle négatif.B. VRAI : La progestérone (ainsi que les œstrogènes) exerce un puissant rétrocontrôle négatif sur la sécrétion de LH et de FSH par l'hypophyse et l'hypothalamus, surtout pendant la phase lutéale.C. VRAI : L'inhibine A est principalement sécrétée par le corps jaune fonctionnel pendant la phase lutéale et aide à maintenir le rétrocontrôle négatif sur la FSH.D. VRAI : Sous stimulation par la LH, les cellules thécales produisent des androgènes, qui sont ensuite convertis en œstradiol par les cellules de la granulosa sous l'action de la FSH E. FAUX : La GnRH est sécrétée de manière pulsatile et non continue. Une sécrétion continue est anormale et entraîne une désensibilisation, pas une régulation normale du cycle.",
+      "original_id": 58807,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1766159236.4271.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L'inhibine B est sécrétée par les cellules de la granulosa pendant la phase folliculaire et freine spécifiquement la sécrétion de FSH via un <span style=\"color: rgb(255, 153, 0);\">rétrocontrôle négatif.</span></p><p><br></p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La progestérone (ainsi que les œstrogènes) exerce un puissant rétrocontrôle négatif sur la sécrétion de LH et de FSH par l'hypophyse et l'hypothalamus, surtout pendant la phase lutéale.</p><p><br></p><p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L'inhibine A est principalement sécrétée par le <span style=\"color: rgb(230, 0, 0);\">corps jaune fonctionnel </span>pendant la phase lutéale et aide à maintenir le rétrocontrôle négatif sur la FSH.</p><p><br></p><p>D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Sous stimulation par la LH, les cellules thécales produisent des <span style=\"color: rgb(107, 36, 178);\">androgènes</span>, qui sont ensuite convertis en œstradiol par les cellules de la granulosa sous l'action de la FSH </p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : La GnRH est sécrétée de manière <strong style=\"color: rgb(230, 0, 0);\">pulsatile</strong> et non continue. </p><p>Une sécrétion continue est anormale et entraîne une désensibilisation, pas une régulation normale du cycle.</p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279645,
+          "text": "Des menstruations peuvent survenir sans ovulation.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279646,
+          "text": "L’hypothyroïdie peut être associée à une fluctuation de l’hormone lutéinisante.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279647,
+          "text": "Un pic de LH peut se produire sans ovulation.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279648,
+          "text": "Le pic de LH survient 24 à 36h avant l’ovulation.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279649,
+          "text": "Le LH est secrété par l’hypophyse postérieure.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Lors du cycle menstruel : RF",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Lors du cycle menstruel : RF",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_4_3_img_0.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_4_3_img_1.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. VRAI – Des menstruations peuvent survenir sans ovulation (cycles anovulatoires). Dans ce cas, il n’y a pas de corps jaune, mais la chute des oestrogènes suffit à déclencher un saignement dit « pseudo-menstruel ».B. VRAI – L’hypothyroïdie perturbe l’axe hypothalamo-hypophyso-ovarien, ce qui peut entraîner une fluctuation de la sécrétion de LH et parfois une anovulation : > la baisse de T3 et T4entraîne une augmentation de la TRH (hormone hypothalamique) qui stimule non seulement la TSH, mais aussi la prolactine. ET une hyperprolactinémie inhibe la sécrétion pulsatile de GnRH, donc moins de LH et FSH . C. VRAI – Un pic de LH peut survenir sans ovulation, notamment si le follicule ne rompt pas (syndrome du follicule lutéinisé non rompu).D. VRAI – Le pic de LH précède l’ovulation de 24 à 36 heures, c’est le signe hormonal déclencheur de la libération de l’ovocyte.E. FAUX – La LH est sécrétée par l’hypophyse antérieure ( adenohypophyse ) pas postérieure. L’hypophyse postérieure sécrète l’ocytocine et l’ADH. ",
+      "original_id": 56925,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> – Des <strong>menstruations peuvent survenir sans ovulation</strong> (cycles anovulatoires). Dans ce cas, il n’y a pas de corps jaune, mais <span style=\"background-color: rgb(255, 255, 204);\">la chute des oestrogènes</span> suffit à déclencher un saignement dit « pseudo-menstruel ».</p><p>B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> – L’<strong>hypothyroïdie</strong> perturbe l’axe <strong>hypothalamo-hypophyso-ovarien</strong>, ce qui peut entraîner une <strong>fluctuation de la sécrétion de LH</strong> et parfois une anovulation : </p><p>&gt; la baisse de T3 et T4entraîne une <strong><em>augmentation de la TRH</em></strong> (hormone hypothalamique) qui stimule non seulement la <strong>TSH</strong>, mais aussi la <strong>prolactine</strong>. ET une <strong style=\"color: rgb(0, 102, 204);\">hyperprolactinémie</strong><span style=\"color: rgb(0, 102, 204);\"> inhibe la </span><strong style=\"color: rgb(0, 102, 204);\">sécrétion pulsatile de GnRH</strong>, donc moins de <strong>LH</strong> et <strong>FSH . </strong></p><p>C. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> – Un <strong>pic de LH</strong> peut survenir <strong>sans ovulation</strong>, notamment si le follicule ne rompt pas (syndrome du follicule lutéinisé non rompu).</p><p>D. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> – Le <strong>pic de LH précède l’ovulation de 24 à 36 heures</strong>, c’est le signe hormonal déclencheur de la libération de l’ovocyte.</p><p>E. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> – La <strong>LH est sécrétée par </strong><strong style=\"background-color: rgb(204, 232, 204);\">l’hypophyse antérieure ( adenohypophyse )</strong><span style=\"background-color: rgb(204, 232, 204);\"> </span>pas postérieure. L’hypophyse postérieure sécrète <em>l’ocytocine et l’ADH. </em></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_4_3_img_0.webp\"></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792175870990_z556tg9/session_1792175870990_z556tg9_q_4_3_img_1.webp\"></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251954,
+          "text": "La fin des règles",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251955,
+          "text": "La croissance du follicule",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 251956,
+          "text": "L'ovulation",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 251957,
+          "text": "Le début des règles",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 251958,
+          "text": "La sécrétion d'estradiol",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel, le pic de LH provoque : (RJ)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Au cours du cycle menstruel, le pic de LH provoque : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 50910,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 6,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251949,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 251950,
+          "text": "1.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 251951,
+          "text": "2.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 251952,
+          "text": "3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 251953,
+          "text": "2.3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Concernant la physiologie du cycle menstruel (RJ)\n1- L’hypophyse stimule les petits follicules primordiaux par la sécrétion pulsatile de FSH-LH \n2- L’estradiol stimule la prolifération endométriale \n3- En absence de fécondation, le corps jaune involue en 14 jours. \n4- L’estradiol en se produit après 72h du pic LH \n5- L’ovulation se produit parallèlement à la sécrétion de la progestérone.",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Concernant la physiologie du cycle menstruel (RJ)\n1- L’hypophyse stimule les petits follicules primordiaux par la sécrétion pulsatile de FSH-LH \n2- L’estradiol stimule la prolifération endométriale \n3- En absence de fécondation, le corps jaune involue en 14 jours. \n4- L’estradiol en se produit après 72h du pic LH \n5- L’ovulation se produit parallèlement à la sécrétion de la progestérone.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50909,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1761510388.1637.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><br></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P3 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251696,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251697,
+          "text": "1.2.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 251698,
+          "text": "3.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 251699,
+          "text": "1.24",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 251700,
+          "text": "1.2.3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Concernant les troubles du cycle menstruel : (RJ)\n1- La Ménorragie est un saignement abondant qui dure sept à dix jours.\n2- hypo ménorrhée est le terme utilisé pour décrire un saignement faible qui dure entre quelques heures et deux jours\n3- La métrorragie est un saignement cyclique qui survient en dehors des intervalles normaux du cycle.\n4- L'aménorrhée c'est l'absence des règles\n5- Les spottings pré ovulatoires c'est des saignements après les règles.",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Concernant les troubles du cycle menstruel : (RJ)\n1- La Ménorragie est un saignement abondant qui dure sept à dix jours.\n2- hypo ménorrhée est le terme utilisé pour décrire un saignement faible qui dure entre quelques heures et deux jours\n3- La métrorragie est un saignement cyclique qui survient en dehors des intervalles normaux du cycle.\n4- L'aménorrhée c'est l'absence des règles\n5- Les spottings pré ovulatoires c'est des saignements après les règles.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Rappel sémiologique : • Aménorrhée : Absence de menstruations.• Dysménorrhée : Menstruations douloureuses, souvent accompagnées de crampes abdominales.• Oligoménorrhée : Cycles menstruels anormalement longs, avec un intervalle supérieur à 35 jours entre les règles.• Polyménorrhée : Cycles menstruels anormalement courts, avec un intervalle inférieur à 21 jours entre les règles.• Ménorragie : Règles abondantes ou prolongées, souvent avec une perte de sang excessive.• Métrorragie : Saignements utérins en dehors des périodes normales de menstruation (n'est pas cyclique)• Hypoménorrhée : Règles peu abondantes en quantité.• Hyperménorrhée : Règles plus abondantes que la normale, mais sur une durée normale",
+      "original_id": 50859,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong><u>Rappel sémiologique : </u></strong></p><p><strong>• Aménorrhée</strong> : Absence de menstruations.</p><p><strong>• Dysménorrhée</strong> : Menstruations douloureuses, souvent accompagnées de crampes abdominales.</p><p><strong>• Oligoménorrhée</strong> : Cycles menstruels anormalement longs, avec un intervalle supérieur à 35 jours entre les règles.</p><p><strong>• Polyménorrhée</strong> : Cycles menstruels anormalement courts, avec un intervalle inférieur à 21 jours entre les règles.</p><p><strong>• Ménorragie</strong> : Règles abondantes ou prolongées, souvent avec une perte de sang excessive.</p><p><strong>• Métrorragie</strong> : Saignements utérins en dehors des périodes normales de menstruation (n'est pas cyclique)</p><p><strong>• Hypoménorrhée</strong> : Règles peu abondantes en quantité.</p><p><strong>• Hyperménorrhée</strong> : Règles plus abondantes que la normale, mais sur une durée normale</p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212805,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 212806,
+          "text": "1.2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212807,
+          "text": "2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212808,
+          "text": "1.2.3.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212809,
+          "text": "1.2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "En médecine de la reproduction la réserve ovarienne peut être évaluée par le (RJ)\n\n1 Compte des follicules antraux à l'échographie du troisième jour du cycle\n2 Dosage de l'AMH\n3 Dosage de la FSH, LH, Œstradiol\n4 Test dynamique de la progestérone\n5 Analyse de la courbe de température",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "En médecine de la reproduction la réserve ovarienne peut être évaluée par le (RJ)\n\n1 Compte des follicules antraux à l'échographie du troisième jour du cycle\n2 Dosage de l'AMH\n3 Dosage de la FSH, LH, Œstradiol\n4 Test dynamique de la progestérone\n5 Analyse de la courbe de température",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "En médecine de la reproduction la réserve ovarienne peut être évaluée par :Compte des follicules antraux à l'échographie du troisième jour du cycleDosage de l'AMH Dosage de la FSH, LH, Œstradiol",
+      "original_id": 43296,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(204, 232, 204);\">En médecine de la reproduction la réserve ovarienne peut être évaluée par :</strong></p><ul><li>Compte des follicules antraux à l'échographie du troisième jour du cycle</li><li>Dosage de l'AMH</li><li> Dosage de la FSH, LH, Œstradiol</li></ul>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212750,
+          "text": "1",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212751,
+          "text": "1.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212752,
+          "text": "1.2.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212753,
+          "text": "2.3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212754,
+          "text": "1.4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Quelle (s) est (sont) les réponses justes concernant la physiologie du cycle menstruel (RJ)\n\n1 Les cellules de la granulosa sont responsables de la sécrétion des œstrogènes\n2 La lutéolyse se produit 2 jours après l'ovulation\n3 L'apparition des menstruations est freinée par l'action de l'ocytocine\n4 L'action du corps jaune se manifeste à J8 post ovulation\n5 La durée physiologique des menstrues est de 9 jours",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Quelle (s) est (sont) les réponses justes concernant la physiologie du cycle menstruel (RJ)\n\n1 Les cellules de la granulosa sont responsables de la sécrétion des œstrogènes\n2 La lutéolyse se produit 2 jours après l'ovulation\n3 L'apparition des menstruations est freinée par l'action de l'ocytocine\n4 L'action du corps jaune se manifeste à J8 post ovulation\n5 La durée physiologique des menstrues est de 9 jours",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, Les cellules de la granulose sécrètent les œstrogènes  2 : Faux, après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative. Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 8-10 jrs puis dégénère par apoptose. le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone. C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.3 : Faux, C'est la progestérone qui freine l'apparition des menstruations (voire la remarque précédente) 4 : Vrai, le corps jaune atteint son développement maximal en 8-10 jours 5 : Faux, la durée physiologique des menstrues est de 6 jours ",
+      "original_id": 43285,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">1 : Vrai</strong>, Les cellules de la granulose sécrètent les œstrogènes  </p><p><strong style=\"color: rgb(230, 0, 0);\">2 : Faux</strong>, après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative. Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 8-10 jrs puis dégénère par apoptose. le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone. C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.</p><p><strong style=\"color: rgb(230, 0, 0);\">3 : Faux</strong>, C'est la progestérone qui freine l'apparition des menstruations (voire la remarque précédente) </p><p><strong style=\"color: rgb(0, 138, 0);\">4 : Vrai</strong>, le corps jaune atteint son développement maximal en 8-10 jours </p><p><strong style=\"color: rgb(230, 0, 0);\">5 : Faux</strong>, la durée physiologique des menstrues est de 6 jours </p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213099,
+          "text": "Très abondante",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 213100,
+          "text": "Filante",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 213101,
+          "text": "Le diamètre de ses mailles est supérieur au diamètre de la tête du spermatozoïde",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213102,
+          "text": "Moins épaisse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213103,
+          "text": "Son PH avoisine 5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "La glaire cervicale, en période pérlovulatoire : la RF",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "La glaire cervicale, en période pérlovulatoire : la RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "En période péri-ovulatoire, la glaire cervicale est caractérisée par ; glaire abondante, et filante propice au passage des spermatozoïdes (Le diamètre de ses mailles est supérieur au diamètre de la tête du spermatozoïde)Son PH est alcalin ",
+      "original_id": 43355,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 235, 204);\">En période péri-ovulatoire, la glaire cervicale est caractérisée par ; </strong></p><ul><li>glaire abondante, et filante propice au passage des spermatozoïdes (Le diamètre de ses mailles est supérieur au diamètre de la tête du spermatozoïde)</li><li>Son PH est alcalin </li></ul>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213094,
+          "text": "J14 du cycle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 213095,
+          "text": "J18 du cycle",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 213096,
+          "text": "J12 du cycle",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213097,
+          "text": "J16 du cycle",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213098,
+          "text": "J20 cycle",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours d'un cycle menstruel régulier de 32 jours, l'ovulation est attendue vers : la RJ",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Au cours d'un cycle menstruel régulier de 32 jours, l'ovulation est attendue vers : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Afin d'estimer le jour de l'ovulation il suffit de soustraire la durée de la phase lutéale (14 jours) de la durée totale du cycle : 32-14 = J18 du cycle ",
+      "original_id": 43354,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(250, 204, 204);\">Afin d'estimer le jour de l'ovulation il suffit de soustraire la durée de la phase lutéale (14 jours) de la durée totale du cycle :</strong> 32-14 = J18 du cycle </p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P4 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114584,
+          "text": "1+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114585,
+          "text": "2+3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114586,
+          "text": "2+3+5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114587,
+          "text": "1+3+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114588,
+          "text": "2+3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Dans un cycle menstruel normal, la phase lutéale est marquée par : RJ\n1 La transformation des cellules thécales\n2 La transformation des cellules de la granulosa\n3 Une sécrétion importante de progestérone\n4 Une augmentation de la sécrétion d'androgènes\n5 Une augmentation de la sécrétion d’œstrogène",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Dans un cycle menstruel normal, la phase lutéale est marquée par : RJ\n1 La transformation des cellules thécales\n2 La transformation des cellules de la granulosa\n3 Une sécrétion importante de progestérone\n4 Une augmentation de la sécrétion d'androgènes\n5 Une augmentation de la sécrétion d’œstrogène",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune (les cellules de la granulosa se chargent de pigments jaunes et le follicule rompu se transforme en corps jaune. Les vaisseaux sanguins envahissent la granulosa) qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.",
+      "original_id": 23316,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690653836.7642.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(250, 204, 204);\">La phase lutéale : </strong>\n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune (les cellules de la granulosa se chargent de pigments jaunes et le follicule rompu se transforme en corps jaune. Les vaisseaux sanguins envahissent la granulosa) qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.</p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114599,
+          "text": "Abondante.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114600,
+          "text": "Filante.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114601,
+          "text": "Cristallisante en feuille de fougères.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114602,
+          "text": "Perméable aux spermatozoïdes.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114603,
+          "text": "de couleur verdâtre.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les caractéristiques de la glaire cervicale pré-ovulatoire ? (1RF)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Quelles sont les caractéristiques de la glaire cervicale pré-ovulatoire ? (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La glaire cervicale est le produit de sécrétion des glandes cervicales sous l'effet des œstrogènes et de la progestérone.\n-Les œstrogènes durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes.\n-Sous l'action de la progestérone (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.",
+      "original_id": 23319,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 194, 102);\">La glaire cervicale</strong> est le produit de sécrétion des glandes cervicales sous l'effet des œstrogènes et de la progestérone.\n<strong style=\"color: rgb(255, 153, 0);\">-Les œstrogènes</strong> durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes.\n<strong style=\"color: rgb(178, 107, 0);\">-Sous l'action de la progestérone</strong> (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.</p>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114589,
+          "text": "2+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114590,
+          "text": "3+5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114591,
+          "text": "1+2",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114592,
+          "text": "2+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114593,
+          "text": "4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "L’ovulation est précédée de deux phénomènes hormonaux majeurs, lesquels ? la RJ\n1 une chute du taux de GnRH\n2 un pic de FSH\n3 un pic du 17 Beta-Œstradiol\n4 un pic de Progestérone\n5 un pic de LH",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "L’ovulation est précédée de deux phénomènes hormonaux majeurs, lesquels ? la RJ\n1 une chute du taux de GnRH\n2 un pic de FSH\n3 un pic du 17 Beta-Œstradiol\n4 un pic de Progestérone\n5 un pic de LH",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Durant la phase folliculaire tardive, le follicule dominant produit de plus en plus d’œstrogènes, l’augmentation importante de ces concentrations lève au contraire l’inhibition.\n- La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle positif des oestrogènes.\n- Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\n- Ce pic de LH est le principal facteur déclenchant l’ovulation.\n- L’ovocyte de premier ordre achève sa première division\n-Les cellules de la granulosa commencent à sécréter de la progestérone.",
+      "original_id": 23317,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<p>- <strong style=\"background-color: rgb(255, 194, 102);\">Durant la phase folliculaire tardive</strong>, le follicule dominant produit de plus en plus d’œstrogènes, l’augmentation importante de ces concentrations lève au contraire l’inhibition.\n- La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de <strong style=\"color: rgb(255, 153, 0);\">rétrocontrôle positif</strong> des oestrogènes.\n- Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\n- Ce pic de LH est le principal facteur déclenchant l’ovulation.\n- L’ovocyte de premier ordre achève sa première division\n-Les cellules de la granulosa commencent à sécréter de la progestérone.</p>"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114594,
+          "text": "1+3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114595,
+          "text": "2+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114596,
+          "text": "1+2+4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114597,
+          "text": "1+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114598,
+          "text": "3+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes relatives à la glaire cervicale, laquelle (lesquelles) est (sont) exacte (s) :\n1- La glaire cervicale protège les spermatozoïdes de l'acidité vaginale\n2- Pendant la période pré ovulatoire, les œstrogènes folliculaires liquéfient un peu plus la glaire cervicale facilitant ainsi le passage des spermatozoïdes dans l'utérus\n3- La glaire cervicale est sécrétée par la partie externe du col de l'utérus (ou exo col)\n4- La glaire cervicale trie les spermatozoïdes en élimant des anormaux\n5- La glaire cervicale facilite le passage du liquide séminal dans l'utérus",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Parmi les propositions suivantes relatives à la glaire cervicale, laquelle (lesquelles) est (sont) exacte (s) :\n1- La glaire cervicale protège les spermatozoïdes de l'acidité vaginale\n2- Pendant la période pré ovulatoire, les œstrogènes folliculaires liquéfient un peu plus la glaire cervicale facilitant ainsi le passage des spermatozoïdes dans l'utérus\n3- La glaire cervicale est sécrétée par la partie externe du col de l'utérus (ou exo col)\n4- La glaire cervicale trie les spermatozoïdes en élimant des anormaux\n5- La glaire cervicale facilite le passage du liquide séminal dans l'utérus",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La glaire cervicale est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n-Les œstrogènes durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n-Sous l'action de la progestérone (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.",
+      "original_id": 23318,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><span style=\"background-color: rgb(255, 194, 102);\">La glaire cervicale</span> est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n<strong style=\"color: rgb(255, 153, 0);\">-Les œstrogènes</strong> durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n<strong style=\"color: rgb(178, 107, 0);\">-Sous l'action de la progestérone</strong> (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.</p>"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114604,
+          "text": "Hémopathie bénigne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114605,
+          "text": "Corps étranger vaginal",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114606,
+          "text": "Adénocarcinome vaginal",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114607,
+          "text": "Insuffisance lutéale",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 114608,
+          "text": "Endométriose",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "﻿La cause la plus fréquente d’hémorragie génitale de la femme en période pubertaire est : (cocher la réponse juste)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "﻿La cause la plus fréquente d’hémorragie génitale de la femme en période pubertaire est : (cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les causes d'hémorragies génitales en période pubertaire sont : Cause organique : Trouble de l’hémostaseTroubles endocriniens, atteinte de l’axe hypothalamo-hypohysaireTumeur ovarienne, apport exogène d’oestroprogestatifs\n Malformations, causes génétiqueCause fonctionnelle :Insuffisance lutéaleImmaturité du Système nerveux centralImmaturité de l’axe hypothalamo-hypophysaire",
+      "original_id": 23320,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(102, 163, 224);\">Les causes d'hémorragies génitales en période pubertaire sont</strong> : </p><p><strong style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgb(0, 102, 204);\">Cause organique</strong><span style=\"color: rgba(31,41,55,var(--tw-text-opacity)); background-color: rgba(249,250,251,var(--tw-bg-opacity));\"> : </span></p><ul><li>Trouble de l’hémostase</li><li><span style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgba(31,41,55,var(--tw-text-opacity));\">Troubles endocriniens, atteinte de l’axe hypothalamo-hypohysaire</span></li><li>Tumeur ovarienne, apport exogène d’oestroprogestatifs\n Malformations, causes génétique</li></ul><p><strong style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgb(0, 102, 204);\">Cause fonctionnelle</strong><span style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgba(31,41,55,var(--tw-text-opacity));\"> :</span></p><ul><li>Insuffisance lutéale</li><li><span style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgba(31,41,55,var(--tw-text-opacity));\">Immaturité du Système nerveux central</span></li><li>Immaturité de l’axe hypothalamo-hypophysaire</li></ul>"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P4 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114669,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 114670,
+          "text": "2.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114671,
+          "text": "3.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114672,
+          "text": "1.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114673,
+          "text": "1.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel : (Réponse juste)\n1 La progestérone est essentiellement sécrétée par le corps jaune.\n2 La FSH est sécrétée par l’antéhypophyse sous l’effet de Gn-RH\n3 Le follicule dominant faisant 12mm est de bon qualité et prêt à I’ovulation\n4 Les œstrogènes sont sécrétés de façon pulsatile par l’antéhypophys \n5 La Gn-RH est libérée de façon continue au cours du cycle menstruel, elle stimule la production de la prolactine et de LH",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Au cours du cycle menstruel : (Réponse juste)\n1 La progestérone est essentiellement sécrétée par le corps jaune.\n2 La FSH est sécrétée par l’antéhypophyse sous l’effet de Gn-RH\n3 Le follicule dominant faisant 12mm est de bon qualité et prêt à I’ovulation\n4 Les œstrogènes sont sécrétés de façon pulsatile par l’antéhypophys \n5 La Gn-RH est libérée de façon continue au cours du cycle menstruel, elle stimule la production de la prolactine et de LH",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile",
+      "original_id": 23333,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690655007.7626.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(102, 163, 224);\">Le cycle ovarien comprend deux phases</strong> : \n<strong style=\"color: rgb(0, 102, 204);\">1- La phase folliculaire</strong> : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n<strong style=\"color: rgb(0, 102, 204);\">2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile</p>"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P3 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114614,
+          "text": "2+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114615,
+          "text": "3+5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114616,
+          "text": "1+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114617,
+          "text": "1+3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114618,
+          "text": "1+2",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel : (Réponse juste)\n1 La GNRH est essentiellement sécrétée par l'ovaire\n2 La FSH est sécrétée par la thèque interne du follicule de DEGRAAF\n3 Le follicule dominant est sélectionné vers le 6ème jour du cycle\n4 Les œstrogènes sont sécrétés de façon pulsatile par l'antéhypophyse\n5 La GnRH est libérée sous forme de pulses dont la fréquence varie au cours du cycle menstruel, elle stimule la production de FSH et de LH",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Au cours du cycle menstruel : (Réponse juste)\n1 La GNRH est essentiellement sécrétée par l'ovaire\n2 La FSH est sécrétée par la thèque interne du follicule de DEGRAAF\n3 Le follicule dominant est sélectionné vers le 6ème jour du cycle\n4 Les œstrogènes sont sécrétés de façon pulsatile par l'antéhypophyse\n5 La GnRH est libérée sous forme de pulses dont la fréquence varie au cours du cycle menstruel, elle stimule la production de FSH et de LH",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse",
+      "original_id": 23322,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690655096.8383.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(204, 232, 204); color: rgb(0, 138, 0);\">Le cycle ovarien comprend deux phases</strong><strong style=\"color: rgb(0, 138, 0);\"> : \n1- La phase folliculaire</strong> : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n<strong style=\"color: rgb(0, 138, 0);\">2- La phase lutéale :</strong> \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse</p>"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P3 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114649,
+          "text": "1+2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114650,
+          "text": "1+3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114651,
+          "text": "1+2+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114652,
+          "text": "1+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114653,
+          "text": "1+3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel : (Réponse juste)\n1 La survenue des règles est due à une chute du taux d’œstrogènes et de progestérone\n2 Le pic de LH provoque la croissance des follicules\n3 Les œstrogènes ont pour cible les cellules de l'endomètre et certaines cellules antéhypophysaire\n4 La progestérone sécrétée par le corps jaune joue un rôle dans la croissance folliculaire\n5 Les œstrogènes entraînent une atrophie de l'endomètre lors de la première phase folliculaire",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Au cours du cycle menstruel : (Réponse juste)\n1 La survenue des règles est due à une chute du taux d’œstrogènes et de progestérone\n2 Le pic de LH provoque la croissance des follicules\n3 Les œstrogènes ont pour cible les cellules de l'endomètre et certaines cellules antéhypophysaire\n4 La progestérone sécrétée par le corps jaune joue un rôle dans la croissance folliculaire\n5 Les œstrogènes entraînent une atrophie de l'endomètre lors de la première phase folliculaire",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle",
+      "original_id": 23329,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690655237.2771.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(204, 224, 245);\">Le cycle ovarien comprend deux phases : </strong>\n<strong style=\"color: rgb(0, 71, 178);\">1- La phase folliculaire :</strong> \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n<strong style=\"color: rgb(0, 71, 178);\">2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle</p>"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P2 2020",
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114654,
+          "text": "Est sécrétée par le col de l'utérus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114655,
+          "text": "Elle est translucide et filante en période d’ovulation",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114656,
+          "text": "A le même aspect au cours du cycle",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114657,
+          "text": "Favorise la fécondation en facilitant le passage des spermatozoïdes au niveau du col de l'utérus",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114658,
+          "text": "Permet la sélection des spermatozoïdes et fait barrage aux infections",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020",
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P2 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "La glaire cervicale : (1RF)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "La glaire cervicale : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La glaire cervicale est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n-Les œstrogènes durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n-Sous l'action de la progestérone (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.",
+      "original_id": 23330,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 235, 204);\">La glaire cervicale</strong> est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n<strong style=\"color: rgb(255, 153, 0);\">-Les œstrogènes</strong> durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n<strong style=\"color: rgb(255, 153, 0);\">-Sous l'action de la progestérone</strong> (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.</p>"
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114629,
+          "text": "La phase folliculaire commence à la fin du cycle précédent.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114630,
+          "text": "Au cours de la phase folliculaire, les œstrogènes entraînent la prolifération de l'endomètre dont la croissance est régulière",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114631,
+          "text": "Après l'ovulation, le follicule ovulatoire se transforme en corps jaune.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114632,
+          "text": "En l'absence de fécondation, le corps jaune n'est pas maintenu et les taux d'œstrogène et de progestérone augmentent, ce qui provoque la nécrose de l'endomètre",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 114633,
+          "text": "L’origine du corps jaune est le follicule déhiscent",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "﻿Concernant la physiologie du cycle menstruel :(cocher la réponse fausse)",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "﻿Concernant la physiologie du cycle menstruel :(cocher la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle",
+      "original_id": 23325,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690657075.1608.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(102, 163, 224); color: rgb(0, 71, 178);\">Le cycle ovarien comprend deux phases</strong><strong style=\"color: rgb(0, 71, 178);\"> : \n1- La phase folliculaire</strong> : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n<strong style=\"color: rgb(0, 71, 178);\">\n2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle</p>"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114624,
+          "text": "14 jours",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114625,
+          "text": "16 jours",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114626,
+          "text": "18 jours",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114627,
+          "text": "Variable entre 14 et 18 jours",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114628,
+          "text": "Supérieure à 18 jours",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Chez une femme habituellement réglée tous les 32 jours, le calcul du terme à partir de l'ovulation doit tenir compte d'une phase pré- ovulatoire de :",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Chez une femme habituellement réglée tous les 32 jours, le calcul du terme à partir de l'ovulation doit tenir compte d'une phase pré- ovulatoire de :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "il suffit de soustraire la phase lutéale, soit 14 jours, à la durée du cycle.\n32 - 14 = 18",
+      "original_id": 23324,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p class=\"ql-align-center\"><strong style=\"color: rgb(92, 0, 0);\">il suffit de soustraire la phase lutéale, soit 14 jours, à la durée du cycle.\n32 - 14 = 18</strong></p>"
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114634,
+          "text": "Le pic de FSH",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114635,
+          "text": "L'augmentation de la progestérone",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114636,
+          "text": "Le pic d'œstradiol",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114637,
+          "text": "L'augmentation de la 17-OH-progestérone",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114638,
+          "text": "Le pic de progestérone",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Le pic ovulatoire de LH a pour origine :",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Le pic ovulatoire de LH a pour origine :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Durant la phase folliculaire tardive, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\nLa libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\n Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.Ce pic de LH est le principal facteur déclenchant l’ovulation. L’ovocyte de premier ordre achève sa première division\nLes cellules de la granulosa commencent à sécréter de la progestérone.",
+      "original_id": 23326,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<ul><li>Durant<strong style=\"background-color: rgb(255, 235, 204);\"> la phase folliculaire tardive</strong>, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n</li><li>La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\n</li><li> Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.</li><li><span style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgba(31,41,55,var(--tw-text-opacity));\">Ce pic de LH est le principal facteur déclenchant l’ovulation.</span></li><li> L’ovocyte de premier ordre achève sa première division\n</li><li>Les cellules de la granulosa commencent à sécréter de la progestérone.</li></ul>"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114609,
+          "text": "Phase folliculaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114610,
+          "text": "Phase pré-ovulatoire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114611,
+          "text": "Ovulation",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114612,
+          "text": "Phase lutéale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114613,
+          "text": "Menstruation",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "﻿Le taux de 17 béta œstradiol plasmatique chez une femme normale sans contraception est le plus bas lors de : (cocher la réponse juste)",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "﻿Le taux de 17 béta œstradiol plasmatique chez une femme normale sans contraception est le plus bas lors de : (cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle",
+      "original_id": 23321,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690655363.5858.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(102, 163, 224);\">Le cycle ovarien comprend deux phases</strong> : \n<strong style=\"color: rgb(0, 71, 178);\">1- La phase folliculaire</strong> : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n<strong style=\"color: rgb(0, 71, 178);\">\n2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle</p>"
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114644,
+          "text": "Il n’y a pas de grossesse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114645,
+          "text": "Il y a une infection génitale haute",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114646,
+          "text": "La sécrétion œstrogénique est satisfaisante",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114647,
+          "text": "L’ovulation n’a pas encore eu lieu",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114648,
+          "text": "Il existe une imprégnation progestéronique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "﻿La constatation chez une femme de 21 ans d’une glaire cervicale filante claire, cristallisant en feuille de fougère à la dessiccation lente permet d’affirmer : (cocher la réponse juste)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "﻿La constatation chez une femme de 21 ans d’une glaire cervicale filante claire, cristallisant en feuille de fougère à la dessiccation lente permet d’affirmer : (cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La glaire cervicale est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n-Les œstrogènes durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n-Sous l'action de la progestérone (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.",
+      "original_id": 23328,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 194, 102);\">La glaire cervicale</strong> est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n<strong style=\"color: rgb(255, 153, 0);\">-Les œstrogènes</strong> durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n<strong style=\"color: rgb(255, 153, 0);\">-Sous l'action de la progestérone</strong> (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.</p>"
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P1 2020",
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114639,
+          "text": "La fin des règles",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114640,
+          "text": "La croissance du follicule",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114641,
+          "text": "L'ovulation",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114642,
+          "text": "Le début des règles",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114643,
+          "text": "La sécrétion d'œstradiol",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020",
+          "P2 2017"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel, le pic de LH provoque :",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Au cours du cycle menstruel, le pic de LH provoque :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Durant la phase folliculaire tardive, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\nLa libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\nCela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\nCe pic de LH est le principal facteur déclenchant l’ovulation.\nL’ovocyte de premier ordre achève sa première division\nLes cellules de la granulosa commencent à sécréter de la progestérone.",
+      "original_id": 23327,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<ul><li>Durant<strong style=\"background-color: rgb(255, 235, 204);\"> la phase folliculaire tardive</strong>, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n</li><li>La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\n</li><li>Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\n</li><li>Ce pic de LH est le principal facteur déclenchant l’ovulation.\n</li><li>L’ovocyte de premier ordre achève sa première division\n</li><li>Les cellules de la granulosa commencent à sécréter de la progestérone.</li></ul>"
+    },
+    {
+      "id": 27,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114664,
+          "text": "Inhibe la contractilité du myomètre",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114665,
+          "text": "Est secrétée surtout pendant la phase folliculaire",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114666,
+          "text": "Augmente le développement et la ramification des glandes endométriales",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114667,
+          "text": "Les œstrogènes stimulent l’apparition des récepteurs à la progestérone",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114668,
+          "text": "Est secrétée par le corps jaune",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "﻿Concernant la progestérone :(cocher la réponse fausse)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "﻿Concernant la progestérone :(cocher la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B : Faux, la progestérone est sécrétée surtout durant la phase lutéale par le corps jaune",
+      "original_id": 23332,
+      "clinical_case": null,
+      "display_title": "Question 27",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">B : Faux</strong>, la progestérone est sécrétée surtout durant la phase lutéale par le corps jaune</p>"
+    },
+    {
+      "id": 28,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114659,
+          "text": "1+2+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114660,
+          "text": "2+3+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114661,
+          "text": "1+2+5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114662,
+          "text": "1+2+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114663,
+          "text": "3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Le pic de LH a pour conséquences : (cocher la réponse juste)\n1 L’ovulation du follicule\n2 La reprise de la méiose ovocytaire\n3 L’élévation de l’œstradiol\n4 Formation de l’ antrum\n5 L’arrêt de la division des cellules de la granulosa et la formation du corps jaune",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Le pic de LH a pour conséquences : (cocher la réponse juste)\n1 L’ovulation du follicule\n2 La reprise de la méiose ovocytaire\n3 L’élévation de l’œstradiol\n4 Formation de l’ antrum\n5 L’arrêt de la division des cellules de la granulosa et la formation du corps jaune",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Durant la phase folliculaire tardive, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\nCela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\nCe pic de LH est le principal facteur déclenchant l’ovulation.\nL’ovocyte de premier ordre achève sa première division\nles cellules de la granulosa commencent à sécréter de la progestérone.",
+      "original_id": 23331,
+      "clinical_case": null,
+      "display_title": "Question 28",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<ul><li>Durant la<strong style=\"background-color: rgb(255, 235, 204);\"> phase folliculaire tardive</strong>, le follicule dominant produit de plus en plus\nd’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n</li><li> La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle\npositif des oestrogènes.\n</li><li>Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\n</li><li>Ce pic de LH est le principal facteur déclenchant l’ovulation.\n</li><li>L’ovocyte de premier ordre achève sa première division\n</li><li>les cellules de la granulosa commencent à sécréter de la progestérone.</li></ul>"
+    },
+    {
+      "id": 29,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114619,
+          "text": "6e Jour",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114620,
+          "text": "8e jour",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114621,
+          "text": "13e jour",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114622,
+          "text": "23e jour",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114623,
+          "text": "28e jour",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "A quelle période du cycle menstruel la sécrétion de la glaire cervicale est-elle maximale chez une femme ayant des cycles réguliers de 28 jours ? (1RJ)",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "A quelle période du cycle menstruel la sécrétion de la glaire cervicale est-elle maximale chez une femme ayant des cycles réguliers de 28 jours ? (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La glaire cervicale est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n-Les œstrogènes durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n-Sous l'action de la progestérone (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.",
+      "original_id": 23323,
+      "clinical_case": null,
+      "display_title": "Question 29",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 194, 102);\">La glaire cervicale</strong> est le produit de sécrétion des glandes cervicales de l'endocol sous l'effet des œstrogènes\net de la progestérone.\n<strong style=\"color: rgb(255, 153, 0);\">-Les œstrogènes</strong> durant la phase folliculaire (pré-ovulatoire) stimulent les glandes de la muqueuse cervicale et favorisent l’apparition d’une glaire abondante, et filante propice au passage des spermatozoïdes et les protège de l'acidité vaginale\n<strong style=\"color: rgb(255, 153, 0);\">-Sous l'action de la progestérone</strong> (phase lutéale post-ovulatoire) : son abondance et sa filance diminuent.</p>"
+    },
+    {
+      "id": 30,
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114674,
+          "text": "Il s'agit d’un processus qui débute par un follicule antral qui se développe pour atteindre l'ovulation",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 114675,
+          "text": "Il s'agit d'un phénomène discontinu qui devient cyclique de la puberté à la ménopause",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114676,
+          "text": "Il s'agit d’un processus sélectif, un seul follicule atteindra l'ovulation tandis que les autres évolueront vers l’atrésie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114677,
+          "text": "La régulation hormonale gonadotrope ne concerne que la partie finale de la croissance folliculaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114678,
+          "text": "La foiliculogénes est indissociable de l'ovogenése dont l'objectif est l'obtention d'un gamète fécondable",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "La folliculogénèse : (1RF)",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "La folliculogénèse : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La durée de la phase pré-ovulatoire (folliculaire) est de 13 à 14 jours.\nChaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n chromosomes) bloqué au stade de la prophase de la 1ère méiose\n3 à 30 follicules sont stimulés à chaque cycle.\nun seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF.\nIl existe différents types de follicules évolutifs correspondant à des stades de maturation progressive de la même structure morphologique, \nC'est un phénomène cyclique discontinu \nun seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF.Régulation du cycle ovarien : Phase pré-ovulatoire\n -La libération de FSH stimule le recrutement et le développement de plusieurs follicules.\n -Elle permet la multiplication de cellules et stimule leur sécrétion d’oestrogènes.\n-La FSH stimule également l’augmentation de taille de l’antrum.\n-Les oestrogènes renforcent l’action de la FSH sur les follicules en augmentant le nombre\nde récepteurs à FSH\n-À la fin de la première semaine du cycle, un follicule devient dominant. Ses cellules de la granulosa sont plus sensibles à la FSH que celles des autres car elles portent un plus grand nombre de récepteurs à cette gonadotrophine.",
+      "original_id": 23334,
+      "clinical_case": null,
+      "display_title": "Question 30",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690659817.9074.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><ul><li>La durée de la phase pré-ovulatoire (folliculaire) est de 13 à 14 jours.\n</li><li>Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n chromosomes) bloqué au stade de la prophase de la 1ère méiose\n3 à 30 follicules sont stimulés à chaque cycle.\nun seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF.\n</li><li>Il existe différents types de follicules évolutifs correspondant à des stades de maturation progressive de la même structure morphologique, \n</li><li>C'est un phénomène cyclique discontinu \nun seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF.</li></ul><p><br></p><ul><li><strong style=\"background-color: rgb(102, 185, 102);\">Régulation du cycle ovarien</strong> : Phase pré-ovulatoire\n -La libération de FSH stimule le recrutement et le développement de plusieurs follicules.\n -Elle permet la multiplication de cellules et stimule leur sécrétion d’oestrogènes.\n-La FSH stimule également l’augmentation de taille de l’antrum.\n-Les oestrogènes renforcent l’action de la FSH sur les follicules en augmentant le nombre\nde récepteurs à FSH\n-À la fin de la première semaine du cycle, un follicule devient dominant. Ses cellules de la granulosa sont plus sensibles à la FSH que celles des autres car elles portent un plus grand nombre de récepteurs à cette gonadotrophine.</li></ul>"
+    },
+    {
+      "id": 31,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114679,
+          "text": "3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114680,
+          "text": "1+2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114681,
+          "text": "1+4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114682,
+          "text": "3+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114683,
+          "text": "2+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Quels sont les moyens confirmant la période de l'ovulation ? 1RJ\n1 Dosage de LH\n2 Dosage de progestérone\n3 Dosage de HCG\n4 Courbe de température\n5 Dosage de la prolactine",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Quels sont les moyens confirmant la période de l'ovulation ? 1RJ\n1 Dosage de LH\n2 Dosage de progestérone\n3 Dosage de HCG\n4 Courbe de température\n5 Dosage de la prolactine",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les moyens confirmant la période de l'ovulation : \n-Pic de LH\n-Pic d'œstrogènes surtout, et à degrés moindre de progestérone  \n-Augmentation de la température corporelle de 0,5°C\n-Glaire cervicale qui devient abondante, et filante propice au passage des spermatozoïdes.",
+      "original_id": 23335,
+      "clinical_case": null,
+      "display_title": "Question 31",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(250, 204, 204);\">Les moyens confirmant la période de l'ovulation</strong> : \n-Pic de LH\n-Pic d'œstrogènes surtout, et à degrés moindre de progestérone  \n-Augmentation de la température corporelle de 0,5°C\n-Glaire cervicale qui devient abondante, et filante propice au passage des spermatozoïdes.</p>"
+    },
+    {
+      "id": 32,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114706,
+          "text": "Les follicules primordiaux sont sélectionnés lors du cycle précédent",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114707,
+          "text": "La sécrétion des estrogènes est sous la dépendance des hormones hypophysaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114708,
+          "text": "La sélection du follicule dominant se fait par atrésie des follicules non sélectionnés",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114709,
+          "text": "La sécrétion de la progestérone est parallèle à celle de l'estrogène",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel (1RF)",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Au cours du cycle menstruel (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle",
+      "original_id": 23341,
+      "clinical_case": null,
+      "display_title": "Question 32",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690662032.6868.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(102, 163, 224);\">Le cycle ovarien comprend deux phases</strong> : \n<strong style=\"color: rgb(0, 102, 204);\">1- La phase folliculaire : </strong>\n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n<strong style=\"color: rgb(0, 102, 204);\">2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle</p>"
+    },
+    {
+      "id": 33,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114702,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114703,
+          "text": "1.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114704,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114705,
+          "text": "1.2.3.4",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Le cycle menstruel dépend de (1 association juste)\n1 L'hypothalamus\n2 L'hypophyse\n3 Ovaire\n4 Endomètre",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Le cycle menstruel dépend de (1 association juste)\n1 L'hypothalamus\n2 L'hypophyse\n3 Ovaire\n4 Endomètre",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La physiologie cyclique dépend des : \n-Glandes : \nHypothalamus ;\n Hypophyse antérieure ;\nOvaires-Organes cibles :  Utérus (Endomètre, Col) ;\n Vagin ;\nSeins.",
+      "original_id": 23340,
+      "clinical_case": null,
+      "display_title": "Question 33",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(102, 185, 102);\">La physiologie cyclique dépend des</strong> : \n-<strong style=\"color: rgb(0, 138, 0);\">Glandes</strong> : \n</p><ul><li>Hypothalamus ;\n</li><li> Hypophyse antérieure ;\n</li><li>Ovaires</li></ul><p><strong style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgb(0, 138, 0);\">-Organes cibles</strong><span style=\"background-color: rgba(249,250,251,var(--tw-bg-opacity)); color: rgba(31,41,55,var(--tw-text-opacity));\"> : </span></p><ul><li> Utérus (Endomètre, Col) ;\n</li><li> Vagin ;\n</li><li>Seins.</li></ul>"
+    },
+    {
+      "id": 34,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114698,
+          "text": "Les cellules de la granulosa ne subissent aucun modification",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 114699,
+          "text": "La vascularisation pénètre la couche granulosa",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114700,
+          "text": "Le follicule se transforme en corps jaune",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114701,
+          "text": "Apparition de la sécrétion progestéronique",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Pendant la phase lutéale : 1RF",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "Pendant la phase lutéale : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " Après l'ovulation, les cellules de la granulosa se chargent de pigments jaunes et le follicule rompu se transforme en corps jaune. Les vaisseaux sanguins envahissent la granulosa, elle secrète la progestérone pendant 14 jours. L'oestrogène aussi\n14 jours après l'ovulation, en absence de fécondation le corps jaune régresse et un nouveau cycle reprend.\nEn cas de fécondation, le corps jaune persiste et les cycles ovariens sont interrompus",
+      "original_id": 23339,
+      "clinical_case": null,
+      "display_title": "Question 34",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<ul><li> <strong>Après l'ovulation</strong>, les cellules de la granulosa se chargent de pigments jaunes et le follicule rompu se transforme en corps jaune. Les vaisseaux sanguins envahissent la granulosa, elle secrète la progestérone pendant 14 jours. L'oestrogène aussi\n</li><li><strong>14 jours après l'ovulation</strong>, en absence de fécondation le corps jaune régresse et un nouveau cycle reprend.\n</li><li><strong>En cas de fécondation</strong>, le corps jaune persiste et les cycles ovariens sont interrompus</li></ul>"
+    },
+    {
+      "id": 35,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114689,
+          "text": "folliculogenèse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114690,
+          "text": "Ovulation",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114691,
+          "text": "Sécrétion d'hormones stéroïdiennes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114692,
+          "text": "Sécrétion de FSH",
+          "letter": "D",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "Au cours du cycle menstruel l'ovaire a des fonctions : 1RF",
+      "course_id": 853,
+      "has_media": true,
+      "statement": "Au cours du cycle menstruel l'ovaire a des fonctions : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cycle ovarien comprend deux phases : \n1- La phase folliculaire : \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n2- La phase lutéale : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle",
+      "original_id": 23337,
+      "clinical_case": null,
+      "display_title": "Question 35",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1690662050.0487.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"background-color: rgb(102, 163, 224);\">Le cycle ovarien comprend deux phases</strong> : \n<strong style=\"color: rgb(0, 102, 204);\">1- La phase folliculaire :</strong> \n– du premier jour du cycle jusqu’à l’ovulation.\n– Au début de chaque cycle, Chaque follicule contient un ovocyte de premier ordre ou ovocyte I (2n\nchromosomes) bloqué au stade de la prophase de la 1ère méiose. 3 à 30 follicules sont stimulés à chaque cycle. un seul follicule primordial va subir une maturation pour se transformer en follicule de DEGRAAF (taille mature de 2cm)\n– les œstrogènes sont synthétisés principalement par les cellules de la granulosa.\n– la progestérone est synthétisée en très petites quantité par les cellules de la granulosa\njuste avant l’ovulation.\n– la granulosa secrète également l’inhibine.\n– Au 14ème jour du cycle, on a rupture du follicule et expulsion de l’ovule : l’ovulation.\n\n<strong style=\"color: rgb(0, 102, 204);\">2- La phase lutéale</strong> : \n– du 14ème jour jusqu’à la fin du cycle.\n– Après l’ovulation, le follicule se transforme en corps jaune qui sécrète de la progestérone, des œstrogènes et de l’inhibine = phase oestroprogestative.\n– Si l’ovule n’est pas fécondé, le corps jaune atteint son développement maximal en 10 jrs puis dégénère par apoptose.\n– le corps jaune va régresser et on aura une baisse de la sécrétion hormonale : œstrogènes et progestérone.\n– C’est la disparition de la fonction du corps jaune qui est responsable de l’apparition de la menstruation.\n\nLa GnRH est sécrétée par l'hypothalamus de manière pulsatile\nLa FSH et la LH (gonatrophines) sont sécrétées par l'hypophyse \nLes principales cibles des œstrogènes et de la progestérone sont : l'endomètre, le col et le vagin; Ainsi que les cellules de l'hypophyse par rétrocontrôle</p>"
+    },
+    {
+      "id": 36,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114710,
+          "text": "Dépend principalement du pic de LH",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114711,
+          "text": "Dépend principalement du pic de FSH",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114712,
+          "text": "Survient au 14ème jour d'un cycle de 28 jour",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114713,
+          "text": "Correspond à l'expulsion d'un ovule",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Cycle menstruel normal et anomalies",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 853,
+        "native_case_id": null
+      },
+      "question": "L'ovulation : 1RF",
+      "course_id": 853,
+      "has_media": false,
+      "statement": "L'ovulation : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": " Durant la phase folliculaire tardive, le follicule dominant produit de plus en plus d’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle positif des oestrogènes.\n Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\nCe pic de LH est le principal facteur déclenchant l’ovulation.\n L’ovocyte de premier ordre achève sa première division\nles cellules de la granulosa commencent à sécréter de la progestérone.",
+      "original_id": 23342,
+      "clinical_case": null,
+      "display_title": "Question 36",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<ul><li> Durant <strong style=\"background-color: rgb(255, 235, 204);\">la phase folliculaire tardive,</strong> le follicule dominant produit de plus en plus d’oestrogènes, l’augmentation importante de ces concentrations lève au contraire\nl’inhibition.\n</li><li> La libération de gonadotrophine est stimulée, Il s’agit d’un phénomène de rétrocontrôle positif des oestrogènes.\n</li><li> Cela aboutit à la sécrétion de grandes quantités de LH et de FSH à moindre degrée.\n</li><li>Ce pic de LH est le principal facteur déclenchant l’ovulation.\n</li><li> L’ovocyte de premier ordre achève sa première division\n</li><li>les cellules de la granulosa commencent à sécréter de la progestérone.</li></ul>"
+    }
+  ]
+}

@@ -35,9 +35,10 @@ function isRealAiAttempt(attempt) {
 }
 
 function resolveDefaultChapter(moduleId) {
-  return normalizeModuleId(moduleId) === 'psychiatrie'
-    ? 'Psychiatrie Générale'
-    : 'Pédiatrie Générale';
+  const norm = normalizeModuleId(moduleId);
+  if (norm === 'psychiatrie') return 'Psychiatrie Générale';
+  if (norm === 'gynecologie_5') return 'Gynécologie Générale';
+  return 'Pédiatrie Générale';
 }
 
 function readModuleScopedDrillMeta(moduleId, deps = {}) {

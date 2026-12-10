@@ -1,0 +1,3402 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:20.787Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Anapath : Pathologie du col utérin",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178830970_hweniag",
+    "questions_count": 49
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332254,
+          "text": "Le carcinome épidermoïde est devenu plus rare que l'adénocarcinome en raison du dépistage.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332255,
+          "text": "La classification IECC sépare désormais les adénocarcinomes du col utérin en deux groupes : les formes associées aux HPV de haut risque (HPVA) et les formes indépendantes de l'HPV (HPVI).",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332256,
+          "text": "L'adénocarcinome de type gastrique est la forme HPV-induite la plus fréquente et répond excellemment à la chimiothérapie.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332257,
+          "text": "Le carcinome épidermoïde du col utérin dérive directement des cellules cylindriques de l'endocol sans passer par une phase de métaplasie.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332258,
+          "text": "Le carcinome neuroendocrine à petites cellules est une tumeur de bas grade, d'évolution lente et purement locale.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes concernant les types histologiques et la pathogenèse des carcinomes du col utérin, laquelle est exacte ?",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Parmi les propositions suivantes concernant les types histologiques et la pathogenèse des carcinomes du col utérin, laquelle est exacte ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car le carcinome épidermoïde reste le type histologique le plus fréquent (75 à 80 % des cancers du col utérin), bien que la proportion relative d'adénocarcinomes ait augmenté en raison de la moins bonne sensibilité du dépistage cytologique pour les lésions endocervicales.B. vrai, car la classification IECC (International Endocervical Adenocarcinoma Criteria and Classification), adoptée par la classification OMS 2020, sépare les adénocarcinomes du col utérin selon leur mécanisme étiopathogénique en deux catégories : les formes associées aux HPV oncogènes (HPVA) et les formes indépendantes de l'HPV (HPVI).C. faux, car l'adénocarcinome de type gastrique est la forme HPV-indépendante (HPVI) la plus fréquente ; il se caractérise par une grande agressivité clinique, un diagnostic souvent tardif et une résistance fréquente aux traitements.D. faux, car le carcinome épidermoïde dérive de l'épithélium malpighien ou de la métaplasie malpighienne des cellules de réserve de la zone de jonction (zone de transformation) à la suite d'une infection persistante à HPV de haut risque (notamment HPV 16 et 18).E. faux, car le carcinome neuroendocrine à petites cellules du col utérin est une tumeur d'emblée de haut grade, extrêmement agressive et associée à un risque élevé de dissémination métastatique précoce. Supposition utile :  La classification OMS 2020 des adénocarcinomes endocervicaux repose sur la mise en évidence des caractéristiques liées à l'HPV (notamment l'identification des figures de mitoses et d'apoptose luminales) et la réalisation de l'immunohistochimie p16. Les formes HPVA présentent une surexpression intense et diffuse de p16 (bloc-positivité), tandis que les formes HPVI (type gastrique, cellules claires, mésonéphrique) sont p16 négatives ou d'expression focalement discontinue.",
+      "original_id": 68051,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car le carcinome épidermoïde reste le type histologique le plus fréquent (75 à 80 % des cancers du col utérin), bien que la proportion relative d'adénocarcinomes ait augmenté en raison de la moins bonne sensibilité du dépistage cytologique pour les lésions endocervicales.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car la classification IECC (International Endocervical Adenocarcinoma Criteria and Classification), adoptée par la classification OMS 2020, sépare les adénocarcinomes du col utérin selon leur mécanisme étiopathogénique en deux catégories : les formes associées aux HPV oncogènes (HPVA) et les formes indépendantes de l'HPV (HPVI).</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'adénocarcinome de type gastrique est la forme <strong>HPV-indépendante (HPVI)</strong> la plus fréquente ; il se caractérise par une grande agressivité clinique, un diagnostic souvent tardif et une résistance fréquente aux traitements.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car le carcinome épidermoïde dérive de l'épithélium malpighien ou de la métaplasie malpighienne des cellules de réserve de la zone de jonction (zone de transformation) à la suite d'une infection persistante à HPV de haut risque (notamment HPV 16 et 18).</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car le carcinome neuroendocrine à petites cellules du col utérin est une tumeur d'emblée de <strong>haut grade</strong>, extrêmement agressive et associée à un risque élevé de dissémination métastatique précoce.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> </span><strong style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_1_0_img_0.webp\"> La classification OMS 2020 des adénocarcinomes endocervicaux repose sur la mise en évidence des caractéristiques liées à l'HPV (notamment l'identification des figures de mitoses et d'apoptose luminales) et la réalisation de l'immunohistochimie </strong><span style=\"color: rgb(124, 58, 237);\">p16. Les formes HPVA présentent une surexpression intense et diffuse de p16 (bloc-positivité), tandis que les formes HPVI (type gastrique, cellules claires, mésonéphrique) sont p16 négatives ou d'expression focalement discontinue.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332249,
+          "text": "Sa réalisation a surtout un impact pronostique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332250,
+          "text": "permet de déceler des lésions précurseurs.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332251,
+          "text": "C'est un examen de choix pour la stratégie de prise en charge thérapeutique.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332252,
+          "text": "C'est un examen très coûteux et non accessible.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332253,
+          "text": "TRF",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes concernant le frottis cervico-utérin, laquelle est exacte ?",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Parmi les propositions suivantes concernant le frottis cervico-utérin, laquelle est exacte ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_2_1_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car le frottis cervico-utérin (FCU) est un examen cytologique de dépistage de masse (prévention secondaire) chez des patientes asymptomatiques, et non un examen à visée pronostique.B. vrai, car le FCU permet de déceler les lésions précancéreuses ou précurseurs (lésions intra-épithéliales malpighiennes de bas ou de haut grade / CIN) afin de les prendre en charge avant qu'elles n'évoluent vers un cancer invasif.C. faux, car le FCU n'est qu'un examen cytologique de dépistage et de tri ; il ne permet pas de poser le diagnostic de certitude ni de déterminer directement la stratégie thérapeutique, ce rôle appartenant à l'analyse histologique d'une biopsie cervicale sous colposcopie.D. faux, car le FCU est un geste simple, non traumatisant, peu coûteux et largement accessible en pratique gynécologique courante.E. faux, car la proposition B est exacte. Supposition utile :  Le FCU est un examen exclusivement cytologique qui préleve des cellules en desquamation au niveau de la zone de jonction pavimento-cylindrique du col utérin. Toute anomalie cytologique observée sur le frottis nécessite la réalisation d'une colposcopie avec biopsie dirigée, seule l'analyse histologique permettant d'obtenir le diagnostic de certitude.",
+      "original_id": 68050,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car le frottis cervico-utérin (FCU) est un examen cytologique de dépistage de masse (prévention secondaire) chez des patientes asymptomatiques, et non un examen à visée pronostique.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car le FCU permet de déceler les lésions précancéreuses ou précurseurs (lésions intra-épithéliales malpighiennes de bas ou de haut grade / CIN) afin de les prendre en charge avant qu'elles n'évoluent vers un cancer invasif.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car le FCU n'est qu'un examen cytologique de dépistage et de tri ; il ne permet pas de poser le diagnostic de certitude ni de déterminer directement la stratégie thérapeutique, ce rôle appartenant à l'analyse histologique d'une biopsie cervicale sous colposcopie.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car le FCU est un geste simple, non traumatisant, peu coûteux et largement accessible en pratique gynécologique courante.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car la proposition B est exacte.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_2_1_img_0.webp\"> </span><strong style=\"color: rgb(124, 58, 237);\"> Le FCU est un examen exclusivement cytologique qui préleve des cellules en desquamation au niveau de la zone de jonction pavimento-cylindrique du col utérin. Toute anomalie cytologique observée sur le frottis nécessite la réalisation d'une </strong><span style=\"color: rgb(124, 58, 237);\">colposcopie avec biopsie dirigée, seule l'analyse histologique permettant d'obtenir le diagnostic de certitude.</span></p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 320052,
+          "text": "Une tumeur limitée au col utérin dont l'invasion du stroma ne dépasse pas 3 mm en profondeur.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 320053,
+          "text": "Une tumeur qui envahit le tiers inférieur du vagin.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 320054,
+          "text": "Une infiltration tumorale qui s'étend jusqu'à la paroi pelvienne latérale.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 320055,
+          "text": "Une extension tumorale dans les glandes endocervicales.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 320056,
+          "text": "Une extension de la tumeur au corps utérin avec atteinte séreuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Selon la classification FIGO, comment définit-on microscopiquement un carcinome du col utérin de stade IA1 (carcinome micro-invasif) ?",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Selon la classification FIGO, comment définit-on microscopiquement un carcinome du col utérin de stade IA1 (carcinome micro-invasif) ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": ".A. vrai, car selon la classification FIGO, le stade IA1 (carcinome micro-invasif) est défini par une invasion du stroma identifiée uniquement à l'examen microscopique, dont la profondeur ne dépasse pas 3 mm.B. faux, car l'atteinte du tiers inférieur du vagin définit le stade IIIA de la classification FIGO, marquant une extension extra-cervicale importante incompatible avec un stade micro-invasif.C. faux, car une infiltration tumorale s'étendant jusqu'à la paroi pelvienne latérale définit le stade IIIB, souvent associé à une hydronéphrose ou un rein muet.D. faux, car l'extension aux glandes endocervicales peut être présente dans les stades I mais ne constitue pas le critère de définition microscopique du stade IA1, lequel repose exclusivement sur la mesure de la profondeur d'invasion stromale.E. faux, car l'extension au corps utérin avec atteinte de la séreuse correspond à un stade d'extension extra-cervicale avancée (comparable au stade IIIA du cancer de l'endomètre) et non à une lésion micro-invasive IA1 strictement limitée au col.Supposition utile :).. Le diagnostic de stade IA1 est fondamental car le risque d'envahissement ganglionnaire est quasi nul (estimé à 0,6 %), ce qui permet d'envisager un traitement conservateur par conisation seule chez les patientes nullipares souhaitant préserver leur fertilité>Source cancer du col : Pr. Benghanem et le Dr. Akkouche (CHU Mustapha)",
+      "original_id": 65504,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1784079123.8918.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>.<strong style=\"color: rgb(31, 174, 91);\">A. vrai,</strong> car selon la classification FIGO, le stade IA1 (carcinome micro-invasif) est défini par une invasion du stroma identifiée uniquement à l'examen microscopique, dont la profondeur ne dépasse pas 3 mm.</p><p><strong style=\"color: rgb(229, 72, 58);\">B. faux,</strong> car l'atteinte du tiers inférieur du vagin définit le stade IIIA de la classification FIGO, marquant une extension extra-cervicale importante incompatible avec un stade micro-invasif.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car une infiltration tumorale s'étendant jusqu'à la paroi pelvienne latérale définit le stade IIIB, souvent associé à une hydronéphrose ou un rein muet.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car l'extension aux glandes endocervicales peut être présente dans les stades I mais ne constitue pas le critère de définition microscopique du stade IA1, lequel repose exclusivement sur la mesure de la profondeur d'invasion stromale.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car l'extension au corps utérin avec atteinte de la séreuse correspond à un stade d'extension extra-cervicale avancée (comparable au stade IIIA du cancer de l'endomètre) et non à une lésion micro-invasive IA1 strictement limitée au col.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160); background-color: rgb(235, 214, 255);\">Supposition utile :)..</strong><span style=\"background-color: rgb(235, 214, 255);\"> Le diagnostic de stade IA1 est fondamental car le risque d'envahissement ganglionnaire est quasi nul (estimé à 0,6 %), ce qui permet d'envisager un traitement conservateur par conisation seule chez les patientes nullipares souhaitant préserver leur fertilité</span></p><p><br></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source cancer du col : Pr. Benghanem et le Dr. Akkouche (CHU Mustapha)</u></em></strong></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 320047,
+          "text": "La présence exclusive de koïlocytes dans les couches superficielles de l'épithélium",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 320048,
+          "text": "Des atypies cellulaires et des mitoses anormales s'étendant sur la totalité ou les deux tiers supérieurs de l'épaisseur de l'épithélium, sans franchissement de la membrane basale.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 320049,
+          "text": "Une invasion du stroma sous-jacent sur une profondeur inférieure à 3 millimètres.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 320050,
+          "text": "Une métaplasie malpighienne immature de l'endocol sans aucune atypie nucléaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 320051,
+          "text": "La présence de bourgeons tumoraux infiltrant les fentes lymphatiques.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Lors de l'analyse histologique d'une biopsie cervicale, quel critère définit formellement une lésion intra-épithéliale de haut grade (CIN 3/ dysplasie sévère) ?",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Lors de l'analyse histologique d'une biopsie cervicale, quel critère définit formellement une lésion intra-épithéliale de haut grade (CIN 3/ dysplasie sévère) ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. faux, car la présence de koïlocytes (cellules à halo périnucléaire clair et noyau irrégulier) est le signe pathognomonique de l'infection à HPV et définit classiquement une lésion de bas grade (CIN 1 / LSIL) et non une dysplasie sévère.B. vrai, car les lésions intra-épithéliales de haut grade (CIN 2 et CIN 3) se caractérisent par des atypies cyto-nucléaires et des mitoses anormales qui s'étendent au-delà du tiers basal pour atteindre les deux tiers supérieurs ou la totalité de l'épaisseur de l'épithélium, tout en respectant l'intégrité de la membrane basale.C. faux, car l'invasion du stroma, quelle que soit sa profondeur (même < 3 mm), définit par définition un carcinome micro-invasif (stade IA1) et non une lésion intra-épithéliale (précancéreuse), car cette dernière impose une membrane basale rigoureusement intacte.D. faux, car la métaplasie malpighienne immature est un processus physiologique de réparation bénin et normal du col utérin qui, en l'absence d'atypies, ne présente aucun caractère dysplasique ou précancéreux.E. faux, car la présence de bourgeons tumoraux infiltrant les fentes lymphatiques (emboles vasculaires ou lymphatiques) est un critère de cancer invasif et constitue un facteur de mauvais pronostic, ce qui est incompatible avec le stade de lésion intra-épithéliale.Supposition utile :) Sur le plan immunohistochimique, la recherche du biomarqueur p16 est fondamentale pour le diagnostic de certitude : une surexpression intense et diffuse (\"block-positive\") témoigne d'une infection transformante par un HPV à haut risque et confirme le caractère de haut grade (HSIL) de la lésion.>Source cancer du col : Pr. Benghanem et le Dr. Akkouche (CHU Mustapha)",
+      "original_id": 65503,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1784079151.3094.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car la présence de koïlocytes (cellules à halo périnucléaire clair et noyau irrégulier) est le signe pathognomonique de l'infection à HPV et définit classiquement une lésion de bas grade (CIN 1 / LSIL) et non une dysplasie sévère.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car les lésions intra-épithéliales de haut grade (CIN 2 et CIN 3) <span style=\"background-color: rgb(204, 232, 204);\">se caractérisent par des atypies cyto-nucléaires et des mitoses anormales qui s'étendent au-delà du tiers basal pour atteindre les deux tiers supérieurs ou la totalité de l'épaisseur de l'épithélium, tout en respectant l'intégrité de la membrane basale.</span></p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'invasion du stroma, quelle que soit sa profondeur (même &lt; 3 mm), définit par définition un carcinome micro-invasif (stade IA1) et non une lésion intra-épithéliale (précancéreuse), car cette dernière impose une membrane basale rigoureusement intacte.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car la métaplasie malpighienne immature est un processus physiologique de réparation bénin et normal du col utérin qui, en l'absence d'atypies, ne présente aucun caractère dysplasique ou précancéreux.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car la présence de bourgeons tumoraux infiltrant les fentes lymphatiques (emboles vasculaires ou lymphatiques) est un critère de cancer invasif et constitue un facteur de mauvais pronostic, ce qui est incompatible avec le stade de lésion intra-épithéliale.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160); background-color: rgb(235, 214, 255);\">Supposition utile :)</strong><span style=\"background-color: rgb(235, 214, 255);\"> Sur le plan immunohistochimique, la recherche du biomarqueur p16 est fondamentale pour le diagnostic de certitude : une surexpression intense et diffuse (\"block-positive\") témoigne d'une infection transformante par un HPV à haut risque et confirme le caractère de haut grade (HSIL) de la lésion.</span></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source cancer du col : Pr. Benghanem et le Dr. Akkouche (CHU Mustapha)</u></em></strong></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313316,
+          "text": "Le prélèvement doit être fait pendant les règles, lorsque le col est bien visible.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313317,
+          "text": "Le frottis est inutile chez une femme asymptomatique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313318,
+          "text": "Le prélèvement doit inclure la jonction pavimento-cylindrique",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 313319,
+          "text": "On ne prélève que les cellules vaginales",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313320,
+          "text": "Le frottis est inutile chez une femme vaccinée contre le HPV",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Mme S., 34 ans, consulte pour un frottis cervico-utérin dans le cadre du dépistage du cancer du col. Elle n'a pas de symptôme particulier. Concernant la réalisation correcte du FCU, quelle affirmation est exacte ? RJ /|",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Mme S., 34 ans, consulte pour un frottis cervico-utérin dans le cadre du dépistage du cancer du col. Elle n'a pas de symptôme particulier. Concernant la réalisation correcte du FCU, quelle affirmation est exacte ? RJ /|",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-FAUXLa validité du dépistage repose sur la présence de cellules de la zone de transformation (jonction entre l'épithélium malpighien et l'épith élium glandulaire), où naissent la majorité des lésions précancéreuses et cancéreuses.B-FAUXLe dépistage est précisément destiné aux femmes asymptomatiques pour détecter des lésions infracliniques.C-VraiLe but du frottis cervico-utérin (FCU) est de détecter des anomalies des cellules de la zone de transformation (jonction entre l'épithélium malpighien du col externe et l'épithélium glandulaire du canal endocervical).Technique du FCU : L'opérateur utilise une spatule d'Ayre ou une brosse endocervicale en tournant de manière à recueillir des cellules à cet endroit précis.C'est à ce niveau que se situent la quasi-totalité des lésions précancéreuses (CIN) et des cancers dus au HPV.Un prélèvement trop bas (dans le vagin) ou trop haut (dans l'endomètre) ne permet pas le dépistage du cancer du col.D-FAUXLe prélèvement est endocervical et exocervicalE-FAUXLe vaccin HPV ne couvre pas tous les types oncogènes (il cible principalement HPV 16 et 18, responsables d’environ 70 % des cancers). Le dépistage reste donc nécessaire.",
+      "original_id": 64156,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">A-FAUX</strong></p><p>La validité du dépistage repose sur la présence de <span style=\"background-color: rgb(255, 255, 102);\">cellules de la zone de transformation </span>(jonction entre l'épithélium malpighien et l'épith élium glandulaire), où naissent la majorité des lésions précancéreuses et cancéreuses.</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">B-FAUX</strong></p><p>Le dépistage est précisément destiné aux femmes <span style=\"background-color: rgb(250, 204, 204);\">asymptomatiques</span> pour détecter des <span style=\"background-color: rgb(250, 204, 204);\">lésions infracliniques</span>.</p><p><br></p><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">C-Vrai</strong></p><p>Le but du frottis cervico-utérin (FCU) est de détecter des <strong>anomalies des cellules de la zone de transformation</strong> (jonction entre l'épithélium malpighien du col externe et l'épithélium glandulaire du canal endocervical).</p><p><br></p><p><strong><u>Technique du FCU</u></strong><u> </u>: L'opérateur utilise une <strong>spatule d'Ayre</strong> ou une brosse endocervicale en tournant de manière à recueillir des cellules à cet endroit précis.</p><p>C'est à ce niveau que se situent la quasi-totalité des lésions précancéreuses (CIN) et des cancers dus au HPV.</p><p>Un prélèvement trop bas (dans le vagin) ou trop haut (dans l'endomètre) ne permet pas le dépistage du cancer du col.</p><p><br></p><p><strong style=\"background-color: rgb(250, 204, 204); color: rgb(230, 0, 0);\">D-FAUX</strong></p><p>Le prélèvement est endocervical et exocervical</p><p><br></p><p><strong style=\"background-color: rgb(250, 204, 204); color: rgb(230, 0, 0);\">E-FAUX</strong></p><p>Le vaccin HPV ne couvre pas tous les types oncogènes (il cible principalement HPV 16 et 18, responsables d’environ 70 % des cancers). Le dépistage reste donc nécessaire.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313321,
+          "text": "Ce sont des cellules malpighiennes superficielles ou intermédiaires.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313322,
+          "text": "Elles présentent un halo clair périnucléaire bien limité.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313323,
+          "text": "Leur noyau est hyperchromatique avec contours irréguliers.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 313324,
+          "text": "Elles sont caractéristiques d'une infection par le HPV.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313325,
+          "text": "Leur présence signe une évolution vers un carcinome épidermoide",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Toutes les affirmations suivantes concernant les koïlocytes sont juste, sauf une:",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Toutes les affirmations suivantes concernant les koïlocytes sont juste, sauf une:",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_6_5_img_0.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_6_5_img_1.png"
+      ],
+      "croq_answer": null,
+      "explanation": "Les koïlocytes :  sont des cellules du col de l'utérus dont l'aspect a été modifié par le virus HPV.-> Au microscope, le pathologiste observe des anomalies cellulaires (notamment un halo clair autour du noyau) qui signent le passage ou la présence du virus.Dans le système de Bethesda, cette présence est généralement classée comme une lésion de bas grade (LSIL ou LIEBG) => CIN1E-FauxLa présence de kollicytes est le signe cytopathognomonique d’une réplication virale (HPV), mais il s’agit d’une lésion bénigne (condylomate) ou de bas grade (CIN1), la plupart des infections à HPV et lésions CIN1 régressent spontanément",
+      "original_id": 64157,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 255, 102);\"><u>Les koïlocytes</u></strong> :  sont des cellules du col de l'utérus dont l'aspect a été modifié par le virus HPV.</p><p>-&gt; Au microscope, le pathologiste observe des anomalies cellulaires (notamment un <strong>halo clair autour du noyau</strong>) qui signent le passage ou la présence du virus.</p><p>Dans le <strong style=\"background-color: rgb(250, 204, 204);\">système de Bethesda</strong>, cette présence est généralement classée comme une lésion de bas grade (LSIL ou LIEBG) =&gt; CIN1</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">E-Faux</strong></p><p>La présence de kollicytes est le signe <strong style=\"background-color: rgb(255, 255, 102);\">cytopathognomonique d’une réplication virale (HPV)</strong>, mais il s’agit d’une lésion bénigne (condylomate) ou de bas grade (CIN1), la plupart des infections à HPV et lésions CIN1 régressent spontanément</p><p><br></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_6_5_img_0.webp\"></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178830970_hweniag/session_1792178830970_hweniag_q_6_5_img_1.png\"></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288186,
+          "text": "Carcinome épidermoïde infiltrant bien différencié kératinisant",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 288187,
+          "text": "HSIL (CIN 3)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288188,
+          "text": "Adénocarcinome endocervical bien différencié",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288189,
+          "text": "Carcinome épidermoïde infiltrant bien différencié non kératinisant",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288190,
+          "text": "Dysplasie de bas grade",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Une conisation est réalisée chez cette patiente. L'étude microscopique des prélèvements effectués met en évidence une rupture de la membrane basale avec travées de cellules malpighiennes atypiques entourées d'un stroma, et présentant des ponts intercellulaires et perles cornées. Quel est le diagnostic ?",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Une conisation est réalisée chez cette patiente. L'étude microscopique des prélèvements effectués met en évidence une rupture de la membrane basale avec travées de cellules malpighiennes atypiques entourées d'un stroma, et présentant des ponts intercellulaires et perles cornées. Quel est le diagnostic ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : Le diagnostic est posé sur trois critères majeurs présents dans l'énoncé :La rupture de la membrane basale signe le caractère infiltrant.La présence de ponts intercellulaires et de perles cornées (globes cornés) est la définition même de la différenciation kératinisante.L'organisation en travées reconnaissables indique qu'il est bien différencié.",
+      "original_id": 58856,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Le diagnostic est posé sur <span style=\"color: rgb(230, 0, 0);\">trois critères</span> majeurs présents dans l'énoncé :</p><ol><li>La rupture de la membrane basale signe le caractère infiltrant.</li><li>La présence de ponts intercellulaires et de perles cornées (globes cornés) est la définition même de la différenciation kératinisante.</li><li>L'organisation en travées reconnaissables indique qu'il est bien différencié.</li></ol>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288176,
+          "text": "ASC-US (atypies de signification indéterminée)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288177,
+          "text": "LSIL (lésion intraépithéliale de bas grade)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288178,
+          "text": "HSIL (lésion intraépithéliale de haut grade)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 288179,
+          "text": "Carcinome épidermoïde invasif",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288180,
+          "text": "Cytologie normale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Un frottis cervico-utérin réalisé chez une patiente de 45 ans, montre des cellules malpighiennes basales et parabasales, avec noyaux hyperchromatiques et rapport nucléo-cytoplasmique fortement augmenté. Selon la classification de Bethesda, il s'agit de :",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Un frottis cervico-utérin réalisé chez une patiente de 45 ans, montre des cellules malpighiennes basales et parabasales, avec noyaux hyperchromatiques et rapport nucléo-cytoplasmique fortement augmenté. Selon la classification de Bethesda, il s'agit de :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. FAUX : Les critères décrits : - cellules basales / parabasales, noyaux hyperchromatiques, rapport N/C fortement augmenté -->  sont des signes d'atypies sévères. L'ASC-US correspond à des atypies de signification indéterminée, légères, ce qui est contredit par la description clinique.B. FAUX : Le LSIL (bas grade) présente des atypies modérées et des koïlocytes, touchant souvent les couches superficielles et intermédiaires. Les cellules basales/parabasales avec de telles atypies sont caractéristiques du haut grade.C. VRAI : Selon la classification de Bethesda, la description de cellules immatures (basales ou parabasales) présentant des noyaux fortement atypiques (hyperchromatiques, rapport nucléo-cytoplasmique très élevé) est le signe morphologique du HSIL (High-grade Squamous Intraepithelial Lesion) -->  qui correspond à un CIN2 ou CIN3 histologiqueD. FAUX : Le carcinome épidermoïde invasif présente des signes supplémentaires au frottis, comme une diathèse tumorale (fond sale, nécrotique) ou des atypies encore plus marquées. - L'énoncé se concentre sur les critères de l'atteinte intraépithéliale.E. FAUX : La description montre des signes d'anomalies cellulaires nets et précis, excluant la possibilité d'une cytologie normale.",
+      "original_id": 58854,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Les critères décrits : </p><p>- cellules basales / parabasales, noyaux hyperchromatiques, rapport N/C fortement augmenté --&gt;  sont des signes <span style=\"color: rgb(153, 51, 255);\">d'atypies sévères. </span></p><p>L'ASC-US correspond à des atypies de signification indéterminée, légères, ce qui est contredit par la description clinique.</p><p><br></p><p>B. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Le LSIL (<span style=\"color: rgb(0, 102, 204);\">bas grade</span>) présente des atypies modérées et des koïlocytes, touchant souvent les couches superficielles et intermédiaires. </p><p>Les cellules basales/parabasales avec de telles atypies sont caractéristiques du <span style=\"color: rgb(153, 51, 255);\">haut grade.</span></p><p><br></p><p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Selon la classification de <span style=\"color: rgb(255, 153, 0);\">Bethesda</span>, la description de cellules immatures (basales ou parabasales) présentant des noyaux fortement atypiques (<span style=\"color: rgb(230, 0, 0);\">hyperchromatiques</span>, rapport nucléo-<span style=\"color: rgb(230, 0, 0);\">cytoplasmique très élevé)</span> est le signe morphologique du HSIL (High-grade Squamous Intraepithelial Lesion) --&gt;  <strong style=\"color: rgb(0, 102, 204);\">qui correspond à un CIN2 ou CIN3 histologique</strong></p><p><br></p><p>D. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> :<span style=\"color: rgb(0, 102, 204);\"> Le carcinome épidermoïde invasif </span>présente des signes supplémentaires au frottis, comme une diathèse tumorale (fond sale, nécrotique) ou des atypies encore plus marquées. </p><p>- L'énoncé se concentre sur les critères de l'atteinte intraépithéliale.</p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : La description montre des signes d'anomalies cellulaires nets et précis, excluant la possibilité d'une cytologie normale.</p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288181,
+          "text": "Lésion bénigne sans rapport avec HPV",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288182,
+          "text": "Lésion liée à un HPV à haut risque",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 288183,
+          "text": "Lésion liée à un HPV à bas risque",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288184,
+          "text": "Hyperplasie glandulaire simple",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288185,
+          "text": "Tissu cicatriciel",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "L'analyse morphologique de la biopsie du col utérin réalisée chez cette patiente, est complétée d'une étude immunohistochimique. Celle-ci retrouve une surexpression diffuse de p16 et un Ki67 élevé sur toute l'épaisseur de l'épithélium exocervical.\nQuelle en est l'interprétation correcte ?",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "L'analyse morphologique de la biopsie du col utérin réalisée chez cette patiente, est complétée d'une étude immunohistochimique. Celle-ci retrouve une surexpression diffuse de p16 et un Ki67 élevé sur toute l'épaisseur de l'épithélium exocervical.\nQuelle en est l'interprétation correcte ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. FAUX : Une surexpression de la protéine p16 est un marqueur indirect de l'activité de l'oncoprotéine E7 des HPV à haut risque. Son expression diffuse et forte indique une transformation cellulaire oncogénique, ce qui exclut une lésion bénigne sans rapport avec l'HPV.B. VRAI : La surexpression diffuse et intense de la p16 (dite \"bloc positif\") couplée à un Ki67 élevé (marqueur de prolifération) sur toute l'épaisseur de l'épithélium est la signature biologique d'une infection par un HPV à haut risque (HR-HPV, comme les types 16 ou 18). Cela confirme le diagnostic de lésion intra-épithéliale de haut grade (CIN 2/3).C. FAUX : Les HPV à bas risque (comme les types 6 ou 11), responsables des condylomes, ne provoquent généralement pas de surexpression diffuse de p16. La p16 est le marqueur spécifique du cycle cellulaire dérégulé par les types oncogènes.D. FAUX : L'hyperplasie glandulaire concerne l'endocol (tissu glandulaire) et non l'épithélium exocervical (tissu malpighien). - elle ne présente pas ce profil immunohistochimique spécifique de l'infection virale transformante.E. FAUX : Un tissu cicatriciel (métaplasie ou réparation) peut présenter un Ki67 légèrement augmenté dans les couches basales, mais la p16 reste négative ou seulement focale.- L'expression diffuse sur toute l'épaisseur signe la pathologie de haut grade.",
+      "original_id": 58855,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Une surexpression de la protéine p16 est un marqueur indirect de l'activité de l'oncoprotéine E7 des HPV à haut risque. </p><p>Son expression diffuse et forte indique une transformation cellulaire oncogénique, <span style=\"color: rgb(0, 102, 204);\">ce qui exclut une lésion bénigne sans rapport avec l'HPV</span>.</p><p><br></p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La surexpression diffuse et intense de la p16 (dite \"bloc positif\") couplée à un Ki67 élevé (marqueur de prolifération) sur toute l'épaisseur de l'épithélium est la signature biologique d'une infection par un HPV à haut risque (HR-HPV, comme les types 16 ou 18). </p><p>Cela confirme le diagnostic de lésion intra-épithéliale de haut grade (CIN 2/3).</p><p><br></p><p>C. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Les HPV à bas risque (comme les types 6 ou 11), responsables des condylomes, ne provoquent généralement pas de surexpression diffuse de p16. </p><p>La p16 est le marqueur spécifique du cycle cellulaire dérégulé par les types oncogènes.</p><p><br></p><p>D. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : L'hyperplasie glandulaire concerne l'endocol (<span style=\"color: rgb(153, 51, 255);\">tissu glandulaire</span>) et non l'épithélium exocervical (tissu malpighien). </p><p>- elle ne présente pas ce profil immunohistochimique spécifique de l'infection virale transformante.</p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Un tissu cicatriciel (métaplasie ou réparation) peut présenter un Ki67 légèrement augmenté dans les couches basales, mais la p16 reste négative ou seulement focale.</p><p>- L'expression diffuse sur toute l'épaisseur signe la pathologie de haut grade.</p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279994,
+          "text": "Un carcinome épidermoïde du col.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279995,
+          "text": "Une infection virale à HPV.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279996,
+          "text": "Une infection bactérienne.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279997,
+          "text": "Une lésion décelée à la colposcopie.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279998,
+          "text": "Une lésion métastatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "La présence de koïlocytes traduit : (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "La présence de koïlocytes traduit : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B-  VRAI.Les koïlocytes sont des cellules squameuses avec un halo périnucléaire clair et un noyau irrégulier, caractéristiques d’une infection par le papillomavirus humain (HPV).Elles apparaissent dans les lésions précancéreuses ou condylomateuses du col.Source : CNGOF, Dépistage et prise en charge des lésions cervicales liées au HPV, 2023.",
+      "original_id": 57128,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>B-  <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Les koïlocytes sont des <strong style=\"color: rgb(153, 51, 255);\">cellules squameuses avec un halo périnucléaire clair et un noyau irrégulier</strong><span style=\"color: rgb(153, 51, 255);\">, </span>caractéristiques d’une <em>infection par le papillomavirus humain (HPV).</em></li><li>Elles apparaissent dans les<span style=\"background-color: rgb(204, 232, 204);\"> </span><strong style=\"background-color: rgb(204, 232, 204);\">lésions précancéreuses ou condylomateuses</strong><span style=\"background-color: rgb(204, 232, 204);\"> du col.</span></li></ul><p><br></p><p><strong>Source :</strong> CNGOF, <em>Dépistage et prise en charge des lésions cervicales liées au HPV</em>, 2023.</p><p><br></p>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279969,
+          "text": "Parasitaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279970,
+          "text": "Mycosique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279971,
+          "text": "Endométriale",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279972,
+          "text": "Bacillaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279973,
+          "text": "Tuberculeuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les cervicites chroniques peuvent être d’origine : RF",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Les cervicites chroniques peuvent être d’origine : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-VRAI.Certaines cervicites chroniques peuvent être causées par des parasites comme Trichomonas vaginalis.Source : CNGOF, Infections gynécologiques, 2023.B-  VRAI.Les levures, notamment Candida albicans, peuvent entraîner une inflammation chronique du col, surtout en cas d’infections récidivantes.C- FAUX.L’origine endométriale n’est pas une cause directe de cervicite chronique. L’endométriose ou le reflux menstruel ne provoquent pas une inflammation chronique du col.D- VRAI.Les bactéries comme Gardnerella vaginalis (vaginose bactérienne) ou d’autres bactéries peuvent provoquer une cervicite chronique.E- VRAI.La tuberculose génitale peut toucher le col et provoquer une cervicite chronique, bien que ce soit rare.",
+      "original_id": 57123,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A-<span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Certaines cervicites chroniques peuvent être causées par des parasites comme <strong style=\"color: rgb(255, 153, 0);\">Trichomonas vaginalis</strong><span style=\"color: rgb(255, 153, 0);\">.</span></li></ul><p><br></p><p><strong>Source :</strong> CNGOF, <em>Infections gynécologiques</em>, 2023.</p><p><br></p><p>B-  <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Les levures, notamment <strong style=\"color: rgb(255, 153, 0);\">Candida albicans</strong><span style=\"color: rgb(255, 153, 0);\">,</span> peuvent entraîner une inflammation chronique du col, surtout en cas d’infections récidivantes.</li></ul><p><br></p><p>C- <span style=\"color: rgb(230, 0, 0);\">FAUX</span>.</p><ul><li>L’origine endométriale n’est pas une cause directe de cervicite chronique. L’endométriose ou le reflux menstruel <span style=\"background-color: rgb(255, 255, 0);\">ne provoquent pas une inflammation chronique du col.</span></li></ul><p><br></p><p><br></p><p>D- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Les bactéries comme <strong style=\"color: rgb(255, 153, 0);\">Gardnerella vaginalis</strong><span style=\"color: rgb(255, 153, 0);\"> </span>(vaginose bactérienne) ou d’autres bactéries peuvent provoquer une cervicite chronique.</li></ul><p><br></p><p>E- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>La tuberculose génitale peut<span style=\"background-color: rgb(255, 235, 204);\"> toucher le col et provoquer une cervicite chronique, </span>bien que ce soit rare.</li></ul><p><br></p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262567,
+          "text": "Une différenciation glandulaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262568,
+          "text": "Des globes cornés et ponts d'union",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 262569,
+          "text": "Des cellules claires PAS positives",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 262570,
+          "text": "Une différenciation neuroendocrine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262571,
+          "text": "Une métaplasie malpighienne",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Une patiente de 63 ans présente une tumeur du col utérin. L'étude histopathologique confirme la nature épithéliale épidermoïde bien différenciée et kératinisante, typiquement sur : (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Une patiente de 63 ans présente une tumeur du col utérin. L'étude histopathologique confirme la nature épithéliale épidermoïde bien différenciée et kératinisante, typiquement sur : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 53393,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252373,
+          "text": "Invasion du chorion du col utérin < 3mm.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 252374,
+          "text": "Invasion des paramètres latéro-cervicaux.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 252375,
+          "text": "Atteinte ganglionnaire.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252376,
+          "text": "Présence d'emboles tumoraux.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252377,
+          "text": "Types histologiques non épidermoïdes.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les facteurs pronostiques suivants sont défavorables dans le cancer du col de l'utérus : (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Les facteurs pronostiques suivants sont défavorables dans le cancer du col de l'utérus : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50983,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 228129,
+          "text": "A impact pronostique",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 228130,
+          "text": "Permet de mettre en évidence des lésions précancéreuses",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 228131,
+          "text": "Peut faire l'objet de faux négatifs",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 228132,
+          "text": "Peut être effectué en technique de milieu liquide",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 228133,
+          "text": "Est un examen simple non invasif.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le frottis cervico-utérin (RF) :",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Le frottis cervico-utérin (RF) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 46287,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221209,
+          "text": "S'organise en travées et lobules.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 221210,
+          "text": "Est une prolifération de cellules malpighiennes",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221211,
+          "text": "Comporte des globes cornés et des ponts intercellulaires",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 221212,
+          "text": "Montre une mucosécrétion à la coloration bleu alcian",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 221213,
+          "text": "Son diagnostic nécessite une preuve histologique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le carcinome épidermoïde infiltrant bien différencié et kératinisant du col utérin: (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Le carcinome épidermoïde infiltrant bien différencié et kératinisant du col utérin: (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 44966,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221204,
+          "text": "Respecte la membrane basale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 221205,
+          "text": "Associe des anomalies cytonucléaires et architecturales",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221206,
+          "text": "Peut évoluer en carcinome infiltrant",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 221207,
+          "text": "Peut être dépistée par FCV",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 221208,
+          "text": "Forme une masse ulcéro-bourgeonnante à la macroscopie.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "La dysplasie du col utérin est une lésion précancéreuse qui: (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "La dysplasie du col utérin est une lésion précancéreuse qui: (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 44965,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115294,
+          "text": "Précancéreuse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115295,
+          "text": "Qui franchit la membrane basale",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 115296,
+          "text": "Avec des atypies cytonucléaires",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115297,
+          "text": "Classée en grades CIN1, CIN2 et CIN3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115298,
+          "text": "Qui peut comporter des mitoses",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "La dysplasie est une lésion : (RF)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "La dysplasie est une lésion : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 23459,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941086.801.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115299,
+          "text": "Léiomyosarcome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115300,
+          "text": "Carcinome épidermoïde",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115301,
+          "text": "Carcinome endométrioïde",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115302,
+          "text": "Tératome mature",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115303,
+          "text": "Rhabdomyosarcome botryoïde",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "L'examen histologique d'une masse cervico-vaginale chez une petite fille retrouve des cellules tumorales mésenchymateuses musculaires striées, il s'agit d’un : (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "L'examen histologique d'une masse cervico-vaginale chez une petite fille retrouve des cellules tumorales mésenchymateuses musculaires striées, il s'agit d’un : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "\trhabdomyosarcome embryonnaire (petite fille tumeur mésenchymateuse maligne à différenciation musculaire striée, réalisant des petites masses polypoïdes , blanc grisâtres en «grappes de raisin » = aspect botryoïde.",
+      "original_id": 23460,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "\trhabdomyosarcome embryonnaire (petite fille tumeur mésenchymateuse maligne à différenciation musculaire striée, réalisant des petites masses polypoïdes , blanc grisâtres en «grappes de raisin » = aspect botryoïde."
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137959,
+          "text": "Atypies des cellules malpighiennes de signification indéterminée ASC-US",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137960,
+          "text": "Atypies des cellules malpighiennes ne permettant pas d'exclure une lésion de haut grade ASC-H",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137961,
+          "text": "Lésion malpighienne intra épithéliale de bas grade LSIL",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137962,
+          "text": "Lésion malpighienne intra épithéliale de haut grade HSIL",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137963,
+          "text": "Atypies des Cellules glandulaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Une patiente âgée de 35 ans se présente en consultation de gynécologie dans le cadre du dépistage du cancer du col utérin, les résultats du FCV sont comme suit : présence de légères atypies cytonucléaires au niveau des cellules intermédiaires avec quelques koïlocytes, la conclusion serait",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Une patiente âgée de 35 ans se présente en consultation de gynécologie dans le cadre du dépistage du cancer du col utérin, les résultats du FCV sont comme suit : présence de légères atypies cytonucléaires au niveau des cellules intermédiaires avec quelques koïlocytes, la conclusion serait",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28046,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941396.7561.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137929,
+          "text": "carcinome épidermoïd",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137930,
+          "text": "adénocarcinome",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137931,
+          "text": "carcinome adénosquameux",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137932,
+          "text": "une tumeur mésonéphroïde à cellules claires",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137933,
+          "text": "carcinome verruqueux",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "L'étude histopathologique d'un prélèvement biopsique du col utérin objective des cordons anastomotiques composés de cellules jointives polyédriques, munies de ponts d'union ; associes à des formations glandulaires dotées d'atypies cytonucléaires. Il s'agit d'un : (RJ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "L'étude histopathologique d'un prélèvement biopsique du col utérin objective des cordons anastomotiques composés de cellules jointives polyédriques, munies de ponts d'union ; associes à des formations glandulaires dotées d'atypies cytonucléaires. Il s'agit d'un : (RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Le carcinome adéno-squameux est un type rare de cancer du col utérin : Composé des cellules malpighiennes et cellules glandulaires dotés d'atypies",
+      "original_id": 28040,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941361.5477.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>- Le carcinome adéno-squameux est un type rare de cancer du col utérin : Composé des cellules malpighiennes et cellules glandulaires dotés d'atypies"
+    },
+    {
+      "id": "21.1",
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137964,
+          "text": "Atypies des cellules malpighiennes de signification indéterminée ASC-US",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137965,
+          "text": "Atypies des cellules malpighiennes ne permettant pas d'exclure une lésion de haut grade ASC-H",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137966,
+          "text": "Lésion malpighienne intra épithéliale de bas grade LSIL",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137967,
+          "text": "Lésion malpighienne intra épithéliale de haut grade HSIL",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137968,
+          "text": "Atypies des Cellules glandulaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 384
+      },
+      "question": "la conclusion serait :\n",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "la conclusion serait :\n",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28047,
+      "clinical_case": "Une patiente âgée de 35 ans se présente en consultation de gynécologie dans le cadre du dépistage du cancer du col utérin, les résultats du FCV sont comme suit : présence de légères atypies cytonucléaires au niveau des cellules intermédiaires avec quelques koïlocytes.",
+      "display_title": "Question 21 - Question 1",
+      "question_year": 2022,
+      "native_case_id": 384,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693945591.5483.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": "21.2",
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": 21,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137969,
+          "text": "Perturbations cyto architecturales des cellules squameuses atteignant le 1/3 < de l'épithélium",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137970,
+          "text": "Perturbations cyto architecturales des cellules squameuses atteignant les 2/3 < de l'épithélium",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137971,
+          "text": "Carcinome in situ",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137972,
+          "text": "Infection mycosique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137973,
+          "text": "Adénocarcinome",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 384
+      },
+      "question": "Une biopsie après colposcopie a été effectuée chez cette patiente, elle retrouve : (RJ)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Une biopsie après colposcopie a été effectuée chez cette patiente, elle retrouve : (RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28048,
+      "clinical_case": "Une patiente âgée de 35 ans se présente en consultation de gynécologie dans le cadre du dépistage du cancer du col utérin, les résultats du FCV sont comme suit : présence de légères atypies cytonucléaires au niveau des cellules intermédiaires avec quelques koïlocytes.",
+      "display_title": "Question 21 - Question 2",
+      "question_year": 2022,
+      "native_case_id": 384,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693945591.5483.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137864,
+          "text": "une papillomatose avec hyperacanthose et koilocytose",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137865,
+          "text": "une papillomatose avec atrophie du revêtement et koilocytose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137866,
+          "text": "un revêtement atrophique plan et koilocytose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137867,
+          "text": "un aspect verruqueux du revêtement avec acanthose et koillocytose",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137868,
+          "text": "un aspect verruqueux du revêtement avec atrophie et koillocytose",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le condylome cervical présente à, l'examen histo-pathologique : RJ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le condylome cervical présente à, l'examen histo-pathologique : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le condylome, aussi appelé verrue génitale, représente l'infection sexuellement transmissible la plus fréquente dans le monde. Très contagieux, lié à une infection par HPV. caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)",
+      "original_id": 28027,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941759.5969.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le condylome, aussi appelé verrue génitale, représente l'infection sexuellement transmissible la plus fréquente dans le monde. Très contagieux, lié à une infection par HPV. caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)"
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137859,
+          "text": "utllise le système de Bethesda pour sa classification",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137860,
+          "text": "est un examen cytologique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137861,
+          "text": "se fait à l'aide d'une spatule ou d’une cytobrosse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137862,
+          "text": "Nécessite une fixation au formol à 4%",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137863,
+          "text": "se colore avec le Papanicolaou",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le frottis cervico-utérin (FCU) : RF",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le frottis cervico-utérin (FCU) : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou",
+      "original_id": 28026,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941570.1739.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137809,
+          "text": "est un état précancéreux",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137810,
+          "text": "montre des atypies cytonucléaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137811,
+          "text": "est une lésion qui traverse la membrane basale",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137812,
+          "text": "est caractérisée par une désorganisation architecturale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137813,
+          "text": "peut comporter des mitoses atypiques",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "La dysplasie du col de l'utérus : RF",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "La dysplasie du col de l'utérus : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28016,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941839.6968.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137804,
+          "text": "peut se faire sur milieu liquide (phase liquide)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137805,
+          "text": "est réalisé par cytobrossage",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137806,
+          "text": "la coloration se fait avec le MGG",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137807,
+          "text": "est un moyen efficace de dépistage du cancer du col",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137808,
+          "text": "permet de visualiser les koilocytes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le FCU : RF",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le FCU : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou",
+      "original_id": 28015,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941823.5266.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou"
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137799,
+          "text": "mélange alcool-Éther",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137800,
+          "text": "formol à 4%",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137801,
+          "text": "liquide de Bouin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137802,
+          "text": "alcool absolu",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137803,
+          "text": "alcool à 70°C",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Quel est le mode de fixation d'un FCU (Frottis Cervico-Utérin): RJ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Quel est le mode de fixation d'un FCU (Frottis Cervico-Utérin): RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou",
+      "original_id": 28014,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941804.2566.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou"
+    },
+    {
+      "id": 27,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137754,
+          "text": "peut être considéré comme une dysplasie modérée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137755,
+          "text": "donne des métastases ganglionnaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137756,
+          "text": "prend naissance à partir de revêtements épithéliaux",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137757,
+          "text": "donne des répercussions graves sur l'organisme",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137758,
+          "text": "ne possède pas de critères histologiques de malignité",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le carcinome in situ (CIS): RJ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le carcinome in situ (CIS): RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le carcinome in situ est une lésion pré-cancéreuse (lésion intra-épithéliale malpighienne de haut grade), présente des atypies cyto-nucléaires (critères histologiques de malignité) sans franchissement de la membrane basale donc ne donne pas des métastases. Elle est asymptomatique. Prend naissance à partir des revêtements épithéliaux",
+      "original_id": 28005,
+      "clinical_case": null,
+      "display_title": "Question 27",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942106.5091.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le carcinome in situ est une lésion pré-cancéreuse (lésion intra-épithéliale malpighienne de haut grade), présente des atypies cyto-nucléaires (critères histologiques de malignité) sans franchissement de la membrane basale donc ne donne pas des métastases. Elle est asymptomatique. Prend naissance à partir des revêtements épithéliaux"
+    },
+    {
+      "id": 28,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137747,
+          "text": "infection à candida albicans",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137748,
+          "text": "infection à CMV",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137749,
+          "text": "infection à HPV",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137750,
+          "text": "lésion intra malpighienne de haut grade (LIMHG)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137751,
+          "text": "carcinome in situ (CIS)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "La présence au FCU de cellules malpighiennes avec un halo clair périnucléaire et un noyau en tache d'encre est témoin de : RJ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "La présence au FCU de cellules malpighiennes avec un halo clair périnucléaire et un noyau en tache d'encre est témoin de : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le koïlocyte est le nom de la cellule malpighienne ayant subi une infection au papillomavirus humain. La présence de ce type cellulaire signe de façon pathognomonique la koïlocytose1.\n\nD'un point de vue histologique, les koïlocytes possèdent un noyau hyperchromatique en tache d'encre excentré ; on retrouve une imposante vacuole périnucléaire contenant le virus.",
+      "original_id": 28003,
+      "clinical_case": null,
+      "display_title": "Question 28",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693941946.9973.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le koïlocyte est le nom de la cellule malpighienne ayant subi une infection au papillomavirus humain. La présence de ce type cellulaire signe de façon pathognomonique la koïlocytose1.\n\nD'un point de vue histologique, les koïlocytes possèdent un noyau hyperchromatique en tache d'encre excentré ; on retrouve une imposante vacuole périnucléaire contenant le virus."
+    },
+    {
+      "id": 29,
+      "tags": [
+        "P4 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137252,
+          "text": "Sont des lésions pré-cancéreuses",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137253,
+          "text": "Sont caractérisées par une perte de la différenciation cellulaire et des atypies cytonucléaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137254,
+          "text": "Evoluent inéluctablement vers le cancer du col après conisation",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137255,
+          "text": "La dysplasie de haut grade/carcinome in-situ reste limitée par la membrane basale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137256,
+          "text": "La dysplasie de bas grade est cantonnée au tiers inférieur de l'épithélium",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les dysplasies du col ou CIN : (Cocher la proposition fausse)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Les dysplasies du col ou CIN : (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 27899,
+      "clinical_case": null,
+      "display_title": "Question 29",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942166.895.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 30,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137432,
+          "text": "Peut être pratiqué à visée hormonale ou dans le cadre du dépistage",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137433,
+          "text": "Est un exemen peu onéreux",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137434,
+          "text": "Consiste en une cytologie exfolliatrice",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137435,
+          "text": "Est suffisant pour établir un diagnostic de cancer et envisager son traitement",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137436,
+          "text": "Peut être itératif",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le frottis Cervico-Utérin (1RF)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le frottis Cervico-Utérin (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou\n\n(Remarque : le diagnostic de cancer est histologique ! nécessite la réalisation d'une biopsie)",
+      "original_id": 27939,
+      "clinical_case": null,
+      "display_title": "Question 30",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942308.1425.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre\n3)\tfixation : cytospray ou mélange alcool ether\n4)\tcoloration : Papanicolaou\n\n(Remarque : le diagnostic de cancer est histologique ! nécessite la réalisation d'une biopsie)"
+    },
+    {
+      "id": "31.1",
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": 31,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137277,
+          "text": "CIN I",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137278,
+          "text": " CIN II",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137279,
+          "text": " Lésions dysplasique sur condylome",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137280,
+          "text": "Carcinome in-situ",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137281,
+          "text": "Carcinome infiltrant",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 376
+      },
+      "question": "Vous évoquez le diagnostic de : ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Vous évoquez le diagnostic de : ",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 27904,
+      "clinical_case": "L'examen histologique d'une biopsie du col montre un épithélium malpighien siège d'atypies cytonucléaires avec perte de la polarité et de la différenciation cellulaire, siégeant sur la totalité de l'épithélium.",
+      "display_title": "Question 31 - Question 1",
+      "question_year": 2020,
+      "native_case_id": 376,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946139.6972.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": "31.2",
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": 31,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137282,
+          "text": "Perte de la polarité cellulaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137283,
+          "text": " Mitose et anisocaryose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137284,
+          "text": "Membrane basale intacte",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137285,
+          "text": "Perte de la stratification cellulaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137286,
+          "text": "Franchissement de la basale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 376
+      },
+      "question": "Quel est l'élément le plus pertinent qui confirmera le diagnostic évoqué : ",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Quel est l'élément le plus pertinent qui confirmera le diagnostic évoqué : ",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 27905,
+      "clinical_case": "L'examen histologique d'une biopsie du col montre un épithélium malpighien siège d'atypies cytonucléaires avec perte de la polarité et de la différenciation cellulaire, siégeant sur la totalité de l'épithélium.",
+      "display_title": "Question 31 - Question 2",
+      "question_year": 2020,
+      "native_case_id": 376,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946139.6972.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": "32.1",
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": 32,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137387,
+          "text": "Polype endocervical",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137388,
+          "text": " Papillomes verruqueux ",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137389,
+          "text": "Condylome plan",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137390,
+          "text": "Condylome acuminé",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137391,
+          "text": "Carcinome épidermoïde infiltrant",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 377
+      },
+      "question": "A quel diagnostic vous attondez-vous ? (Cocher la proposition exacte)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "A quel diagnostic vous attondez-vous ? (Cocher la proposition exacte)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les condylomes acuminés sont des verrues des muqueuses ano-génitales liées à d'une infection virale bénigne par certains types de papillomavirus (HPV). caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)\n\nRemarque :  les condylomes plans qui sont des macules rouges ou rosées de la muqueuse, à peine visible à l’œil nu, faiblement acidophile à l'acide acétique. Le badigeonnage au lugol met en évidence des lésions bigarrées,",
+      "original_id": 27929,
+      "clinical_case": "Une jeune femme sexuellement active, présenta de multiples lésions verruqueuses génitales. Une biopsie est effectuée.",
+      "display_title": "Question 32 - Question 1",
+      "question_year": 2020,
+      "native_case_id": 377,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946662.0525.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Les condylomes acuminés sont des verrues des muqueuses ano-génitales liées à d'une infection virale bénigne par certains types de papillomavirus (HPV). caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)\n\nRemarque :  les condylomes plans qui sont des macules rouges ou rosées de la muqueuse, à peine visible à l’œil nu, faiblement acidophile à l'acide acétique. Le badigeonnage au lugol met en évidence des lésions bigarrées,"
+    },
+    {
+      "id": "32.2",
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": 32,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137392,
+          "text": " Une hyperacanthose",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137393,
+          "text": "Une hyperkératose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137394,
+          "text": "Une papillomatose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137395,
+          "text": " Une kollocytose",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137396,
+          "text": " Une infiltration du chorion",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 377
+      },
+      "question": "Parmi les éléments suivants, lequel appuiera le diagnostic établi macroscopiquement (1RJ)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Parmi les éléments suivants, lequel appuiera le diagnostic établi macroscopiquement (1RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les condylomes acuminés sont des verrues des muqueuses ano-génitales liées à d'une infection virale bénigne par certains types de papillomavirus (HPV). caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)\n\nRemarque :  les condylomes plans qui sont des macules rouges ou rosées de la muqueuse, à peine visible à l’œil nu, faiblement acidophile à l'acide acétique. Le badigeonnage au lugol met en évidence des lésions bigarrées,",
+      "original_id": 27930,
+      "clinical_case": "Une jeune femme sexuellement active, présenta de multiples lésions verruqueuses génitales. Une biopsie est effectuée.",
+      "display_title": "Question 32 - Question 2",
+      "question_year": 2020,
+      "native_case_id": 377,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946662.0525.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Les condylomes acuminés sont des verrues des muqueuses ano-génitales liées à d'une infection virale bénigne par certains types de papillomavirus (HPV). caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes)\n\nRemarque :  les condylomes plans qui sont des macules rouges ou rosées de la muqueuse, à peine visible à l’œil nu, faiblement acidophile à l'acide acétique. Le badigeonnage au lugol met en évidence des lésions bigarrées,"
+    },
+    {
+      "id": 33,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137337,
+          "text": "Est un examen onéreux",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137338,
+          "text": "Permet de mettre en évidence des lésions précancéreuses",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137339,
+          "text": "Peut faire l'objet de faux négatifs",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137340,
+          "text": "Peut être effectué en technique de milieu liquide",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137341,
+          "text": "Peut faire l'objet de faux positifs",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le Frottis Cervico-Utérin : (Cacher la proposition fausse)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le Frottis Cervico-Utérin : (Cacher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre (peut se faire également en milieu liquide) \n3)\tfixation : cytospray ou mélange alcool ether \n4)\tcoloration : Papanicolaou\n-Avantages : peu coûteux, non traumatisant, répétitif à souhait \n-Inconvénients : diagnostic d’orientation doit être complété par examen histologique, peut présenter des faux positifs et des faux négatifs \n- But : Le dépistage (recherche de cellules précancéreuses)\n•\tL’interprétation des FCU se fait selon le système Bethesda qui a permis de standardiser les comptes rendus des FCU avec une bonne communication entre cliniciens et pathologistes",
+      "original_id": 27917,
+      "clinical_case": null,
+      "display_title": "Question 33",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942407.579.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nMise en évidence : colposcopie+++ Test de Schiller :\n1)\tbadigeonnage du col par du lugol : coloration bleu violet par une solution d’acide acétique 3 5 % : coloration brun rouille\n2)\tétalement sur lame propre (peut se faire également en milieu liquide) \n3)\tfixation : cytospray ou mélange alcool ether \n4)\tcoloration : Papanicolaou\n-Avantages : peu coûteux, non traumatisant, répétitif à souhait \n-Inconvénients : diagnostic d’orientation doit être complété par examen histologique, peut présenter des faux positifs et des faux négatifs \n- But : Le dépistage (recherche de cellules précancéreuses)\n•\tL’interprétation des FCU se fait selon le système Bethesda qui a permis de standardiser les comptes rendus des FCU avec une bonne communication entre cliniciens et pathologistes"
+    },
+    {
+      "id": 34,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137348,
+          "text": "Le condylome plan",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137349,
+          "text": "Le condylome acuminé",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137350,
+          "text": "Le polype",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227782,
+          "text": "Le papillome",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 227783,
+          "text": "Le leiomyome",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les principales tumeurs bénignes épithéliales du col utérin sont: (Cocher la proposition fausse)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Les principales tumeurs bénignes épithéliales du col utérin sont: (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les tumeurs bénignes du col de l’utérus : les plus fréquentes \n•\tLe polype endocervical : Très fréquents ; taille variable ; unique ou multiple, pédiculé ou sessile, parfois accouché par le col.\n•\tCondylome :  aussi appelé verrue génitale, représente l'infection sexuellement transmissible la plus fréquente dans le monde. Très contagieux, lié à une infection par HPV. caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes). \n•\tLes kystes de Naboth\n•\tTumeurs mésenchymateuses : rares essentiellement leiomyomes, nodule encapsulé intra mural ou sou muqueux, pouvant parfois s accoucher par le col.",
+      "original_id": 27919,
+      "clinical_case": null,
+      "display_title": "Question 34",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Les tumeurs bénignes du col de l’utérus : les plus fréquentes \n<strong>•\tLe polype endocervical : </strong>Très fréquents ; taille variable ; unique ou multiple, pédiculé ou sessile, parfois accouché par le col.\n<strong>•\tCondylome</strong> :  aussi appelé verrue génitale, représente l'infection sexuellement transmissible la plus fréquente dans le monde. Très contagieux, lié à une infection par HPV. caractérisées par la présence de Koilocytes (Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes). \n•<strong>\tLes kystes de Naboth</strong>\n<strong>•\tTumeurs mésenchymateuses </strong>: rares essentiellement <span style=\"background-color: rgb(250, 204, 204);\">leiomyomes</span>, nodule encapsulé intra mural ou sou muqueux, pouvant parfois s accoucher par le col.</p>"
+    },
+    {
+      "id": 35,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137352,
+          "text": "Une tumeur musculaire striée",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137353,
+          "text": "Une tumeur bénigne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137354,
+          "text": "Une tumeur encapsulée",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137355,
+          "text": "Une tumeur mésenchymateuse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137356,
+          "text": "Une prolifération fasciculée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le léiomyome se définit comme. (Cocher la proposition fausse)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Le léiomyome se définit comme. (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le léiomyome est une tumeur bénigne rare du col utérin, encapsulée, mésenchymateuse, prolifération fasciculée (cellules musculaires lisses)",
+      "original_id": 27920,
+      "clinical_case": null,
+      "display_title": "Question 35",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942708.4495.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le léiomyome est une tumeur bénigne rare du col utérin, encapsulée, mésenchymateuse, prolifération fasciculée (cellules musculaires lisses)"
+    },
+    {
+      "id": 36,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137397,
+          "text": "1+2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137398,
+          "text": "1+3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137399,
+          "text": "1+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137400,
+          "text": "2+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137401,
+          "text": "4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les facteurs de risque du cancer du col : Cocher la proposition exacte\n\n1 Le tabac.\n2 HPV 6.\n3 HPV 16\n4 La nulliparité\n5 La prise de contraception orale",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Les facteurs de risque du cancer du col : Cocher la proposition exacte\n\n1 Le tabac.\n2 HPV 6.\n3 HPV 16\n4 La nulliparité\n5 La prise de contraception orale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les facteurs qui augmentent le risque de cancer du col de l'utérus comprennent :\n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus",
+      "original_id": 27931,
+      "clinical_case": null,
+      "display_title": "Question 36",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les facteurs qui augmentent le risque de cancer du col de l'utérus comprennent :\n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus"
+    },
+    {
+      "id": 37,
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137562,
+          "text": "Doit être effectué à distance des rapports sexuels",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137563,
+          "text": "Doit être fait en dehors des périodes menstruelles",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137564,
+          "text": "Doit être fait à distance d'un traitement local",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137565,
+          "text": "Doit considérer la jonction cervicale seulement",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137566,
+          "text": "Eviter le toucher vaginal avant le frottis",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "﻿Les conditions optimales pour réaliser un FCV sont : (RF)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "﻿Les conditions optimales pour réaliser un FCV sont : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nLes conditions à respecter pour la réalisation d'un frottis cervico-utérin : \nL’examen doit être fait en dehors des règles et des périodes de métrorragies, et en dehors d’une infection de type vaginite ou d'un traitement local\nDans l’idéal la patiente ne doit pas avoir eu rapports sexuels dans les deux jours précédents.\nAvant de vous rendre à l’examen gynécologique, il faut éviter de faire une toilette intime et, de façon plus générale, une douche vaginale (geste néfaste pour l’équilibre de la flore vaginale, à proscrire).\nEviter le toucher vaginal avant le frottis \nUn traitement local œstrogénique en cas de sécheresse vaginal (ménopause)",
+      "original_id": 27966,
+      "clinical_case": null,
+      "display_title": "Question 37",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693942872.0465.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le frottis cervico-utérin : Cytologie exfoliatrice = recueillement de cellules exfoliées à l’aide de l’extrémité arrondie de la spatule d'Ayre au niveau exocervical et la brosse au niveau jonctionnel pour la mise en évidence des lésions HPV infracliniques qui sont précancéreuses (condylome plan)\nLes conditions à respecter pour la réalisation d'un frottis cervico-utérin : \nL’examen doit être fait en dehors des règles et des périodes de métrorragies, et en dehors d’une infection de type vaginite ou d'un traitement local\nDans l’idéal la patiente ne doit pas avoir eu rapports sexuels dans les deux jours précédents.\nAvant de vous rendre à l’examen gynécologique, il faut éviter de faire une toilette intime et, de façon plus générale, une douche vaginale (geste néfaste pour l’équilibre de la flore vaginale, à proscrire).\nEviter le toucher vaginal avant le frottis \nUn traitement local œstrogénique en cas de sécheresse vaginal (ménopause)"
+    },
+    {
+      "id": "38.1",
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": 38,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137732,
+          "text": "Un carcinome micro-invuif",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137733,
+          "text": "Une CIN de bas grade",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137734,
+          "text": "Une CIN de haut grade",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137735,
+          "text": "Un carcinome épidermoïde invasif",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137736,
+          "text": "Une lésion herpétique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 382
+      },
+      "question": "Quel est votre diagnostic (RJ)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Quel est votre diagnostic (RJ)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28000,
+      "clinical_case": "﻿Â la suite de métrorragies post-coïtal une biopsie de col est effectuée chez une patiente. L'étude histologique retrouve une muqueuse malpighienne présentant une perturbation architecturale sur toute la hauteur du revêtement, avec des atypies ﻿cytonucléaires, le chorion sous-jacent est sain.",
+      "display_title": "Question 38 - Question 1",
+      "question_year": 2019,
+      "native_case_id": 382,
+      "is_cas_clinique": true,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946700.1707.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": "38.2",
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": 38,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137737,
+          "text": " A chlamydia",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137738,
+          "text": "Herpétique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137739,
+          "text": "A Trichomonas",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137740,
+          "text": "A Candidas",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137741,
+          "text": "A l'HPV",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": 382
+      },
+      "question": "﻿Cette patiente a subit cinq ans auparavant un frottis cervico-vaginale dont la description retrouve des cellules amphophiles, aux cytoplasmes rétractés, aux noyaux hyperchromes denses. Cette description est en rapport avec une infection : (RJ)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "﻿Cette patiente a subit cinq ans auparavant un frottis cervico-vaginale dont la description retrouve des cellules amphophiles, aux cytoplasmes rétractés, aux noyaux hyperchromes denses. Cette description est en rapport avec une infection : (RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium",
+      "original_id": 28001,
+      "clinical_case": "﻿Â la suite de métrorragies post-coïtal une biopsie de col est effectuée chez une patiente. L'étude histologique retrouve une muqueuse malpighienne présentant une perturbation architecturale sur toute la hauteur du revêtement, avec des atypies ﻿cytonucléaires, le chorion sous-jacent est sain.",
+      "display_title": "Question 38 - Question 2",
+      "question_year": 2019,
+      "native_case_id": 382,
+      "is_cas_clinique": true,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693946700.1707.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Lésions intra épithéliales squameuses du col utérin : SIL ou CIN ou dysplasies :\nCe sont des lésions pré cancéreuses acquises, liées à l’HPV infra-cliniques car intra-épithéliales\nCaractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale\n•\telles sont subdivisées en :\n>bas grade (Low SIL) SIL 1 ou CIN 1\n>haut grade (Hight SIL) CIN2, CIN3 et carcinome in-situ\n•\tSiège : \n-muqueuse malpighienne \n-jonction (zone de transformation +++)\n•\tClinique : asymptomatique\n•\tMacroscopie : lésions planes non discernables à l’œil nu, à la colposcopie : zone blanchâtre, iodo négative (absence de sécrétion glycogénique par les cellules superficielles)\n•\tMicroscopie : \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière\n\nLSIL ou CIN 1 : atteinte du <1/3  de l’épithélium\nHSIL ou CIN 2 : atteinte des <2/3  de l’épithélium\nHSIL ou CIN 3 : atteinte de toute la hauteur de l'épithélium"
+    },
+    {
+      "id": 39,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137472,
+          "text": "Est composé de cellules malpighiennes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137473,
+          "text": "Est caractérisé à l'histologie par la présence d'atypies cytonucléaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137474,
+          "text": "Prend naissance le plus souvent au niveau de la zone de jonction exocol-endocol",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137475,
+          "text": "Est une lésion plane respectant la membrane basale",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137476,
+          "text": "Peut présenter différents degrés de différenciation",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le cancer du col utérin : (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Le cancer du col utérin : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent",
+      "original_id": 27948,
+      "clinical_case": null,
+      "display_title": "Question 39",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Le cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent"
+    },
+    {
+      "id": 40,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137532,
+          "text": "Sont des lésions réversibles",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137533,
+          "text": "Se composent de cellules à noyaux réguliers",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137534,
+          "text": "Se traduisent par une infiltration du chorion",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137535,
+          "text": "Peuvent être dépistées par la cytologie",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137536,
+          "text": "Correspondent en histologie à un carcinome epidermoïde",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les lésions précurseurs de haut grade du col utérin (RJ)",
+      "course_id": 891,
+      "has_media": true,
+      "statement": "Les lésions précurseurs de haut grade du col utérin (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les lésions précurseurs de haut grade du col utérin sont des lésions intra-épithéliales malpighiennes (dépistées par le FCU) caractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale.\nMicroscopie : On retrouve sur toute la hauteur de l'épithélium \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière",
+      "original_id": 27960,
+      "clinical_case": null,
+      "display_title": "Question 40",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693945117.7054.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Les lésions précurseurs de haut grade du col utérin sont des lésions intra-épithéliales malpighiennes (dépistées par le FCU) caractérisées par des perturbations cyto architecturales des cellules squameuses : perte de la stratification, de la polarité, de la différenciation et la maturation cellulaire sans dépasser la membrane basale.\nMicroscopie : On retrouve sur toute la hauteur de l'épithélium \n-prolifération des cellules basales et parabasales, R N/C↑ (atypies cytonucléaires)\n-Présence de quelques mitoses \n-hyperchromasie , membrane nucléaire irrégulière\n-Koïlocytes , halo périnucléaire à bordure irrégulière"
+    },
+    {
+      "id": 41,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137547,
+          "text": "Peut être pratiqué sous colposcpie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137548,
+          "text": "Doit être accompagnée d'une fiche de renseignements cliniques",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137549,
+          "text": "Est fixée dans le formol",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137550,
+          "text": "Apport un diagnostic de certitude",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137551,
+          "text": "Est effectuée pour le dépistage de cancer",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Une biopsie du col utérin (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Une biopsie du col utérin (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La biopsie du col utérin : est l'examen de diagnostic de certitude du cancer du col de l'utérus, se fait sous colposcopie, doit être fixée par le formol",
+      "original_id": 27963,
+      "clinical_case": null,
+      "display_title": "Question 41",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "La biopsie du col utérin : est l'examen de diagnostic de certitude du cancer du col de l'utérus, se fait sous colposcopie, doit être fixée par le formol"
+    },
+    {
+      "id": 42,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137477,
+          "text": "Sont visible en colposcopie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137478,
+          "text": "Peuvent être en relation avec les virus oncogènes 16-18",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137479,
+          "text": "Siègent essentiellement au niveau de l'exocol",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137480,
+          "text": "Sont diagnostiquées par la cytologie exfoliatrice",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137481,
+          "text": "Sont des lésions de haut grade selon le système de Bethesda",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Les infections à papilloma virus (HPV) du col utérin (RF)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Les infections à papilloma virus (HPV) du col utérin (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les infections à papilloma virus (HPV) sont fréquentes, facteur de risque principal du cancer du col utérin. Peuvent être visualisées à la colposcopie. Siègent principalement au niveau de l'exocol. Il existe des virus HPV non-oncogènes et d'autres oncogènes (HPV 16-18). Sont diagnostiquées par la cytologie exfoliatrice (FCU). Les infections à papilloma virus (HPV)  sont  des lésions de bas grade selon le système de Bethesda.",
+      "original_id": 27949,
+      "clinical_case": null,
+      "display_title": "Question 42",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les infections à papilloma virus (HPV) sont fréquentes, facteur de risque principal du cancer du col utérin. Peuvent être visualisées à la colposcopie. Siègent principalement au niveau de l'exocol. Il existe des virus HPV non-oncogènes et d'autres oncogènes (HPV 16-18). Sont diagnostiquées par la cytologie exfoliatrice (FCU). Les infections à papilloma virus (HPV)  sont  des lésions de bas grade selon le système de Bethesda."
+    },
+    {
+      "id": 43,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137742,
+          "text": "Le type épidermoïde est le plus fréquent",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137743,
+          "text": "Le virus HPV est rarement incriminé",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137744,
+          "text": "La radiothérapie est une arme thérapeutique secondaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137745,
+          "text": "La chimiothérapie est le traitement idéal",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137746,
+          "text": "L'association radio-chirurgicale occupe une place incontournable dans la stratégie thérapeutique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Dans le carcinome du col utérin : (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Dans le carcinome du col utérin : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "e cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent\n\n-Les lésions de dysplasie type carcinome in-situ (CIN-CIS) est une lésion intra-épithéliale de haut grade avec haut risque de transformation maligne, s'associe souvent à la composante infiltrante (envahit par la suite la membrane basale)\n- Epidemiologie : \nTouche souvent la femme en période péri-ménopausique (40-45ans)\nLes facteurs de risque : \n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus \n\n-Circonstances de découvertes : souvent révélées par des métrorragies provoqués lors des rapports sexuels\n\n-La prise en charge : repose sur la chirurgie, radiothérapie et chimiothérapie",
+      "original_id": 28002,
+      "clinical_case": null,
+      "display_title": "Question 43",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "e cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent\n\n-Les lésions de dysplasie type carcinome in-situ (CIN-CIS) est une lésion intra-épithéliale de haut grade avec haut risque de transformation maligne, s'associe souvent à la composante infiltrante (envahit par la suite la membrane basale)\n- Epidemiologie : \nTouche souvent la femme en période péri-ménopausique (40-45ans)\nLes facteurs de risque : \n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus \n\n-Circonstances de découvertes : souvent révélées par des métrorragies provoqués lors des rapports sexuels\n\n-La prise en charge : repose sur la chirurgie, radiothérapie et chimiothérapie"
+    },
+    {
+      "id": 44,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137502,
+          "text": "Touche la femme très jeune",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137503,
+          "text": "Les facteurs de risques sont méconnus",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137504,
+          "text": "Ne s'accompagne jamais de métrorragies",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137505,
+          "text": "Cette néoplasie relève de la radiothérapie exclusive",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137506,
+          "text": "Les lésions de dysplasie type CIN-CIS s’associe souvent à la composante infiltrante",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "Le cancer du col : (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "Le cancer du col : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent\n\n-Les lésions de dysplasie type carcinome in-situ (CIN-CIS) est une lésion intra-épithéliale de haut grade avec haut risque de transformation maligne, s'associe souvent à la composante infiltrante (envahit par la suite la membrane basale)\n- Epidemiologie : \nTouche souvent la femme en période péri-ménopausique (40-45ans)\nLes facteurs de risque : \n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus \n\n-Circonstances de découvertes : souvent révélées par des métrorragies provoqués lors des rapports sexuels\n\n-La prise en charge : repose sur la chirurgie, radiothérapie et chimiothérapie",
+      "original_id": 27954,
+      "clinical_case": null,
+      "display_title": "Question 44",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Le cancer du col utérin prend naissance à partir des cellules malpighiennes avec un pléomorphisme nucléaire +++ et un index mitotique , avec envahissement de la membrane basale et risque de métastases. Prend naissance souvent au niveau de la zone de jonction exocol-endocol évoluant vers : \n- Adénocarcinome (endocol)\n- Carcinome épidermoide (exocol) plus fréquent\n\n-Les lésions de dysplasie type carcinome in-situ (CIN-CIS) est une lésion intra-épithéliale de haut grade avec haut risque de transformation maligne, s'associe souvent à la composante infiltrante (envahit par la suite la membrane basale)\n- Epidemiologie : \nTouche souvent la femme en période péri-ménopausique (40-45ans)\nLes facteurs de risque : \n•\tl'âge précoce au premier coït, \n•\tles partenaires sexuels multiples, \n•\tles antécédents de maladies sexuellement transmissibles (HPV16, HPV18 +++) \n•\tle faible statut socio-économique, \n•\tle tabagisme, \n•\tl'immunosuppression.\n•\tExposition prolongée aux œstrogènes non compensées \nRemarque : La pilule combinée oestro-progestative n’augmente pas le risque de cancer du col de l’utérus \n\n-Circonstances de découvertes : souvent révélées par des métrorragies provoqués lors des rapports sexuels\n\n-La prise en charge : repose sur la chirurgie, radiothérapie et chimiothérapie"
+    },
+    {
+      "id": 45,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137587,
+          "text": "Exocol",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137588,
+          "text": "Endocol",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137589,
+          "text": "Cul de sac de Douglas",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137590,
+          "text": "Endomètre",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137591,
+          "text": "La jonctiou endocol-exocol",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du col utérin",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 891,
+        "native_case_id": null
+      },
+      "question": "﻿Les processus pathologiques du col utérin se déroulent au niveau (RJ)",
+      "course_id": 891,
+      "has_media": false,
+      "statement": "﻿Les processus pathologiques du col utérin se déroulent au niveau (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les processus pathologiques du col utérin se déroulent principalement au niveau de la zone de jonction endocol-exocol, du fait de la richesse de cette zone de jonction en cellules souches en mitose",
+      "original_id": 27971,
+      "clinical_case": null,
+      "display_title": "Question 45",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les processus pathologiques du col utérin se déroulent principalement au niveau de la zone de jonction endocol-exocol, du fait de la richesse de cette zone de jonction en cellules souches en mitose"
+    }
+  ]
+}

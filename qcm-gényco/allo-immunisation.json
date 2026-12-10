@@ -1,0 +1,1264 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:15.207Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Allo-immunisation",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792177337805_epn6nm3",
+    "questions_count": 18
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 331735,
+          "text": "(a+b)",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 331736,
+          "text": "(a+c+d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 331737,
+          "text": "(a+b+c+d)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 331738,
+          "text": "(a+b+c+d+e)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 331739,
+          "text": "(b+c)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "SLa prise en charge anténatale de l'anémie fœtale liée à une allo-immunisation rhésus : (Cocher la réponse juste)\na. Accouchement prématuré avec prise en charge néonatale appropriée.\nb. Les transfusions in utero.\nc. Les transfusions intra-amniotiques.\nd. Les transfusions maternelles par du sang O rhésus négatif.\ne. L'interruption précoce de la grossesse.",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "SLa prise en charge anténatale de l'anémie fœtale liée à une allo-immunisation rhésus : (Cocher la réponse juste)\na. Accouchement prématuré avec prise en charge néonatale appropriée.\nb. Les transfusions in utero.\nc. Les transfusions intra-amniotiques.\nd. Les transfusions maternelles par du sang O rhésus négatif.\ne. L'interruption précoce de la grossesse.",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177337805_epn6nm3/session_1792177337805_epn6nm3_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "1. vrai, car au-delà de 32–34 SA (ou lorsque le terme est suffisant), la naissance prématurée provoquée permet une prise en charge néonatale spécialisée (photothérapie intensive, exsanguino-transfusion).2. vrai, car la transfusion in utero (TIU) par cordocentèse (ponction de la veine ombilicale sous guidage échographique) est le traitement in utero de référence avant 34 SA pour corriger l'anémie fœtale sévère.3. faux, car l'injection de sang dans la cavité amniotique est inefficace pour restaurer la masse érythrocytaire fœtale, le liquide amniotique n'étant pas une voie circulatoire.4. faux, car la transfusion de la mère n'a aucun impact sur l'hématocrite fœtal, les hématies ne franchissant pas la barrière placentaire.5. faux, car l'allo-immunisation Rhésus bénéficie d'un traitement conservateur et curatif in utero (TIU) et ne constitue en aucun cas une indication d'interruption de grossesse. Supposition utile :  Le dépistage et le suivi non invasif d'une anémie fœtale reposent sur la mesure de la vitesse systolique maximale (VSM) au Doppler de l'artère cérébrale moyenne (ACM). Une valeur supérieure à 1,5 MoM (multiples de la médiane) traduit une hyperkinésie circulatoire compensatrice d'une anémie fœtale sévère, imposant la réalisation d'une cordocentèse/TIU en urgence.",
+      "original_id": 67946,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">1. vrai,</strong> car au-delà de 32–34 SA (ou lorsque le terme est suffisant), la naissance prématurée provoquée permet une prise en charge néonatale spécialisée (photothérapie intensive, exsanguino-transfusion).</p><p><strong style=\"color: rgb(31, 174, 91);\">2. vrai,</strong> car la <strong>transfusion in utero (TIU)</strong> par cordocentèse (ponction de la veine ombilicale sous guidage échographique) est le traitement in utero de référence avant 34 SA pour corriger l'anémie fœtale sévère.</p><p><strong style=\"color: rgb(229, 72, 58);\">3. faux,</strong> car l'injection de sang dans la cavité amniotique est inefficace pour restaurer la masse érythrocytaire fœtale, le liquide amniotique n'étant pas une voie circulatoire.</p><p><strong style=\"color: rgb(229, 72, 58);\">4. faux,</strong> car la transfusion de la mère n'a aucun impact sur l'hématocrite fœtal, les hématies ne franchissant pas la barrière placentaire.</p><p><strong style=\"color: rgb(229, 72, 58);\">5. faux,</strong> car l'allo-immunisation Rhésus bénéficie d'un traitement conservateur et curatif in utero (TIU) et ne constitue en aucun cas une indication d'interruption de grossesse.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177337805_epn6nm3/session_1792177337805_epn6nm3_q_1_0_img_0.webp\"> </span><strong style=\"color: rgb(124, 58, 237);\"> Le dépistage et le suivi non invasif d'une anémie fœtale reposent sur la mesure de la </strong><span style=\"color: rgb(124, 58, 237);\">vitesse systolique maximale (VSM) au Doppler de l'artère cérébrale moyenne (ACM)</span><strong style=\"color: rgb(124, 58, 237);\">. Une valeur supérieure à </strong><span style=\"color: rgb(124, 58, 237);\">1,5 MoM (multiples de la médiane) traduit une hyperkinésie circulatoire compensatrice d'une anémie fœtale sévère, imposant la réalisation d'une cordocentèse/TIU en urgence.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 331580,
+          "text": "a+b",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 331581,
+          "text": "a,c,d",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 331582,
+          "text": "a,b,c,d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 331583,
+          "text": "a,b,c,d,e",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 331584,
+          "text": "b,c",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La prise en charge anténatale de l'anémie fœtale liée à une allo-immunisation rhésus : (RJ)\na. Accouchement prématuré avec prise en charge néonatale appropriée.\nb. Les transfusions in utero.\nc. Les transfusions intra-amniotiques.\nd. Les transfusions maternelles par du sang O rhésus négatif.\ne. L'interruption précoce de la grossesse",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La prise en charge anténatale de l'anémie fœtale liée à une allo-immunisation rhésus : (RJ)\na. Accouchement prématuré avec prise en charge néonatale appropriée.\nb. Les transfusions in utero.\nc. Les transfusions intra-amniotiques.\nd. Les transfusions maternelles par du sang O rhésus négatif.\ne. L'interruption précoce de la grossesse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "a. vrai, car au-delà de 34 SA (ou si le terme est suffisamment avancé), le déclenchement de l'accouchement avec transfert ou prise en charge néonatale spécialisée (exsanguino-transfusion, photothérapie) est l'attitude thérapeutique préconisée.b. vrai, car la transfusion in utero (TIU) par cordocentèse (ponction sous guidage échographique du cordon ombilical) est le traitement in utero de référence avant 34 SA pour corriger rapidement l'anémie fœtale.c. faux, car l'injection de sang dans la cavité amniotique est inefficace pour corriger l'anémie fœtale et n'est pas une voie d'administration circulatoire.d. faux, car la transfusion de la mère n'a aucun effet sur l'hémoglobine fœtale, les globules rouges ne franchissant pas la barrière placentaire.e. faux, car l'interruption précoce de la grossesse n'est pas indiquée dans l'allo-immunisation Rhésus, qui bénéficie d'un traitement conservateur et curatif in utero.Supposition utile :  Le dépistage non invasif et le suivi de la sévérité de l'anémie fœtale reposent aujourd'hui sur la mesure de la vitesse systolique maximale au Doppler de l'artère cérébrale moyenne (ACM). En cas d'anémie sévère (vitesse augmentée), la transfusion in utero utilise des hématies de groupe O Rh- (déplasmatisées, irradiées, lavées et CMV négatives) visant un objectif d'hémoglobine fœtale de 14 à 16 g/dL.",
+      "original_id": 67915,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">a. vrai,</strong> car au-delà de 34 SA (ou si le terme est suffisamment avancé), le déclenchement de l'accouchement avec transfert ou prise en charge néonatale spécialisée (exsanguino-transfusion, photothérapie) est l'attitude thérapeutique préconisée.</p><p><strong style=\"color: rgb(31, 174, 91);\">b. vrai,</strong> car la transfusion in utero (TIU) par cordocentèse (ponction sous guidage échographique du cordon ombilical) est le traitement in utero de référence avant 34 SA pour corriger rapidement l'anémie fœtale.</p><p><strong style=\"color: rgb(229, 72, 58);\">c. faux,</strong> car l'injection de sang dans la cavité amniotique est inefficace pour corriger l'anémie fœtale et n'est pas une voie d'administration circulatoire.</p><p><strong style=\"color: rgb(229, 72, 58);\">d. faux,</strong> car la transfusion de la mère n'a aucun effet sur l'hémoglobine fœtale, les globules rouges ne franchissant pas la barrière placentaire.</p><p><strong style=\"color: rgb(229, 72, 58);\">e. faux,</strong> car l'interruption précoce de la grossesse n'est pas indiquée dans l'allo-immunisation Rhésus, qui bénéficie d'un traitement conservateur et curatif in utero.</p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> </span><strong style=\"color: rgb(124, 58, 237);\"> Le dépistage non invasif et le suivi de la sévérité de l'anémie fœtale reposent aujourd'hui sur la mesure de la vitesse systolique maximale au </strong><span style=\"color: rgb(124, 58, 237);\">Doppler de l'artère cérébrale moyenne (ACM). En cas d'anémie sévère (vitesse augmentée), la transfusion in utero utilise des hématies de groupe O Rh- (déplasmatisées, irradiées, lavées et CMV négatives) visant un objectif d'hémoglobine fœtale de 14 à 16 g/dL.</span></p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 319763,
+          "text": "Une maman Rh négatif peut développer des anticorps anti-D après exposition à des hématies Rh positif",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 319764,
+          "text": "L'administration d'immunoglobulines anti-D prévient la sensibilisation maternelle.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 319765,
+          "text": "La première grossesse est toujours protégée contre la maladie hémolytique fœtale.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 319766,
+          "text": "Une hémorragie fœto-maternelle peut survenir après un traumatisme abdomina",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 319767,
+          "text": "Les anticorps anti-D sont de type IgG et traversent le placenta.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Concernant l'iso-immunisation Rhésus : (RF)",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "Concernant l'iso-immunisation Rhésus : (RF)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177337805_epn6nm3/session_1792177337805_epn6nm3_q_3_2_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. vrai, car la synthèse d'allo-anticorps chez une femme Rhésus négatif est déclenchée par l'introduction de globules rouges Rhésus positif dans sa circulation, ce qui peut survenir lors d'une grossesse, d'une transfusion sanguine ou par toxicomanie.B. vrai, car l'administration de gammaglobulines anti-D (type Rhophylac®) permet de neutraliser par opsonisation les hématies fœtales Rhésus positif présentes dans le sang maternel, empêchant ainsi la mise en route du processus d'immunisation de la mère.C. faux, car s'il est vrai que l'immunisation survient souvent lors de l'accouchement et n'affecte donc pas cette première gestation, la grossesse n'est pas toujours protégée ; une sensibilisation préalable (transfusion de sang non phénotypé, toxicomanie) peut entraîner une maladie hémolytique fœtale dès la première grossesse.D. vrai, car un traumatisme abdominal ou pelvien est répertorié comme une situation clinique à risque pouvant provoquer une hémorragie fœto-maternelle et donc une allo-immunisation.E. vrai, car lors d'une nouvelle exposition, la mère synthétise des anticorps anti-D de type IgG qui possèdent la particularité de traverser le placenta pour aller fixer et détruire les hématies fœtales.Supposition utile :)  Le diagnostic de certitude de l'atteinte fœtale repose sur l'évaluation de l'anémie par Doppler de l'artère cérébrale moyenne, examen qui a supplanté l'amniocentèse (mesure de la bilirubinamnie) car l'augmentation de la vitesse du flux sanguin systolique est corrélée à la gravité de l'anémie.>Source:cour Allo-immunisation et grossesse, diapo2026",
+      "original_id": 65446,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">A. vrai,</strong> car la synthèse d'allo-anticorps chez une femme Rhésus négatif est déclenchée par l'introduction de globules rouges Rhésus positif dans sa circulation, ce qui peut survenir lors d'une grossesse, d'une transfusion sanguine ou par toxicomanie.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car l'administration de gammaglobulines anti-D (type Rhophylac®) permet de neutraliser par opsonisation les hématies fœtales Rhésus positif présentes dans le sang maternel, empêchant ainsi la mise en route du processus d'immunisation de la mère.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car s'il est vrai que l'immunisation survient souvent lors de l'accouchement et n'affecte donc pas cette première gestation, la grossesse n'est pas <strong>toujours</strong> protégée ; une sensibilisation préalable (transfusion de sang non phénotypé, toxicomanie) peut entraîner une maladie hémolytique fœtale dès la première grossesse.</p><p><strong style=\"color: rgb(31, 174, 91);\">D. vrai,</strong> car un traumatisme abdominal ou pelvien est répertorié comme une situation clinique à risque pouvant provoquer une hémorragie fœto-maternelle et donc une allo-immunisation.</p><p><strong style=\"color: rgb(31, 174, 91);\">E. vrai,</strong> car lors d'une nouvelle exposition, la mère synthétise des anticorps anti-D de type <strong>IgG</strong> qui possèdent la particularité de traverser le placenta pour aller fixer et détruire les hématies fœtales.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160); background-color: rgb(235, 214, 255);\">Supposition utile :)</strong><span style=\"background-color: rgb(235, 214, 255);\"> </span><strong style=\"background-color: rgb(235, 214, 255);\"> Le diagnostic de certitude de l'atteinte fœtale repose sur l'évaluation de l'anémie par </strong><span style=\"background-color: rgb(235, 214, 255);\">Doppler de l'artère cérébrale moyenne, examen qui a supplanté l'amniocentèse (mesure de la bilirubinamnie) car l'augmentation de la vitesse du flux sanguin systolique est corrélée à la gravité de l'anémie.</span></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177337805_epn6nm3/session_1792177337805_epn6nm3_q_3_2_img_0.webp\"></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source:cour Allo-immunisation et grossesse, diapo2026</u></em></strong></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279814,
+          "text": "Pas de surveillance spécifique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279815,
+          "text": "Surveillance par échographie obstétricale mensuelle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279816,
+          "text": "Surveillance rapprochée par Doppler de l’ACM",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279817,
+          "text": "Amniocentèse systématique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279818,
+          "text": "Transfusion in utéro d’emblée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Quel est le suivi recommandé chez une femme allo immunisée rhésus avec anticorps significatif : RJ",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Quel est le suivi recommandé chez une femme allo immunisée rhésus avec anticorps significatif : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C. VRAI : La mesure du pic systolique de l’ACM est un excellent instrument et de plus non invasif de diagnostic d’anémie fœtale.En fonction de l’âge gestationnel,une mesure du pic systolique de l’ACM situés au delà de 1.5 MoM témoigne d’une anémie sévère d’autant qu’existe une anasarque fœtale et que la grossesse est < à 35 SA.",
+      "original_id": 57092,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La mesure du pic systolique de l’ACM est un excellent instrument et de plus non invasif de diagnostic d’anémie fœtale.</p><ul><li>En fonction de l’âge gestationnel,une mesure du pic systolique de l’ACM situés au delà de 1.5 MoM témoigne d’une anémie sévère d’autant qu’existe une anasarque fœtale et que la grossesse est &lt; à 35 SA.</li></ul>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279171,
+          "text": "Enregistrement cardiaque foetal.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279172,
+          "text": "Une échographie fœtale.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279173,
+          "text": "Un doppler cérébral.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279174,
+          "text": "Un doppler ombilical.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279175,
+          "text": "Dosage pondéral des anticorps anti D",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La surveillance fœtale dans le cas d’une allo immunisation rhésus nécessite (RF)",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La surveillance fœtale dans le cas d’une allo immunisation rhésus nécessite (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI L'étude du rythme cardiaque fœtal vient compléter la surveillance au cours du 3ème trimestre de la grossesse.S'il est normal il est rassurant. Il peut parfois montrer des anomalies témoins d'une souffrance fœtale (rythme sinusoïdal, bradycardie) nécessitant une extraction rapide de l'enfant par déclenchement de l'accouchement ou par césarienne.B. VRAI L'échographie est d'un très grand apport : Précise le terme ;Dépiste des signes évoquant l’anémie fœtale : schématiquement 3 stades évolutifs sont définisC. VRAI Dans les formes sévères, l’augmentation de la vitesse dans les vaisseauxfœtaux est facilement mesurée au niveau de l’artère cérébrale moyenne(ACM)D. FAUX N ' A PAS D'INTERET E. VRAI Dosage pondéral des anticorps : Il est réalisé, soit quand les RAI atteignent ou dépassent 1/16, soit lorsqu’il existe des signes échographiques d’anémie fœtale. Pour un dosage donné le risque d’anémie fœtale est fonction de l’âge gestationnel.",
+      "original_id": 56832,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A.<span style=\"color: rgb(0, 138, 0);\"> VRAI </span>L'étude du rythme cardiaque fœtal vient compléter la surveillance au cours du<strong> 3ème trimestre</strong> de la grossesse.S'il est normal il est rassurant. Il peut parfois montrer des anomalies témoins d'une souffrance fœtale (rythme sinusoïdal, bradycardie) nécessitant une <span style=\"color: rgb(230, 0, 0);\">extraction rapide </span>de l'enfant par déclenchement de l'accouchement ou par césarienne.</p><p>B.<span style=\"color: rgb(0, 138, 0);\"> VRAI </span>L'échographie est d'un très grand apport : Précise le terme ;</p><p>Dépiste des signes évoquant l’anémie fœtale : schématiquement 3 stades évolutifs sont définis</p><p>C.<span style=\"color: rgb(0, 138, 0);\"> VRAI </span>Dans les formes sévères, l’augmentation de la vitesse dans les vaisseauxfœtaux est facilement mesurée au niveau de <span style=\"background-color: rgb(255, 255, 204);\">l’artère cérébrale moyenne(ACM)</span></p><p>D. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> N ' A PAS D'INTERET </p><p>E.<span style=\"color: rgb(0, 138, 0);\"> VRAI </span>Dosage pondéral des anticorps : Il est réalisé, soit quand <span style=\"color: rgb(0, 102, 204);\">les RAI atteignent ou dépassent 1/16</span>, soit lorsqu’il existe des<span style=\"color: rgb(0, 102, 204);\"> signes échographiques d’anémie fœtale.</span> Pour un dosage donné le risque d’anémie fœtale est fonction de l’âge gestationnel.</p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252205,
+          "text": "D'une césarienne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252206,
+          "text": "D'une interruption volontaire de grossesse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 252207,
+          "text": "D'une fausse couche spontanée précoce",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252208,
+          "text": "D'une amniocentèse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252209,
+          "text": "D'une échographie endovaginale",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Un passage d'hématies fœtales dans la circulation maternelle est possible lors : (RF)",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "Un passage d'hématies fœtales dans la circulation maternelle est possible lors : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'hémorragie transplacentaire fœto-maternelle responsable de l'immunisation maternelle se produit surtout lors de l'accouchement.Parfois elle peut survenir au cours de la grossesse normale et être favorisée par certaines circonstances (un décollement placentaire, une grossesse extra-utérine, une mort in utero, un cerclage du col, une amniocentèse, une ponction de cordon, toute intervention chirurgicale abdominale).On détecte ces hématies par le test de Kleihauer : • Principe : l’Hb adulte est élué en milieu acide alors l’Hb fœtale ne l’est pas.• Réalisation : prélèvement de sang maternel précoce (< 72h de l’accouchement) → mise sur lame en milieu acide → coloration.• Résultats :o Hématies fœtales : coloriées en sombre (en raison de l’HbF).o Hématies maternelles : claires (fantômes).• Intérêt : Il permet d'adapter la posologie de l'immunoprophylaxie (une hématie fœtale pour 10 000 hématies maternelles correspond à un passage de 0,5 ml de sang fœtal), d'une sorte : Si le test de kleihauer est positif et supérieur à 5/10 000 : Il faut augmenter de 1 dose de 100 μg par tranche de 20 hématies fœtales supplémentaires (La prévention classique consiste en l'injection d'une dose de 300 μg de gamma globulines anti-D).",
+      "original_id": 50964,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1724792912.8009.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>L'hémorragie transplacentaire fœto-maternelle responsable de l'immunisation maternelle se produit surtout lors de l'accouchement.</p><p>Parfois elle peut survenir au cours de la grossesse normale et être favorisée par certaines circonstances (un décollement placentaire, une grossesse extra-utérine, une mort in utero, un cerclage du col, une amniocentèse, une ponction de cordon, toute intervention chirurgicale abdominale).</p><p><br></p><p>On détecte ces hématies par <strong style=\"background-color: rgb(240, 102, 102);\">le test de Kleihauer</strong> : </p><p>• <strong>Principe </strong>: l’Hb adulte est élué en milieu acide alors l’Hb fœtale ne l’est pas.</p><p>• <strong>Réalisation </strong>: prélèvement de sang maternel précoce (&lt; 72h de l’accouchement) → mise sur lame en milieu acide → coloration.</p><p>• <strong>Résultats </strong>:</p><p>o <strong style=\"color: rgb(153, 51, 255);\">Hématies fœtales</strong> : coloriées en sombre (en raison de l’HbF).</p><p>o <strong style=\"color: rgb(0, 102, 204);\">Hématies maternelles</strong> : claires (fantômes).</p><p>• <strong>Intérêt </strong>: Il&nbsp;permet d'adapter la posologie de l'immunoprophylaxie (une hématie fœtale pour 10 000 hématies maternelles correspond à un passage de 0,5 ml de sang fœtal), d'une sorte : Si le test de kleihauer est positif et supérieur à 5/10 000 : Il faut augmenter de 1 dose de 100 μg par tranche de 20 hématies fœtales supplémentaires (La prévention classique consiste en l'injection d'une dose de <strong style=\"background-color: rgb(102, 163, 224);\">300 μg</strong> de gamma globulines anti-D).</p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227824,
+          "text": "(b-c-d-e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227825,
+          "text": "(c-d-e)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227826,
+          "text": "(a-b-c-d-e)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 227827,
+          "text": "(c)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227828,
+          "text": "(c-e)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La recherche d'agglutinines irrégulières (RAI) est systématique: (RJ)\na. Chez toutes les gestantes\nb. Chez toute primigeste quel que soit son groupage rhésus\nc. Chez les gestantes rhésus négatif\nd. Chez une multipare avec antécédent de transfusion sanguine\ne. Chez une gestante avec antécédent obstétrical d'anasarque fœtal",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La recherche d'agglutinines irrégulières (RAI) est systématique: (RJ)\na. Chez toutes les gestantes\nb. Chez toute primigeste quel que soit son groupage rhésus\nc. Chez les gestantes rhésus négatif\nd. Chez une multipare avec antécédent de transfusion sanguine\ne. Chez une gestante avec antécédent obstétrical d'anasarque fœtal",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le dépistage des incompatibilités érythrocytaires pendant la grossesse se fait par la recherche d'une immunisation chez toute femme enceinte. Et cella par une dépistage précoce, on ce basant sur :→ Des éléments anamnestiques : Antécédents obstétricaux d’ictère néonatal, d’anasarque, de MIU, Rechercher la notion de transfusions antérieures, d’intervention chirurgicale→ Des examen biologique : la recherche d'agglutinines irrégulières (RAI). Cette RAI s'effectue au laboratoire en deux étapes :* Une étape de dépistage par un test de Coombs indirect. Lorsque cette étape de dépistage est négative, elle sera renouvelée selon le calendrier ci-dessous :- Chez les femmes Rh - : à la déclaration de grossesse et aux 6ème, 8ème et 9ème mois ainsi qu'à l'accouchement.- Chez les femmes Rh+ : à la déclaration de grossesse, et aux 6ème, au 8ème et 9ème mois que s’il existe un antécédent transfusionnel.* Une étape d'identification de l’antigène si le test de dépistage est positif.Source :Polycopie 2024 Pr Nadia CHERFI",
+      "original_id": 46223,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Le dépistage des incompatibilités érythrocytaires pendant la grossesse se fait par<strong style=\"background-color: rgb(204, 232, 204);\"> la recherche d'une immunisation chez toute femme enceinte</strong>. Et cella par une dépistage précoce, on ce basant sur :</p><p><strong>→ Des éléments anamnestiques </strong>: Antécédents obstétricaux d’ictère néonatal, d’anasarque, de MIU, Rechercher la notion de transfusions antérieures, d’intervention chirurgicale</p><p><strong>→ Des examen biologique : </strong><span style=\"background-color: rgb(255, 255, 204);\">la recherche d'agglutinines irrégulières (RAI)</span>. Cette RAI s'effectue au laboratoire en deux étapes :</p><p><u>* Une étape de dépistage par un test de Coombs indirect.</u> Lorsque cette étape de dépistage est négative, elle sera renouvelée selon le calendrier ci-dessous :</p><p>- Chez les femmes Rh - : à la déclaration de grossesse et aux 6ème, 8ème et 9ème mois ainsi qu'à l'accouchement.</p><p>- Chez les femmes Rh+ : à la déclaration de grossesse, et aux 6ème, au 8ème et 9ème mois que s’il existe un antécédent transfusionnel.</p><p><u>* Une étape d'identification de l’antigène si le test de dépistage est positif.</u></p><p><br></p><p><strong>Source :</strong></p><p><a href=\"https://drive.google.com/file/d/10S34cThPNBVwePQZqAAuqTxrIrzpztKd/view?usp=drive_link\" rel=\"noopener noreferrer\" target=\"_blank\">Polycopie 2024 Pr Nadia CHERFI</a></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P3 2019",
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133870,
+          "text": "Mère groupe O Rhésus négatif, test de coombs indirect négatif (RAI-) enfant groupe A Rhésus négatif.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133871,
+          "text": "Mère groupe A Rh-, RAI+, Enfant groupe A Rh+",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133872,
+          "text": "Mère groupe A Rh-, RAI-, Enfant groupe A Rh+",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133873,
+          "text": "Mère groupe A Rh+, RAI-, Enfant groupe A Rh -",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133874,
+          "text": "Mère groupe A Rh-, RAI -, enfant groupe A Rh -",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Après la naissance, la prévention de l'iso-immunisation par injection d'immunoglobuline anti-D après l'accouchement si :",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Après la naissance, la prévention de l'iso-immunisation par injection d'immunoglobuline anti-D après l'accouchement si :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27218,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133890,
+          "text": "Au passage de leucocytes fœtaux dans la circulation maternelle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133891,
+          "text": "Au passage d'hématies maternelles dans la circulation fœtale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133892,
+          "text": "Au passage d'hématies fœtales dans la circulation maternelle",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133893,
+          "text": "Au passage d'anticorps dans la circulation fœtale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133894,
+          "text": "A une bilirubinémie élevée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Le mécanisme physiopathologique d’immunisation fœto-maternelle dans le système rhésus est lié : (Réponse juste)",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "Le mécanisme physiopathologique d’immunisation fœto-maternelle dans le système rhésus est lié : (Réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "En règle générale, la première grossesse est asymptomatique. Les accidents surviennent au cours des grossesses ultérieures.\nLa première grossesse d’une femme Rh- est donc fondamentale pour l’avenir : l’induction de l’immunisation intervient à ce moment et est irréversible\n1. Mécanisme de l’immunisation :\n• Situation à risque : mère rhésus négatif (d) et père rhésus positif (D)\n• L’antigène D est exclusivement érythrocytaire. Les anticorps anti-D sont des immunoglobulines IgG qui traversent aisément le placenta\n2. Étapes de l’immunisation :\n• Phase de sensibilisation : reconnaissance de l’antigène fœtal par les lymphocytes maternels quite au passage d'hématies foetales dans la circulation maternelle. La quantité de sang nécessaire et suffisante à cette sensibilisation est de 0.25ml.\n• Phase d’immunisation : synthèse d’Ac contre l’Ag quand celui-ci pénètre à nouveau dans l’organisme maternel.\n• Le passage des anticorps maternels à travers le placenta → hémolyse → anémie fœtale. En cas d'anémie profonde et prolongée, l'hypoxie tissulaire → anasarque FP (épanchement des séreuses foetales) →\nMIU.\n• Après la naissance, les anticorps maternels persistent plusieurs semaines dans la circulation du nouveau-né → hémolyse persistante → anémie, ictère car la bilirubine libérée n'est plus éliminée (pendant grossesse c’est le placenta qui l’élimine) → séquelles neurologiques par ictère nucléaire (fixation de la bilirubine libre au niveau des NGC).",
+      "original_id": 27222,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694351954.9522.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>En règle générale, la première grossesse est asymptomatique. Les accidents surviennent au cours des grossesses ultérieures.\nLa première grossesse d’une femme Rh- est donc fondamentale pour l’avenir : l’induction de l’immunisation intervient à ce moment et est irréversible\n1. Mécanisme de l’immunisation :\n• Situation à risque : mère rhésus négatif (d) et père rhésus positif (D)\n• L’antigène D est exclusivement érythrocytaire. Les anticorps anti-D sont des immunoglobulines IgG qui traversent aisément le placenta\n2. Étapes de l’immunisation :\n• Phase de sensibilisation : reconnaissance de l’antigène fœtal par les lymphocytes maternels quite au passage d'hématies foetales dans la circulation maternelle. La quantité de sang nécessaire et suffisante à cette sensibilisation est de 0.25ml.\n• Phase d’immunisation : synthèse d’Ac contre l’Ag quand celui-ci pénètre à nouveau dans l’organisme maternel.\n• Le passage des anticorps maternels à travers le placenta → hémolyse → anémie fœtale. En cas d'anémie profonde et prolongée, l'hypoxie tissulaire → anasarque FP (épanchement des séreuses foetales) →\nMIU.\n• Après la naissance, les anticorps maternels persistent plusieurs semaines dans la circulation du nouveau-né → hémolyse persistante → anémie, ictère car la bilirubine libérée n'est plus éliminée (pendant grossesse c’est le placenta qui l’élimine) → séquelles neurologiques par ictère nucléaire (fixation de la bilirubine libre au niveau des NGC)."
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133875,
+          "text": "Dès le début de la grossesse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133876,
+          "text": "Au premier trimestre de la grossesse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133877,
+          "text": "Tout au long de la grossesse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 133878,
+          "text": "Au troisième trimestre de la grossesse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133879,
+          "text": "Dans les heures qui suivent l'accouchement",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Lors d'une première grossesse, pour prévenir l'allo-lmmunisation anti-D d'une femme enceinte rhésus négatif, l'immunoglobine anti-D, s'injecte : (Réponse jute )",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Lors d'une première grossesse, pour prévenir l'allo-lmmunisation anti-D d'une femme enceinte rhésus négatif, l'immunoglobine anti-D, s'injecte : (Réponse jute )",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La prévention de l'allo-immunisation se fait Injection de gamma-globulines anti-D dans les 72 heures suivant une situation à risque d’hémorragie foetomaternelle (Accouchement, avortement ...)",
+      "original_id": 27219,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La prévention de l'allo-immunisation se fait Injection de gamma-globulines anti-D dans les 72 heures suivant une situation à risque d’hémorragie foetomaternelle (Accouchement, avortement ...)"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133880,
+          "text": "Les protéines par diffusion simple",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 133881,
+          "text": "Les vitamines hydrosolubles",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133882,
+          "text": "Les virus aisément",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 133883,
+          "text": "IgG",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133884,
+          "text": "Les cellules sanguines ne peuvent passer que par effraction lors d'un traumatisme ou lors d'un accouchement",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La barrière placentaire peut être franchie Par : (Réponse fausse )",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La barrière placentaire peut être franchie Par : (Réponse fausse )",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La barrière placentaire peut être franchie Par :\n-Les anticorps anti-D sont des immunoglobulines IgG qui traversent aisément le placenta\n-Les cellules sanguines ne peuvent passer que par effraction lors d'un traumatisme ou lors d'un accouchement (L’antigène D est exclusivement érythrocytaire)\n-Les vitamines hydrosolubles\n-Les virus aisément",
+      "original_id": 27220,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La barrière placentaire peut être franchie Par :\n-Les anticorps anti-D sont des immunoglobulines IgG qui traversent aisément le placenta\n-Les cellules sanguines ne peuvent passer que par effraction lors d'un traumatisme ou lors d'un accouchement (L’antigène D est exclusivement érythrocytaire)\n-Les vitamines hydrosolubles\n-Les virus aisément"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133885,
+          "text": "Après une erreur transfusionnelle avec un sang Rhésus positif",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133886,
+          "text": "Après amniocentèse précoce",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133887,
+          "text": "72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 133888,
+          "text": "N'est pas donné lors d'un avortement d'une femme Rhésus négatif",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 133889,
+          "text": "Rapidement après la certitude d'une mort fœtale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Parmi ces circonstances cliniques, celle (s) où une femme Rhésus négatif doit recevoir des immuglobulines anti-D sont : (Réponse fausse)",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Parmi ces circonstances cliniques, celle (s) où une femme Rhésus négatif doit recevoir des immuglobulines anti-D sont : (Réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27221,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133895,
+          "text": "Mère groupe O rhésus négatif - test de Coombs indirect négatif- enfant groupe A rhésus négatif",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133896,
+          "text": "Mère groupe O rhésus négatif- test de Coombs indirect positif- enfant groupe O rhésus positif",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133897,
+          "text": "Mère groupe O rhésus négatif - test de Coombs indirect négatif- enfant groupe O rhésus positif",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133898,
+          "text": "Mère groupe B rhésus positif test de Coombs indirect négatif- enfant groupe A rhésus négatif",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133899,
+          "text": "Mère groupe O rhésus négatif - test de Coombs indirect négatif- enfant groupe O rhésus négatif",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Dans quelle association faut-il faire une prévention de la maladie hémolytique périnatale par injection d'immunoglobuline anti-D à l'accouchée ? (La réponse juste)",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Dans quelle association faut-il faire une prévention de la maladie hémolytique périnatale par injection d'immunoglobuline anti-D à l'accouchée ? (La réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27223,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "Rattrapage 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133900,
+          "text": "Anémie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133901,
+          "text": "Thrombopénie",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133902,
+          "text": "Elévation de la bilirubine conjuguée",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133903,
+          "text": "Elévation des transaminases",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133904,
+          "text": "Erythroblastose",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Dans un ictère néonatal par incompatibilité érythrocytaire fœto-maternelle, toutes les perturbation biologiques suivante peuvent se voir, sauf une :",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "Dans un ictère néonatal par incompatibilité érythrocytaire fœto-maternelle, toutes les perturbation biologiques suivante peuvent se voir, sauf une :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Un Ictère grave du nouveau-né peut résulter de l'incompatibilité foeto-maternelle: Précoce apparait dès les premières heures. Pâleur traduisant l’importance de l’hémolyse (anémie) et libération de la bilirubine libre avec Hépatosplénomégalie  et Syndrome œdémateux modéré (due à l'hypoxie tissulaire conséquence de l'anémie) \nOn observe également une throbopénie, une erythroblastose (c'est une anémie régénérative) avec augmentation des transaminases\nDans les formes mineures : Ictère modéré, sans HPSM (anémie modérée régénérative).",
+      "original_id": 27224,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Un Ictère grave du nouveau-né peut résulter de l'incompatibilité foeto-maternelle: Précoce apparait dès les premières heures. Pâleur traduisant l’importance de l’hémolyse (anémie) et libération de la bilirubine libre avec Hépatosplénomégalie  et Syndrome œdémateux modéré (due à l'hypoxie tissulaire conséquence de l'anémie) \nOn observe également une throbopénie, une erythroblastose (c'est une anémie régénérative) avec augmentation des transaminases\nDans les formes mineures : Ictère modéré, sans HPSM (anémie modérée régénérative)."
+    },
+    {
+      "id": 15,
+      "tags": [
+        "Rattrapage 2018",
+        "P3 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133910,
+          "text": "D'un accouchement",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133911,
+          "text": "D'une interruption volontaire de grossesse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133912,
+          "text": "D'une fausse couche spontané précoce",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 133913,
+          "text": "D'une amniocentèse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133914,
+          "text": "D'une échographie",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2018",
+          "P3 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "Rattrapage / P3",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Un passage d'hématies fœtales dans la circulation maternelle est possible lors : Réponse fausse",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "Un passage d'hématies fœtales dans la circulation maternelle est possible lors : Réponse fausse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les situations à risque d'iso-immunisation (hémorragie fœto-maternelle avec risque de passage des hématies fœtales dans la circulation sanguine maternelle) et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Accouchement \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27226,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage / P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694352324.3754.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Les situations à risque d'iso-immunisation (hémorragie fœto-maternelle avec risque de passage des hématies fœtales dans la circulation sanguine maternelle) et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Accouchement \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P3 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133905,
+          "text": "Est l’injection d’une dose anti-D après une amniocentèse.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133906,
+          "text": "Est l’injection systématique d’une dose d’anti D à 12 SA.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 133907,
+          "text": "Est l'injection d’une dose d'anti-D après un cerclage utérin.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 133908,
+          "text": "Est l’injection d'une dose d'anti-D après l’accouchement.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133909,
+          "text": "Métrorragies dans le cadre de menace de FCS",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La prévention de l'allo-immunisation Rhésus chez une femme enceinte de groupe sanguin O négatif : Réponse fausse",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La prévention de l'allo-immunisation Rhésus chez une femme enceinte de groupe sanguin O négatif : Réponse fausse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27225,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133915,
+          "text": "Est l'injection d'une dose anti D après une amniocentèse.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 133916,
+          "text": "Est l'injection systématique d'une dose d'anti D à 12 SA.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133917,
+          "text": "Est l'injection d'une dose d’anti D après un cerclage utérin",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133918,
+          "text": "Est l'injection d'une dose d'anti D 5 jours après l'accouchement.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133919,
+          "text": "Dépend du test de Kleihauer",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "La prévention de l'allo-immumsation Rhésus chez une femme enceinte de groupe sanguin O négatif : (Les RJ)",
+      "course_id": 872,
+      "has_media": false,
+      "statement": "La prévention de l'allo-immumsation Rhésus chez une femme enceinte de groupe sanguin O négatif : (Les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)",
+      "original_id": 27227,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "- Gamma globulines anti-D : 100 μg IV ou IM dans les 72h. Toute femme Rh- avec RAI- (test de Coombs indirect négatif) et enfant Rh+, toute circonstance\nde risque\n\nLes situations à risque d'iso-immunisation et qui nécessitent une prévention par injection des immunoglobulines anti-D sont : \n• Toute fausse couche ou menace d'avortement du T1\n• IVG ou IMG, quels que soient le terme ou la\nméthode utilisée\n• Grossesse môlaire\n• Grossesse extra-utérine\n• Métrorragies\n• Choriocentèse, amniocentèse\n• Réduction embryonnaire\n• Traumatisme abdominal\n• Cerclage cervical\n• Interruption médicale de grossesse\n• Fausse couche tardive\n• Mort foetale in utero\n• Version par manoeuvres externes\n• Traumatisme abdominal ou pelvien\n• Intervention chirurgicale ou pelvienne\n• Cordocentèse, placentocentèse\n• Accouchement, quelle que soit la voie\n 72 heures après injection si le contrôle montre la persistance d'hématies fœtales (test de KLEIHAUER)"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 133920,
+          "text": "Apprécier la maturité pulmonaire du fœtus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 133921,
+          "text": "Diagnostiquer une immunisation fœto-matemelle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 133922,
+          "text": "Rechercher la présence d'hématites fœtale dans le sang maternel",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 133923,
+          "text": "Titrer les agglutinines immunes",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 133924,
+          "text": "Préciser le sexe fœtal sur cultures de cellules amniotiques",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Allo-immunisation",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 872,
+        "native_case_id": null
+      },
+      "question": "Le test de Kleihauer est utilisé pour : 1RJ",
+      "course_id": 872,
+      "has_media": true,
+      "statement": "Le test de Kleihauer est utilisé pour : 1RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le test de Kleihauer est utilisé pour Rechercher la présence d'hématites fœtale dans le sang maternel, doit être réalisé dans les 72H suivant l'injection d'immunoglobulines anti-D, si positive il faut faire une autre injection",
+      "original_id": 27228,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694352643.5454.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le test de Kleihauer est utilisé pour Rechercher la présence d'hématites fœtale dans le sang maternel, doit être réalisé dans les 72H suivant l'injection d'immunoglobulines anti-D, si positive il faut faire une autre injection"
+    }
+  ]
+}

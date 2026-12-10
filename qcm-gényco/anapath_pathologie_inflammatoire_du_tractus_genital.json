@@ -1,0 +1,1676 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:20.381Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Anapath : Pathologie inflammatoire du tractus génital",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178619311_ieha1oh",
+    "questions_count": 24
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332294,
+          "text": "1+2+3+4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332295,
+          "text": "1+2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 332296,
+          "text": "2+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332297,
+          "text": "3+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332298,
+          "text": "1+2+3+4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Anatomie du prolapsus concernant les différents compartiments : (Cocher la réponse juste)\n1. La cystocèle correspond à une hernie de la paroi vaginale antérieure.\n2. La rectocèle correspond à une protrusion de la paroi vaginale postérieure.\n3. L'hystérocèle correspond à la descente de l'utérus.\n4. L'élytrocèle correspond à une hernie du cul-de-sac péritonéal dans le vagin.\n5. La cystocèle est toujours associée à une incontinence urinaire.",
+      "course_id": 889,
+      "has_media": true,
+      "statement": "Anatomie du prolapsus concernant les différents compartiments : (Cocher la réponse juste)\n1. La cystocèle correspond à une hernie de la paroi vaginale antérieure.\n2. La rectocèle correspond à une protrusion de la paroi vaginale postérieure.\n3. L'hystérocèle correspond à la descente de l'utérus.\n4. L'élytrocèle correspond à une hernie du cul-de-sac péritonéal dans le vagin.\n5. La cystocèle est toujours associée à une incontinence urinaire.",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178619311_ieha1oh/session_1792178619311_ieha1oh_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "1. vrai, car la cystocèle désigne la protrusion de la vessie formant une hernie au niveau de la paroi vaginale antérieure.2. vrai, car la rectocèle correspond à la protrusion de la paroi vaginale postérieure contenant le rectum.3. vrai, car l'hystérocèle (ou hystéroptose) se définit par le glissement et la descente de l'utérus dans la cavité vaginale.4. vrai, car l'élytrocèle (ou douglasocèle) correspond à une hernie du cul-de-sac péritonéal de Douglas contenant des anses digestives ou de l'épiploon s'infiltrant dans le vagin.5. faux, car la cystocèle n'est pas systématiquement associée à une incontinence urinaire d'effort ; elle peut être continentale ou se manifester par d'autres symptômes urinaires comme une dysurie, des impériosités ou une miction en deux temps. Supposition utile : L'évaluation anatomique précise d'un prolapsus s'effectue par l'examen clinique sous valves et sous poussée de Valsalva, permettant de stadifier la descente d'organe selon la classification de Baden et Walker ou le système POP-Q. La rééducation périnéale (exercices de Kegel, biofeedback) est indiquée en première intention pour les prolapsus minimes de stades 1 et 2, tandis que la chirurgie (dont la promontofixation cœlioscopique est la technique de référence) est réservée aux stades extériorisés ou après échec du traitement conservateur.",
+      "original_id": 68059,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">1. vrai,</strong> car la cystocèle désigne la protrusion de la vessie formant une hernie au niveau de la paroi vaginale antérieure.</p><p><strong style=\"color: rgb(31, 174, 91);\">2. vrai,</strong> car la rectocèle correspond à la protrusion de la paroi vaginale postérieure contenant le rectum.</p><p><strong style=\"color: rgb(31, 174, 91);\">3. vrai,</strong> car l'hystérocèle (ou hystéroptose) se définit par le glissement et la descente de l'utérus dans la cavité vaginale.</p><p><strong style=\"color: rgb(31, 174, 91);\">4. vrai,</strong> car l'élytrocèle (ou douglasocèle) correspond à une hernie du cul-de-sac péritonéal de Douglas contenant des anses digestives ou de l'épiploon s'infiltrant dans le vagin.</p><p><strong style=\"color: rgb(229, 72, 58);\">5. faux,</strong> car la cystocèle n'est pas systématiquement associée à une incontinence urinaire d'effort ; elle peut être continentale ou se manifester par d'autres symptômes urinaires comme une dysurie, des impériosités ou une miction en deux temps.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178619311_ieha1oh/session_1792178619311_ieha1oh_q_1_0_img_0.webp\"> L'évaluation anatomique précise d'un prolapsus s'effectue par l'examen clinique sous valves et sous poussée de Valsalva, permettant de stadifier la descente d'organe selon la classification de Baden et Walker ou le système POP-Q. La rééducation périnéale (exercices de Kegel, biofeedback) est indiquée en première intention pour les prolapsus minimes de stades 1 et 2, tandis que la chirurgie (dont la promontofixation cœlioscopique est la technique de référence) est réservée aux stades extériorisés ou après échec du traitement conservateur.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332289,
+          "text": "La cervicite chronique se caractérise histologiquement par une infiltration exclusive et massive de polynucléaires neutrophiles dans l'épithélium de surface.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332290,
+          "text": "L'inflammation chronique prolongée induit fréquemment une métaplasie malpighienne de l'endocol et l'obstruction de cryptes glandulaires, formant des kystes de Naboth.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332291,
+          "text": "La présence d'un infiltrat lympho-plasmocytaire dans le stroma cervical est un signe pathognomonique d'une infection par le virus HPV.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332292,
+          "text": "La cervicite folliculaire est une entité maligne caractérisée par la prolifération de follicules lymphoïdes atypiques envahissant le paramètre.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332293,
+          "text": "Les modifications architecturales liées à l'inflammation chronique empêchent totalement la maturation des cellules squameuses de l'exocol.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes concernant les cervicites chroniques non spécifiques, laquelle est exacte ?",
+      "course_id": 889,
+      "has_media": true,
+      "statement": "Parmi les propositions suivantes concernant les cervicites chroniques non spécifiques, laquelle est exacte ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178619311_ieha1oh/session_1792178619311_ieha1oh_q_2_1_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car la cervicite chronique se caractérise histologiquement par un infiltrat stromal prédominé par des cellules mononucléées (lymphocytes, plasmocytes, macrophages), tandis que l'infiltration massive de polynucléaires neutrophiles caractérise la cervicite aiguë.B. vrai, car l'inflammation chronique favorise la métaplasie malpighienne de l'épithélium cylindrique endocervical ; l'obturation de l'orifice des cryptes glandulaires par ce nouvel épithélium entraîne la rétention de mucus et la formation de kystes de rétention (kystes de Naboth).C. faux, car l'infiltrat lympho-plasmocytaire est le témoin banal et non spécifique de tout état inflammatoire chronique cervical ; l'infection à HPV se traduit quant à elle par des anomalies cytopathologiques spécifiques (koïlocytose, binucléation, anisocaryose).D. faux, car la cervicite folliculaire est une entité inflammatoire strictement bénigne (souvent associée à Chlamydia trachomatis ou à l'atrophie de la ménopause) caractérisée par la présence de follicules lymphoïdes matures dans le stroma, sans aucun caractère tumoral ni envahissement paramétrial.E. faux, car les remaniements inflammatoires chroniques non spécifiques n'empêchent pas la maturation normale des cellules squameuses de l'exocol (la perte de stratification et de maturation caractérisant les dysplasies / lésions intra-épithéliales). Supposition utile :  Sur le plan anatomopathologique, la cervicite chronique non spécifique est une entité extrêmement fréquente et bénigne. Les kystes de Naboth apparaissent macroscopiquement sous forme de petites formations translucides ou jaunâtres à la surface du col et correspondent histologiquement à des glandes endocervicales dilatées par du mucus et bordées par un épithélium mucipare aplati par la pression.",
+      "original_id": 68058,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car la cervicite chronique se caractérise histologiquement par un infiltrat stromal prédominé par des cellules mononucléées (lymphocytes, plasmocytes, macrophages), tandis que l'infiltration massive de polynucléaires neutrophiles caractérise la cervicite aiguë.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car l'inflammation chronique favorise la métaplasie malpighienne de l'épithélium cylindrique endocervical ; l'obturation de l'orifice des cryptes glandulaires par ce nouvel épithélium entraîne la rétention de mucus et la formation de kystes de rétention (kystes de Naboth).</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'infiltrat lympho-plasmocytaire est le témoin banal et non spécifique de tout état inflammatoire chronique cervical ; l'infection à HPV se traduit quant à elle par des anomalies cytopathologiques spécifiques (koïlocytose, binucléation, anisocaryose).</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car la cervicite folliculaire est une entité inflammatoire strictement <strong>bénigne</strong> (souvent associée à Chlamydia trachomatis ou à l'atrophie de la ménopause) caractérisée par la présence de follicules lymphoïdes matures dans le stroma, sans aucun caractère tumoral ni envahissement paramétrial.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car les remaniements inflammatoires chroniques non spécifiques n'empêchent pas la maturation normale des cellules squameuses de l'exocol (la perte de stratification et de maturation caractérisant les dysplasies / lésions intra-épithéliales).</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> </span><strong style=\"color: rgb(124, 58, 237);\"> Sur le plan anatomopathologique, la cervicite chronique non spécifique est une entité extrêmement fréquente et bénigne. Les </strong><span style=\"color: rgb(124, 58, 237);\">kystes de Naboth apparaissent macroscopiquement sous forme de petites formations translucides ou jaunâtres à la surface du col et correspondent histologiquement à des glandes endocervicales dilatées par du mucus et bordées par un épithélium mucipare aplati par la pression.</span><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178619311_ieha1oh/session_1792178619311_ieha1oh_q_2_1_img_0.webp\"></p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252363,
+          "text": "Une mycobactérie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252364,
+          "text": "Une maladie de Crohn",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 252365,
+          "text": "Une actinomycose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252366,
+          "text": "Un corps étranger de type gel lubrifiant",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252367,
+          "text": "Un virus type SAR-S",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La salpingite granulomateuse peut être due à : (RF)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La salpingite granulomateuse peut être due à : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50981,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252348,
+          "text": "congestive",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252349,
+          "text": "œdémateuse",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 252350,
+          "text": "purulente",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252351,
+          "text": "nécrosante",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252352,
+          "text": "membraneuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "L'hydrosalpinx est une forme de salpingite aiguë : (RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "L'hydrosalpinx est une forme de salpingite aiguë : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 50978,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P3 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251706,
+          "text": "la syphilis utérine est la cause majeure de l'infertilité",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251707,
+          "text": "l'inflammation chronique tuberculeuse est à l'origine de synéchies",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 251708,
+          "text": "la contamination par HPV oncogène est source de stérilité",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 251709,
+          "text": "le condylome de l'exocol est d'origine mycosique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 251710,
+          "text": "les ovarites bactériennes sont très fréquentes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Parmi les inflammations chroniques du tractus gynécologique : (RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Parmi les inflammations chroniques du tractus gynécologique : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50861,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 228134,
+          "text": "Riche en macrophages",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 228135,
+          "text": "Riche en polynucléaire éosinophile",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 228136,
+          "text": "Lymphoplasmocytaire",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 228137,
+          "text": "En histiocytes spumeux",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 228138,
+          "text": "En cellules épithéliodes.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Les inflammations chroniques du tractus gynécologique renferment un infiltrat essentiellement (RJ):",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Les inflammations chroniques du tractus gynécologique renferment un infiltrat essentiellement (RJ):",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 46288,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": "7.1",
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221214,
+          "text": "Une échographie/cytoponction",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 221215,
+          "text": "Une cytoponction",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221216,
+          "text": "Une mammographie/échographie",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 221217,
+          "text": "Un scanner/mammographie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 221218,
+          "text": "Tous ces examens",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": 1336
+      },
+      "question": "Quels examens complémentaires faut-il demander : (RJ)\n",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Quels examens complémentaires faut-il demander : (RJ)\n",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 44967,
+      "clinical_case": "Une dame consulte pour un sein rouge, augmenté de volume, douloureux.",
+      "display_title": "Question 7 - Question 1",
+      "question_year": 2023,
+      "native_case_id": 1336,
+      "is_cas_clinique": true,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.2",
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221219,
+          "text": "Un carcinome infiltrant",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 221220,
+          "text": "Une tuberculose mammaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221221,
+          "text": "Une mastite granulomateuse",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 221222,
+          "text": "Une mastopathie fibro-kystique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 221223,
+          "text": "Galactophorite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": 1336
+      },
+      "question": "Un prélèvement est réalisé dont l'étude histologique retrouve un parenchyme mammaire siège d'un infiltrat inflammatoire composé de macrophages, de cellules épithélioïdes, de cellules géantes pluhnucléées de type Langhans avec des polynucléaires formant des micro-abcès\n- Quel est votre diagnostic :(RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Un prélèvement est réalisé dont l'étude histologique retrouve un parenchyme mammaire siège d'un infiltrat inflammatoire composé de macrophages, de cellules épithélioïdes, de cellules géantes pluhnucléées de type Langhans avec des polynucléaires formant des micro-abcès\n- Quel est votre diagnostic :(RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 44968,
+      "clinical_case": "Une dame consulte pour un sein rouge, augmenté de volume, douloureux.",
+      "display_title": "Question 7 - Question 2",
+      "question_year": 2023,
+      "native_case_id": 1336,
+      "is_cas_clinique": true,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114559,
+          "text": "survient au décours d'une grossesse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114560,
+          "text": "n'a aucune incidence sur la fertilité",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114561,
+          "text": "peut être la cause d'une infertilité",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114562,
+          "text": "peut être la cause de néoplasie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114563,
+          "text": "nécessite une chirurgie mutilante",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "L'endométrite chronique : (RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "L'endométrite chronique : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n\nCauses :\n. Dispositif intra-utérin (DIU)\n. Tuberculose\n. La chlamydia\n. Infection virale : cytomegalovirus, papillomavirus.\n. Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n-Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n-La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n-Le myomètre est généralement non atteint.",
+      "original_id": 23311,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n\nCauses :\n. Dispositif intra-utérin (DIU)\n. Tuberculose\n. La chlamydia\n. Infection virale : cytomegalovirus, papillomavirus.\n. Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n-Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n-La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n-Le myomètre est généralement non atteint."
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114569,
+          "text": "une infection des trompes de Fallope",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114570,
+          "text": "due à une bactérie le plus souvent",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227801,
+          "text": "quasi inexistante chez la fillette",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 227802,
+          "text": "sexuellement transmissible",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227803,
+          "text": "assimilée à un pyosalpinx",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La salpingite aigue est : (RF)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La salpingite aigue est : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les salpingite aiguë : \n- Infection sexuellement transmissible\n-Infection des trompes utérines en règle bilatérale\n-participation du péritoine pelvien\n-Sont spécifique (tuberculose) ou non spécifique (gonocoque, germes pyogènes)  le plus souvent.\n",
+      "original_id": 23313,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Les salpingite aiguë : \n- Infection sexuellement transmissible\n-Infection des trompes utérines en règle bilatérale\n-participation du péritoine pelvien\n-Sont spécifique (tuberculose) ou non spécifique (gonocoque, germes pyogènes)  le plus souvent.\n</p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114574,
+          "text": "Un carcinome épidermoïde du col.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114575,
+          "text": "Une infection virale à HPV.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114576,
+          "text": "Une infection bactérienne",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114577,
+          "text": "Une lésion décelée à la colposcopie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114578,
+          "text": "Une lésion métastatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La présence de koïlocytes traduit : (RJ)",
+      "course_id": 889,
+      "has_media": true,
+      "statement": "La présence de koïlocytes traduit : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le koïlocyte : Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes",
+      "original_id": 23314,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694284542.1465.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le koïlocyte : Cellule épithéliale de la couche granuleuse caractérisée par une vacuolisation cytoplasmique avec pycnose nucléaire observée dans les infections à Papillomavirus humain (PVH) du type condylomes"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115319,
+          "text": "Un infiltrat inflammatoire polymorphe",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115320,
+          "text": "Une ulcération de l’épithélium de surface",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115321,
+          "text": "Une origine souvent post traumatique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115322,
+          "text": "Une congestion vasculaire du chorion",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115323,
+          "text": "Des follicules lymphoïdes dans le chorion",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La cervicite aigue se caractérise par : (RF)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La cervicite aigue se caractérise par : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- La cervicite est une inflammation du col de l'utérus.\n- Lésion fréquente, souvent associées aux vaginites généralement causée par des maladies sexuellement transmissibles ou par un germe opportuniste.\n- L'inflammation affecte principalement les cellules épithéliales cylindriques des glandes endocervicales, mais peut également affecter l'épithélium pavimenteux de l'exo-col.\n- Le tableau clinique est très variable allant de formes asymptomatiques à des pertes mucopurulentes et des signes systémiques\n- En raison de l'association de complications graves comme la stérilité, la cervicite doit être rapidement évaluée et traitée.\n\n- Microscopie :  Un infiltrat inflammatoire polymorphe et Une congestion vasculaire du chorion\n- Une ulcération de l'épithélium de surface peut être retrouvée dans le cas d'infection tuberculeuse \n\n(La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine)",
+      "original_id": 23464,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "- La cervicite est une inflammation du col de l'utérus.\n- Lésion fréquente, souvent associées aux vaginites généralement causée par des maladies sexuellement transmissibles ou par un germe opportuniste.\n- L'inflammation affecte principalement les cellules épithéliales cylindriques des glandes endocervicales, mais peut également affecter l'épithélium pavimenteux de l'exo-col.\n- Le tableau clinique est très variable allant de formes asymptomatiques à des pertes mucopurulentes et des signes systémiques\n- En raison de l'association de complications graves comme la stérilité, la cervicite doit être rapidement évaluée et traitée.\n\n- Microscopie :  Un infiltrat inflammatoire polymorphe et Une congestion vasculaire du chorion\n- Une ulcération de l'épithélium de surface peut être retrouvée dans le cas d'infection tuberculeuse \n\n(La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine)"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115344,
+          "text": "Macroscopiquement plane ou acuminée",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115345,
+          "text": "Proliférative avec acanthose, papillomatose et parakératose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115346,
+          "text": "Caractérisée par la présence des koïlocytes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115347,
+          "text": "Comportant des mitoses anormales",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 115348,
+          "text": "Pouvant s'accompagner d’atypies cytonucléaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "L'infection à HPV du col utérin donne une lésion : (RF)",
+      "course_id": 889,
+      "has_media": true,
+      "statement": "L'infection à HPV du col utérin donne une lésion : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "virus du papillome humain : HPV \n→ Lésions condylomateuses : condylome plan ou acuminé\n→ Proliférative avec acanthose, papillomatose et parakératose, caractérisées par la présence de koïlocytes. Des atypies cyto-nucléaires peuvent être retrouvées",
+      "original_id": 23469,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694284845.4734.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>virus du papillome humain : HPV \n→ Lésions condylomateuses : condylome plan ou acuminé\n→ Proliférative avec acanthose, papillomatose et parakératose, caractérisées par la présence de koïlocytes. Des atypies cyto-nucléaires peuvent être retrouvées"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P1 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114973,
+          "text": "Le granulome épithéloide gigantocellulaire sans nécrose caséeuse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114974,
+          "text": "Le granulome épithéloide gigantocellulaire avec nécrose caséeuse",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 114975,
+          "text": "La présence d'une nécrose de liquéfaction",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114976,
+          "text": "L'infiltrat riche en polynucléaires neutrophiles",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114977,
+          "text": "Le granulome inflammatoire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les lésions histopathologiques qui confirment le diagnostic d'une salpingite tuberculeuse RJ",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Quelles sont les lésions histopathologiques qui confirment le diagnostic d'une salpingite tuberculeuse RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 23395,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137904,
+          "text": "Carcinome tubaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137905,
+          "text": "Grossesse extra-utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137906,
+          "text": "Endométriose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137907,
+          "text": "Tuberculose tubaire",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137908,
+          "text": "Torsion d'un kyste",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Patiente de 30 ans consulte pour stérilité primaire de 02 ans avec notions de fébricule et d'amaigrissement .\nL'examen échographique montre la présence d'une sténose tubaire gauche. Quel est le diagnostic à évoquer ?(RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Patiente de 30 ans consulte pour stérilité primaire de 02 ans avec notions de fébricule et d'amaigrissement .\nL'examen échographique montre la présence d'une sténose tubaire gauche. Quel est le diagnostic à évoquer ?(RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 28035,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137954,
+          "text": "lymphome ganglionnaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137955,
+          "text": "métastase d’un carcinome",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137956,
+          "text": "adénite chronique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137957,
+          "text": "adénite tuberculoïde",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137958,
+          "text": "aucune de ces réponses",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "L'étude cytologique de l'adénopathie retrouve des placards de cellules épithéliales siège d'anisocytose et d'anisocaryose avec chevauchements nucléaires. Quel est le diagnostic le plus probable",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "L'étude cytologique de l'adénopathie retrouve des placards de cellules épithéliales siège d'anisocytose et d'anisocaryose avec chevauchements nucléaires. Quel est le diagnostic le plus probable",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Cellules épithéliales avec atypies nucléaires = cellules épithéliales malignes au sein d'une adénopathie donc il s'agit probablement de métastases ganglionnaires d'un carcinome",
+      "original_id": 28045,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Cellules épithéliales avec atypies nucléaires = cellules épithéliales malignes au sein d'une adénopathie donc il s'agit probablement de métastases ganglionnaires d'un carcinome"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137774,
+          "text": "Un enduit fibrino-leucocytaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137775,
+          "text": "Un granulome épithélio-gigantocellulaire avec nécrose caséeuse",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137776,
+          "text": "Un œdème  interstitiel et congestion vasculaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137777,
+          "text": "Un infiltrat inflammatoire riche ne polynucléaire neutrophile",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137778,
+          "text": "Des follicules non confluents",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La salpingite tuberculeuse est caractérisée par : RJ",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La salpingite tuberculeuse est caractérisée par : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 28009,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P4 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137307,
+          "text": "La localisation la moins fréquente au niveau de l'appareil génital",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137308,
+          "text": "Se complique souvent d'une stérilité",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137309,
+          "text": "Le plus souvent unilatérale",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137310,
+          "text": "Un granulome inflammatoire non spécifique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137311,
+          "text": "Une évolution favorable en l'absence de traitement",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La salpingite tuberculeuse se caractérise par : (Cocher la proposition exacte)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La salpingite tuberculeuse se caractérise par : (Cocher la proposition exacte)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 27910,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P3 2020",
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137317,
+          "text": "Une salpingite granulomateuse",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137318,
+          "text": "Une grossesse extra- utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137319,
+          "text": "Un hydrosalpinx",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137320,
+          "text": "Une salpingite aigue",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137321,
+          "text": "Un pyosalpinx",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020",
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Une patiente âgée de 28 ans consulte pour des douleurs pelviennes. L'examen échographique retrouve une trompe boudinée, L'examen morphologique de la pièce de salpingectomie objective une paroi tubaire siège de remaniements fibreux réalisant des ponts entre les plis. La muqueuse est hyperplasique, formant un aspect cribriforme pseudo glandulaire avec des atypies légères à modérées. On note par ailleurs la présence de pus collecté dans la lumière de la trompe. Cet aspect morphologique correspond à : (Cocher la proposition exacte)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Une patiente âgée de 28 ans consulte pour des douleurs pelviennes. L'examen échographique retrouve une trompe boudinée, L'examen morphologique de la pièce de salpingectomie objective une paroi tubaire siège de remaniements fibreux réalisant des ponts entre les plis. La muqueuse est hyperplasique, formant un aspect cribriforme pseudo glandulaire avec des atypies légères à modérées. On note par ailleurs la présence de pus collecté dans la lumière de la trompe. Cet aspect morphologique correspond à : (Cocher la proposition exacte)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le Pyosalpinx chronique : rétention de pus dans des poches intra-tubaires, tubo ovariennes : épaississement des tissus qui sont infiltrés de fibroblastes, de lympho-plasmo, hystiocytes et de lipophages.\n\nConséquences :\n-Oblitération partielle au totale de la lumière tubaire\n-Troubles de la motilité pariétale",
+      "original_id": 27913,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "Le Pyosalpinx chronique : rétention de pus dans des poches intra-tubaires, tubo ovariennes : épaississement des tissus qui sont infiltrés de fibroblastes, de lympho-plasmo, hystiocytes et de lipophages.\n\nConséquences :\n-Oblitération partielle au totale de la lumière tubaire\n-Troubles de la motilité pariétale"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137382,
+          "text": "Présence de polynucléaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137383,
+          "text": "Présence de microabcès",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137384,
+          "text": "Présence de plasmocytes",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137385,
+          "text": "Présence de lymphocytes",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137386,
+          "text": "Présence de macrophages",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Quel est le critère morphologique qui permet de retenir le diagnostic d'une endométrite chronique (1RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Quel est le critère morphologique qui permet de retenir le diagnostic d'une endométrite chronique (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n-Causes :\n.Dispositif intra-utérin (DIU)\n.Tuberculose\n.La chlamydia\n.Infection virale : cytomegalovirus, papillomavirus.\n.Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n- Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n- La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n- Le myomètre est généralement non atteint.",
+      "original_id": 27928,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n-Causes :\n.Dispositif intra-utérin (DIU)\n.Tuberculose\n.La chlamydia\n.Infection virale : cytomegalovirus, papillomavirus.\n.Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n- Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n- La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n- Le myomètre est généralement non atteint."
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137402,
+          "text": "Est une cause fréquente de stérilité",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137403,
+          "text": "Est caractérisée par la présence de follicules épithélio-giganto-cellulaire.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137404,
+          "text": "Se caractérise par une atteinte bilatérale fréquente",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137405,
+          "text": "Peut évoluer vers la pelvipéritonite",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137406,
+          "text": "Comporte de larges plages de nécrose caséeuse",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "﻿La tuberculose tubaire : (1RF)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "﻿La tuberculose tubaire : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 27932,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137442,
+          "text": "Présence de polynuléaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137443,
+          "text": "Présence de microabcés",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137444,
+          "text": "Présence de plasmocytes",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137445,
+          "text": "Présence de lymphocytes",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137446,
+          "text": "Présence de macrophages",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Une patiente êgée de 32 ans consulte pour un écoulement cervical muco-purulent. Au cours de l'anamnèse elle relate la notion de mise en place d'un dispositif intra utérin il y a 6 mois. L'examen microscopique retrouve une muqueuse endométriale siège d'un infiltrat Inflammatoire.\nQuel est le critère morphologique qui permet de retenir le diagnostic d'une endométrite chronique. (Cocher la proposition exacte)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Une patiente êgée de 32 ans consulte pour un écoulement cervical muco-purulent. Au cours de l'anamnèse elle relate la notion de mise en place d'un dispositif intra utérin il y a 6 mois. L'examen microscopique retrouve une muqueuse endométriale siège d'un infiltrat Inflammatoire.\nQuel est le critère morphologique qui permet de retenir le diagnostic d'une endométrite chronique. (Cocher la proposition exacte)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n-Causes :\n.Dispositif intra-utérin (DIU)\n.Tuberculose\n.La chlamydia\n.Infection virale : cytomegalovirus, papillomavirus.\n.Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n- Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n- La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n- Le myomètre est généralement non atteint.",
+      "original_id": 27941,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "L'endométrite chronique : \n-Symptômes cliniques : pertes vaginales, douleurs pelviennes, infertilité.\n-Causes :\n.Dispositif intra-utérin (DIU)\n.Tuberculose\n.La chlamydia\n.Infection virale : cytomegalovirus, papillomavirus.\n.Les organismes responsables peuvent être détectés ou non par culture.\n\nAspect microscopique :\n- Présence d’un infiltrat inflammatoire lymphoïde : lymphocytes et surtout des PLASMOCYTES. +++\n- La présence de follicules lymphoïdes n’est pas un élément diagnostique car présents dans une muqueuse saine.\n- Le myomètre est généralement non atteint."
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137602,
+          "text": "Une inflammation tubaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137603,
+          "text": "Souvent d'évolution chronique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137604,
+          "text": "La cause de stérilité",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137605,
+          "text": "Toujours d'origine virale",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137606,
+          "text": "Favotrisée par une infection génitale basse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "La salpingite est (RF)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "La salpingite est (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "- La salpingite est une infection des trompes utérines en règle bilatéral avec participation du péritoine pelvien ont spécifique (Tuberculeuse) ou non spécifique le plus souvent (Gonocoque, Chlamydia, Pyogènes...)\n- Souvent évolue vers la chronicité avec risque d'adhérences tubaires  et de stérilité.\n- Favorisée par une infection génitale basse",
+      "original_id": 27974,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "- La salpingite est une infection des trompes utérines en règle bilatéral avec participation du péritoine pelvien ont spécifique (Tuberculeuse) ou non spécifique le plus souvent (Gonocoque, Chlamydia, Pyogènes...)\n- Souvent évolue vers la chronicité avec risque d'adhérences tubaires  et de stérilité.\n- Favorisée par une infection génitale basse"
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137552,
+          "text": "Un granulome épithélioïde et gigantocellulaire avec nécrose caséeuse",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137553,
+          "text": "Une plage de nécrose de liquéfaction",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137554,
+          "text": "Une infiltration massive de polynucléaires neutrophiles",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137555,
+          "text": "Un granulome à corps étiangers",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137556,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie inflammatoire du tractus génital",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 889,
+        "native_case_id": null
+      },
+      "question": "Les lésions histologiques qui confirment le diagnostic d’une salpingite tuberculeuse : (RJ)",
+      "course_id": 889,
+      "has_media": false,
+      "statement": "Les lésions histologiques qui confirment le diagnostic d’une salpingite tuberculeuse : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité",
+      "original_id": 27964,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "La salpingite tuberculeuse : \n-Localisation majeure de la TBK génitale ♀.\n- Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\n-Conséquences : stérilité"
+    }
+  ]
+}

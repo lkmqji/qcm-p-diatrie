@@ -1,0 +1,1607 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:19.204Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Anapath : Pathologie de la trompe",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178511668_z0qvcdl",
+    "questions_count": 23
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332234,
+          "text": "La salpingite aiguë se caractérise histologiquement par un infiltrat inflammatoire riche en polynucléaires neutrophiles",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332235,
+          "text": "La salpingite chronique peut entraîner une fibrose tubaire, des adhérences et une altération de la perméabilité tubaire.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 332236,
+          "text": "Le pyosalpinx correspond à une accumulation de liquide séreux dans la lumière tubaire, secondaire à une obstruction.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 332237,
+          "text": "L'hydrosalpinx est souvent une séquelle d'une salpingite chronique, avec dilatation de la trompe par accumulation de liquide.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332238,
+          "text": "La tuberculose tubaire peut entraîner une inflammation granulomateuse, parfois avec nécrose caséeuse.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Concernant les salpingites et leurs complications, laquelle de ces propositions est fausse ?",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Concernant les salpingites et leurs complications, laquelle de ces propositions est fausse ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178511668_z0qvcdl/session_1792178511668_z0qvcdl_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. vrai, car la phase aiguë de l'infection tubaire se caractérise histologiquement par une congestion vasculaire, un œdème et un infiltrat inflammatoire massif riche en polynucléaires neutrophiles (PNN) au niveau de la muqueuse et dans la lumière tubaire.B. vrai, car l'inflammation chronique induit des remaniements cicatriciels organisés en fibrose intrapariétale, un accolement des plis de la muqueuse (pseudo-follicules) et des adhérences tubo-pelviennes responsables d'une obstruction tubaire et d'une stérilité.C. faux, car le pyosalpinx se définit par la rétention et l'accumulation de liquide purulent (pus) dans la lumière tubaire obstruée ; c'est l'hydrosalpinx qui correspond à l'accumulation de liquide séreux clair.D. vrai, car l'hydrosalpinx représente la séquelle dystrophique d'une salpingite mal traitée ou méconnue, caractérisée par l'occlusion des franges du pavillon et la distension de la lumière par un liquide séreux clair avec aplatissement de l'épithélium.E. vrai, car la salpingite spécifique tuberculeuse se traduit sur le plan histologique par une réaction granulomateuse associant des follicules épithélioïdes, des cellules géantes de Langhans (à noyaux disposés en fer à cheval) et de la nécrose caséeuse centrale. Supposition utile : Sur le plan anatomopathologique, la qualification d'un pyosalpinx ou d'un hydrosalpinx nécessite l'occlusion préalable du pavillon tubaire. Dans l'hydrosalpinx, la pression exercée par la collection séreuse entraîne un aplatissement de l'épithélium tubaire, mais celui-ci reste présent ",
+      "original_id": 68047,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">A. vrai,</strong> car la phase aiguë de l'infection tubaire se caractérise histologiquement par une congestion vasculaire, un œdème et un infiltrat inflammatoire massif riche en polynucléaires neutrophiles (PNN) au niveau de la muqueuse et dans la lumière tubaire.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car l'inflammation chronique induit des remaniements cicatriciels organisés en fibrose intrapariétale, un accolement des plis de la muqueuse (pseudo-follicules) et des adhérences tubo-pelviennes responsables d'une obstruction tubaire et d'une stérilité.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car le pyosalpinx se définit par la rétention et l'accumulation de liquide purulent (pus) dans la lumière tubaire obstruée ; c'est l'hydrosalpinx qui correspond à l'accumulation de liquide séreux clair.</p><p><strong style=\"color: rgb(31, 174, 91);\">D. vrai,</strong> car l'hydrosalpinx représente la séquelle dystrophique d'une salpingite mal traitée ou méconnue, caractérisée par l'occlusion des franges du pavillon et la distension de la lumière par un liquide séreux clair avec aplatissement de l'épithélium.</p><p><strong style=\"color: rgb(31, 174, 91);\">E. vrai,</strong> car la salpingite spécifique tuberculeuse se traduit sur le plan histologique par une réaction granulomateuse associant des follicules épithélioïdes, des cellules géantes de Langhans (à noyaux disposés en fer à cheval) et de la nécrose caséeuse centrale.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178511668_z0qvcdl/session_1792178511668_z0qvcdl_q_1_0_img_0.webp\"> Sur le plan anatomopathologique, la qualification d'un pyosalpinx ou d'un hydrosalpinx nécessite l'occlusion préalable du pavillon tubaire. Dans l'hydrosalpinx, la pression exercée par la collection séreuse entraîne un aplatissement de l'épithélium tubaire, mais celui-ci reste présent </span></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 320037,
+          "text": "Le carcinome épidermoïde",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 320038,
+          "text": "L'adenocarcinome à cellules claires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 320039,
+          "text": "L'adénocarcinome mucineux",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 320040,
+          "text": "L'adénocarcinome séreux",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 320041,
+          "text": "Le leiomyosarcome",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Quel est le type histologique le plus fréquent du carcinome primitif de la trompe utérine?",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Quel est le type histologique le plus fréquent du carcinome primitif de la trompe utérine?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178511668_z0qvcdl/session_1792178511668_z0qvcdl_q_2_1_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car le carcinome épidermoïde est le type histologique prédominant du cancer du col de l'utérus (représentant environ 85 % des cas) et non de la trompe utérine.B. faux, car bien que l'adénocarcinome à cellules claires soit une variante histologique possible de la trompe, il demeure beaucoup moins fréquent que la forme séreuse.C. faux, car l'adénocarcinome mucineux est répertorié comme un type histologique existant mais minoritaire par rapport à la prédominance des tumeurs séreuses dans cette localisation.D. vrai, car l'adénocarcinome séreux est le type histologique prédominant (ou prévisible) des carcinomes primitifs de la trompe utérine.E. faux, car le léiomyosarcome est une tumeur maligne rare d'origine mésenchymateuse (muscle lisse) qui se développe préférentiellement aux dépens du myomètre utérin et non de l'épithélium de la trompe.Supposition utile : Le carcinome primitif de la trompe est une pathologie rare d ont l'histoire naturelle et le mode de propagation (essaimage péritonéal précoce) sont très similaires à ceux du cancer de l'ovaire ; d'ailleurs, le type séreux de haut grade de la trompe est souvent suspecté d'être le point de départ de nombreux carcinomes séreux péritonéaux ou ovariens.>Source pathologie du col : Pr. Benahmed",
+      "original_id": 65501,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car le carcinome épidermoïde est le type histologique prédominant du cancer du col de l'utérus (représentant environ 85 % des cas) et non de la trompe utérine.</p><p><strong style=\"color: rgb(229, 72, 58);\">B. faux,</strong> car bien que l'adénocarcinome à cellules claires soit une variante histologique possible de la trompe, il demeure beaucoup moins fréquent que la forme séreuse.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'adénocarcinome mucineux est répertorié comme un type histologique existant mais minoritaire par rapport à la prédominance des tumeurs séreuses dans cette localisation.</p><p><strong style=\"color: rgb(31, 174, 91);\">D. vrai,</strong> car l'<strong>adénocarcinome séreux</strong> est le type histologique prédominant (ou prévisible) des carcinomes primitifs de la trompe utérine.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car le léiomyosarcome est une tumeur maligne rare d'origine mésenchymateuse (muscle lisse) qui se développe préférentiellement aux dépens du myomètre utérin et non de l'épithélium de la trompe.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160);\">Supposition utile :</strong> Le carcinome primitif de la trompe est une pathologie rare d ont l'histoire naturelle et le mode de propagation (essaimage péritonéal précoce) sont très similaires à ceux du cancer de l'ovaire ; d'ailleurs, le type séreux de haut grade de la trompe est souvent suspecté d'être le point de départ de nombreux carcinomes séreux péritonéaux ou ovariens.<img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178511668_z0qvcdl/session_1792178511668_z0qvcdl_q_2_1_img_0.webp\"></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source</u></em></strong><strong><em><u> pathologie du col : Pr. Benahmed</u></em></strong></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313356,
+          "text": "De la fibrose mutilante",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 313357,
+          "text": "De l'œdème",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313358,
+          "text": "De la congestion vasculaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 313359,
+          "text": "D'un infiltrat de quelques de polynucléaires et d'histiocytes",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313360,
+          "text": "D'un liquide séreux comblant la lumière tubaire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Dans la forme catarrhale de la salpingite (hydrosalpinx), la muqueuse est le siège:(RF)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Dans la forme catarrhale de la salpingite (hydrosalpinx), la muqueuse est le siège:(RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-Faux.La fibrose mutilante est une lésion de salpingite chronique évoluée, scléreuse, avec remplacement de la muqueuse par du tissu fibreux.-Dans la forme catarrhale (hydrosalpinx), la muqueuse n’est pas encore fibrosée de façon mutilante ; il y a œdème et congestion.-La fibrose mutilante est typique des salpingites terminales ou oblitérantes.",
+      "original_id": 64164,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">A-Faux.</strong></p><p>La fibrose mutilante est une lésion de <strong>salpingite chronique évoluée</strong>, <strong>scléreuse</strong>, avec remplacement de la muqueuse par du tissu fibreux.</p><p>-Dans la<span style=\"color: rgb(255, 153, 0);\"> forme catarrhale (</span>hydrosalpinx), la muqueuse n’est <strong>pas encore fibrosée </strong>de façon mutilante ; il y a œdème et congestion.</p><p>-La <strong>fibrose</strong> mutilante est typique des <strong>salpingites terminales</strong> ou oblitérantes.</p><p><br></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305934,
+          "text": "Une salpingite aigue à germes pyogènes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305935,
+          "text": "Une endométriose",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305936,
+          "text": "Une salpingite granulomateuse d'origine tuberculeuse très probable",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 305937,
+          "text": "Une salpingite chronique folliculaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305938,
+          "text": "Un carcinome séreux",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "A l'examen histopathologique d'une salpingectomie, l'anatomo-pathologiste observe un infiltrat inflammatoire chronique riche en lymphocyte, des cellules épithéloides et des cellules géantes de type Langhans, Le diagnostic le plus probable est : (RJ) ?",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "A l'examen histopathologique d'une salpingectomie, l'anatomo-pathologiste observe un infiltrat inflammatoire chronique riche en lymphocyte, des cellules épithéloides et des cellules géantes de type Langhans, Le diagnostic le plus probable est : (RJ) ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse juste C : Une salpingite granulomateuse d'origine tuberculeuse.• Explication : La présence de cellules épithéloïdes et de cellules géantes au sein d'un infiltrat inflammatoire correspond à la description histologique classique des follicules tuberculoïdes (we’re used to it by now x) . La salpingite tuberculeuse est la première localisation génitale de la tuberculose, caractérisée par ces follicules et une fibrose associée.A-Fausse Salpingite aiguë pyogène : Elle se caractérise par un infiltrat de polynucléaires neutrophiles (PNN) et du pus, et non par des granulomes ou des cellules géantes.B-fausse : Endométriose : Elle se définit par la présence de glandes et de stroma endométrial hors de l'utérus, sans réaction inflammatoire de type Langhans.E-fausse Carcinome séreux : C'est une prolifération maligne de cellules épithéliales atypiques et non une réaction inflammatoire granulomateuse.",
+      "original_id": 62596,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">Réponse juste C :&nbsp;</strong></p><p>Une salpingite granulomateuse d'origine tuberculeuse.</p><p>• Explication : La présence de cellules épithéloïdes et de cellules géantes au sein d'un infiltrat inflammatoire correspond à la description histologique classique des follicules tuberculoïdes </p><p>(we’re used to it by now x) . La salpingite tuberculeuse est la première localisation génitale de la tuberculose, caractérisée par ces follicules et une fibrose associée.</p><p><br></p><p>A-Fausse Salpingite aiguë pyogène : Elle se caractérise par un infiltrat de polynucléaires neutrophiles (PNN) et du pus, et non par des granulomes ou des cellules géantes.</p><p>B-fausse : Endométriose : Elle se définit par la présence de glandes et de stroma endométrial hors de l'utérus, sans réaction inflammatoire de type Langhans.</p><p>E-fausse Carcinome séreux&nbsp;: C'est une prolifération maligne de cellules épithéliales atypiques et non une réaction inflammatoire granulomateuse.</p><p><br></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305939,
+          "text": "Une collection séreuse située dans la lumière de la trompe.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305940,
+          "text": "C'est une complication d'une salpingite non traitée.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305941,
+          "text": "La lumière tubaire est distendue l'épithélium est aplati",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305942,
+          "text": "La musculeuse ainsi que la séreuse sont amincies.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305943,
+          "text": "Toutes ces réponses sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Un hydrosalpinx est caractérisé par :(RJ)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Un hydrosalpinx est caractérisé par :(RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse juste : Toutes les réponses sont justes.l’hydrosalpinx est une collection séreuse (liquide clair) située dans la lumière de la trompe.Elle survient comme une suite de salpingite non traitee.La trompe est dilatée (distendue) avec un épithélium aplati.La paroi est amincie (ce qui inclut la musculeuse et la séreuse).",
+      "original_id": 62597,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1771704094.6603.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">Réponse juste&nbsp;: Toutes les réponses sont justes.</strong></p><p>l’hydrosalpinx est une collection séreuse (liquide clair) située dans la lumière de la trompe.</p><p>Elle survient comme une suite de salpingite non traitee.</p><p>La trompe est dilatée (distendue) avec un épithélium aplati.</p><p>La paroi est amincie (ce qui inclut la musculeuse et la séreuse).</p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 306009,
+          "text": "villosités placentaires dans la lumière tubaire",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 306010,
+          "text": "l'aspect hémorragique de la trompe",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 306011,
+          "text": "l'hyperplasie de l'épithélium tubaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 306012,
+          "text": "l'effacement des franges tubaires",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 306013,
+          "text": "toutes ces réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": null,
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Le diagnostic d'une grossesse tubaire est posé histologiquement sur la présence de : (RJ)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Le diagnostic d'une grossesse tubaire est posé histologiquement sur la présence de : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste : A (villosités placentaires dans la lumière tubaire).• Explication : L'examen microscopique d'une grossesse extra-utérine tubaire confirme le diagnostic par la mise en évidence de villosités choriales (placentaires) et de trophoblaste au sein de la trompe. • b, c, d : Bien que l'aspect hémorragique ou des modifications épithéliales puissent être observés macroscopiquement, ils ne sont pas spécifiques et ne permettent pas d'affirmer histologiquement la presence d'une grossesse sans voir les structures ovulaires (villosités).",
+      "original_id": 62611,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": null,
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste : A (villosités placentaires dans la lumière tubaire).</strong></p><p>• Explication : L'examen microscopique d'une grossesse extra-utérine tubaire confirme le diagnostic par la mise en évidence de villosités choriales (placentaires) et de trophoblaste au sein de la trompe.&nbsp;</p><p>• <strong style=\"color: rgb(230, 0, 0);\">b, c, d</strong> : Bien que l'aspect hémorragique ou des modifications épithéliales puissent être observés macroscopiquement, ils ne sont pas spécifiques et ne permettent pas d'affirmer histologiquement la presence d'une grossesse sans voir les structures ovulaires (villosités).</p><p><br></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279620,
+          "text": "C’est la localisation la plus fréquente des grossesses ectopiques après l’ovaire.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279621,
+          "text": "L’hydro-salpinx est la présentation la plus fréquente.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279622,
+          "text": "A l’histologie, la mise en évidence d’un sac gestationnel complet est le seul critère diagnostique.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279623,
+          "text": "L’évolution sans traitement est souvent favorable.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279624,
+          "text": "A l’histologie, on peut mettre en évidence des cellules trophoblastiques ou un tissu embryonnaire.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "La grossesse tubaire (RJ):",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "La grossesse tubaire (RJ):",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "E- VRAI.La confirmation histologique repose sur la présence de trophoblaste et/ou de tissu embryonnaire dans la trompe.Source : CNGOF, Grossesses ectopiques : recommandations, 2023 ; Kurman RJ, WHO Classification of Tumours, 2020.",
+      "original_id": 56920,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>E- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>La confirmation histologique repose sur <span style=\"background-color: rgb(204, 232, 204);\">la </span><strong style=\"background-color: rgb(204, 232, 204);\">présence de trophoblaste et/ou de tissu embryonnaire</strong> dans la trompe.</li></ul><p><br></p><p><strong>Source :</strong> CNGOF, <em>Grossesses ectopiques : recommandations</em>, 2023 ; Kurman RJ, <em>WHO Classification of Tumours</em>, 2020.</p><p><br></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279615,
+          "text": "De la fibrose mutilante.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 279616,
+          "text": "De l’œdème.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279617,
+          "text": "De la congestion vasculaire.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279618,
+          "text": "D’un infiltrat de quelques polynucléaires et d’histocytes.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279619,
+          "text": "D’un liquide séreux comblant la lumière tubaire.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Dans la forme catarrhale de la salpingite (hydrosalpinx), la muqueuse est le siège (RF)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Dans la forme catarrhale de la salpingite (hydrosalpinx), la muqueuse est le siège (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-  FAUX.La fibrose et les lésions mutilantes sont caractéristiques des formes chroniques avancées, pas de la forme catarrhale initiale.B-  VRAI.Dans la forme catarrhale, la muqueuse tubaire est œdématiée, reflétant l’inflammation initiale.C- VRAI.Les vaisseaux de la muqueuse sont dilatés et congestionnés, signe classique d’inflammation aiguë ou subaiguë.D- VRAI.L’infiltration est légère à modérée, composée de polynucléaires neutrophiles et d’histiocytes, caractéristique de la phase catarrhale.E-  VRAI.La lumière tubaire contient un exsudat clair ou séreux, responsable de l’hydrosalpinxsource:   Collège National des Gynécologues et Obstétriciens Français, Recommandations sur les infections génitales hautes, 2023.  Kurman RJ, Carcangiu ML, Herrington CS, Young RH. WHO Classification of Tumours: Female Reproductive Organs, 2020",
+      "original_id": 56919,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A-  <span style=\"color: rgb(230, 0, 0);\">FAUX</span>.</p><ul><li>La fibrose et les lésions mutilantes sont caractéristiques des <strong style=\"color: rgb(255, 153, 0);\">formes chroniques avancées</strong>, <span style=\"color: rgb(230, 0, 0);\">pas de la forme catarrhale initiale.</span></li></ul><p><br></p><p>B-  <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Dans la forme catarrhale<span style=\"color: rgb(0, 138, 0);\">, la </span><strong style=\"color: rgb(0, 138, 0);\">muqueuse tubaire est œdématiée</strong><span style=\"color: rgb(0, 138, 0);\">, </span>reflétant l’inflammation initiale.</li></ul><p>C- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Les vaisseaux de la muqueuse <span style=\"color: rgb(0, 138, 0);\">sont </span><strong style=\"color: rgb(0, 138, 0);\">dilatés et congestionnés</strong><span style=\"color: rgb(0, 138, 0);\">, </span>signe classique d’inflammation aiguë ou subaiguë.</li></ul><p>D- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>L’infiltration est <strong>légère à modérée</strong>, composée de <strong>polynucléaires neutrophiles et d’histiocytes</strong>, caractéristique de la phase catarrhale.</li></ul><p>E-  <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>La lumière tubaire contient un <strong style=\"color: rgb(0, 138, 0);\">exsudat clair ou séreux</strong><span style=\"color: rgb(0, 138, 0);\">, responsable de l’hydrosalpinx</span></li></ul><p><br></p><p><strong>source: </strong></p><p><strong>  <em>Collège National des Gynécologues et Obstétriciens Français, Recommandations sur les infections génitales hautes, 2023.</em></strong></p><p><strong><em>  Kurman RJ, Carcangiu ML, Herrington CS, Young RH. WHO Classification of Tumours: Female Reproductive Organs, 2020</em></strong></p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279300,
+          "text": "Congestive",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279301,
+          "text": "Œdémateuse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279302,
+          "text": "Purulente",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279303,
+          "text": "Nécrosante",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279304,
+          "text": "Membraneuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Le pyosalpinx est une forme de salpingite aigue : (RJ)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Le pyosalpinx est une forme de salpingite aigue : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C- VRAI.Le pyosalpinx correspond à une accumulation de pus dans la trompe, conséquence d’une salpingite aiguë purulente.Source : Haines & Taylor, Pathology of the Female Genital Tract, 6e édition, 2020 ; CNGOF, Infections génitales hautes, 2023.",
+      "original_id": 56857,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C- <span style=\"color: rgb(0, 138, 0);\">VRAI</span>.</p><ul><li>Le pyosalpinx correspond à une<span style=\"background-color: rgb(204, 232, 204);\"> </span><strong style=\"background-color: rgb(204, 232, 204);\">accumulation de pus dans la trompe</strong><span style=\"background-color: rgb(204, 232, 204);\">,</span><span style=\"background-color: rgb(0, 138, 0);\"> </span>conséquence d’une <strong>salpingite aiguë purulente</strong>.</li></ul><p><br></p><p><strong>Source :</strong> Haines &amp; Taylor, <em>Pathology of the Female Genital Tract</em>, 6e édition, 2020 ; CNGOF, <em>Infections génitales hautes</em>, 2023.</p><p><br></p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262587,
+          "text": "Endométriose tubaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262588,
+          "text": "Carcinome papillaire séreux",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262589,
+          "text": "Grossesse extra-utérine",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 262590,
+          "text": "Choriocarcinome",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262591,
+          "text": "Salpingite tuberculeuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Une jeune femme est hospitalisée en urgence, pour douleurs pelviennes. Après laparotomie et salpingectomie, l'examen anatomo-pathologique retrouve une trompe dilatée dont la lumière est comblée d'un magma fibrino-hématique où on identifie des villosités choriales. Quel est votre diagnostic (RJ) :",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Une jeune femme est hospitalisée en urgence, pour douleurs pelviennes. Après laparotomie et salpingectomie, l'examen anatomo-pathologique retrouve une trompe dilatée dont la lumière est comblée d'un magma fibrino-hématique où on identifie des villosités choriales. Quel est votre diagnostic (RJ) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 53397,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 228099,
+          "text": "Salpingite chronique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 228100,
+          "text": "Salpingite xanthogranulomateuse",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 228101,
+          "text": "Salpingite granulomateuse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 228102,
+          "text": "Salpingite aigue",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 228103,
+          "text": "Salpingite tuberculoïde",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Un prélèvement tubaire objective des franges dont la paroi présente une ulcération de la muqueuse. Elle est le siège d'un infiltrat inflammatoire composé essentiellement de polynucléaires neutrophiles, d'une congestion et d'un œdème. Quelle est votre diagnostic: (RJ)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Un prélèvement tubaire objective des franges dont la paroi présente une ulcération de la muqueuse. Elle est le siège d'un infiltrat inflammatoire composé essentiellement de polynucléaires neutrophiles, d'une congestion et d'un œdème. Quelle est votre diagnostic: (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 46281,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221184,
+          "text": "Les inflammations sont prédominantes",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 221185,
+          "text": "L'hydrosalpinx donne un aspect kystique à la trompe.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221186,
+          "text": "Les kystes paratubaires sont de type mucineux",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 221187,
+          "text": "La salpingite tuberculeuse se caractérise par un granulome caséo-folliculaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 221188,
+          "text": "La grossesse tubaire est la plus fréquente des grossesses extra-utérines.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "En pathologie tubaire (RF)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "En pathologie tubaire (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 44961,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137879,
+          "text": "un carcinome tubaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137880,
+          "text": "une grossesse extra-utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137881,
+          "text": "une endométriose",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137882,
+          "text": "une tuberculose tubaire",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137883,
+          "text": "une torsion d’un kyste",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "L’examen échographique chez une jeune patiente asthénique et fébrile dans un contexte de stérilité montre : une sténose tubaire gauche. Quel est le diagnostic à évoquer en premier ? RJ",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "L’examen échographique chez une jeune patiente asthénique et fébrile dans un contexte de stérilité montre : une sténose tubaire gauche. Quel est le diagnostic à évoquer en premier ? RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La notion de stérilité + sténose tubaire gauche avec la présence de signe généraux (Fièvre + asthénie) nous fait penser à une tuberculose tubaire\n\nSalpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité",
+      "original_id": 28030,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "La notion de stérilité + sténose tubaire gauche avec la présence de signe généraux (Fièvre + asthénie) nous fait penser à une tuberculose tubaire\n\nSalpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137824,
+          "text": "est une localisation ectopique rare",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 137825,
+          "text": "réalise un hématosalpinx",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137826,
+          "text": "la lumière tubaire est comblée d’un magma fibrino-hémorragique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137827,
+          "text": "montre une paroi tubaire traversée par des villosités choriales",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137828,
+          "text": "peut se compliquer d'une rupture",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "La grossesse tubaire : RF",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "La grossesse tubaire : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine.\nSe manifeste par un hématosalpinx pouvant se compliquer d'une rupture.\nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales",
+      "original_id": 28019,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694279457.2086.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine.\nSe manifeste par un hématosalpinx pouvant se compliquer d'une rupture.\nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P4 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137422,
+          "text": "tumeur adénomatoide",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137423,
+          "text": "Papillome séreux",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137424,
+          "text": "Kyste séreux paratubaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137425,
+          "text": "Adénofibrome",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137426,
+          "text": "Cystadénocarcinome séreux",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Parmi ces lésions laquelle représente un cancer de la trompe : (Cocher la réponse exacte)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "Parmi ces lésions laquelle représente un cancer de la trompe : (Cocher la réponse exacte)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les tumeurs malignes les plus fréquentes sont Les carcinomes tubaires, mais reste rare. il s’agit le plus souvent d’un adénocarcinome papillaire séreux (Cystadénocarcinome séreux) \n- tous les types histopathologiques de carcinomes décrits dans l’ovaire peuvent être identifiés dans la muqueuse tubaire.",
+      "original_id": 27937,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les tumeurs malignes les plus fréquentes sont Les carcinomes tubaires, mais reste rare. il s’agit le plus souvent d’un adénocarcinome papillaire séreux (Cystadénocarcinome séreux) \n- tous les types histopathologiques de carcinomes décrits dans l’ovaire peuvent être identifiés dans la muqueuse tubaire."
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P3 2020",
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137342,
+          "text": "Une localisation au niveau de l'ampoule la plus fréquente",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137343,
+          "text": "Une notion de maladie pelvienne Inflammatoire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137344,
+          "text": "Des villosités choriales hydropiques avec hyperplasie trophoblastique complète",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137345,
+          "text": "Un choc hémorragique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137346,
+          "text": "Un aspect dilatée et irrégulier de la trompe",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020",
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Une grossesse tubaire extra- utérine peut se présenter par : (Cocher la proposition fausse)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Une grossesse tubaire extra- utérine peut se présenter par : (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales",
+      "original_id": 27918,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694279616.574.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137362,
+          "text": "Est une cause fréquente de stérilité",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137363,
+          "text": "Est caractérisée par la présence de follicules épithéllo- giganto- cellulaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137364,
+          "text": "Est une focalisation gynécologique fréquente",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137365,
+          "text": "Se caractérise par une atteinte unilatérale fréquente",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137366,
+          "text": "Peut évoluer vers la pelvipéritonite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "La tuberculose tubaire : (Cocher la proposition fausse)",
+      "course_id": 887,
+      "has_media": false,
+      "statement": "La tuberculose tubaire : (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité",
+      "original_id": 27922,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité"
+    },
+    {
+      "id": "18.1",
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": 18,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137622,
+          "text": "Abstention thérapeutique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137623,
+          "text": "Traitement par méthotréxate",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137624,
+          "text": " Une Intervention chirurgicale doit être réalisée en urgence",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137625,
+          "text": "Une coelioscopie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137626,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": 378
+      },
+      "question": "Quelle attitude thérapeutique est envisageable ? (RJ) ",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Quelle attitude thérapeutique est envisageable ? (RJ) ",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité",
+      "original_id": 27978,
+      "clinical_case": "Une patiente Mme Y.H, âgée de 21 ans, se présente pour une aménorrhée de 6 semaines, des douleurs abdominales violentes accentuées à droite, des contractures, des métrorragies, un malaise avec tachycardie. L’échographie montre un épanchement liquidien important intra abdominal.",
+      "display_title": "Question 18 - Question 1",
+      "question_year": 2019,
+      "native_case_id": 378,
+      "is_cas_clinique": true,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694280221.8711.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité</p>"
+    },
+    {
+      "id": "18.2",
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": 18,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137627,
+          "text": "Une rupture d'une grossesse Intra utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137628,
+          "text": "B  Une rupture d'une grossesse tubaire",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137629,
+          "text": "Une appendicite phlegmoneuse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137630,
+          "text": "Une grossesse molaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137631,
+          "text": " Un choriocarcinome",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": 378
+      },
+      "question": "L'étude anatomopathologique montre que la pièce d'exérèse est constituée d'une paroi de trois couches, une muqueuse frangée à revêtement cilié, comportant des débris villositaires et des cellules trophoblastlques.le diagnostic évoqué est ? (RJ)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "L'étude anatomopathologique montre que la pièce d'exérèse est constituée d'une paroi de trois couches, une muqueuse frangée à revêtement cilié, comportant des débris villositaires et des cellules trophoblastlques.le diagnostic évoqué est ? (RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité",
+      "original_id": 27979,
+      "clinical_case": "Une patiente Mme Y.H, âgée de 21 ans, se présente pour une aménorrhée de 6 semaines, des douleurs abdominales violentes accentuées à droite, des contractures, des métrorragies, un malaise avec tachycardie. L’échographie montre un épanchement liquidien important intra abdominal.",
+      "display_title": "Question 18 - Question 2",
+      "question_year": 2019,
+      "native_case_id": 378,
+      "is_cas_clinique": true,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694280221.8711.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité</p>"
+    },
+    {
+      "id": "18.3",
+      "tags": [
+        "P4 2019"
+      ],
+      "case_id": 18,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137632,
+          "text": " Un cystadénocarcinome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137633,
+          "text": "Un choriocarcinome",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137634,
+          "text": "Une salpingite tuberculoïde",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137635,
+          "text": " Une molle hydatiforme",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137636,
+          "text": "Toutes les réponses sont fausses",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": 378
+      },
+      "question": "L'analyse attentive retrouve au niveau de la même paroi, la présence également d'une lésion folliculaire avec des cellules épithélioïdes et des cellules géantes. Le diagnostic évoqué est celui ? (RJ)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "L'analyse attentive retrouve au niveau de la même paroi, la présence également d'une lésion folliculaire avec des cellules épithélioïdes et des cellules géantes. Le diagnostic évoqué est celui ? (RJ)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité",
+      "original_id": 27980,
+      "clinical_case": "Une patiente Mme Y.H, âgée de 21 ans, se présente pour une aménorrhée de 6 semaines, des douleurs abdominales violentes accentuées à droite, des contractures, des métrorragies, un malaise avec tachycardie. L’échographie montre un épanchement liquidien important intra abdominal.",
+      "display_title": "Question 18 - Question 3",
+      "question_year": 2019,
+      "native_case_id": 378,
+      "is_cas_clinique": true,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694280221.8711.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 1 et 2 : Le premier diagnostic à évoquer est une grossesse extra-utérine rompue. Vu l'instabilité hémodynamique l'indication est chirurgicale \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales\n\nRéponse 03 : Salpingite tuberculeuse :\n-Localisation majeure de la TBK génitale ♀.\n-Généralement secondaire à un essaimage hématogène à partir d’un foyer primitif (souvent + pulmonaire)\n-Lésions bilatérales : début : muqueuses : follicules épithélio-giganto-cellulaires, amas caséeux, infiltrat lympho-histiocytaire chronique et adhérences tubaires.\n- Par la suite, extension aux autres tuniques séreuses d’où la pelvipéritonite tuberculeuse.\nConséquences : stérilité</p>"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137582,
+          "text": "Une grossesse qui peut se developper au niveau du col utérin",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137583,
+          "text": "Une grossesse qui ne peut se mener à terme",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137584,
+          "text": "Souvent retrouvée au niveau de la trompe",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137585,
+          "text": "Secondaire à un déséquilibre hormonal",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137586,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "La grossesse ectopique est (RJ)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "La grossesse ectopique est (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales",
+      "original_id": 27970,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694279945.3021.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137697,
+          "text": "La variante la plus fréquente des grossesses ectopiques",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137698,
+          "text": "Ne touche pas les différentes parties anatomiques de la trompe",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137699,
+          "text": "Se caractérise par la présence d'un produit de conception intra luminal tubaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137700,
+          "text": "Réalise l’aspect d’un hémato-salpinx",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137701,
+          "text": "Peut conduire à la rupture tubaire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "La grossesse extra-utérine tubaire : (RF)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "La grossesse extra-utérine tubaire : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales",
+      "original_id": 27993,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694279928.9116.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La grossesse tubaire est la localisation la plus fréquente de grossesse extra-utérine (Ampoule tubaire)\nSe manifeste par un hématosalpinx (Aspect dilatée et irrégulier de la trompe) pouvant se compliquer d'une rupture menant à un choc hémoragique \nla lumière tubaire est comblée d’un magma fibrino-hémorragique et la paroi tubaire traversée par des villosités choriales"
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137702,
+          "text": "Une tumeur maligne de la trompe",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137703,
+          "text": "Une inflammation purulente de la trompe",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137704,
+          "text": "Caractérisé par un granulome épithélio-giganto-cellulaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137705,
+          "text": "Une origine de la stérilité",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137706,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie de la trompe",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 887,
+        "native_case_id": null
+      },
+      "question": "Un hydrosalpinx est (RJ)",
+      "course_id": 887,
+      "has_media": true,
+      "statement": "Un hydrosalpinx est (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Hydrosalpinx : collection séreuse située dans une trompe. C’est une complication d’une salpingite non traitée.\n-Traitement : drainage du liquide par coelioscopie\n-macroscopie : la trompe est dilatée enkystée, remplie d’un liquide clair.\n-microscopie : La lumière tubaire est distendue, l’épithélium est aplati, la musculeuse ainsi que la séreuse sont amincies.\nPeuvent causer une stérilité",
+      "original_id": 27994,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694280065.3758.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Hydrosalpinx : collection séreuse située dans une trompe. C’est une complication d’une salpingite non traitée.\n-Traitement : drainage du liquide par coelioscopie\n-macroscopie : la trompe est dilatée enkystée, remplie d’un liquide clair.\n-microscopie : La lumière tubaire est distendue, l’épithélium est aplati, la musculeuse ainsi que la séreuse sont amincies.\nPeuvent causer une stérilité"
+    }
+  ]
+}

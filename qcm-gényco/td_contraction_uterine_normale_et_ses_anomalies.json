@@ -1,0 +1,359 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:19.184Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "TD : Contraction utérine normale et ses anomalies",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178449979_lz0e9b1",
+    "questions_count": 5
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136942,
+          "text": "L’hypercinésie de fréquence : supérieur à 6 CU/10 min",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136943,
+          "text": "L’hypercinésie de fréquence : inférieur à 6 CU/10 min",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136944,
+          "text": "L’hypercinésie de duré : inférieur à 50 secondes en phase active du travail",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136945,
+          "text": "L’hypercinésie d’intensité : supérieur à 80 mm Hg",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136946,
+          "text": "L’hypertonie : tonus de base supérieur à 10 mm Hg entre 2 CU",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Contraction utérine normale et ses anomalies",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 885,
+        "native_case_id": null
+      },
+      "question": "Les valeurs seuil pour diagnostiquer les anomalies de la contraction utérine sont :",
+      "course_id": 885,
+      "has_media": false,
+      "statement": "Les valeurs seuil pour diagnostiquer les anomalies de la contraction utérine sont :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'intensité normale des CU est comprise entre 60 et 80 mmHg \nHypercinésie d'intensité : supérieur à 80mm Hg \nHypercinésie de fréquence : > 5CU/10mn\nHypertonie : persistance d’un tonus ˃12-15 mmHg en dehors des contractions utérines\nHypocinésie d'intensité : ˂ 25 mmHg\nHypocinésie de fréquence : moins de deux ou trois CU par dix minutes",
+      "original_id": 27836,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'intensité normale des CU est comprise entre 60 et 80 mmHg \nHypercinésie d'intensité : supérieur à 80mm Hg \nHypercinésie de fréquence : > 5CU/10mn\nHypertonie : persistance d’un tonus ˃12-15 mmHg en dehors des contractions utérines\nHypocinésie d'intensité : ˂ 25 mmHg\nHypocinésie de fréquence : moins de deux ou trois CU par dix minutes"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136947,
+          "text": "L’hypercinésie de fréquence : supérieur à 6 CU/10 min",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136948,
+          "text": "L’hypercinésie de fréquence : inférieur à 6 CU/10 min",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136949,
+          "text": "L’hypercinésie de duré : inférieur à 50 secondes en phase active du travail",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136950,
+          "text": "L’hypercinésie d’intensité : supérieur à 80 mm Hg",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136951,
+          "text": "L’hypertonie : tonus de base supérieur à 10 mm Hg entre 2 CU",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Contraction utérine normale et ses anomalies",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 885,
+        "native_case_id": null
+      },
+      "question": "Les valeurs seuil pour diagnostiquer les anomalies de la contraction utérine sont :",
+      "course_id": 885,
+      "has_media": false,
+      "statement": "Les valeurs seuil pour diagnostiquer les anomalies de la contraction utérine sont :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'intensité normale des CU est comprise entre 60 et 80 mmHg \nHypercinésie d'intensité : supérieur à 80mm Hg \nHypercinésie de fréquence : > 5CU/10mn\nHypertonie : persistance d’un tonus ˃12-15 mmHg en dehors des contractions utérines\nHypocinésie d'intensité : ˂ 25 mmHg\nHypocinésie de fréquence : moins de deux ou trois CU par dix minutes",
+      "original_id": 27837,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'intensité normale des CU est comprise entre 60 et 80 mmHg \nHypercinésie d'intensité : supérieur à 80mm Hg \nHypercinésie de fréquence : > 5CU/10mn\nHypertonie : persistance d’un tonus ˃12-15 mmHg en dehors des contractions utérines\nHypocinésie d'intensité : ˂ 25 mmHg\nHypocinésie de fréquence : moins de deux ou trois CU par dix minutes"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136957,
+          "text": "1-2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136958,
+          "text": "1-2-3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136959,
+          "text": "1-2-3-4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136960,
+          "text": "2-3-4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136961,
+          "text": "1-2-3-4-5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Contraction utérine normale et ses anomalies",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 885,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes relatives aux contractions utérines, laquelle (lesquelles) est (sont) exacte(s) ?\n\n1 Le tonus de base est autour de 5à 13mm HG\n2 Le rythme des contractions augmente avec la progression de travail\n3 Les contractions utérines naitraient à partir de 2 centres au niveau des cornes utérines\n4 Les contractions utérines de début de travail sont volontaires, intermittentes progressives dans leur durée et leur intensité\n5 L’ocytocine n’intervient à aucun moment au cours de l’accouchement",
+      "course_id": 885,
+      "has_media": false,
+      "statement": "Parmi les propositions suivantes relatives aux contractions utérines, laquelle (lesquelles) est (sont) exacte(s) ?\n\n1 Le tonus de base est autour de 5à 13mm HG\n2 Le rythme des contractions augmente avec la progression de travail\n3 Les contractions utérines naitraient à partir de 2 centres au niveau des cornes utérines\n4 Les contractions utérines de début de travail sont volontaires, intermittentes progressives dans leur durée et leur intensité\n5 L’ocytocine n’intervient à aucun moment au cours de l’accouchement",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, Le tonus de base en dehors des contractions utérines est de 5 à 13 mmHg \n2 : Vrai, les contractions utérines sont de plus en plus intenses et rapprochées avec la progression du travail\n3 : Vrai, Les contractions utérines naitraient à partir de 2 centres au niveau des cornes utérines puis se propagent à tout le corps de l'utérus\n4 : Faux, les contractions utérines sont involontaires,  intermittentes progressives dans leur durée et leur intensité\n5 : Faux, L'ocytocine joue un rôle important dans la genèse des contractions utérines",
+      "original_id": 27839,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Vrai, Le tonus de base en dehors des contractions utérines est de 5 à 13 mmHg \n2 : Vrai, les contractions utérines sont de plus en plus intenses et rapprochées avec la progression du travail\n3 : Vrai, Les contractions utérines naitraient à partir de 2 centres au niveau des cornes utérines puis se propagent à tout le corps de l'utérus\n4 : Faux, les contractions utérines sont involontaires,  intermittentes progressives dans leur durée et leur intensité\n5 : Faux, L'ocytocine joue un rôle important dans la genèse des contractions utérines"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136937,
+          "text": "Les œstrogènes qui augmentent l’activité du myomètre",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136938,
+          "text": "La progestérone qui favorise la relaxation utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136939,
+          "text": "L’ocytocine qui accroit l’activité utérine en augmentant le courant calcique au cours de la CU",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136940,
+          "text": "Les prostaglandines qui libèrent le calcium dans la cellule donc augmentent l’activité utérine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136941,
+          "text": "Contrôle humoral strict",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Contraction utérine normale et ses anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 885,
+        "native_case_id": null
+      },
+      "question": "La régulation de l’activité myométriale se fait par : RF",
+      "course_id": 885,
+      "has_media": false,
+      "statement": "La régulation de l’activité myométriale se fait par : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La régulation de l’activité myométriale se fait par : \n-Les œstrogènes qui augmentent l’activité du myomètre\n-La progestérone qui favorise la relaxation utérine\n-L’ocytocine qui accroit l’activité utérine en augmentant le courant calcique au cours de la CU\n-Les prostaglandines qui libèrent le calcium dans la cellule donc augmentent l’activité utérine\n-La Contraction du myomètre est spontanée ; il ne nécessite pas d’apport hormonal strict ou nerveux à se contracter de4. Les contractions sont provoquées par une dépolarisation spontanée de la membrane cellulaire de myomètre qui conduit à l’ouverture de la tension Ca2 +-canaux (canaux de Type L) et l’influx de Ca2 + dans la cellule5. Complexes de calcium avec la calmoduline et active la kinase des chaînes légères de la myosine qui phosphoryle à son tour permettant à pont Croix cycle de formation avec l’actine et la contraction de la myosine. Détente est généralement véhiculée par la phosphorylation de la myosine par la myosine phosphatase et une réduction de la concentration de Ca2 + par l’intermédiaire de son expulsion de la cellule et/ou séquestration dans le réticulum sarcoplasmique (SR)",
+      "original_id": 27835,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "La régulation de l’activité myométriale se fait par : \n-Les œstrogènes qui augmentent l’activité du myomètre\n-La progestérone qui favorise la relaxation utérine\n-L’ocytocine qui accroit l’activité utérine en augmentant le courant calcique au cours de la CU\n-Les prostaglandines qui libèrent le calcium dans la cellule donc augmentent l’activité utérine\n-La Contraction du myomètre est spontanée ; il ne nécessite pas d’apport hormonal strict ou nerveux à se contracter de4. Les contractions sont provoquées par une dépolarisation spontanée de la membrane cellulaire de myomètre qui conduit à l’ouverture de la tension Ca2 +-canaux (canaux de Type L) et l’influx de Ca2 + dans la cellule5. Complexes de calcium avec la calmoduline et active la kinase des chaînes légères de la myosine qui phosphoryle à son tour permettant à pont Croix cycle de formation avec l’actine et la contraction de la myosine. Détente est généralement véhiculée par la phosphorylation de la myosine par la myosine phosphatase et une réduction de la concentration de Ca2 + par l’intermédiaire de son expulsion de la cellule et/ou séquestration dans le réticulum sarcoplasmique (SR)"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136952,
+          "text": "1+4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136953,
+          "text": "1+3+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136954,
+          "text": "1+3+4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136955,
+          "text": "3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136956,
+          "text": "1+2+3",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Contraction utérine normale et ses anomalies",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 885,
+        "native_case_id": null
+      },
+      "question": "Caractéristiques des contractions utérines lors du travail : RJ\n\n1 Involontaires\n2 Irrégulières\n3 Progressives\n4 Douloureuses\n5 Permanentes",
+      "course_id": 885,
+      "has_media": false,
+      "statement": "Caractéristiques des contractions utérines lors du travail : RJ\n\n1 Involontaires\n2 Irrégulières\n3 Progressives\n4 Douloureuses\n5 Permanentes",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle",
+      "original_id": 27838,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle"
+    }
+  ]
+}

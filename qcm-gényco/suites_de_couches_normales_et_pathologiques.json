@@ -1,0 +1,2565 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:13.171Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Suites de couches normales et pathologiques",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792176663377_609oz83",
+    "questions_count": 37
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332334,
+          "text": "1+2+3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332335,
+          "text": "1+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 332336,
+          "text": "1+2+ 4+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332337,
+          "text": "TR J",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 332338,
+          "text": "2+3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Les complications du dysembryome mature sont : (Cocher la réponse juste)\na. La cancérisation dans 1 % des cas.\nb. La torsion.\nc. Une péritonite chimique est possible (en cas de rupture du kyste).\nd. L'occlusion intestinale aiguë par compression liée au volume du kyste.\ne. Le risque d'obstacle prævia en cas de grossesse.",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Les complications du dysembryome mature sont : (Cocher la réponse juste)\na. La cancérisation dans 1 % des cas.\nb. La torsion.\nc. Une péritonite chimique est possible (en cas de rupture du kyste).\nd. L'occlusion intestinale aiguë par compression liée au volume du kyste.\ne. Le risque d'obstacle prævia en cas de grossesse.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 68067,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332329,
+          "text": "1+2+3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332330,
+          "text": "1+2+3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332331,
+          "text": "1+2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332332,
+          "text": "1+2+3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332333,
+          "text": "1+3+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Concernant les suites de couches normales : (Cocher la réponse juste)\na. Elles durent habituellement 6 semaines.\nb. Elles commencent immédiatement après la délivrance.\nc. Elles correspondent à la période de retour de l'organisme maternel à son état prégravide.\nd. L'utérus retrouve son volume initial en 48 heures.\ne. Pendant cette période, une grossesse n'est pas possible.",
+      "course_id": 864,
+      "has_media": true,
+      "statement": "Concernant les suites de couches normales : (Cocher la réponse juste)\na. Elles durent habituellement 6 semaines.\nb. Elles commencent immédiatement après la délivrance.\nc. Elles correspondent à la période de retour de l'organisme maternel à son état prégravide.\nd. L'utérus retrouve son volume initial en 48 heures.\ne. Pendant cette période, une grossesse n'est pas possible.",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792176663377_609oz83/session_1792176663377_609oz83_q_2_1_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "1. vrai, car les suites de couches (puerpérium) s'étendent du jour de l'accouchement jusqu'au retour de couches (apparition des premières règles), soit une durée classique de 6 semaines (42 jours).2. vrai, car la période des suites de couches débute immédiatement après l'expulsion du placenta et des membranes (la délivrance).3. vrai, car le puerpérium correspond à la phase de rétractation génitale et au retour progressif des modifications anatomiques et physiologiques maternelles à leur état antérieur à la grossesse.4. faux, car l'involution utérine est progressive (régression de la hauteur utérine d'environ 1 cm par jour pour devenir intrapelvienne vers le 10ᵉ-12ᵉ jour) et l'utérus ne retrouve sa taille initiale qu'en 6 semaines environ.5. faux, car une ovulation précoce peut survenir dès la fin de la 3ᵉ ou 4ᵉ semaine du postpartum (notamment en l'absence d'allaitement maternel exclusif), rendant une nouvelle grossesse possible avant même le retour de couches et imposant une contraception dès le 21ᵉ jour. Supposition utile : La surveillance clinique quotidienne des suites de couches repose sur l'examen du globe de sécurité utérin (qui doit être bien ferme et diminuer de hauteur chaque jour), la vérification de l'aspect et de l'odeur des lochies (sanglantes au début, puis séro-sanglantes vers le 3ᵉ-4ᵉ jour), le contrôle des fonctions sphinctériennes et la recherche systématique de complications thromboemboliques (palpation des mollets) ou infectieuses (endométrite, réactivation de la cicatrice, engorgement/mastite).",
+      "original_id": 68066,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">1. vrai,</strong> car les suites de couches (puerpérium) s'étendent du jour de l'accouchement jusqu'au retour de couches (apparition des premières règles), soit une durée classique de 6 semaines (42 jours).</p><p><strong style=\"color: rgb(31, 174, 91);\">2. vrai,</strong> car la période des suites de couches débute immédiatement après l'expulsion du placenta et des membranes (la délivrance).</p><p><strong style=\"color: rgb(31, 174, 91);\">3. vrai,</strong> car le puerpérium correspond à la phase de rétractation génitale et au retour progressif des modifications anatomiques et physiologiques maternelles à leur état antérieur à la grossesse.</p><p><strong style=\"color: rgb(229, 72, 58);\">4. faux,</strong> car l'involution utérine est progressive (régression de la hauteur utérine d'environ 1 cm par jour pour devenir intrapelvienne vers le 10ᵉ-12ᵉ jour) et l'utérus ne retrouve sa taille initiale qu'en 6 semaines environ.</p><p><strong style=\"color: rgb(229, 72, 58);\">5. faux,</strong> car une ovulation précoce peut survenir dès la fin de la 3ᵉ ou 4ᵉ semaine du postpartum (notamment en l'absence d'allaitement maternel exclusif), rendant une nouvelle grossesse possible avant même le retour de couches et imposant une contraception dès le 21ᵉ jour.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792176663377_609oz83/session_1792176663377_609oz83_q_2_1_img_0.webp\"> La surveillance clinique quotidienne des suites de couches repose sur l'examen du globe de sécurité utérin (qui doit être bien ferme et diminuer de hauteur chaque jour), la vérification de l'aspect et de l'odeur des lochies (sanglantes au début, puis séro-sanglantes vers le 3ᵉ-4ᵉ jour), le contrôle des fonctions sphinctériennes et la recherche systématique de complications thromboemboliques (palpation des mollets) ou infectieuses (endométrite, réactivation de la cicatrice, engorgement/mastite).</span></p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 288166,
+          "text": "Une fièvre avec hypersudation",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 288167,
+          "text": "Des lochies fétides",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 288168,
+          "text": "Une douleur à la mobilisation de l'utérus",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 288169,
+          "text": "Des hydrorrhées",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 288170,
+          "text": "Une CRP élevée",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "49. Tous ces signes peuvent se voir dans l'endométrite du post partum : (RF)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "49. Tous ces signes peuvent se voir dans l'endométrite du post partum : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : La fièvre est constante dans l'endométrite. Elle s'accompagne dune tachycardie et une hypersudation B. VRAI : Les lochies fétides  peuvent être abondantes, sales et purulentes.C. VRAI : L'utérus est mou, mal involué et présente une vive douleur à la mobilisation lors du toucher vaginal ainsi qu'à la palpation abdominale.D. VRAI : Dans certaines formes d'endométrite, les pertes peuvent prendre un aspect d'hydrorrhées (écoulement séreux ou liquide) mêlées à des débris, avant de devenir franchement purulentes.E. FAUX : la CRP élevée n'est pas un signe spécifique En post-partum immédiat, la CRP peut être physiologiquement élevée . Le diagnostic reste avant tout clinique (fièvre + douleur utérine + lochies suspectes).",
+      "original_id": 58852,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La fièvre est constante dans l'endométrite. Elle s'accompagne dune tachycardie et une hypersudation </p><p><br></p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Les lochies fétides  peuvent être abondantes, sales et purulentes.</p><p><br></p><p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L'utérus est mou, mal involué et présente une vive douleur à la mobilisation lors du toucher vaginal ainsi qu'à la palpation abdominale.</p><p><br></p><p>D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Dans certaines formes d'endométrite, les pertes peuvent prendre un aspect d'hydrorrhées (écoulement séreux ou liquide) mêlées à des débris, avant de devenir franchement purulentes.</p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : la CRP élevée n'est pas un signe spécifique</p><p> En post-partum immédiat, la CRP peut être physiologiquement élevée . Le diagnostic reste avant tout clinique (fièvre + douleur utérine + lochies suspectes).</p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279710,
+          "text": "Un abcès du sein",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279711,
+          "text": "Une infection urinaire asymptomatique",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279712,
+          "text": "Une rétention des membranes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279713,
+          "text": "Une thrombophlébite surale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279714,
+          "text": "Une lymphangite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Un fièvre, au 3è jour des suites de couches, peut être due à : RF",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Un fièvre, au 3è jour des suites de couches, peut être due à : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A, C, D, E. VRAI : B. FAUX  Les principales étiologies à évoquer devant une fièvre du post-partum- Montée laiteuse du 3me jour (diagnostic le plus fréquent mais d'élimination).- Endométrite aiguë.- Infection urinaire symptomatique - Complications thromboemboliques.- Complications de l'allaltement.- Anomalie de la cicatrisation d'une cicatrice d'épisiotomie ou de césarienne.- Lymphangites - Exceptionnellement : méningite suite à l'anesthésie péridurale.",
+      "original_id": 56938,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A, C, D, E. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : </p><p>B. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> </p><p> Les principales étiologies à évoquer devant une fièvre du post-partum</p><p>- Montée laiteuse du 3me jour (diagnostic le plus fréquent mais d'élimination).</p><p>- Endométrite aiguë.</p><p>- <span style=\"color: rgb(255, 153, 0);\">Infection urinaire symptomatique </span></p><p>- <span style=\"color: rgb(255, 153, 0);\">Complications thromboemboliques.</span></p><p>- Complications de l'allaltement.</p><p>- Anomalie de la cicatrisation d'une cicatrice d'épisiotomie ou de césarienne.</p><p>- <span style=\"color: rgb(255, 153, 0);\">Lymphangites </span></p><p>- Exceptionnellement : méningite suite à l'anesthésie péridurale.</p>"
+    },
+    {
+      "id": "5.1",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 5,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279565,
+          "text": "Un syndrome coronaire aigu du post partum.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279566,
+          "text": "Une désunion de la cicatrice par lâchage de suture (Surjet).",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279567,
+          "text": "Une thrombophlébite du membre inférieur.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279568,
+          "text": "Une embolie pulmonaire massive .",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279569,
+          "text": "Une crise d'asthme sévère.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 1831
+      },
+      "question": "Cocher la réponse juste : ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Cocher la réponse juste : ",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Question 1D. VRAI : Chez une accouchée césarisée, obèse, dyspnéique brutalement → penser en premier à une embolie pulmonaire massive.Certains facteurs favorisent I'apparition Pathologie thrombo embolique dans le post-partum:Age > 40 ans, obésité et multiparité.Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.Alitement, surtout si accouchement par césarienne.Question 2C. VRAI : Angioscanner des poumons (angio-scanner) :  l'examen de référence pour visualiser les caillots dans les artères pulmonaires en URGENCE . Question 3A. FAUX : Reprise chirurgicale en urgence N'A Aucun intérêt, l’embolie n’est pas une complication mécanique de la cicatrice.B. VRAI : En cas d’embolie pulmonaire confirmée, le traitement est une urgence thérapeutique visant à éviter la récidive et la mort subite.→ Si la patiente est stable :Mise sous anticoagulants immédiatement, généralement :HBPM (Héparine de Bas Poids Moléculaire) à dose curative (iso-coagulante),puis relais par antivitamines K ou anticoagulants directs.→ Si la patiente est en état de choc ou détresse respiratoire :On indique une thrombolyseC. FAUX peut être envisagée en cas d’insuffisance respiratoire sévère, mais n’est pas le traitement spécifique de l’EP.E. FAUX : HBPM + triple antibiothérapie  ❌L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.",
+      "original_id": 56909,
+      "clinical_case": "La constatation d'une dyspnée avec polypnée d'installation brutale chez une accouchée par Césarienne, asthmatique, obèse à 120 du post-partum fera suspecter d'abord le diagnostic suivant.",
+      "display_title": "Question 5 - Question 1",
+      "question_year": 2025,
+      "native_case_id": 1831,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong>Question 1</strong></p><p>D. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : </p><p>Chez une accouchée césarisée, obèse, dyspnéique brutalement → <strong style=\"background-color: rgb(250, 204, 204);\"><em>penser en premier à une embolie pulmonaire massive.</em></strong></p><p>Certains facteurs favorisent I'apparition <strong style=\"color: rgb(255, 153, 0);\">Pathologie thrombo embolique</strong> dans le post-partum:</p><p>Age &gt; 40 ans, <strong style=\"color: rgb(0, 138, 0);\">obésité</strong> et multiparité.</p><p>Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.</p><p>Alitement, surtout si accouchement par <strong style=\"color: rgb(0, 138, 0);\">césarienne</strong>.</p><p><br></p><p><strong>Question 2</strong></p><p>C. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Angioscanner des poumons (angio-scanner) :  <span style=\"background-color: rgb(255, 255, 0);\">l'examen de référence </span>pour visualiser les caillots dans les artères pulmonaires en URGENCE . </p><p><br></p><p><strong>Question 3</strong></p><p>A. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Reprise chirurgicale en urgence<strong> N'A Aucun intérêt,</strong> l’embolie n’est pas une complication mécanique de la cicatrice.</p><p>B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : En cas d’embolie pulmonaire<strong> confirmée</strong>, le traitement est une <strong>urgence thérapeutique</strong> visant à <strong>éviter la récidive et la mort subite</strong>.</p><h4><u>→ Si la patiente est stable :</u></h4><ul><li>Mise sous<span style=\"color: rgb(0, 138, 0);\"> </span><strong style=\"color: rgb(0, 138, 0);\">anticoagulants</strong><span style=\"color: rgb(0, 138, 0);\"> </span>immédiatement, généralement :</li><li class=\"ql-indent-1\"><strong>HBPM (Héparine de Bas Poids Moléculaire)</strong> à dose <strong>curative (iso-coagulante)</strong>,</li><li class=\"ql-indent-1\">puis relais par <strong>antivitamines K</strong> ou <strong>anticoagulants directs</strong>.</li></ul><h4><strong>→ </strong><u>Si la patiente est en état de choc ou détresse respiratoire :</u></h4><ul><li>On indique une <strong style=\"color: rgb(0, 138, 0);\">thrombolyse</strong></li></ul><p><br></p><p>C. <strong style=\"color: rgb(230, 0, 0);\">FAUX </strong>peut être envisagée <strong>en cas d’insuffisance respiratoire sévère</strong>, mais<span style=\"color: rgb(255, 153, 0);\"> </span><strong style=\"color: rgb(255, 153, 0);\">n’est pas le traitement spécifique de l’EP</strong>.</p><p><br></p><p>E. <strong style=\"color: rgb(230, 0, 0);\">FAUX : </strong>HBPM + triple antibiothérapie  ❌</p><p>L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": "5.2",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 5,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279570,
+          "text": "Un téléthorax de face.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279571,
+          "text": " Un ECG.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279572,
+          "text": " Un Angioscanner thoracique.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279573,
+          "text": "Une échographie abdominale de débrouillage.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279574,
+          "text": " Un dosage de troponine et copeptine.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 1831
+      },
+      "question": "Vous demanderez en urgence : (RJ)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Vous demanderez en urgence : (RJ)",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Question 1D. VRAI : Chez une accouchée césarisée, obèse, dyspnéique brutalement → penser en premier à une embolie pulmonaire massive.Certains facteurs favorisent I'apparition Pathologie thrombo embolique dans le post-partum:Age > 40 ans, obésité et multiparité.Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.Alitement, surtout si accouchement par césarienne.Question 2C. VRAI : Angioscanner des poumons (angio-scanner) :  l'examen de référence pour visualiser les caillots dans les artères pulmonaires en URGENCE . Question 3A. FAUX : Reprise chirurgicale en urgence N'A Aucun intérêt, l’embolie n’est pas une complication mécanique de la cicatrice.B. VRAI : En cas d’embolie pulmonaire confirmée, le traitement est une urgence thérapeutique visant à éviter la récidive et la mort subite.→ Si la patiente est stable :Mise sous anticoagulants immédiatement, généralement :HBPM (Héparine de Bas Poids Moléculaire) à dose curative (iso-coagulante),puis relais par antivitamines K ou anticoagulants directs.→ Si la patiente est en état de choc ou détresse respiratoire :On indique une thrombolyseC. FAUX peut être envisagée en cas d’insuffisance respiratoire sévère, mais n’est pas le traitement spécifique de l’EP.E. FAUX : HBPM + triple antibiothérapie  ❌L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.",
+      "original_id": 56910,
+      "clinical_case": "La constatation d'une dyspnée avec polypnée d'installation brutale chez une accouchée par Césarienne, asthmatique, obèse à 120 du post-partum fera suspecter d'abord le diagnostic suivant.",
+      "display_title": "Question 5 - Question 2",
+      "question_year": 2025,
+      "native_case_id": 1831,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong>Question 1</strong></p><p>D. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : </p><p>Chez une accouchée césarisée, obèse, dyspnéique brutalement → <strong style=\"background-color: rgb(250, 204, 204);\"><em>penser en premier à une embolie pulmonaire massive.</em></strong></p><p>Certains facteurs favorisent I'apparition <strong style=\"color: rgb(255, 153, 0);\">Pathologie thrombo embolique</strong> dans le post-partum:</p><p>Age &gt; 40 ans, <strong style=\"color: rgb(0, 138, 0);\">obésité</strong> et multiparité.</p><p>Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.</p><p>Alitement, surtout si accouchement par <strong style=\"color: rgb(0, 138, 0);\">césarienne</strong>.</p><p><br></p><p><strong>Question 2</strong></p><p>C. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Angioscanner des poumons (angio-scanner) :  <span style=\"background-color: rgb(255, 255, 0);\">l'examen de référence </span>pour visualiser les caillots dans les artères pulmonaires en URGENCE . </p><p><br></p><p><strong>Question 3</strong></p><p>A. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Reprise chirurgicale en urgence<strong> N'A Aucun intérêt,</strong> l’embolie n’est pas une complication mécanique de la cicatrice.</p><p>B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : En cas d’embolie pulmonaire<strong> confirmée</strong>, le traitement est une <strong>urgence thérapeutique</strong> visant à <strong>éviter la récidive et la mort subite</strong>.</p><h4><u>→ Si la patiente est stable :</u></h4><ul><li>Mise sous<span style=\"color: rgb(0, 138, 0);\"> </span><strong style=\"color: rgb(0, 138, 0);\">anticoagulants</strong><span style=\"color: rgb(0, 138, 0);\"> </span>immédiatement, généralement :</li><li class=\"ql-indent-1\"><strong>HBPM (Héparine de Bas Poids Moléculaire)</strong> à dose <strong>curative (iso-coagulante)</strong>,</li><li class=\"ql-indent-1\">puis relais par <strong>antivitamines K</strong> ou <strong>anticoagulants directs</strong>.</li></ul><h4><strong>→ </strong><u>Si la patiente est en état de choc ou détresse respiratoire :</u></h4><ul><li>On indique une <strong style=\"color: rgb(0, 138, 0);\">thrombolyse</strong></li></ul><p><br></p><p>C. <strong style=\"color: rgb(230, 0, 0);\">FAUX </strong>peut être envisagée <strong>en cas d’insuffisance respiratoire sévère</strong>, mais<span style=\"color: rgb(255, 153, 0);\"> </span><strong style=\"color: rgb(255, 153, 0);\">n’est pas le traitement spécifique de l’EP</strong>.</p><p><br></p><p>E. <strong style=\"color: rgb(230, 0, 0);\">FAUX : </strong>HBPM + triple antibiothérapie  ❌</p><p>L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": "5.3",
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": 5,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279575,
+          "text": " Une reprise chirurgicale en urgence.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279576,
+          "text": " Une anticoagulation massive voire une thrombolyse.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279577,
+          "text": "Une intubation avec assistance respiratoire.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279578,
+          "text": "Une oxygénation fort débit + aspiration des voies aériennes supérieures.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279579,
+          "text": "Une HBPM à dose iso-coagulante + triple antibiothérapie.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 1831
+      },
+      "question": "Votre crainte est bien prouvée, vous proposez alors : (RJ)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Votre crainte est bien prouvée, vous proposez alors : (RJ)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Question 1D. VRAI : Chez une accouchée césarisée, obèse, dyspnéique brutalement → penser en premier à une embolie pulmonaire massive.Certains facteurs favorisent I'apparition Pathologie thrombo embolique dans le post-partum:Age > 40 ans, obésité et multiparité.Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.Alitement, surtout si accouchement par césarienne.Question 2C. VRAI : Angioscanner des poumons (angio-scanner) :  l'examen de référence pour visualiser les caillots dans les artères pulmonaires en URGENCE . Question 3A. FAUX : Reprise chirurgicale en urgence N'A Aucun intérêt, l’embolie n’est pas une complication mécanique de la cicatrice.B. VRAI : En cas d’embolie pulmonaire confirmée, le traitement est une urgence thérapeutique visant à éviter la récidive et la mort subite.→ Si la patiente est stable :Mise sous anticoagulants immédiatement, généralement :HBPM (Héparine de Bas Poids Moléculaire) à dose curative (iso-coagulante),puis relais par antivitamines K ou anticoagulants directs.→ Si la patiente est en état de choc ou détresse respiratoire :On indique une thrombolyseC. FAUX peut être envisagée en cas d’insuffisance respiratoire sévère, mais n’est pas le traitement spécifique de l’EP.E. FAUX : HBPM + triple antibiothérapie  ❌L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.",
+      "original_id": 56911,
+      "clinical_case": "La constatation d'une dyspnée avec polypnée d'installation brutale chez une accouchée par Césarienne, asthmatique, obèse à 120 du post-partum fera suspecter d'abord le diagnostic suivant.",
+      "display_title": "Question 5 - Question 3",
+      "question_year": 2025,
+      "native_case_id": 1831,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong>Question 1</strong></p><p>D. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : </p><p>Chez une accouchée césarisée, obèse, dyspnéique brutalement → <strong style=\"background-color: rgb(250, 204, 204);\"><em>penser en premier à une embolie pulmonaire massive.</em></strong></p><p>Certains facteurs favorisent I'apparition <strong style=\"color: rgb(255, 153, 0);\">Pathologie thrombo embolique</strong> dans le post-partum:</p><p>Age &gt; 40 ans, <strong style=\"color: rgb(0, 138, 0);\">obésité</strong> et multiparité.</p><p>Antécédents thromboemboliques, thrombophilie, varices et mauvais état veineux des membres inférieurs.</p><p>Alitement, surtout si accouchement par <strong style=\"color: rgb(0, 138, 0);\">césarienne</strong>.</p><p><br></p><p><strong>Question 2</strong></p><p>C. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : Angioscanner des poumons (angio-scanner) :  <span style=\"background-color: rgb(255, 255, 0);\">l'examen de référence </span>pour visualiser les caillots dans les artères pulmonaires en URGENCE . </p><p><br></p><p><strong>Question 3</strong></p><p>A. <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Reprise chirurgicale en urgence<strong> N'A Aucun intérêt,</strong> l’embolie n’est pas une complication mécanique de la cicatrice.</p><p>B. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> : En cas d’embolie pulmonaire<strong> confirmée</strong>, le traitement est une <strong>urgence thérapeutique</strong> visant à <strong>éviter la récidive et la mort subite</strong>.</p><h4><u>→ Si la patiente est stable :</u></h4><ul><li>Mise sous<span style=\"color: rgb(0, 138, 0);\"> </span><strong style=\"color: rgb(0, 138, 0);\">anticoagulants</strong><span style=\"color: rgb(0, 138, 0);\"> </span>immédiatement, généralement :</li><li class=\"ql-indent-1\"><strong>HBPM (Héparine de Bas Poids Moléculaire)</strong> à dose <strong>curative (iso-coagulante)</strong>,</li><li class=\"ql-indent-1\">puis relais par <strong>antivitamines K</strong> ou <strong>anticoagulants directs</strong>.</li></ul><h4><strong>→ </strong><u>Si la patiente est en état de choc ou détresse respiratoire :</u></h4><ul><li>On indique une <strong style=\"color: rgb(0, 138, 0);\">thrombolyse</strong></li></ul><p><br></p><p>C. <strong style=\"color: rgb(230, 0, 0);\">FAUX </strong>peut être envisagée <strong>en cas d’insuffisance respiratoire sévère</strong>, mais<span style=\"color: rgb(255, 153, 0);\"> </span><strong style=\"color: rgb(255, 153, 0);\">n’est pas le traitement spécifique de l’EP</strong>.</p><p><br></p><p>E. <strong style=\"color: rgb(230, 0, 0);\">FAUX : </strong>HBPM + triple antibiothérapie  ❌</p><p>L’EP n’est pas une infection, donc pas d’indication d’antibiotiques.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279231,
+          "text": "Après l’accouchement normal.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279236,
+          "text": "Après césarienne prophylactique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279237,
+          "text": "Age >35 ans.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279238,
+          "text": "ANTCD de MTEV sans facteur de risque retrouvé.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279239,
+          "text": "Varices isolées.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Une HBPM prophylactique est prescrite (RJ)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Une HBPM prophylactique est prescrite (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A, B . FAUX :  L’accouchement par voie basse sans complication ne justifie pas d’anticoagulation prophylactique.On recommande surtout mobilisation précoce et hydratation.D. VRAI :  Une MTEV idiopathique (non provoquée) = haut risque de récidive, surtout en post-partum. → Nécessite HBPM prophylactique prolongée",
+      "original_id": 56844,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A, B . <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> :  L’accouchement par voie basse sans complication ne justifie pas d’anticoagulation prophylactique.</p><p><span style=\"color: rgb(255, 153, 0);\">On recommande surtout mobilisation précoce et hydratation.</span></p><p>D. <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong> :&nbsp; Une <strong>MTEV idiopathique (non provoquée)</strong> = <strong>haut risque de récidive</strong>, surtout en post-partum.</p><p> → Nécessite <strong>HBPM prophylactique prolongée</strong></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279240,
+          "text": "Est dû à une augmentation de la pression péri alvéolaire.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 279241,
+          "text": "Est de diagnostic uniquement clinique.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279242,
+          "text": "Empêche une tétée de qualité.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279243,
+          "text": "Rougeur diffuse du sein peut être retrouvée.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279244,
+          "text": "Souvent apyrétique.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "L’engorgement mammaire (RF)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "L’engorgement mammaire (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A, FAUX : L'engorgement est une stase de lait entraînant une augmentation de la pression intra-alvéolaire avec un œdème et une inflammation,B, C, E.  VRAI  :  ce qui comprime les canaux galactophores.15% des femmes qui allaitent   Troubles de l’excrétion lactée   souvent apyretique ou avec une légère fébricule (<38°C). Une fièvre élevée ou un foyer localisé fait suspecter une mastite infectieuse.Les seins dures, douloureux, tendus  La tension excessive du sein et l’aréole dure rendent la prise du sein difficile pour le nourrisson, ce qui aggrave la stase et entretient le cercle vicieux mais Ne contre-indique pas l'allaitementTRT: un jet chaud, puis expression manuelle / Syntocinon en IMsource : Référentiel des collèges Gynécologie Obstétrique édition 2024",
+      "original_id": 56845,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A, <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : L'engorgement est une stase de lait entraînant une augmentation de la pression <strong style=\"background-color: rgb(204, 232, 204);\">intra-alvéolaire</strong> avec un œdème et une inflammation,</p><p><br></p><p>B, C, E.  <strong style=\"color: rgb(0, 138, 0);\">VRAI</strong>  : </p><p>&nbsp;ce qui comprime les canaux galactophores.</p><p>15% des femmes qui allaitent &nbsp;&nbsp;</p><p>Troubles de l’excrétion lactée &nbsp;&nbsp;</p><p><strong style=\"background-color: rgb(255, 255, 204);\">souvent apyretique </strong>ou avec une <strong>légère fébricule (&lt;38°C)</strong>.</p><p> Une <strong>fièvre </strong>élevée ou un foyer localisé fait suspecter une <strong style=\"color: rgb(255, 153, 0);\">mastite infectieuse</strong><span style=\"color: rgb(255, 153, 0);\">.</span></p><p><span style=\"background-color: rgb(204, 232, 204);\">Les seins dures, douloureux, tendus </span></p><p>&nbsp;La <strong>tension excessive</strong> du sein et l’<strong>aréole dure</strong> rendent <span style=\"color: rgb(0, 138, 0);\">la </span><strong style=\"color: rgb(0, 138, 0);\">prise du sein difficile</strong> pour le nourrisson, ce qui <strong>aggrave la stase</strong> et entretient le cercle vicieux mais <strong><u>Ne contre-indique pas l'allaitement</u></strong></p><p>TRT: un jet chaud, puis expression manuelle / Syntocinon en IM</p><p><br></p><p>source : </p><h4><strong>Référentiel des collèges Gynécologie Obstétrique édition 2024</strong></h4><p><br></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279245,
+          "text": "1.2.3.4.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279246,
+          "text": "1.3.4.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279247,
+          "text": "2.3.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279248,
+          "text": "2.4.5",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 279249,
+          "text": "2.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "01 Semaine du post partum une patiente présente une température à 38°C avec métrorragies modérées il faut penser à : (RJ)\n1- Un retour de couches.\n2- Une rétention de membranes.\n3- Une thrombophlébite surale.\n4- Une endométrite.\n5- Une rétention placentaire.",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "01 Semaine du post partum une patiente présente une température à 38°C avec métrorragies modérées il faut penser à : (RJ)\n1- Un retour de couches.\n2- Une rétention de membranes.\n3- Une thrombophlébite surale.\n4- Une endométrite.\n5- Une rétention placentaire.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1- FAUX : Les suites de couche est le nom donné à la période allant de l'accouchement (début :2 heures après l'accouchement) jusqu'auretour de couches (retour des règles). Cette période dure approximativement 6 a 8 semaines . 2, 5 -  VRAI : Une rétention partielle de débris placentaires ou de membranes. ▪  Il n'y a pas de signes cliniques spécifiques. ▪  Diagnostic  repose sur l'échographie pelvienne, indispensable devant une hémorragie sévère ou mal expliquée ou rebelle au traitement médical3- FAUX : SymptômesPhlébite superficielle : Douleur, chaleur, gonflement et rougeur le long d'une veine, souvent une varice. Phlébite profonde :  douleur diffuse, un gonflement de la jambe, une sensation de chaleur, un durcissement ou une coloration bleuâtre du mollet peuvent survenir. La dorsiflexion forcée du pied peut aussi déclencher la douleur (signe de Homans + ) 4- VRAI : Endométrite puerpérale - Première cause de fièvre du post-partum.- Début: souvent précoce, 3 à5 jours après l'accouchement.- Signes généraux : fièvre à 38° C, frissons parfois.- Signes fonctionnels : douleurs pelviennes peu intenses, lochies abondantes et malodorantes.- Signes physiques :utérus mal involué, stagnation de la hauteur utérine, col béant, douleur à la mobilisation utérine.Signes biologiques: hyperleucocytose entre 15 et 30.000 elts/mm'.Péritonite pelvienne ou bactériémie avec sepsis.Le diagnostic est clinique.",
+      "original_id": 56846,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>1- <strong style=\"color: rgb(230, 0, 0);\">FAUX</strong> : Les suites de couche est le nom donné à la période allant de l'accouchement (début :2 heures après l'accouchement) jusqu'auretour de couches (retour des règles). Cette période dure approximativement <strong style=\"color: rgb(255, 153, 0);\">6 a 8 semaines </strong>. </p><p>2, 5 -  <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Une rétention partielle de débris placentaires ou de membranes. </p><p>▪&nbsp;&nbsp;Il n'y a pas de signes cliniques spécifiques. ▪&nbsp;&nbsp;Diagnostic&nbsp;&nbsp;repose sur l'échographie pelvienne, indispensable devant une hémorragie sévère ou mal expliquée ou rebelle au traitement médical</p><p>3- <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Symptômes</p><ul><li><strong>Phlébite superficielle</strong>&nbsp;: Douleur, chaleur, gonflement et rougeur le long d'une veine, souvent une varice.&nbsp;</li><li><strong>Phlébite profonde</strong>&nbsp;:  douleur diffuse, un gonflement de la jambe, une sensation de chaleur, un durcissement ou une coloration bleuâtre du mollet peuvent survenir.&nbsp;La dorsiflexion forcée du pied peut aussi déclencher la douleur&nbsp;(<a href=\"https://www.google.com/search?client=tablet-android-samsung-rvo1&amp;sca_esv=0af1781c753d486b&amp;sxsrf=AE3TifM1WcBsThNwG3Jn-uL5YKFWZvgNLw%3A1761388150387&amp;q=signe+de+Homans&amp;sa=X&amp;ved=2ahUKEwiEw4-Ykr-QAxWCUqQEHYR0NGYQxccNegQIPxAB&amp;mstk=AUtExfD6hfZzzXnCUkkTSdS8s9IAX_A2W98aIb_OzOY4ieVZswV6iFJvpJthHylogJL_oFUJvaCf7lKRbawzzhEqrOIgo6hx6V3wC4bIiwPcwHl3izWq20kbK7F9zGw65VD9nNa_ytTh3vEjcE2h85Bo9tJmXrq6JbHgZIPWtiWdzPpJwl0&amp;csui=3\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: unset;\">signe de Homans</a> + ) </li></ul><p>4- <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Endométrite puerpérale </p><p><strong style=\"color: rgb(255, 153, 0);\">- Première cause de fièvre du post-partum.</strong></p><p>- Début: souvent précoce, 3 à5 jours après l'accouchement.</p><p>- Signes généraux : fièvre à 38° C, frissons parfois.</p><p>- Signes fonctionnels : douleurs pelviennes peu intenses, lochies abondantes et malodorantes.</p><p>- Signes physiques :utérus mal involué, stagnation de la hauteur utérine, col béant, douleur à la mobilisation utérine.</p><p>Signes biologiques: hyperleucocytose entre 15 et 30.000 elts/mm'.</p><p>Péritonite pelvienne ou bactériémie avec sepsis.</p><p><strong>Le diagnostic est clinique.</strong></p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262232,
+          "text": "(a-b-c-d-e)",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 262233,
+          "text": "(a-e)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262234,
+          "text": "(a-b-c-e)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 262235,
+          "text": "(a-b-e)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262236,
+          "text": "(a-b-c)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Devant une fièvre du post partum les diagnostics à évoquer sont (RJ)\na. L'endométrite aigue \nb. La lymphangite mammaire \nc. La montée laiteuse  \nd. La complication thromboembolique\ne. L'infection urinaire",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Devant une fièvre du post partum les diagnostics à évoquer sont (RJ)\na. L'endométrite aigue \nb. La lymphangite mammaire \nc. La montée laiteuse  \nd. La complication thromboembolique\ne. L'infection urinaire",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "En cas de fièvre dans les suites de couches, un examen clinique complet est indispensable, comprenant en particulier :Inspection cutanée et des points de perfusion.Auscultation cardio-pulmonaire.Palpation abdominale et pelvienne.Palpation des mollets.Les prélèvements bactériologiques sont essentiels :ECBU,Hémocultures répétées si T° > 38,5 °C,Prélèvement vaginal.Le traitement antibiotique doit être démarré immédiatement, sans attendre les résultats des examens bactériologiques. Il sera adapté secondairement.Principales étiologies à évoquer devant une fièvre du post-partum :Montée laiteuse du 3ᵉ jour : une fébricule est fréquente au moment de la montée de lait, mais c’est un diagnostic d’élimination.Endométrite aiguë : pathologie la plus fréquemment responsable d’une hyperthermie en post-partum.Pyélonéphrite aiguë.Complications thromboemboliques des membres inférieurs ou pelviennes.Complications de l’allaitement : galactophorite, abcès.Infection du site opératoire : sur cicatrice de césarienne ou d’épisiotomie.Rare mais grave (risque vital) : infection maternelle à streptocoque A.",
+      "original_id": 53331,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>En cas de fièvre dans les suites de couches, un <strong>examen clinique complet</strong> est indispensable, comprenant en particulier :</p><ul><li><strong>Inspection cutanée</strong> et des points de perfusion.</li><li><strong>Auscultation cardio-pulmonaire.</strong></li><li><strong>Palpation abdominale et pelvienne.</strong></li><li><strong>Palpation des mollets.</strong></li></ul><p>Les <strong>prélèvements bactériologiques</strong> sont essentiels :</p><ul><li><strong>ECBU</strong>,</li><li><strong>Hémocultures répétées</strong> si T° &gt; 38,5 °C,</li><li><strong>Prélèvement vaginal.</strong></li></ul><p>Le <strong>traitement antibiotique</strong> doit être démarré <strong>immédiatement</strong>, sans attendre les résultats des examens bactériologiques. Il sera adapté secondairement.</p><h3><strong>Principales étiologies à évoquer devant une fièvre du post-partum :</strong></h3><ul><li><strong>Montée laiteuse du 3ᵉ jour</strong> : une fébricule est fréquente au moment de la montée de lait, mais c’est un <strong>diagnostic d’élimination</strong>.</li><li><strong>Endométrite aiguë</strong> : pathologie <span style=\"background-color: rgb(255, 255, 102);\">la plus fréquemment</span> responsable d’une hyperthermie en post-partum.</li><li><strong>Pyélonéphrite aiguë.</strong></li><li><strong>Complications thromboemboliques</strong> des membres inférieurs ou pelviennes.</li><li><strong>Complications de l’allaitement</strong> : galactophorite, abcès.</li><li><strong>Infection du site opératoire</strong> : sur cicatrice de césarienne ou d’épisiotomie.</li><li><strong>Rare mais grave</strong> (risque vital) : <strong>infection maternelle à streptocoque A.</strong></li></ul><p><br></p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262202,
+          "text": "Sont dues à une prise de sein incorrecte",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262203,
+          "text": "Application d'un corps gras fait partie du traitement",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262204,
+          "text": "Peuvent favoriser l'apparition d'une galactophorite",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 262205,
+          "text": "Nécessitent un arrêt de l'allaitement.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 262206,
+          "text": "Peuvent provoquer un saignement",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Les crevasses du mamelon ? (RF)",
+      "course_id": 864,
+      "has_media": true,
+      "statement": "Les crevasses du mamelon ? (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "D- Faux, Les crevasses du mamelon ne contre-indiquent pas l'allaitement et, surtout, ne doivent pas décourager la mère d’allaiter !Connaître les mécanismes et les facteurs favorisant les complications de l’allaitementTrès fréquentes les premiers jours de l’allaitement, les érosions et crevasses du mamelon sont essentiellement provoquées par une mauvaise position du bébé ou une prise du sein incorrecte (exemple : frein de la langue trop court), à l'origine d'étirements et de frottements anormaux du mamelon. Elles entraînent des tétées très douloureuses. Mal traitées, elles peuvent se compliquer d’un engorgement mammaire si les tétées sont incomplètes en raison de la douleur.Le traitement est symptomatique et repose principalement sur la correction de la position du nouveau-né et de la prise du sein, avec quelques mesures associées :Savonnage soigneux ou désinfection des lésions une fois par jour.Le lait maternel a un effet cicatrisant : il est conseillé d’étaler puis de laisser sécher une goutte sur le mamelon après chaque tétée.Hydrater le mamelon par application d’un corps gras.Entre les tétées, port de coquilles d’allaitement pour protéger le sein des frottements.Lorsque les tétées sont trop douloureuses, utilisation de bouts de sein en silicone temporairement, le temps de la guérison.",
+      "original_id": 53325,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1739122997.0787.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(230, 0, 0);\">D- Faux,</strong> Les crevasses du mamelon <strong>ne contre-indiquent pas l'allaitement</strong> et, surtout, ne doivent pas décourager la mère d’allaiter !</p><p><br></p><p><br></p><p><strong>Connaître les mécanismes et les facteurs favorisant les complications de l’allaitement</strong></p><p>Très fréquentes les premiers jours de l’allaitement, les érosions et crevasses du mamelon sont essentiellement provoquées par une <strong>mauvaise position du bébé</strong> ou une <strong>prise du sein incorrecte</strong> (exemple : frein de la langue trop court), à l'origine d'étirements et de frottements anormaux du mamelon. Elles entraînent des tétées très douloureuses. Mal traitées, elles peuvent <strong>se compliquer d’un engorgement mammaire</strong> si les tétées sont incomplètes en raison de la douleur.</p><p>Le traitement est symptomatique et repose principalement sur la correction de la position du nouveau-né et de la prise du sein, avec quelques mesures associées :</p><ul><li>Savonnage soigneux ou désinfection des lésions une fois par jour.</li><li><strong style=\"background-color: rgb(255, 255, 102);\">Le lait maternel a un effet cicatrisant</strong> : il est conseillé d’étaler puis de laisser sécher une goutte sur le mamelon après chaque tétée.</li><li>Hydrater le mamelon par application <strong style=\"background-color: rgb(255, 255, 102);\">d’un corps gras.</strong></li><li>Entre les tétées, port de coquilles d’allaitement pour protéger le sein des frottements.</li><li>Lorsque les tétées sont trop douloureuses, utilisation de <strong>bouts de sein</strong> en silicone temporairement, le temps de la guérison.</li></ul><p><br></p><p><br></p>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227839,
+          "text": "(a-b-c-d-e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227840,
+          "text": "(a-b-c-d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227841,
+          "text": "(a-c-e)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 227842,
+          "text": "(a-e)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227843,
+          "text": "(a-b)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Facteurs de risque de l'endométrite du post partum. (RJ)\na. Accouchement par césarienne\nb. Menace d'accouchement prématurée\nc. Révision utérine par délivrance artificielle\nd. Amniocentèse à 16 SA\ne. Travail Long.",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Facteurs de risque de l'endométrite du post partum. (RJ)\na. Accouchement par césarienne\nb. Menace d'accouchement prématurée\nc. Révision utérine par délivrance artificielle\nd. Amniocentèse à 16 SA\ne. Travail Long.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B- Faux, C'est plutôt la rupture des membranes prématurée. Facteurs de risque de l'endométrite du post partum : rupture prématurée des membranes > 24 heures et/ou absence de prophylaxie per-partum du streptocoque B, manouvres endo-uttirines (ex : delivrance artificielle), rétention placentaire partielle.Source :Polycopie 2023 Dr.AOUCEiKb Gynécologie 2024 ",
+      "original_id": 46226,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">B- Faux</strong>, C'est plutôt la rupture des membranes prématurée. </p><p><br></p><p><strong><u>Facteurs de risque de l'endométrite du post partum : </u></strong>rupture prématurée des membranes &gt; 24 heures et/ou absence de prophylaxie per-partum du streptocoque B, manouvres endo-uttirines (ex : delivrance artificielle), rétention placentaire partielle.</p><p><br></p><p><strong>Source :</strong></p><p><a href=\"https://drive.google.com/file/d/1NZ-bW_nh4olKWzIFnp4CDMCasXgyF4V9/view\" rel=\"noopener noreferrer\" target=\"_blank\">Polycopie 2023 Dr.AOUCE</a></p><p><strong>iKb Gynécologie 2024 </strong></p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212960,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212961,
+          "text": "1.3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 212962,
+          "text": "1.2.3.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212963,
+          "text": "1.2.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Vous suspectez une lymphangite aigue chez une femme qui allaite devant : (RJ)\n\n1 Une hyperthermie à 39°C\n2 Test du Budin positif\n3 Placard rouge inflammatoire quadrant supéro-externe\n4 Caractère bilatéral\n5 Crevasses mamelonnaires",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Vous suspectez une lymphangite aigue chez une femme qui allaite devant : (RJ)\n\n1 Une hyperthermie à 39°C\n2 Test du Budin positif\n3 Placard rouge inflammatoire quadrant supéro-externe\n4 Caractère bilatéral\n5 Crevasses mamelonnaires",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La lymphangite aiguë : Inflammation des enveloppes de la glande et du tissu mammaireLe 5e ou 10e jour post-partumTempérature 40 et frissonsUn placard axillaire chaud, rouge, vers l’aisselle où siège une adénite axillaireLe lait n’est pas purulentLe TRT : AINS, repos",
+      "original_id": 43327,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(255, 194, 102);\">La lymphangite aiguë : </strong></p><ul><li>Inflammation des enveloppes de la glande et du tissu mammaire</li><li>Le 5e ou 10e jour post-partum</li><li>Température 40 et frissons</li><li>Un placard axillaire chaud, rouge, vers l’aisselle où siège une adénite axillaire</li><li>Le lait n’est pas purulent</li></ul><p>Le TRT : AINS, repos</p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213179,
+          "text": "Une Péritonite aigue post- Césarienne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 213180,
+          "text": "Une Hémorragie utérine mortelle",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 213181,
+          "text": "Une embolie pulmonaire massive mortelle",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213182,
+          "text": "Une Psychose aigue",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213183,
+          "text": "Toutes ces propositions",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Un post-partum pathologique peut comporter : la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Un post-partum pathologique peut comporter : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Un post-partum pathologique peut comporter :Une Péritonite aiguë post- Césarienne Une Hémorragie utérine mortelleUne embolie pulmonaire massive mortelle Une Psychose aiguëUne endométrite aiguëSyndrome de Sheehan  ",
+      "original_id": 43371,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Un post-partum pathologique peut comporter :</p><ul><li>Une Péritonite aiguë post- Césarienne</li><li> Une Hémorragie utérine mortelle</li><li>Une embolie pulmonaire massive mortelle </li><li>Une Psychose aiguë</li><li>Une endométrite aiguë</li><li>Syndrome de Sheehan  </li></ul>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114404,
+          "text": "(2,4)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114405,
+          "text": "(4,5)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114406,
+          "text": "(1,4,5)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114407,
+          "text": "(1,2,4)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114408,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Signe(s) clinique(s) en faveur d'une endométrite du post-partum: RJ\n1. Lochies malodorantes\n2. Fièvre à 40°C le soir de l'accouchement\n3. Col utérin fermé\n4. Utérus gros, mou, sensible\n5. Etat général peu altéré",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Signe(s) clinique(s) en faveur d'une endométrite du post-partum: RJ\n1. Lochies malodorantes\n2. Fièvre à 40°C le soir de l'accouchement\n3. Col utérin fermé\n4. Utérus gros, mou, sensible\n5. Etat général peu altéré",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite du post partum :\n\tC’est des infections qui surviennent dans les suites de couches ; ayant pour porte d’entrée le tractus génital essentiellement la zone d’insertion placentaire.\n\tGermes en causes : colibacilles, staphylocoque, streptocoque.\n\tFacteurs favorisantes : travail long, infection amniotique, plaie de césarienne.\n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté.",
+      "original_id": 23281,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>L'endométrite du post partum :\n\tC’est des infections qui surviennent dans les suites de couches ; ayant pour porte d’entrée le tractus génital essentiellement la zone d’insertion placentaire.\n\tGermes en causes : colibacilles, staphylocoque, streptocoque.\n\tFacteurs favorisantes : travail long, infection amniotique, plaie de césarienne.\n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté.</p>"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114409,
+          "text": "(1,3)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114410,
+          "text": "(2,4)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114411,
+          "text": "(2,3,4)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114412,
+          "text": "(1,3,4)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114413,
+          "text": "(1,2,3,4)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Après l'accouchement: RF\n1. Le taux de prolactine est bas\n2. Le taux de progesterone est élevé\n3. Normalisation du bilan lipidique 6 mois après l'accouchement\n4. L'hypercoagulabilité persiste pendant 3mois",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Après l'accouchement: RF\n1. Le taux de prolactine est bas\n2. Le taux de progesterone est élevé\n3. Normalisation du bilan lipidique 6 mois après l'accouchement\n4. L'hypercoagulabilité persiste pendant 3mois",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les modifications hormonales et biologiques dans les suites de couches sont : \nb)\tAspect hormonal : \n-Effondrement des oestro-progestatifs après la délivrance.\n-FSH n’est libéré qu’au 25éme jour.\n-La PRL augmente après l’accouchement de façon plus importante si la femme allaite (la succion) mais commence à diminuer dans tous les cas après le 15e Jour\n-La 1ère ovulation sera donc possible vers 4 mois. \n\nc)\tAspect biologique : \n-Normalisation du bilan lipidique 2 mois après l’accouchement. \n-L’ hypercoagulabilité persiste pendant 1 mois.",
+      "original_id": 23282,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les modifications hormonales et biologiques dans les suites de couches sont : \nb)\tAspect hormonal : \n-Effondrement des oestro-progestatifs après la délivrance.\n-FSH n’est libéré qu’au 25éme jour.\n-La PRL augmente après l’accouchement de façon plus importante si la femme allaite (la succion) mais commence à diminuer dans tous les cas après le 15e Jour\n-La 1ère ovulation sera donc possible vers 4 mois. \n\nc)\tAspect biologique : \n-Normalisation du bilan lipidique 2 mois après l’accouchement. \n-L’ hypercoagulabilité persiste pendant 1 mois."
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114414,
+          "text": "(1,2)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114415,
+          "text": "(2,4)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114416,
+          "text": "(1,4)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 114417,
+          "text": "(2)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114418,
+          "text": "toute les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Les crevasse du mamelon se caractérisent par les éléments suivants : RJ\n1. Des fissures au niveau des mamelons \n2. TRT: un jet chaud, puis expression manuelle ET Syntocinon en IM\n3. Des troubles de la sécrétion lactée\n4. une mauvaise mécanique de la succion",
+      "course_id": 864,
+      "has_media": true,
+      "statement": "Les crevasse du mamelon se caractérisent par les éléments suivants : RJ\n1. Des fissures au niveau des mamelons \n2. TRT: un jet chaud, puis expression manuelle ET Syntocinon en IM\n3. Des troubles de la sécrétion lactée\n4. une mauvaise mécanique de la succion",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Crevasses du mamelon : \n\tFréquentes (25%) surtout chez les primipares\n\tLa mauvaise hygiène du mamelon, une mauvaise mécanique de la succion\n\tFissures radiées, érosions\n\tLa douleur contemporaine de la tété +/- de saignement\n Le TRT : hygiène, séchage, pommades à base de vit E et A et suspendre les tétées",
+      "original_id": 23283,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1692831391.9804.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Crevasses du mamelon : \n\tFréquentes (25%) surtout chez les primipares\n\tLa mauvaise hygiène du mamelon, une mauvaise mécanique de la succion\n\tFissures radiées, érosions\n\tLa douleur contemporaine de la tété +/- de saignement\n Le TRT : hygiène, séchage, pommades à base de vit E et A et suspendre les tétées"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115175,
+          "text": "1.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115176,
+          "text": "1.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115177,
+          "text": "2.3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 115178,
+          "text": "3.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115179,
+          "text": "2.3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Dans le post-partum / SDC:\n1. Le retour de couches à lieu en moyenne au 15 e jour\n2. Le 1er cycle est souvent anovulatoire\n3. Il existe une phase d'aménorrhée pendant 4 à 6 mois chez la femme qui allaite\n4. L'involution utérine n'est totale qu'au bout de 4 mois",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Dans le post-partum / SDC:\n1. Le retour de couches à lieu en moyenne au 15 e jour\n2. Le 1er cycle est souvent anovulatoire\n3. Il existe une phase d'aménorrhée pendant 4 à 6 mois chez la femme qui allaite\n4. L'involution utérine n'est totale qu'au bout de 4 mois",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Faux, le retour de couches (des menstruations) a lieu en moyenne à la 4-6ème semaine\n2 : Vrai, La 1ère ovulation sera donc possible vers 4 mois. \n3 : Vrai, le retour de couches est retardé par l’allaitement (avant le 5éme mois).\n4 : L’utérus reprend ses dimensions habituelles en environ 02 mois",
+      "original_id": 23435,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Faux, le retour de couches (des menstruations) a lieu en moyenne à la 4-6ème semaine\n2 : Vrai, La 1ère ovulation sera donc possible vers 4 mois. \n3 : Vrai, le retour de couches est retardé par l’allaitement (avant le 5éme mois).\n4 : L’utérus reprend ses dimensions habituelles en environ 02 mois"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115170,
+          "text": "2.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115171,
+          "text": "4.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115172,
+          "text": "1.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 115173,
+          "text": "1.2.3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115174,
+          "text": "toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Signe(s) clinique(s) en faveur d'une endométrite du post-partum :\n1. Lochies malodorantes.\n2. Fièvre à 40°C le soir de l'accouchement.\n3. Col utérin fermé.\n4. Utérus gros, mou, sensible\n5. Etat général peu altéré",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Signe(s) clinique(s) en faveur d'une endométrite du post-partum :\n1. Lochies malodorantes.\n2. Fièvre à 40°C le soir de l'accouchement.\n3. Col utérin fermé.\n4. Utérus gros, mou, sensible\n5. Etat général peu altéré",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite aigue se manifeste par : \n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté.",
+      "original_id": 23434,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'endométrite aigue se manifeste par : \n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté."
+    },
+    {
+      "id": "19.1",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115075,
+          "text": "le post-partum immédiat",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115076,
+          "text": "le post-partum lointain",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115077,
+          "text": "la période s'étalant de 06H jusqu'à 08 semaines après l'accouchement",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115078,
+          "text": "la période s'étalant de 02H jusqu'à 06 semaines après l'accouchement",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 115079,
+          "text": "la période s'étalant de 24H jusqu'à 06 à 08 semaines après l'accouchement",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "Que signifie exactement le terme : suites de couches ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Que signifie exactement le terme : suites de couches ? la RJ",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23415,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 1",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.2",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115080,
+          "text": "calcul du BMI non fait",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115081,
+          "text": "toucher Rectal non fait",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115082,
+          "text": "examen des seins et des membres inférieurs oublié",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 115083,
+          "text": "examen clinique neurologique non fait",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115084,
+          "text": "mise à jour du FCU oubliée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "quelles insuffisances reprochez-vous à cet examen clinique ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "quelles insuffisances reprochez-vous à cet examen clinique ? la RJ",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23416,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 2",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.3",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115085,
+          "text": "une infection urinaire banale avec Anémie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115086,
+          "text": "une péritonite généralisée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115087,
+          "text": "une Rupture utérine passée inaperçue",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115088,
+          "text": "une thrombophlébite pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115089,
+          "text": "une Endométrite du post- partum",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "quel est le Diagnostic le plus probable à retenir ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "quel est le Diagnostic le plus probable à retenir ? la RJ",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23417,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 3",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.4",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115090,
+          "text": "l'accouchement par Forceps",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115091,
+          "text": "la Délivrance artificielle suivie de Révision utérine",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 115092,
+          "text": "l'alitement de la patiente",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115093,
+          "text": "l'âge de la patiente et sa primiparité",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115094,
+          "text": "toutes ces propositions sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "Quels éléments de l'observation corroborent le diagnostic retenu ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Quels éléments de l'observation corroborent le diagnostic retenu ? la RJ",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23418,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 4",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.5",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115095,
+          "text": "une Echographie doppler des membres inférieurs en Urgence avec dosage des D-dimères",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 115096,
+          "text": "une Echographie abdomino-pelvienne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115097,
+          "text": "des Hémocultures en urgence",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115098,
+          "text": "une NFS avec CRP",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115099,
+          "text": "un ECBU avec Antibiogramme",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "Quels examens Complémentaires demandez-vous pour étayer votre diagnostic ? la RF",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Quels examens Complémentaires demandez-vous pour étayer votre diagnostic ? la RF",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23419,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 5",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.6",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115100,
+          "text": "3.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115101,
+          "text": "2.5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 115102,
+          "text": "1.2",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115103,
+          "text": "1.3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115104,
+          "text": "2.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "S.quelle conduite Thérapeutique vous parait licite ? la RF\n1. une Anti-coagulation de principe par HBPM\n2. une Thrombolyse en Urgence pour prévenir l'embolie pulmonaire mortelle\n3. un antipyrétique par voie parentérale suivi de perfusion IV d'ocytocine\n4. une triple Antibiothérapie à large spectre et à forte dose\n5. une Laparotomie en urgence",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "S.quelle conduite Thérapeutique vous parait licite ? la RF\n1. une Anti-coagulation de principe par HBPM\n2. une Thrombolyse en Urgence pour prévenir l'embolie pulmonaire mortelle\n3. un antipyrétique par voie parentérale suivi de perfusion IV d'ocytocine\n4. une triple Antibiothérapie à large spectre et à forte dose\n5. une Laparotomie en urgence",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23420,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 6",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.7",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115105,
+          "text": "un trouble Bipolaire démasqué en post-partum",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115106,
+          "text": "une banale déprime du post- partum sans lendemain",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115107,
+          "text": "un BABY-BLUES",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115108,
+          "text": "une Psychose puerpérale",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 115109,
+          "text": "une thrombophlébite cérébrale est à redouter",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "Une semaine plus tard une nette amélioration clinique est notée chez la patiente cependant l'équipe soignante constate après remise du nouveau-né à sa mère que celle-ci présente une instabilité franche de l'humeur avec pleures inexpliqués et agressivité verbale avec les étudiants qui ont remarqué qu'elle simulait une Strangulation de son enfant et elle refusait de l'allaiter.\n- Quelle complication redoutez-vous ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Une semaine plus tard une nette amélioration clinique est notée chez la patiente cependant l'équipe soignante constate après remise du nouveau-né à sa mère que celle-ci présente une instabilité franche de l'humeur avec pleures inexpliqués et agressivité verbale avec les étudiants qui ont remarqué qu'elle simulait une Strangulation de son enfant et elle refusait de l'allaiter.\n- Quelle complication redoutez-vous ? la RJ",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23421,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 7",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.8",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115110,
+          "text": "d'augmenter les doses de HBPM",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115111,
+          "text": "de déclarer l'accouchée sortante avec RDV de contrôle dans 01 mois",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115112,
+          "text": "de solliciter le confrère Psychiatre pour avis Spécialisé",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 115113,
+          "text": "de la déclarer Sortante et d'impliquer le Conjoint pour un soutien psychologique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115114,
+          "text": "de prescrire un Traitement antidépresseur d'emblée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "vous décidez alors: la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "vous décidez alors: la RJ",
+      "sub_index": 8,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23422,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 8",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.9",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115115,
+          "text": "une contraception Microprogestative",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 115116,
+          "text": "le CONDOM masculin seul suffit largement",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115117,
+          "text": "une pilule oetro- progestative minidosée dès le 08eme jour du post- partum",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115118,
+          "text": "un dispositif intra- utérin au cuivre dans 15 jours",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115119,
+          "text": "Toutes ces propositions sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": ".La patiente vous interpelle la veille de sa Sortie pour une méthode CONTRACEPTIVE sure sachant qu'elle n'annulent l'intention d'allaiter son enfant, vous lui conseillez alors : la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": ".La patiente vous interpelle la veille de sa Sortie pour une méthode CONTRACEPTIVE sure sachant qu'elle n'annulent l'intention d'allaiter son enfant, vous lui conseillez alors : la RJ",
+      "sub_index": 9,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23423,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 9",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": "19.10",
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115120,
+          "text": "le mari",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115121,
+          "text": "la solitude d'une accouchée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115122,
+          "text": "le déroulement de l'accouchement et ses complications",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115123,
+          "text": "toute l'équipe soignante",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115124,
+          "text": "toutes ces propositions",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2023,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": 210
+      },
+      "question": "Une semaine après sa sortie de la Maternité, un drame familial survient : un infanticide est commis suivi d'une autolyse par défénestration du 7eme étage ! qui est responsable de cette issue fatale ? la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Une semaine après sa sortie de la Maternité, un drame familial survient : un infanticide est commis suivi d'une autolyse par défénestration du 7eme étage ! qui est responsable de cette issue fatale ? la RJ",
+      "sub_index": 10,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules",
+      "original_id": 23424,
+      "clinical_case": "Vous êtes appelé à 22h par la sage-femme du Service des suites de couches pour consulter une patiente âgée de 33 ans qui présente des douleurs pelviennes aigues dans un contexte fébrile. Données de l'anamnèse: patiente âgée de 33ans G1P1 sans antécédents pathologiques connus ayant accouché il y a 72h par Forceps suite à un épuisement maternel sur grossesse de 39 SA en fin de travail, extraction en OS après épisiotomie d'un enfant vivant de sexe féminin criant aussitôt et pesant 3000g mais présentant malheureusement une plaie franche sur 4cm au niveau du visage ainsi qu'une hémorragie conjonctivale de l'œil gauche, une délivrance artificielle suivie d'une Révision utérine ont été pratiquées\r\n- Examen physique : état général médiocre, pâleur cutanéo-muqueuse+++. PA= 100/55 mm hg, pouls= 100 BPM, T0=39,7°C\r\nLa palpation abdominale objective un abdomen très sensible avec utérus globuleux mou avoisinant l'ombilic\r\n- L'inspection du périnée objective une désunion franche de la suture d'épisiotomie qui est recouverte D'un enduit pultacé mêlé de sang\r\n- Le toucher vaginal retrouve un col court béant surmonté d'un gros utérus mou exquisément douloureux à la mobilisation avec issue de lochies fétides et nauséabondes",
+      "display_title": "Question 19 - Question 10",
+      "question_year": 2023,
+      "native_case_id": 210,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : la suite de couches est la période qui s’étend de l’accouchement au retour de couches c’est à dire la première menstruation normale (vers 4-6 semaines si pas d’allaitement maternel).\n\nRéponse 2 : L'examen des seins est important dans le post-partum à la recherche d'une lymphangite, d'un engorgement mammaire, crevasses Ainsi que l'examen des membres inférieurs à la recherche d'une thrombose veineuse profonde, phlébite suppurée ...\n\nRéponse 3 et 4 : Le diagnostic à retenir est l'endométrite du post-partum. Suite aux arguments suivant : \n- Contexte clinique évocateur : douleurs pelviennes aigues dans un contexte fébrile dans les 72H après l'accouchement\n- A l'examen clinique : fièvre à 39.7°C, un utérus sensible globuleux mou, au toucher vaginal présence de lochies fétides et nauséabondes et un gros utérus mou. \n-Notion de révision utérine et de délivrance artificielle (iatrogénie) facteur favorisant l'endométrite du post-partum\n\nRéponse 5 : les examens complémentaires à réaliser sont : FNS, CRP, ECBU, hémoculture aux pics fébriles et échographie qui permettent de confirmer le diagnostic d'endométrite du post partum. Le Doppler des membres inférieures et le dosage des D-Dimères est demandé en cas de suspicion d'une phlébite.\n\nRéponse 6 : La conduite à tenir est : prélèvements des lochies + Antibiogramme + Antibiothérapie adaptée + traitement symptomatique + Anticoagulation préventive \n\nRéponse 7 : Psychose puerpérale est un trouble psychiatrique grave qui survient le plus souvent dans la semaine qui suit l'accouchement. Il se caractérise par un état de confusion et de délire qui peut mettre en danger la mère, mais aussi son enfant.\n\nRéponse 9 : Les méthodes de contraception dans le post partum sont : \n\tMéthode de l’allaitement maternel et d’aménorrhée\n\tSi allaitement : micro-progestatifs ou méthodes locales\n\tSi pas allaitement : OP minidosée ou méthodes locales\n\tA partir du retour des couches : méthode de longue durée DIU – Injectables – Implants - Pillules</p>"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124458,
+          "text": "1",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 124459,
+          "text": "1.2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 124460,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 124461,
+          "text": "2.3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 124462,
+          "text": "3.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Signe(s) clinique(s) en faveur d’une endométrite du post-partum :\n\n1 Lochies malodorantes\n2 Utérus douloureux au palper\n3 Hauteur utérine à l’ombilic au 6éme jour du post-partum\n4 Col utérine fermé",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Signe(s) clinique(s) en faveur d’une endométrite du post-partum :\n\n1 Lochies malodorantes\n2 Utérus douloureux au palper\n3 Hauteur utérine à l’ombilic au 6éme jour du post-partum\n4 Col utérine fermé",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométrite aigue se manifeste par : \n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté.",
+      "original_id": 25298,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'endométrite aigue se manifeste par : \n\tFièvre modérée, état général peu altéré\n\tLochies grisâtres, fétides ; parfois absentes. \n\tÀ l’examen : utérus gros, mou, sensible, CDS libres.\n\tCAT : prélèvements des lochies + Antibiogramme + Traitement adapté."
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P1 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124453,
+          "text": "Un petit retour de couche",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 124454,
+          "text": "Un engorgement mammaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 124455,
+          "text": "Une thrombophlébite surale",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 124456,
+          "text": "Une endométrite",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 124457,
+          "text": "Une montée laiteuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Au 6éme jour du post partum des métrorragies modérées et une température à 38°C peuvent être en rapport avec ( 1RJ )",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Au 6éme jour du post partum des métrorragies modérées et une température à 38°C peuvent être en rapport avec ( 1RJ )",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 25297,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124463,
+          "text": "une Psychose puerpérale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 124464,
+          "text": "un Infarctus du myocarde",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 124465,
+          "text": "une infection au coronavirus variant Vietnamien",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 124466,
+          "text": "une thrombose veineuse superficielle",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 124467,
+          "text": "une Embolie pulmonaire massive",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "la constatation à j11 post Césarienne d'une tachypnée avec toux et cyanose chez une accouchée angoissée signalant une douleur basithoracique brutale vous fait craindre : la RJ",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "la constatation à j11 post Césarienne d'une tachypnée avec toux et cyanose chez une accouchée angoissée signalant une douleur basithoracique brutale vous fait craindre : la RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 25299,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 134821,
+          "text": "15% des femmes qui allaitent",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 134822,
+          "text": "Troubles de sécrétion lactée",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 134823,
+          "text": "Les seins dures, douloureux, tendus",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 134824,
+          "text": "Traitement : compresses chaudes sur les seins, puis expression mammaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 134825,
+          "text": "Ocytocine en IM",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Engorgement mammaire : RF",
+      "course_id": 864,
+      "has_media": true,
+      "statement": "Engorgement mammaire : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engorgement mammaire : est un trouble de l'excrétion lacté, affecte 15% des femmes qui allaitent. Les seins sont durs, douloureux, tendus\n- Le TRT : un jet chaud, puis expression manuelle, Syntocinon en IM",
+      "original_id": 27409,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693754551.1468.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>L'engorgement mammaire : est un trouble de l'excrétion lacté, affecte 15% des femmes qui allaitent. Les seins sont durs, douloureux, tendus\n- Le TRT : un jet chaud, puis expression manuelle, Syntocinon en IM</p>"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124468,
+          "text": "1.2.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 124469,
+          "text": "1.2.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 124470,
+          "text": "1.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 124471,
+          "text": "1.3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 124472,
+          "text": "2.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Une fièvre à 38°C au 3e jour du post-partum peut être due à : (cocher la réponse juste )\n\n1 la montée laiteuse\n2 un abcès du sein\n3 une salpingite\n4 une phlébite\n5 une endométrite",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Une fièvre à 38°C au 3e jour du post-partum peut être due à : (cocher la réponse juste )\n\n1 la montée laiteuse\n2 un abcès du sein\n3 une salpingite\n4 une phlébite\n5 une endométrite",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 25300,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 25,
+      "tags": [
+        "Résidanat Alger 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124473,
+          "text": "Température à 40°",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 124474,
+          "text": "Rougeur localisée ou trainée rouge",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 124475,
+          "text": "Ganglions axillaires sensibles",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 124476,
+          "text": "Existence de pus dans le lait",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 124477,
+          "text": "Seins tendus très douloureux",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Une lymphangite du sein lors de l'allaitement maternel est responsable des signes suivants : (Cochez la réponse fausse)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Une lymphangite du sein lors de l'allaitement maternel est responsable des signes suivants : (Cochez la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 25301,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P3 2017",
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 124478,
+          "text": "L'allaitement",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 124479,
+          "text": "Une nouvelle grossesse",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 124480,
+          "text": "Des synéchies après curetage utérin dans le post-partum",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 124481,
+          "text": "La prise trop prolongée des antibiotiques",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 124482,
+          "text": "Un syndrome de Sheehan",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017",
+          "P2 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Suites de couches normales et pathologiques",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 864,
+        "native_case_id": null
+      },
+      "question": "Dans les suites de couches, une aménorrhée du 90e jour peut être due à : (QCM)",
+      "course_id": 864,
+      "has_media": false,
+      "statement": "Dans les suites de couches, une aménorrhée du 90e jour peut être due à : (QCM)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 25302,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    }
+  ]
+}

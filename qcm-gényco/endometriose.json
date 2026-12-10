@@ -1,0 +1,1737 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:16.216Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Endométriose",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792177862481_6c07p6f",
+    "questions_count": 25
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 331914,
+          "text": "1+2+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 331915,
+          "text": "1+2+3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 331916,
+          "text": "1+2+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 331917,
+          "text": "1+2+3+4 +5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 331918,
+          "text": "2+3+4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Endométriose",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Quelles sont les caractéristiques d'une dysménorrhée liée à l'endométriose ? (Cocher la réponse juste)\na. Survenue dès les premières règles.\nb. Aggravation progressive avec l'âge.\nc. Associée à des signes digestifs.\nd. Intensité importante.\ne. Associée à des céphalées.",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Quelles sont les caractéristiques d'une dysménorrhée liée à l'endométriose ? (Cocher la réponse juste)\na. Survenue dès les premières règles.\nb. Aggravation progressive avec l'âge.\nc. Associée à des signes digestifs.\nd. Intensité importante.\ne. Associée à des céphalées.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1. faux, car la dysménorrhée de l'endométriose est une dysménorrhée secondaire (survenant à distance de la ménarche, souvent lors de la vie génitale adulte), contrairement à la dysménorrhée primaire qui débute dès l'apparition des premières règles.2. vrai, car elle présente un caractère évolutif marqué par une aggravation progressive avec l'âge et au fil des cycles en l'absence de traitement.3. vrai, car elle s'associe fréquemment à des signes digestifs cataméniaux (dyschésie, défécation douloureuse, alternance diarrhée/constipation pendant les règles) en rapport avec des implants péritonéaux ou une endométriose profonde.4. vrai, car elle est typiquement d'intensité importante, invalidante et souvent résistante aux antalgiques usuellement prescrits.5. faux, car les céphalées ne constituent pas une manifestation caractéristique spécifique orientant vers l'endométriose (contrairement aux signes cataméniaux pelviens, digestifs et urinaires). Supposition utile :  La dysménorrhée liée à l'endométriose s'intègre dans le tableau évocateur des « 6 D » : Dysménorrhée secondaire et progressive, Dyspareunie profonde (douleur aux rapports), Douleurs pelviennes chroniques, Dyschésie (défécation douloureuse), Dysurie (miction douloureuse) et Dysovulation/Infertilité. Devant cette suspicion, l’examen d'imagerie de première intention est l'échographie pelvienne endovaginale, complétée si besoin par l'IRM pelvienne pour la cartographie des lésions profondes.",
+      "original_id": 67983,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1794757732.916.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(229, 72, 58);\">1. faux,</strong> car la dysménorrhée de l'endométriose est une dysménorrhée <strong>secondaire</strong> (survenant à distance de la ménarche, souvent lors de la vie génitale adulte), contrairement à la dysménorrhée primaire qui débute dès l'apparition des premières règles.</p><p><strong style=\"color: rgb(31, 174, 91);\">2. vrai,</strong> car elle présente un caractère évolutif marqué par une aggravation progressive avec l'âge et au fil des cycles en l'absence de traitement.</p><p><strong style=\"color: rgb(31, 174, 91);\">3. vrai,</strong> car elle s'associe fréquemment à des signes digestifs cataméniaux (dyschésie, défécation douloureuse, alternance diarrhée/constipation pendant les règles) en rapport avec des implants péritonéaux ou une endométriose profonde.</p><p><strong style=\"color: rgb(31, 174, 91);\">4. vrai,</strong> car elle est typiquement d'intensité importante, invalidante et souvent résistante aux antalgiques usuellement prescrits.</p><p><strong style=\"color: rgb(229, 72, 58);\">5. faux,</strong> car les céphalées ne constituent pas une manifestation caractéristique spécifique orientant vers l'endométriose (contrairement aux signes cataméniaux pelviens, digestifs et urinaires).</p><p> <strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> </span><strong style=\"color: rgb(124, 58, 237);\"> La dysménorrhée liée à l'endométriose s'intègre dans le tableau évocateur des « </strong><span style=\"color: rgb(124, 58, 237);\">6 D</span><strong style=\"color: rgb(124, 58, 237);\"> » : Dysménorrhée secondaire et progressive, Dyspareunie profonde (douleur aux rapports), Douleurs pelviennes chroniques, Dyschésie (défécation douloureuse), Dysurie (miction douloureuse) et Dysovulation/Infertilité. Devant cette suspicion, l’examen d'imagerie de première intention est l'</strong><span style=\"color: rgb(124, 58, 237);\">échographie pelvienne endovaginale</span><strong style=\"color: rgb(124, 58, 237);\">, complétée si besoin par l'</strong><span style=\"color: rgb(124, 58, 237);\">IRM pelvienne pour la cartographie des lésions profondes.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Residanat 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 329245,
+          "text": "1+2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 329246,
+          "text": "2+3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 329247,
+          "text": "3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 329248,
+          "text": "1+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 329249,
+          "text": "3+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Residanat 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Endométriose",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose peut entraîner : (Cocher l'association juste)\n1- une infertilité dont la survenue est strictement corrélée à l'existence de lésions tubaires.\n2- des troubles digestifs pouvant être liés à une atteinte directe du tube digestif ou à des mécanismes fonctionnels sans lésion objectivable.\n3- des douleurs chroniques pelviennes pouvant persister en dehors des menstruations, liées à des phénomènes de sensibilisation périphérique et centrale.\n4- une aménorrhée définitive résultant d'une inhibition durable de l'axe hypothalamo-hypophyso-ovarien induite par l'endométriose elle-même.\n5- une dysménorrhée associée systématiquement à des céphalées.",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose peut entraîner : (Cocher l'association juste)\n1- une infertilité dont la survenue est strictement corrélée à l'existence de lésions tubaires.\n2- des troubles digestifs pouvant être liés à une atteinte directe du tube digestif ou à des mécanismes fonctionnels sans lésion objectivable.\n3- des douleurs chroniques pelviennes pouvant persister en dehors des menstruations, liées à des phénomènes de sensibilisation périphérique et centrale.\n4- une aménorrhée définitive résultant d'une inhibition durable de l'axe hypothalamo-hypophyso-ovarien induite par l'endométriose elle-même.\n5- une dysménorrhée associée systématiquement à des céphalées.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1.Faux , une infertilité peut exister chez une patiente présentant une endométriose superficielle, même lorsque les trompes sont perméables.Plusieurs mécanismes peuvent intervenir :Mécanismes anatomiques : adhérences pelviennes, altération des rapports anatomiques entre les ovaires et les trompes, obstruction tubaire.Mécanismes inflammatoires : inflammation péritonéale chronique pouvant perturber la fécondation.Altération de la fonction ovarienne : notamment en présence d'endométriomes.Altération de la réceptivité endométriale : mécanisme possible, dont l'importance clinique reste discutée.2.Vrai , Les symptômes digestifs ne signifient  pas systématiquement qu'il existe une infiltration du tube digestif, on note deux mécanismes principaux.Atteinte anatomique directe : une endométriose digestive profonde peut infiltrer la paroi intestinale et provoquer des douleurs à la défécation, une constipation, des diarrhées ou des troubles du transit.Troubles fonctionnels associés : certaines patientes présentent des symptômes digestifs sans lésion intestinale objectivable, n,otamment en raison d'une hypersensibilité viscérale, d'une sensibilisation croisée entre organes pelviens ou d'un syndrome de l'intestin irritable associé.3.Vrai , l'endométriose peut provoquer des douleurs pelviennes chroniques non limitées aux menstruations.La douleur peut être entretenue par plusieurs mécanismes :Sensibilisation périphérique : les phénomènes inflammatoires et les médiateurs locaux augmentent l'excitabilité des terminaisons nerveuses.Sensibilisation centrale : une exposition prolongée à la douleur peut modifier le traitement des signaux douloureux au niveau du système nerveux central.Sensibilisation croisée : elle peut contribuer à des douleurs impliquant plusieurs organes pelviens.4.Faux , souvent une conséquence du traitement hormonal, et non de la maladie elle-même.Par exemple, les agonistes de la GnRH administrés en continu provoquent, après une stimulation initiale, une désensibilisation des récepteurs hypophysaires. Cela diminue la sécrétion de LH et FSH, puis celle des œstrogènes. Cette suppression hormonale peut entraîner une aménorrhée thérapeutique, généralement réversible après l'arrêt du traitement.5.Faux , la dysménorrhée est une manifestation fréquente de l'endométriose, mais elle n'est pas systématiquement associée à des céphalées.Certaines patientes présentent également des migraines, notamment menstruelles, mais cette association n'est ni constante ni nécessaire au diagnostic. Le terme « systématiquement » rend donc la proposition fausse.",
+      "original_id": 67431,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">1.Faux</strong> ,&nbsp;une&nbsp;infertilité&nbsp;peut&nbsp;exister&nbsp;chez&nbsp;une&nbsp;patiente&nbsp;présentant&nbsp;une&nbsp;endométriose&nbsp;superficielle,&nbsp;même&nbsp;lorsque&nbsp;les&nbsp;trompes&nbsp;sont&nbsp;<span style=\"background-color: rgb(250, 204, 204);\">perméables</span>.</p><p>Plusieurs&nbsp;mécanismes&nbsp;peuvent&nbsp;intervenir&nbsp;:</p><ul><li><strong style=\"background-color: rgb(204, 232, 204);\">Mécanismes&nbsp;anatomiques&nbsp;:</strong>&nbsp;adhérences&nbsp;pelviennes,&nbsp;altération&nbsp;des&nbsp;rapports&nbsp;anatomiques&nbsp;entre&nbsp;les&nbsp;ovaires&nbsp;et&nbsp;les&nbsp;trompes,&nbsp;obstruction&nbsp;tubaire.</li><li><strong style=\"background-color: rgb(204, 232, 204);\">Mécanismes&nbsp;inflammatoires&nbsp;:</strong>&nbsp;inflammation&nbsp;péritonéale&nbsp;chronique&nbsp;pouvant&nbsp;perturber&nbsp;la&nbsp;fécondation.</li><li><strong style=\"background-color: rgb(204, 232, 204);\">Altération&nbsp;de&nbsp;la&nbsp;fonction&nbsp;ovarienne&nbsp;:</strong><strong>&nbsp;</strong>notamment&nbsp;en&nbsp;présence&nbsp;d'endométriomes.</li><li><strong style=\"background-color: rgb(204, 232, 204);\">Altération&nbsp;de&nbsp;la&nbsp;réceptivité&nbsp;endométriale&nbsp;:</strong><strong>&nbsp;</strong>mécanisme&nbsp;possible,&nbsp;dont&nbsp;l'importance&nbsp;clinique&nbsp;reste&nbsp;discutée.</li></ul><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">2.Vrai </strong>, Les&nbsp;symptômes&nbsp;digestifs&nbsp;ne&nbsp;signifient&nbsp;&nbsp;pas&nbsp;<strong style=\"background-color: rgb(250, 204, 204);\">systématiquement</strong>&nbsp;qu'il&nbsp;existe&nbsp;une&nbsp;infiltration&nbsp;du&nbsp;tube&nbsp;digestif, on note deux&nbsp;mécanismes&nbsp;principaux.</p><ul><li><strong style=\"background-color: rgb(204, 224, 245);\">Atteinte&nbsp;anatomique&nbsp;directe&nbsp;:</strong>&nbsp;une&nbsp;endométriose&nbsp;digestive&nbsp;profonde&nbsp;peut&nbsp;infiltrer&nbsp;la&nbsp;paroi&nbsp;intestinale&nbsp;et&nbsp;provoquer&nbsp;des&nbsp;douleurs&nbsp;à&nbsp;la&nbsp;défécation,&nbsp;une&nbsp;constipation,&nbsp;des&nbsp;diarrhées&nbsp;ou&nbsp;des&nbsp;troubles&nbsp;du&nbsp;transit.</li><li><strong style=\"background-color: rgb(204, 224, 245);\">Troubles&nbsp;fonctionnels&nbsp;associés&nbsp;:</strong>&nbsp;certaines&nbsp;patientes&nbsp;présentent&nbsp;des&nbsp;symptômes&nbsp;digestifs&nbsp;sans&nbsp;lésion&nbsp;intestinale&nbsp;objectivable,&nbsp;n,otamment&nbsp;en&nbsp;raison&nbsp;d'une&nbsp;hypersensibilité&nbsp;viscérale,&nbsp;d'une&nbsp;sensibilisation&nbsp;croisée&nbsp;entre&nbsp;organes&nbsp;pelviens&nbsp;ou&nbsp;d'un&nbsp;syndrome&nbsp;de&nbsp;l'intestin&nbsp;irritable&nbsp;associé.</li></ul><p><br></p><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">3.Vrai </strong>,&nbsp;l'endométriose&nbsp;peut&nbsp;provoquer&nbsp;des&nbsp;douleurs&nbsp;pelviennes&nbsp;chroniques&nbsp;non&nbsp;limitées&nbsp;aux&nbsp;menstruations.</p><p>La&nbsp;douleur&nbsp;peut&nbsp;être&nbsp;entretenue&nbsp;par&nbsp;plusieurs&nbsp;mécanismes&nbsp;:</p><ul><li><strong style=\"background-color: rgb(255, 235, 204);\">Sensibilisation&nbsp;périphérique&nbsp;:</strong>&nbsp;les&nbsp;phénomènes&nbsp;inflammatoires&nbsp;et&nbsp;les&nbsp;médiateurs&nbsp;locaux&nbsp;augmentent&nbsp;l'excitabilité&nbsp;des&nbsp;terminaisons&nbsp;nerveuses.</li><li><strong style=\"background-color: rgb(255, 235, 204);\">Sensibilisation&nbsp;centrale&nbsp;:</strong><span style=\"background-color: rgb(255, 235, 204);\">&nbsp;</span>une&nbsp;exposition&nbsp;prolongée&nbsp;à&nbsp;la&nbsp;douleur&nbsp;peut&nbsp;modifier&nbsp;le&nbsp;traitement&nbsp;des&nbsp;signaux&nbsp;douloureux&nbsp;au&nbsp;niveau&nbsp;du&nbsp;système&nbsp;nerveux&nbsp;central.</li><li><strong style=\"background-color: rgb(255, 235, 204);\">Sensibilisation&nbsp;croisée&nbsp;:</strong>&nbsp;elle&nbsp;peut&nbsp;contribuer&nbsp;à&nbsp;des&nbsp;douleurs&nbsp;impliquant&nbsp;plusieurs&nbsp;organes&nbsp;pelviens.</li></ul><p><br></p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">4.Faux</strong><span style=\"color: rgb(230, 0, 0);\"> </span>,&nbsp;souvent&nbsp;une&nbsp;conséquence&nbsp;du&nbsp;traitement&nbsp;hormonal,&nbsp;et&nbsp;non&nbsp;de&nbsp;la&nbsp;maladie&nbsp;elle-même.</p><p>Par&nbsp;exemple,&nbsp;les&nbsp;agonistes&nbsp;de&nbsp;la&nbsp;GnRH&nbsp;administrés&nbsp;en&nbsp;continu&nbsp;provoquent,&nbsp;après&nbsp;une&nbsp;stimulation&nbsp;initiale,&nbsp;une&nbsp;désensibilisation&nbsp;des&nbsp;récepteurs&nbsp;hypophysaires.&nbsp;Cela&nbsp;diminue&nbsp;la&nbsp;sécrétion&nbsp;de&nbsp;LH&nbsp;et&nbsp;FSH,&nbsp;puis&nbsp;celle&nbsp;des&nbsp;œstrogènes. Cette&nbsp;suppression&nbsp;hormonale&nbsp;peut&nbsp;entraîner&nbsp;une&nbsp;aménorrhée&nbsp;thérapeutique,&nbsp;généralement&nbsp;réversible&nbsp;après&nbsp;l'arrêt&nbsp;du&nbsp;traitement.</p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">5.Faux</strong> ,&nbsp;la&nbsp;dysménorrhée&nbsp;est&nbsp;une&nbsp;manifestation&nbsp;fréquente&nbsp;de&nbsp;l'endométriose,&nbsp;mais&nbsp;elle&nbsp;n'est&nbsp;pas&nbsp;systématiquement&nbsp;associée&nbsp;à&nbsp;des&nbsp;céphalées.</p><p>Certaines&nbsp;patientes&nbsp;présentent&nbsp;également&nbsp;des&nbsp;migraines,&nbsp;notamment&nbsp;menstruelles,&nbsp;mais&nbsp;cette&nbsp;association&nbsp;n'est&nbsp;ni&nbsp;constante&nbsp;ni&nbsp;nécessaire&nbsp;au&nbsp;diagnostic. Le&nbsp;terme&nbsp;«&nbsp;systématiquement&nbsp;»&nbsp;rend&nbsp;donc&nbsp;la&nbsp;proposition&nbsp;fausse.</p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 319853,
+          "text": "apparaissent en début de menstruation",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 319854,
+          "text": "sont le mieux calmées par les anti-inflammatoires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 319855,
+          "text": "n'existent pas chez les adolescentes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 319856,
+          "text": "s'amenuisent avec le temps",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 319857,
+          "text": "sont dites tardives",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Endométriose",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Les dysménorrhées de l'endométriose : (RJ)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Les dysménorrhées de l'endométriose : (RJ)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177862481_6c07p6f/session_1792177862481_6c07p6f_q_3_2_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car les dysménorrhées liées à l'endométriose sont classiquement qualifiées de secondaires et tardives, apparaissant généralement vers le 3ème jour de l'écoulement, contrairement aux formes fonctionnelles qui débutent souvent dès le premier jour.C. faux, car l'endométriose peut tout à fait exister chez les adolescentes ; une dysménorrhée résistante au traitement médical de première intention chez une jeune fille doit impérativement faire suspecter cette cause organique.D. faux, car la douleur endométriosique est de nature progressive et décrite par les patientes comme étant « de pire en pire » au fil des cycles, et non s'amenuisant avec le temps.E. vrai, car le terme « tardive » est le qualificatif sémiologique spécifique utilisé pour désigner ces dysménorrhées qui surviennent en deuxième partie de menstruation.Supposition utile :  Sur le plan physiopathologique, ces douleurs résultent d'un hyper-prostaglandisme** local et de la sensibilité des foyers endométriosiques ectopiques aux variations hormonales, ce qui explique leur caractère cyclique et leur réponse aux traitements bloquant l'ovulation.>Source: :diapo2026 & Endométriose : Les synthèses pédagogiques de Mazari.L♡",
+      "original_id": 65464,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car les dysménorrhées liées à l'endométriose sont classiquement qualifiées de <strong>secondaires et tardives</strong>, apparaissant généralement vers le 3ème jour de l'écoulement, contrairement aux formes fonctionnelles qui débutent souvent dès le premier jour.</p><p><br></p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'endométriose peut tout à fait exister chez les <strong>adolescentes</strong> ; une dysménorrhée résistante au traitement médical de première intention chez une jeune fille doit impérativement faire suspecter cette cause organique.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car la douleur endométriosique est de nature progressive et décrite par les patientes comme étant <strong>« de pire en pire »</strong> au fil des cycles, et non s'amenuisant avec le temps.</p><p><strong style=\"color: rgb(31, 174, 91);\">E. vrai,</strong> car le terme <strong>« tardive »</strong> est le qualificatif sémiologique spécifique utilisé pour désigner ces dysménorrhées qui surviennent en deuxième partie de menstruation.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160); background-color: rgb(235, 214, 255);\">Supposition utile :</strong><span style=\"background-color: rgb(235, 214, 255);\"> </span><strong style=\"background-color: rgb(235, 214, 255);\"> Sur le plan physiopathologique, ces douleurs résultent d'un </strong><span style=\"background-color: rgb(235, 214, 255);\">hyper-prostaglandisme** local et de la sensibilité des foyers endométriosiques ectopiques aux variations hormonales, ce qui explique leur caractère cyclique et leur réponse aux traitements bloquant l'ovulation.</span></p><p><br></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177862481_6c07p6f/session_1792177862481_6c07p6f_q_3_2_img_0.webp\"></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source: :diapo2026 &amp; Endométriose : Les synthèses pédagogiques de Mazari.L♡</u></em></strong></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305489,
+          "text": "A+b",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305490,
+          "text": "B+c",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 305491,
+          "text": "A+b+c",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305492,
+          "text": "A+b+c+e",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305493,
+          "text": "A+b+c+d+e",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose peut entraîner (RJ)\na. Une infertilité dont la survenue est strictement corrélée à l'existence de lésions tubaires\nb. Des troubles digestifs pouvant être liés à une atteinte directe du tube digestif ou à des mécanismes fonctionnels sans lésion objectivable.\nDes douleurs chroniques pelviennes pouvant persister en dehors des menstruations, liées à des phénomènes de sensibilisation périphérique et centrale.\nd. Une aménorrhée définitive résultant d'une inhibition durable de l'axe hypothalamo-hypophyso-ovarien induite par l'endométriose elle-même «\ne. Une dysménorrhée associée systématiquement à des céphalées",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose peut entraîner (RJ)\na. Une infertilité dont la survenue est strictement corrélée à l'existence de lésions tubaires\nb. Des troubles digestifs pouvant être liés à une atteinte directe du tube digestif ou à des mécanismes fonctionnels sans lésion objectivable.\nDes douleurs chroniques pelviennes pouvant persister en dehors des menstruations, liées à des phénomènes de sensibilisation périphérique et centrale.\nd. Une aménorrhée définitive résultant d'une inhibition durable de l'axe hypothalamo-hypophyso-ovarien induite par l'endométriose elle-même «\ne. Une dysménorrhée associée systématiquement à des céphalées",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est B (b+c).B, juste : Elle peut entraîner des troubles digestifs (dyschésie, douleurs à la défécation) liés à des lésions directes ou des mécanismes fonctionnels.C, juste : Elle cause des douleurs pelviennes chroniques (évoluant depuis plus de 6 mois) avec des phénomènes de sensibilisation.A , faux : L'infertilité n'est pas \"strictement\" corrélée aux lésions tubaires ; elle peut aussi être due à une dysovulation ou des modifications du liquide péritonéal.D , faux : L'endométriose ne provoque pas d'aménorrhée définitive, mais plutôt des dysmenorrhées (règles douloureuses). E, faux : L'association avec des céphalées n'est pas systématique.",
+      "original_id": 62504,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est B (b+c).</strong></p><p><strong>B, juste</strong> : Elle peut entraîner des troubles digestifs (dyschésie, douleurs à la défécation) liés à des lésions directes ou des mécanismes fonctionnels.</p><p><strong>C, juste</strong> : Elle cause des douleurs pelviennes chroniques (évoluant depuis plus de 6 mois) avec des phénomènes de sensibilisation.</p><p><br></p><p><strong>A , faux</strong> : L'infertilité n'est pas \"strictement\" corrélée aux lésions tubaires ; elle peut aussi être due à une dysovulation ou des modifications du liquide péritonéal.</p><p><strong>D , faux</strong> : L'endométriose ne provoque pas d'aménorrhée définitive, mais plutôt des dysmenorrhées (règles douloureuses).</p><p><strong>&nbsp;E, faux</strong> : L'association avec des céphalées n'est pas systématique.</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P1 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 287951,
+          "text": "Du vagin et vulve uniquement",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 287952,
+          "text": "Du myomètre",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 287953,
+          "text": "Du péritoine, ovaires et ligaments utero-sacrés",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 287954,
+          "text": "De la cavité utérineelle-même",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 287955,
+          "text": "Du foie et du poumon",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Endométriose",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "7. Le tissu ectopique dans le cas de l'endométriose se situe principalement au niveau : (RJ)",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "7. Le tissu ectopique dans le cas de l'endométriose se situe principalement au niveau : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. FAUX : ces localisations sont rares = ne représentent absolument pas le siège principal de la maladie.B. FAUX : La présence de tissu endométrial ectopique au sein du myomètre (muscle utérin) définit une pathologie spécifique appelée l'adénomyose (ou endométriose interne). Bien qu'elle soit souvent associée à l'endométriose externe, elles sont distinguées cliniquement.C. VRAI : L'endométriose (externe) se définit par la présence de tissu endométrial en dehors de l'utérus. Les sites de prédilection sont les organes pelviens : le péritoine (endométriose superficielle), les ovaires (endométriomes) et les ligaments utéro-sacrés (endométriose profonde). D. FAUX : Le tissu situé dans la cavité utérine elle-même est l'endomètre normal. Par définition, l'endométriose concerne du tissu situé en dehors de cette cavité (ectopique).E. FAUX : Les localisations extra-pelviennes (foie, diaphragme, poumons) sont possibles mais restent exceptionnelles et ne constituent pas le siège principal de la pathologie.",
+      "original_id": 58809,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : ces localisations sont <span style=\"color: rgb(230, 0, 0);\">rares</span> = ne représentent absolument pas le siège principal de la maladie.</p><p><br></p><p>B. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : La présence de tissu endométrial ectopique au sein du myomètre (muscle utérin) définit une pathologie spécifique appelée <span style=\"color: rgb(255, 153, 0);\">l'adénomyose</span> (ou endométriose interne). </p><p>Bien qu'elle soit souvent associée à l'endométriose externe, elles sont distinguées cliniquement.</p><p><br></p><p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L'endométriose (externe) se définit par la présence de tissu endométrial en dehors de l'utérus. </p><p>Les sites de prédilection sont les organes pelviens : le péritoine (<span style=\"color: rgb(230, 0, 0);\">endométriose superficielle</span>), les ovaires (<span style=\"color: rgb(230, 0, 0);\">endométriomes</span>) et les ligaments utéro-sacrés (<span style=\"color: rgb(230, 0, 0);\">endométriose profonde</span>). </p><p><br></p><p>D. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Le tissu situé dans la cavité utérine elle-même est l'endomètre normal. </p><p>Par définition, </p><p>l'endométriose concerne du tissu situé en dehors de cette cavité (<span style=\"color: rgb(255, 153, 0);\">ectopique</span>).</p><p><br></p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Les localisations extra-pelviennes (foie, diaphragme, poumons) sont possibles mais restent exceptionnelles et ne constituent pas le siège principal de la pathologie.</p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279739,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279740,
+          "text": "1.2.4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279741,
+          "text": "1.2.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279742,
+          "text": "2.3.4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279743,
+          "text": "1.2",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Endométriose",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "La physiopathologie de l'endométriose est complexe, il existe plusieurs théories (RJ)\n1- Théorie métaplasique \n2- Théorie métastatique \n3- Théorie dégénérative \n4- Théorie d'implantation \n5- Théorie infectieuse",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "La physiopathologie de l'endométriose est complexe, il existe plusieurs théories (RJ)\n1- Théorie métaplasique \n2- Théorie métastatique \n3- Théorie dégénérative \n4- Théorie d'implantation \n5- Théorie infectieuse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : Théorie de la métaplasie coelomique (théorie Müllerienne):métaplasie des cellules multipotentes péritonéales en tissu Gynécologie endométrial fonctionnel. Elle explique l'existence de l'endométriose chez des femmes ayant une agénésie utérine. B. VRAI : La théorie métastatique (ou embolique) évoque une dissémination hématogène ou lymphatique de cellules endométriales vers des sites à distance. C. FAUX : Il n’existe pas de théorie dégénérative reconnue dans la physiopathologie de l’endométriose. D. VRAI : La théorie d’implantation (Sampson) repose sur le reflux menstruel rétrograde et l’implantation de cellules endométriales sur le péritoine = menstruation retrograde .  E. FAUX : L’endométriose n’a pas d’origine infectieuse ; la théorie infectieuse n’est pas admise.",
+      "original_id": 56943,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Théorie de la métaplasie coelomique (théorie Müllerienne):</p><p>métaplasie des cellules multipotentes péritonéales en tissu Gynécologie endométrial fonctionnel.</p><p> Elle explique l'existence de l'endométriose chez des femmes ayant une agénésie utérine. </p><p><br></p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La théorie métastatique (ou embolique) évoque une dissémination hématogène ou lymphatique de cellules endométriales vers des sites à distance.</p><p> </p><p>C. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : Il n’existe pas de théorie dégénérative reconnue dans la physiopathologie de l’endométriose.</p><p><br></p><p> D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : La théorie d’implantation (Sampson) repose sur le reflux menstruel rétrograde et l’implantation de cellules endométriales sur le péritoine = menstruation retrograde . </p><p> </p><p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : L’endométriose n’a pas d’origine infectieuse ; la théorie infectieuse n’est pas admise.</p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279206,
+          "text": "L’atteinte péritonéale est plus fréquente que l’endométriose profonde.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279207,
+          "text": "Un antécédent de Curetage utérin ou de césarienne peut constituer un facteur de risque.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279208,
+          "text": "Une défécation douloureuse peut être révélatrice.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279209,
+          "text": "L’IRM pelvienne reste un examen performant surtout dans l’endométriose profonde.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279210,
+          "text": "Une infertilité du couple liée à cette pathologie est souvent irréversible.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L’endométriose pelvienne (RF)",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L’endométriose pelvienne (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A. VRAI : L’endométriose péritonéale superficielle est effectivement la forme la plus fréquente, devant les formes ovariennes et profondes. B. VRAI : Les antécédents de chirurgie utérine (césarienne, curetage) peuvent favoriser une endométriose cicatricielle par implantation iatrogène de cellules endométriales. C. VRAI : Une défécation douloureuse (dyschésie) est un symptôme typique, surtout en cas d’atteinte recto-vaginale ou digestive profonde. D. VRAI : L’IRM pelvienne est l’examen de référence pour le bilan d’extension, notamment dans les formes profondes. E. FAUX : L’infertilité liée à l’endométriose n’est pas toujours irréversible ; une prise en charge adaptée (chirurgicale ou PMA) permet souvent d’obtenir une grossesse.",
+      "original_id": 56839,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>A. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L’endométriose péritonéale superficielle est effectivement<span style=\"color: rgb(255, 153, 0);\"> la forme la plus fréquente</span>, devant les formes ovariennes et profondes.</p><p> </p><p>B. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Les antécédents de chirurgie utérine (césarienne, curetage) peuvent favoriser une endométriose cicatricielle par implantation iatrogène de cellules endométriales.</p><p><br></p><p> C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : Une défécation douloureuse<strong style=\"color: rgb(230, 0, 0);\"> (dyschésie</strong>) est un symptôme typique, surtout en cas d’atteinte recto-vaginale ou digestive profonde.</p><p><br></p><p> D. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : L’IRM pelvienne est l<strong style=\"color: rgb(153, 51, 255);\">’examen de référence </strong>pour le bilan d’extension, notamment dans les formes profondes.</p><p><br></p><p> E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : L’infertilité liée à l’endométriose n’est pas <strong><em>toujours irréversible ;</em></strong> une prise en charge adaptée (chirurgicale ou PMA) permet souvent d’obtenir une grossesse.</p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262222,
+          "text": "(a-b-c-d-e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262223,
+          "text": "(a-b-c-d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262224,
+          "text": "(a-b-c)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 262225,
+          "text": "(a-e)",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 262226,
+          "text": "(a-b-c-e)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Endométriose",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose : (RJ)\na. A une definition histologique\nb. Se complique toujours d'infertilité \nc. Se complique toujours de douleurs\nd. L'IRM a pour but de rechercher les l'endométriose superficielle \ne. Une colo scanner peut-être nécessaire",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose : (RJ)\na. A une definition histologique\nb. Se complique toujours d'infertilité \nc. Se complique toujours de douleurs\nd. L'IRM a pour but de rechercher les l'endométriose superficielle \ne. Une colo scanner peut-être nécessaire",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A- Vrai, Le plus souvent, le diagnostic de l’endométriose pelvienne est fait macroscopiquement par cœlioscopie devant la présence de lésions péritonéales typiques. Malgré ses aspects macroscopiques bien connus, le diagnostic de l’endométriose doit être un diagnostic histologiqueB- Faux, L’endométriose est une étiologie très fréquente d'infertilité. En effet, on estime que 30 à 50% des femmes endométriosiques ont une infertilité. De plus, une méta-analyse a montré que le taux de grossesse des patientes endométriosiques dans le cadre de la procréation médicalement assistée était presque diminué de moitié par rapport aux femmes ayant une infertilité tubaire.L'infertilité entraînée par l'endométriose est souvent multifactorielle en raison d'un état d'inflammation chronique pelvienne :Causes mécaniques pelviennes : inflammation, adhérences péritonéales avec parfois atteinte tubaire perturbant la fécondation.Diminution des chances d'implantation embryonnaire, surtout en cas d'adénomyose associée.Risque de diminution de la réserve ovarienne en cas de chirurgie des endométriomes ovariens.Dyspareunie profonde, pouvant conduire à une raréfaction des rapports sexuels avec anxiété anticipatoire liée à la douleur provoquée par les rapports.C- Faux, Certains femmes sont asymptomatiques et la découverte est fortuite. Réflexe : Toutes les femmes atteintes d’endométriose n’ont pas forcément de douleurs. L’endométriose est considérée comme une maladie lorsqu’elle engendre des douleurs et/ou de l’infertilité. À l’inverse, toutes les algies pelviennes ne sont pas dues à l’endométriose.D- Faux, L'IRM a pour but de rechercher les l'endométriose profonde.E- Vrai, En cas de suspicion d'atteinte digestive : colo-scanner ou écho-endoscopie rectale en cas d'endométriose recto-sigmoïdienne, afin d'évaluer l'atteinte de la muqueuse et la distance entre la lésion et la marge anale.",
+      "original_id": 53329,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">A- Vrai,</strong> Le plus souvent, le diagnostic de l’endométriose pelvienne est fait macroscopiquement par cœlioscopie devant la présence de lésions péritonéales typiques. Malgré ses aspects macroscopiques bien connus, <strong style=\"background-color: rgb(102, 185, 102);\">le diagnostic de l’endométriose doit être un diagnostic histologique</strong></p><p><strong style=\"color: rgb(230, 0, 0);\">B- Faux,</strong><strong> </strong>L’endométriose est une étiologie très fréquente d'infertilité. En effet, <strong style=\"background-color: rgb(240, 102, 102);\">on estime que 30 à 50% des femmes endométriosiques ont une infertilité</strong>. De plus, une méta-analyse a montré que le taux de grossesse des patientes endométriosiques dans le cadre de la procréation médicalement assistée était presque diminué de moitié par rapport aux femmes ayant une infertilité tubaire.</p><p>L'infertilité entraînée par l'endométriose est souvent multifactorielle en raison d'un état d'inflammation chronique pelvienne :</p><ul><li><strong>Causes mécaniques pelviennes</strong> : inflammation, adhérences péritonéales avec parfois atteinte tubaire perturbant la fécondation.</li><li><strong>Diminution des chances d'implantation embryonnaire</strong>, surtout en cas d'adénomyose associée.</li><li><strong>Risque de diminution de la réserve ovarienne</strong> en cas de chirurgie des endométriomes ovariens.</li><li><strong>Dyspareunie profonde</strong>, pouvant conduire à une raréfaction des rapports sexuels avec anxiété anticipatoire liée à la douleur provoquée par les rapports.</li></ul><p><strong style=\"color: rgb(230, 0, 0);\">C- Faux,</strong><strong> </strong>Certains femmes sont asymptomatiques et la découverte est fortuite. </p><blockquote><strong>Réflexe </strong>: Toutes les femmes atteintes d’endométriose n’ont pas forcément de douleurs. L’endométriose est considérée comme une maladie lorsqu’elle engendre des douleurs et/ou de l’infertilité. À l’inverse, toutes les algies pelviennes ne sont pas dues à l’endométriose.</blockquote><p><strong style=\"color: rgb(230, 0, 0);\">D- Faux,</strong><strong> </strong>L'IRM a pour but de rechercher les <strong style=\"background-color: rgb(240, 102, 102);\">l'endométriose profonde</strong>.</p><p><strong style=\"color: rgb(0, 138, 0);\">E- Vrai,</strong> En cas de <u>suspicion d'atteinte digestive</u> : <strong>colo-scanner</strong> ou <strong>écho-endoscopie rectale</strong> en cas d'endométriose recto-sigmoïdienne, afin d'évaluer l'atteinte de la muqueuse et la distance entre la lésion et la marge anale.</p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "Résidanat Alger 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 256681,
+          "text": "Des dyspareunies balistiques",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 256682,
+          "text": "Des douleurs pelviennes chroniques.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 256683,
+          "text": "Des hémoptysies cataméniales.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 256684,
+          "text": "Dee dysménorrhées précoces et primaires.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 256685,
+          "text": "Une infertilité.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Endométriose",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose peut se manifester par : (Cochez la réponse fausse)",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose peut se manifester par : (Cochez la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "D-Faux, L'endométriose se manifeste par une dysménorrhée secondaire et tardive.Rappel : Dysménorrhées : Il s’agit d’écoulement (rhein) mensuel (mên) difficile (dus). Ce terme regroupe en fait l’ensemble des douleurs pelviennes précédant ou accompagnant les règles, et est préféré à celui d’algoménorrhée.On distingue :- La dysménorrhée primaire : Plus fréquente, elle débute à l’adolescence dans les mois ou les années suivant la ménarchie avec l’apparition de cycles ovulatoires. Regroupe les dysménorrhées qui ne sont pas rattachées à une étiologie organiques, et sont retrouvés le plus souvent chez la femme jeune et l’adolescente.- La dysménorrhée secondaire : Apparaît à distance de la puberté. Regroupe les dysménorrhées qui sont rattachées à une étiologie organique.",
+      "original_id": 51755,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">D-Faux,</strong> L'endométriose se manifeste par une dysménorrhée <strong style=\"background-color: rgb(240, 102, 102);\">secondaire et tardive</strong>.</p><p><br></p><p>Rappel : </p><p><strong>Dysménorrhées </strong>: Il s’agit d’écoulement (rhein) mensuel (mên) difficile (dus). Ce terme regroupe en fait l’ensemble des douleurs pelviennes précédant ou accompagnant les règles, et est préféré à celui d’algoménorrhée.</p><p>On distingue :</p><p><strong><u>- La dysménorrhée primaire :</u></strong> Plus fréquente, elle débute à l’adolescence dans les mois ou les années suivant la ménarchie avec l’apparition de cycles ovulatoires. Regroupe les dysménorrhées <strong style=\"background-color: rgb(240, 102, 102);\">qui ne sont pas rattachées à une étiologie organiques</strong>, et sont retrouvés le plus souvent chez la femme jeune et l’adolescente.</p><p><strong><u>- La dysménorrhée secondaire</u></strong> : Apparaît à distance de la puberté. R<span style=\"background-color: var(--app-body-bg-color); color: rgba(31,41,55,var(--tw-text-opacity));\">egroupe les dysménorrhées qui sont rattachées </span><strong style=\"background-color: rgb(102, 185, 102); color: rgba(31,41,55,var(--tw-text-opacity));\">à une étiologie organique</strong><span style=\"background-color: var(--app-body-bg-color); color: rgba(31,41,55,var(--tw-text-opacity));\">.</span></p><p><br></p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P3 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251691,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251692,
+          "text": "1.2.3.4.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 251693,
+          "text": "2.3.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 251694,
+          "text": "3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 251695,
+          "text": "2.3",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Endométriose",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose externe se caractérise par : (RJ)\n1- Du tissus endométrial qui pénètre dans le myomètre\n2- Du tissus endométrial qui pénètre dans le péritoine pelvien\n3- Du tissus endométrial situé au niveau de l'ovaire\n4- Du tissus endométrial qui pénètre dans le grêle ou le colon\n5- Du tissus endométrial qui se greffe sur l'appendice",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose externe se caractérise par : (RJ)\n1- Du tissus endométrial qui pénètre dans le myomètre\n2- Du tissus endométrial qui pénètre dans le péritoine pelvien\n3- Du tissus endométrial situé au niveau de l'ovaire\n4- Du tissus endométrial qui pénètre dans le grêle ou le colon\n5- Du tissus endométrial qui se greffe sur l'appendice",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1-Faux, Le tissu endométrial qui pénètre dans le myomètre = Adénomyome.",
+      "original_id": 50858,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">1-Faux,</strong> Le tissu <span style=\"background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);\">endométrial qui pénètre dans le myomètre =</span><strong style=\"background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);\"> Adénomyome.</strong></p>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227986,
+          "text": "(a-b-c)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227987,
+          "text": "(a-b-d)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227988,
+          "text": "(a-b-e)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227989,
+          "text": "(b-c-d)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227990,
+          "text": "(a-b)",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "La physiopathologie de l'endométriose est complexe, il existe plusieurs théories (RJ)\na. Théorie métaplastique\nb. Théorie métastatique\nc. Théorie dégénérative\nd. Théorie d'implantation\ne. Théorie infectieuse",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "La physiopathologie de l'endométriose est complexe, il existe plusieurs théories (RJ)\na. Théorie métaplastique\nb. Théorie métastatique\nc. Théorie dégénérative\nd. Théorie d'implantation\ne. Théorie infectieuse",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177862481_6c07p6f/session_1792177862481_6c07p6f_q_11_10_img_0.png"
+      ],
+      "croq_answer": null,
+      "explanation": "La physiopathologie de l’endométriose complexe. Son origine est controversée.Diverses hypothèses ont avancée pour essayer de  comprendre le développement de l’endométriose  mais aucune théorie n’explique à elle seule tous ses  types et ses localisations.Attention : Théorie de la transplantation et non pas implantation. Source : Diapo 2024 DR.ToumiRésumé Cerine Ouardi ⭐",
+      "original_id": 46256,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><span style=\"background-color: transparent; color: rgb(0, 0, 0);\">La physiopathologie de l’endométriose complexe. Son origine est controversée.</span></p><p><span style=\"background-color: transparent; color: rgb(0, 0, 0);\">Diverses hypothèses ont avancée pour essayer de&nbsp; comprendre le développement de l’endométriose&nbsp; mais aucune théorie n’explique à elle seule tous ses&nbsp; types et ses localisations.</span></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792177862481_6c07p6f/session_1792177862481_6c07p6f_q_11_10_img_0.png\"></p><p><br></p><p><span style=\"background-color: rgb(250, 204, 204);\">Attention : Théorie de la transplantation et non pas implantation. </span></p><p><br></p><p><strong>Source : </strong></p><p><a href=\"https://docs.google.com/presentation/d/1rS4XNMuosBd0UIFnjn8A89izn0x9Sshu/edit#slide=id.p1\" rel=\"noopener noreferrer\" target=\"_blank\">Diapo 2024 DR.Toumi</a></p><p>Résumé Cerine Ouardi ⭐</p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 227892,
+          "text": "(a-b-e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227893,
+          "text": "(a-e)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227894,
+          "text": "(b-d-e)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 227895,
+          "text": "(c-d-e)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227896,
+          "text": "(b-c-d-e)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose: (RJ)\na. Lorsqu'elle siège au niveau du myomètre elle est dite interne et elle est appelée : endométriome utérin\nb. Lorsqu'elle siège sur l'ovaire elle est dite externe et donne des kystes appelés : endométriome\nc. Lorsqu'elle siège au niveau de l'ovaire elle est dite externe et est appelé : adénomyome ovarien\nd. Lorsqu'elle siège sur le péritoine elle est dite externe et peut être responsable d'un syndrome-adhérentiel\ne. Lorsqu'elle siège au niveau de l'utérus, elle est responsable de ménorragies et de dysménorrhées.",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "L'endométriose: (RJ)\na. Lorsqu'elle siège au niveau du myomètre elle est dite interne et elle est appelée : endométriome utérin\nb. Lorsqu'elle siège sur l'ovaire elle est dite externe et donne des kystes appelés : endométriome\nc. Lorsqu'elle siège au niveau de l'ovaire elle est dite externe et est appelé : adénomyome ovarien\nd. Lorsqu'elle siège sur le péritoine elle est dite externe et peut être responsable d'un syndrome-adhérentiel\ne. Lorsqu'elle siège au niveau de l'utérus, elle est responsable de ménorragies et de dysménorrhées.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C’est la présence de cellules endométriales fonctionnel en-dehors de la cavité utérine.  Il y’a 2 types : Endométriose interne : adénomyose, c’est la présence de cellules endométriales à l’intérieur du myomètre Endométriose externe : c’est la présence de cellules endométriales totalement en dehors de l’utérus.→ Endométriome ou kyste endométriosique : localisation ovarienne de l'endométriose. D- Vrai, Elle peut avoir des conséquences majeurs tell que l'infertilité par adhérence tubaire = Défaut d'implantationE- Vrai, C'est les signes les plus fréquents, On dit que la dysménorrhées est secondaire et cyclique (survient 2-3 jours avant les règles). ",
+      "original_id": 46236,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C’est la présence de cellules endométriales fonctionnel en-dehors de la cavité utérine.  Il y’a 2 types :</p><p><strong> Endométriose interne :</strong> <span style=\"background-color: rgb(204, 232, 204);\">adénomyose</span>, c’est la présence de cellules endométriales à l’intérieur du myomètre</p><p><strong> Endométriose externe : </strong>c’est la présence de cellules endométriales totalement en dehors de l’utérus.</p><p>→ <strong style=\"background-color: rgb(204, 232, 204);\">Endométriome </strong>ou kyste endométriosique : localisation ovarienne de l'endométriose. </p><p><br></p><p><strong style=\"color: rgb(0, 138, 0);\">D- Vrai,</strong> Elle peut avoir des conséquences majeurs tell que l'infertilité par adhérence tubaire = Défaut d'implantation</p><p><strong style=\"color: rgb(0, 138, 0);\">E- Vrai,</strong> C'est les signes les plus fréquents, On dit que la dysménorrhées est secondaire et cyclique (survient 2-3 jours avant les règles). </p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212920,
+          "text": "Une infertilité",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212921,
+          "text": "Des dyspareunies profondes",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212922,
+          "text": "Des douleurs pelviennes chroniques",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212923,
+          "text": "Des hémoptysies cataméniales",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212924,
+          "text": "Des dysménorrhées primaires et précoces",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Endométriose",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Dans l’endométriose, il peut y avoir (RF)",
+      "course_id": 876,
+      "has_media": false,
+      "statement": "Dans l’endométriose, il peut y avoir (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les manifestations cliniques de l'endométriose : Endométriose externe :   Douleur symptôme le plus fréquent et le plus invalidantLa dysménorrhée est une douleur survenant pendant et en fin de règles où elle s'aggrave progressivement,La dyspareunie est une douleur survenant lors des rapports sexuels, habituellement située au fond du vagin et en arrière, et majorée juste avant les règlesLes douleurs chroniques atteignent aussi bien le petit bassin que la cavité abdominale ou la région lombaire. Ces douleurs sont augmentées autour de l'ovulation et au cours des règles.défécation douloureuse, En période de règles, le simple fait d'aller à la selle majore les douleurs.dysurie. En période de règles, il devient douloureux d'aller uriner.   Hémorragie Moins fréquente que dans l’adénomyosesaignement provoqué par un rapport sexuel si localisation cervicale,Rectorragie si localisation digestiveHématurie cyclique si localisation urinaireHémoptysies si localisation pulmonaire    Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.   Infertilité 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaireEndométriose interne :  ménorragies, douleurs pelviennes, des dysménorrhées, des dyspareunies profondes, infertilité secondaire",
+      "original_id": 43319,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(194, 133, 255);\">Les manifestations cliniques de l'endométriose : </strong></p><p><strong style=\"background-color: rgb(235, 214, 255);\" class=\"ql-font-monospace\">Endométriose externe : </strong></p><p class=\"ql-align-center\">  <strong>Douleur</strong></p><ul><li> symptôme le plus fréquent et le plus invalidant</li><li>La dysménorrhée est une douleur survenant pendant et en&nbsp;fin de règles où elle s'aggrave progressivement,</li><li>La dyspareunie est une douleur survenant lors des rapports&nbsp;sexuels, habituellement située au fond du vagin et en&nbsp;arrière, et majorée juste avant les règles</li><li>Les douleurs chroniques atteignent aussi bien le petit bassin&nbsp;que la cavité abdominale ou la région lombaire. Ces&nbsp;douleurs sont augmentées autour de l'ovulation et au cours&nbsp;des règles.</li><li>défécation douloureuse, En période de règles, le simple fait&nbsp;d'aller à la selle majore les douleurs.</li><li>dysurie. En période de règles, il devient douloureux d'aller&nbsp;uriner.</li></ul><p class=\"ql-align-center\">   <strong>Hémorragie</strong></p><ul><li> Moins fréquente que dans l’adénomyose</li><li>saignement provoqué par un rapport sexuel si&nbsp;localisation cervicale,</li><li>Rectorragie si localisation digestive</li><li>Hématurie cyclique si localisation urinaire</li><li>Hémoptysies si localisation pulmonaire </li></ul><p class=\"ql-align-center\">   <strong>Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.</strong></p><p class=\"ql-align-center\">   <strong>Infertilité</strong></p><p> 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire</p><p><br></p><p><span class=\"ql-font-monospace\" style=\"background-color: rgb(235, 214, 255);\">Endométriose interne : </span></p><p> ménorragies, douleurs&nbsp;pelviennes, des dysménorrhées, des dyspareunies&nbsp;profondes, infertilité secondaire</p>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115264,
+          "text": "on traite toutes les femmes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115265,
+          "text": "le but est de créer un climat hyper-oestrogenique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115266,
+          "text": "la ménopause conduit a la régression spontanée",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 115267,
+          "text": "le traitement est toujours chirurgical",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115268,
+          "text": "les agonistes GnRh sont contres indiqués",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Le traitement des endométrioses :",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Le traitement des endométrioses :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le traitement de l'endométriose : Il a pour but de réduire les symptômes plus que de supprimer la maladie et de diminuer la survenue de  récidive ou de ralentir l'évolution de la maladie. Patiente asymptomatique = pas de traitement (On traite pas toutes les patientes) \n- Le but du traitement est de créer un climat hypo-oetrogénique→ atrophier les implants → sclérose cicatricielle\n-2 évènements vont conduire à la régression spontanée :\n>La grossesse\n>La ménopause ;\n-Moyens : \na)\tMédical : \n.Pilule Oestro-progestative minidosée : 1ère intention, Si  endométriose minime à expression\tuniquement menstruelle\n.AINS : dysménorrhée et Douleur pelvienne chronique +++\n.Progestatifs :\n>un  macroprogestatif en continu pendant 6mois, ou 20jours par  cycle\n>Dispositif intra-utérin\thormonal (DIU) lévonorgestrel,\n>Diénogest (visanne cp 2mg): indiqué en 2eme intention\n.Agoniste GnRh : trt de 2eme intention, pendant 6 MOIS ,  provoque castration médicale réversible (Enanton et  Décapeptyl)\n\nb)\tChirurgical : \n.soit par coelioscopie ou laparotomie,\n.Kystectomie\n.adésiolyse et traitement des implants péritonéaux et  ovariens par électro coagulation\n.Hystérectomie avec ou sans conservation des annexes\nIndication de la chirurgie :\n-Douleurs résistantes au traitement médical ou CI au traitement médical\n-kyste endométriosique compliqué «torsion, compression...»\n(Doit être Le plus conservateur possible «adhésiolyse, kystectomie»)",
+      "original_id": 23453,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693775501.477.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le traitement de l'endométriose : Il a pour but de réduire les symptômes plus que de supprimer la maladie et de diminuer la survenue de  récidive ou de ralentir l'évolution de la maladie. Patiente asymptomatique = pas de traitement (On traite pas toutes les patientes) \n- Le but du traitement est de créer un climat hypo-oetrogénique→ atrophier les implants → sclérose cicatricielle\n-2 évènements vont conduire à la régression spontanée :\n>La grossesse\n>La ménopause ;\n-Moyens : \na)\tMédical : \n.Pilule Oestro-progestative minidosée : 1ère intention, Si  endométriose minime à expression\tuniquement menstruelle\n.AINS : dysménorrhée et Douleur pelvienne chronique +++\n.Progestatifs :\n>un  macroprogestatif en continu pendant 6mois, ou 20jours par  cycle\n>Dispositif intra-utérin\thormonal (DIU) lévonorgestrel,\n>Diénogest (visanne cp 2mg): indiqué en 2eme intention\n.Agoniste GnRh : trt de 2eme intention, pendant 6 MOIS ,  provoque castration médicale réversible (Enanton et  Décapeptyl)\n\nb)\tChirurgical : \n.soit par coelioscopie ou laparotomie,\n.Kystectomie\n.adésiolyse et traitement des implants péritonéaux et  ovariens par électro coagulation\n.Hystérectomie avec ou sans conservation des annexes\nIndication de la chirurgie :\n-Douleurs résistantes au traitement médical ou CI au traitement médical\n-kyste endométriosique compliqué «torsion, compression...»\n(Doit être Le plus conservateur possible «adhésiolyse, kystectomie»)"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P3 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135667,
+          "text": "Est la localisation des cellules endométriales sur le péritoine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135668,
+          "text": "Le traitement est systématiquement chirurgical",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135669,
+          "text": "L’infertilité peut être le motif de consultation",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135670,
+          "text": "Le risque de dégénérescence est important",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135671,
+          "text": "Ne peut pas être associée à l’endométriose externe",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Endométriose",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L’endométriose interne ou adénomyose : RJ",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "L’endométriose interne ou adénomyose : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "-L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle\n- Maladie qui touche, en général, la femme âgée de la quarantaine, multipare. Secondaire à :\n.Curetage\n.Révision utérine\n.Césarienne\n.Résection\n- Motif de consultation : ménorragies, douleurs  pelviennes, des dysménorrhées, des dyspareunies  profondes, infertilité secondaire\n-Traitement : Plusieurs modalités, \n1.\tMédical :\n.Progestatifs : traitement palliatif, vont agir sur l’hyperplasie  de l’endomètre et entrainer une atrophie des cellules  endométriales qui va réduire l’hémorragie et la douleur, 4-6  mois par cure, pour bloquer l’axe hypothalamo-hypophyso-  ovarien, jusqu’à la ménopause\n.Analogues de la LH-RH (Enantone® 3,75 mg et 11,25 mg,  injectable en sous-cutané) : pour entrainer une ménopause  chimique\n2.\tChirurgical : hystérectomie avec ou sans conservation  des ovaires (selon l’âge)\n3.\tHystéroscopique : endométréctomie",
+      "original_id": 27579,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693775752.7363.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>-L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle\n- Maladie qui touche, en général, la femme âgée de la quarantaine, multipare. Secondaire à :\n.Curetage\n.Révision utérine\n.Césarienne\n.Résection\n- Motif de consultation : ménorragies, douleurs  pelviennes, des dysménorrhées, des dyspareunies  profondes, infertilité secondaire\n-Traitement : Plusieurs modalités, \n1.\tMédical :\n.Progestatifs : traitement palliatif, vont agir sur l’hyperplasie  de l’endomètre et entrainer une atrophie des cellules  endométriales qui va réduire l’hémorragie et la douleur, 4-6  mois par cure, pour bloquer l’axe hypothalamo-hypophyso-  ovarien, jusqu’à la ménopause\n.Analogues de la LH-RH (Enantone® 3,75 mg et 11,25 mg,  injectable en sous-cutané) : pour entrainer une ménopause  chimique\n2.\tChirurgical : hystérectomie avec ou sans conservation  des ovaires (selon l’âge)\n3.\tHystéroscopique : endométréctomie"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P3 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135687,
+          "text": "Dyspareunies",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135688,
+          "text": "Dysurie",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135689,
+          "text": "Infertilité",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135690,
+          "text": "Absence toujours de douleur",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 135691,
+          "text": "Douleurs pelviennes chroniques",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Endométriose",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'endométriose externe se manifeste par : (1RF)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "L'endométriose externe se manifeste par : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.",
+      "original_id": 27583,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776320.2942.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose."
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P3 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135677,
+          "text": "Du tissu endométrial qui pénètre dans le myomètre",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135678,
+          "text": "Du tissu endométrial qui pénètre dans le péritoine pelvien",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135679,
+          "text": "Du tissu endométrial situé au niveau de l'ovaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135680,
+          "text": "Du tissu endométrial qui pénètre dans le grêlo ou colon.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135681,
+          "text": "Du tissu endométrial qui se greffe sur l'appendice",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Endométriose",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'adénomyose se caractérise par (Réponse juste)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "L'adénomyose se caractérise par (Réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle",
+      "original_id": 27581,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776140.292.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P3 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135672,
+          "text": "C’est la localisation ectopique de la muqueuse utérine en dehors de l’utérus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135673,
+          "text": "Donne des endométrioses au niveau des ovaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135675,
+          "text": "Fréquente chez la race blanche",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135676,
+          "text": "Contexte familial est l’un des facteurs de risque",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227630,
+          "text": "Survient dans 40% avant la puberté",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Endométriose",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L’endométriose externe : RF",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "L’endométriose externe : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe : c’est la présence de cellules endométriales totalement en-dehors de l’utérus  (péritoine, trompes, ovaires, tube digestif, coupoles  diaphragmatiques, poumons, seins, paroi abdominale)\n-Touche environ 1 femme sur 10\n-Cet endomètre ectopique subit les mêmes variations  cycliques que celles de l’endomètre endocavitaire.\n-Elle est hormonodépendante : œstrogènes+++\n-La ménopause est un mode de guérison physiologique.\n- Les facteurs de risque : \n•\tÂge : ne survient jamais avant la puberté ni après la ménopause, pic de fréquence entre 35-45 ans\n•\tFréquente chez la race blanche\n•\tFacteur familial : plus fréquente dans une famille lorsqu’il existe un antécédent d’endométriose\n•\tAntécédents chirurgicaux : fréquente chez les femmes ayant subi une chirurgie gynécologique\n•\tMalformation vulvo-vaginale et cervicale favorisent le reflux tubaire.\n•\tSténose cervicale iatrogène (électrocoagulation, chirurgie)\n•\tune ménarche avant 11 ans, Cycle court, poly ménorrhée, dysménorrhée\n- Localisation : \n•\tLigament utérosacré, ovaires, cul-de-sac de Douglas, péritoine, ligament large, trompes,\n•\tParfois :\n.Foyers intra-péritonéaux : vessie, rectum, sigmoïde\n.Foyers extra-péritonéaux : col, vagin, cloison recto- vaginale, vulvaires\n.A distance : sein, foie, rate, poumon…",
+      "original_id": 27580,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776098.0282.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>L'endométriose externe : c’est la présence de cellules endométriales totalement en-dehors de l’utérus  (péritoine, trompes, ovaires, tube digestif, coupoles  diaphragmatiques, poumons, seins, paroi abdominale)\n-Touche environ 1 femme sur 10\n-Cet endomètre ectopique subit les mêmes variations  cycliques que celles de l’endomètre endocavitaire.\n-Elle est hormonodépendante : œstrogènes+++\n-La ménopause est un mode de guérison physiologique.\n- Les facteurs de risque : \n•\tÂge : ne survient jamais avant la puberté ni après la ménopause, pic de fréquence entre 35-45 ans\n•\tFréquente chez la race blanche\n•\tFacteur familial : plus fréquente dans une famille lorsqu’il existe un antécédent d’endométriose\n•\tAntécédents chirurgicaux : fréquente chez les femmes ayant subi une chirurgie gynécologique\n•\tMalformation vulvo-vaginale et cervicale favorisent le reflux tubaire.\n•\tSténose cervicale iatrogène (électrocoagulation, chirurgie)\n•\tune ménarche avant 11 ans, Cycle court, poly ménorrhée, dysménorrhée\n- Localisation : \n•\tLigament utérosacré, ovaires, cul-de-sac de Douglas, péritoine, ligament large, trompes,\n•\tParfois :\n.Foyers intra-péritonéaux : vessie, rectum, sigmoïde\n.Foyers extra-péritonéaux : col, vagin, cloison recto- vaginale, vulvaires\n.A distance : sein, foie, rate, poumon…</p>"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135682,
+          "text": "La dysménorrhée tardive",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135683,
+          "text": "l'infertilité",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135684,
+          "text": "la dyspareunie profonde",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135685,
+          "text": "la dyschésie ou défécation douloureuse",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135686,
+          "text": "les avortements à répétition",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Les manifestations cliniques de l'endométriose externe sont : (RF)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Les manifestations cliniques de l'endométriose externe sont : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.",
+      "original_id": 27582,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776454.9911.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose."
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135662,
+          "text": "C’est la localisation ectopique de la muqueuse utérine en dehors de l’utérus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135663,
+          "text": "Donne des endométriomes au niveau des ovaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135664,
+          "text": "survient dans 40% avant la puberté",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135665,
+          "text": "Fréquente chez la race blanche",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135666,
+          "text": "Le contexte familial est l’un des facteurs de risque",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Endometriose externe : RF",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Endometriose externe : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe : c’est la présence de cellules endométriales totalement en-dehors de l’utérus  (péritoine, trompes, ovaires, tube digestif, coupoles  diaphragmatiques, poumons, seins, paroi abdominale)\n-Touche environ 1 femme sur 10\n-Cet endomètre ectopique subit les mêmes variations  cycliques que celles de l’endomètre endocavitaire.\n-Elle est hormonodépendante : œstrogènes+++\n-La ménopause est un mode de guérison physiologique.\n- Les facteurs de risque : \n•\tÂge : ne survient jamais avant la puberté ni après la ménopause, pic de fréquence entre 35-45 ans\n•\tFréquente chez la race blanche\n•\tFacteur familial : plus fréquente dans une famille lorsqu’il existe un antécédent d’endométriose\n•\tAntécédents chirurgicaux : fréquente chez les femmes ayant subi une chirurgie gynécologique\n•\tMalformation vulvo-vaginale et cervicale favorisent le reflux tubaire.\n•\tSténose cervicale iatrogène (électrocoagulation, chirurgie)\n•\tune ménarche avant 11 ans, Cycle court, poly ménorrhée, dysménorrhée\n- Localisation : \n•\tLigament utérosacré, ovaires, cul-de-sac de Douglas, péritoine, ligament large, trompes,\n•\tParfois :\n.Foyers intra-péritonéaux : vessie, rectum, sigmoïde\n.Foyers extra-péritonéaux : col, vagin, cloison recto- vaginale, vulvaires\n.A distance : sein, foie, rate, poumon…",
+      "original_id": 27578,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776368.6868.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe : c’est la présence de cellules endométriales totalement en-dehors de l’utérus  (péritoine, trompes, ovaires, tube digestif, coupoles  diaphragmatiques, poumons, seins, paroi abdominale)\n-Touche environ 1 femme sur 10\n-Cet endomètre ectopique subit les mêmes variations  cycliques que celles de l’endomètre endocavitaire.\n-Elle est hormonodépendante : œstrogènes+++\n-La ménopause est un mode de guérison physiologique.\n- Les facteurs de risque : \n•\tÂge : ne survient jamais avant la puberté ni après la ménopause, pic de fréquence entre 35-45 ans\n•\tFréquente chez la race blanche\n•\tFacteur familial : plus fréquente dans une famille lorsqu’il existe un antécédent d’endométriose\n•\tAntécédents chirurgicaux : fréquente chez les femmes ayant subi une chirurgie gynécologique\n•\tMalformation vulvo-vaginale et cervicale favorisent le reflux tubaire.\n•\tSténose cervicale iatrogène (électrocoagulation, chirurgie)\n•\tune ménarche avant 11 ans, Cycle court, poly ménorrhée, dysménorrhée\n- Localisation : \n•\tLigament utérosacré, ovaires, cul-de-sac de Douglas, péritoine, ligament large, trompes,\n•\tParfois :\n.Foyers intra-péritonéaux : vessie, rectum, sigmoïde\n.Foyers extra-péritonéaux : col, vagin, cloison recto- vaginale, vulvaires\n.A distance : sein, foie, rate, poumon…"
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135697,
+          "text": "Des dyspareunies d'intromission",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135698,
+          "text": "Des dyspareunies profondes",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135699,
+          "text": "Des dyschèsies",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135700,
+          "text": "Des douleurs pelviennes chroniques",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135701,
+          "text": "Une dysurie",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Endométriose",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Une patiente de 28 ans, nullipare, sans antécédent médical, consulte pour une infertilité primaire associée à des dysménorrhées évoluant depuis l'adolescence mais d'intensité croissante. Quels symptômes associés pourraient vous orienter vers une endométriose profonde ? (1RF)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Une patiente de 28 ans, nullipare, sans antécédent médical, consulte pour une infertilité primaire associée à des dysménorrhées évoluant depuis l'adolescence mais d'intensité croissante. Quels symptômes associés pourraient vous orienter vers une endométriose profonde ? (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.\n\nRemarque : Une dyspareunie est dite superficielle (ou d'intromission ou orificielle) lorsque la douleur concerne la partie externe des organes génitaux féminins : la vulve, le clitoris ou la partie inférieure du vagin, et qu'elle survient dès le début de la pénétration, parfois même dès le moindre contact",
+      "original_id": 27585,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776542.6022.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.\n\nRemarque : Une dyspareunie est dite superficielle (ou d'intromission ou orificielle) lorsque la douleur concerne la partie externe des organes génitaux féminins : la vulve, le clitoris ou la partie inférieure du vagin, et qu'elle survient dès le début de la pénétration, parfois même dès le moindre contact"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135692,
+          "text": "1+2+3",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135693,
+          "text": "2+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135694,
+          "text": "1+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135695,
+          "text": "1+2+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135696,
+          "text": "E  2+3+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Endométriose",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Les particularités des douleurs pelviennes en cas d’endométriose sont : (Réponse juste)\n1 Douleurs cycliques.\n2 Douleurs de fin de règles.\n3 Dyspareunie profonde associée.\n4 Femme jeune (25-30 ans).\n5 Douleurs associées à des métrorragies",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Les particularités des douleurs pelviennes en cas d’endométriose sont : (Réponse juste)\n1 Douleurs cycliques.\n2 Douleurs de fin de règles.\n3 Dyspareunie profonde associée.\n4 Femme jeune (25-30 ans).\n5 Douleurs associées à des métrorragies",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.",
+      "original_id": 27584,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776590.8969.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose."
+    },
+    {
+      "id": 23,
+      "tags": [
+        "Rattrapage 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135702,
+          "text": "Béta-mimetitique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135703,
+          "text": "Estrogène seul",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135704,
+          "text": "Analogues de GnRh",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135705,
+          "text": "Estroprogestatifs",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 135706,
+          "text": "Castration",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - Endométriose",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Une endométriose génitale peut être traitée efficacement par : (Les RJ)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Une endométriose génitale peut être traitée efficacement par : (Les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le traitement de l'endométriose : Il a pour but de réduire les symptômes plus que de supprimer la maladie et de diminuer la survenue de  récidive ou de ralentir l'évolution de la maladie. Patiente asymptomatique = pas de traitement (On traite pas toutes les patientes) \n- Le but du traitement est de créer un climat hypo-oetrogénique→ atrophier les implants → sclérose cicatricielle\n-2 évènements vont conduire à la régression spontanée :\n>La grossesse\n>La ménopause ;\n-Moyens : \na)\tMédical : \n.Pilule Oestro-progestative minidosée : 1ère intention, Si  endométriose minime à expression\tuniquement menstruelle\n.AINS : dysménorrhée et Douleur pelvienne chronique +++\n.Progestatifs :\n>un  macroprogestatif en continu pendant 6mois, ou 20jours par  cycle\n>Dispositif intra-utérin\thormonal (DIU) lévonorgestrel,\n>Diénogest (visanne cp 2mg): indiqué en 2eme intention\n.Agoniste GnRh : trt de 2eme intention, pendant 6 MOIS ,  provoque castration médicale réversible (Enanton et  Décapeptyl)\nb)\tChirurgical : \n.soit par coelioscopie ou laparotomie,\n.Kystectomie\n.adésiolyse et traitement des implants péritonéaux et  ovariens par électro coagulation\n.Hystérectomie avec ou sans conservation des annexes\nIndication de la chirurgie :\n-Douleurs résistantes au traitement médical ou CI au traitement médical\n-kyste endométriosique compliqué «torsion, compression...»\n(Doit être Le plus conservateur possible «adhésiolyse, kystectomie»)",
+      "original_id": 27586,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776643.8155.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le traitement de l'endométriose : Il a pour but de réduire les symptômes plus que de supprimer la maladie et de diminuer la survenue de  récidive ou de ralentir l'évolution de la maladie. Patiente asymptomatique = pas de traitement (On traite pas toutes les patientes) \n- Le but du traitement est de créer un climat hypo-oetrogénique→ atrophier les implants → sclérose cicatricielle\n-2 évènements vont conduire à la régression spontanée :\n>La grossesse\n>La ménopause ;\n-Moyens : \na)\tMédical : \n.Pilule Oestro-progestative minidosée : 1ère intention, Si  endométriose minime à expression\tuniquement menstruelle\n.AINS : dysménorrhée et Douleur pelvienne chronique +++\n.Progestatifs :\n>un  macroprogestatif en continu pendant 6mois, ou 20jours par  cycle\n>Dispositif intra-utérin\thormonal (DIU) lévonorgestrel,\n>Diénogest (visanne cp 2mg): indiqué en 2eme intention\n.Agoniste GnRh : trt de 2eme intention, pendant 6 MOIS ,  provoque castration médicale réversible (Enanton et  Décapeptyl)\nb)\tChirurgical : \n.soit par coelioscopie ou laparotomie,\n.Kystectomie\n.adésiolyse et traitement des implants péritonéaux et  ovariens par électro coagulation\n.Hystérectomie avec ou sans conservation des annexes\nIndication de la chirurgie :\n-Douleurs résistantes au traitement médical ou CI au traitement médical\n-kyste endométriosique compliqué «torsion, compression...»\n(Doit être Le plus conservateur possible «adhésiolyse, kystectomie»)"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "Résidanat Alger 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135716,
+          "text": "Métrorragie",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135717,
+          "text": "Dyspareunie",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135718,
+          "text": "Syndrome prémenstruel",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135719,
+          "text": "Dysménorrhée",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135720,
+          "text": "Douleurs chroniques",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Endométriose",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "Une endométriose peut être évoquée devant les signes suivants : (Cochez la réponse fausse)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "Une endométriose peut être évoquée devant les signes suivants : (Cochez la réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose.",
+      "original_id": 27589,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693776888.0841.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'endométriose externe se manifeste par : \n~La douleur : symptôme le plus fréquent et le plus invalidant\n-La dysménorrhée est une douleur survenant pendant et en  fin de règles où elle s'aggrave progressivement,\n-La dyspareunie est une douleur survenant lors des rapports  sexuels, habituellement située au fond du vagin et en  arrière, et majorée juste avant les règles\n-Les douleurs chroniques atteignent aussi bien le petit bassin  que la cavité abdominale ou la région lombaire. Ces  douleurs sont augmentées autour de l'ovulation et au cours  des règles.\n-défécation douloureuse, En période de règles, le simple fait  d'aller à la selle majore les douleurs.\n-dysurie. En période de règles, il devient douloureux d'aller  uriner.\n~Hémorragies : Moins fréquente que dans l’adénomyose. saignement provoqué par un rapport sexuel si  localisation cervicale, Rectorragie si localisation digestive, Hématurie cyclique si localisation urinaire. \n~Infertilité : 85% d’infertilité si localisation tubaire et 40% si localisation péritonéale, peut être primaire ou secondaire\n~Toute symptomatologie fonctionnelle rythmée par les règles doit évoquer l’endométriose."
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135712,
+          "text": "Une dysménorrhée tardive",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135713,
+          "text": "Des ménorragies douloureuses",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135714,
+          "text": "Une douleur à la défécation",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135715,
+          "text": "Une augmentation du volume utérin",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - Endométriose",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 876,
+        "native_case_id": null
+      },
+      "question": "L'adénomyose peut entraîner : (1RF)",
+      "course_id": 876,
+      "has_media": true,
+      "statement": "L'adénomyose peut entraîner : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle. Peut se manifester par : ménorragies, douleurs  pelviennes, des dysménorrhées, des dyspareunies  profondes, infertilité secondaire",
+      "original_id": 27588,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1693777193.3291.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L’endométriose ou adénomyose  est la présence de cellules  endométriales au niveau du  muscle utérin (myomètre). L'endomètre pénètre le  myomètre par des diverticules  qui s’enfoncent au delà de  2.5mm dans l’épaisseur du  muscle. Peut se manifester par : ménorragies, douleurs  pelviennes, des dysménorrhées, des dyspareunies  profondes, infertilité secondaire"
+    }
+  ]
+}

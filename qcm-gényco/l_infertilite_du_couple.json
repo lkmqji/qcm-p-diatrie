@@ -1,0 +1,2149 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:17.304Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "L’infertilité du couple",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178013941_0fkdr6e",
+    "questions_count": 31
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332219,
+          "text": "1+2+3+4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332220,
+          "text": "1+2+3+5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332221,
+          "text": "1+2+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332222,
+          "text": "3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332223,
+          "text": "1+2+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Un couple consulte pour infertilité depuis 3 ans. Le spermogramme retrouve une oligo-asthéno-tératozoospermie sévère. (Cocher la réponse juste)\na. Une consultation spécialisée en andrologie est indiquée.\nb. Un bilan hormonal masculin peut être nécessaire.\nc. Une ICSI peut être discutée.\nd. Une insémination intra-utérine est systématiquement la meilleure option.\ne. La recherche de causes potentiellement corrigibles est importante.",
+      "course_id": 879,
+      "has_media": true,
+      "statement": "Un couple consulte pour infertilité depuis 3 ans. Le spermogramme retrouve une oligo-asthéno-tératozoospermie sévère. (Cocher la réponse juste)\na. Une consultation spécialisée en andrologie est indiquée.\nb. Un bilan hormonal masculin peut être nécessaire.\nc. Une ICSI peut être discutée.\nd. Une insémination intra-utérine est systématiquement la meilleure option.\ne. La recherche de causes potentiellement corrigibles est importante.",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178013941_0fkdr6e/session_1792178013941_0fkdr6e_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "1. vrai, car une oligo-asthéno-tératozoospermie (OATS) sévère exige une évaluation spécialisée en andrologie/urologie pour préciser l'étiologie et éliminer une pathologie sous-jacente.2. vrai, car le bilan hormonal masculin (dosages de la FSH, LH et de la testostéronémie) est nécessaire devant toute altération sévère du spermogramme afin de différencier une atteinte ovarienne/testiculaire périphérique (sécrétoire hypergonadotrope) d'une atteinte centrale (hypogonadotrope).3. vrai, car la technique de Procréation Médicalement Assistée (PMA) de choix en cas d'OATS sévère est l'ICSI (injection intracytoplasmique de spermatozoïde), qui permet d'obtenir une fécondation même avec un très faible nombre de spermatozoïdes normaux.4. faux, car l'insémination intra-utérine (IIU) nécessite un nombre minimal de spermatozoïdes mobiles et normaux après préparation (test de migration-survie > 1 million de spermatozoïdes inséminables) ; elle est inefficace et contre-indiquée en cas d'OATS sévère.5. vrai, car la recherche et le traitement de causes potentiellement corrigibles (cure de varicocèle, traitement d'une infection urogénitale, éviction des toxiques ou de l'exposition thermique) peuvent restaurer la spermatogenèse ou améliorer les paramètres avant une prise en charge en PMA. Supposition utile :  Devant une OATS sévère (concentration < 5 millions/mL), l'exploration génétique est systématique et comprend la réalisation d'un caryotype sanguin (à la recherche notamment d'un syndrome de Klinefelter 47,XXY) ainsi que la recherche de microdélétions du chromosome Y (région AZF). En cas d'azoospermie obstructive par agénésie bilatérale des canaux déférents, la recherche de mutations du gène CFTR (mucoviscidose) doit être réalisée chez les deux membres du couple avant toute tentative de PMA.",
+      "original_id": 68044,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">1. vrai,</strong> car une oligo-asthéno-tératozoospermie (OATS) sévère exige une évaluation spécialisée en andrologie/urologie pour préciser l'étiologie et éliminer une pathologie sous-jacente.</p><p><strong style=\"color: rgb(31, 174, 91);\">2. vrai,</strong> car le bilan hormonal masculin (dosages de la FSH, LH et de la testostéronémie) est nécessaire devant toute altération sévère du spermogramme afin de différencier une atteinte ovarienne/testiculaire périphérique (sécrétoire hypergonadotrope) d'une atteinte centrale (hypogonadotrope).</p><p><strong style=\"color: rgb(31, 174, 91);\">3. vrai,</strong> car la technique de Procréation Médicalement Assistée (PMA) de choix en cas d'OATS sévère est l'<strong>ICSI</strong> (injection intracytoplasmique de spermatozoïde), qui permet d'obtenir une fécondation même avec un très faible nombre de spermatozoïdes normaux.</p><p><strong style=\"color: rgb(229, 72, 58);\">4. faux,</strong> car l'insémination intra-utérine (IIU) nécessite un nombre minimal de spermatozoïdes mobiles et normaux après préparation (test de migration-survie &gt; 1 million de spermatozoïdes inséminables) ; elle est inefficace et contre-indiquée en cas d'OATS sévère.</p><p><strong style=\"color: rgb(31, 174, 91);\">5. vrai,</strong> car la recherche et le traitement de causes potentiellement corrigibles (cure de varicocèle, traitement d'une infection urogénitale, éviction des toxiques ou de l'exposition thermique) peuvent restaurer la spermatogenèse ou améliorer les paramètres avant une prise en charge en PMA.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"> </span><strong style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178013941_0fkdr6e/session_1792178013941_0fkdr6e_q_1_0_img_0.webp\"> Devant une OATS sévère (concentration &lt; 5 millions/mL), l'exploration génétique est systématique et comprend la réalisation d'un </strong><span style=\"color: rgb(124, 58, 237);\">caryotype sanguin</span><strong style=\"color: rgb(124, 58, 237);\"> (à la recherche notamment d'un syndrome de Klinefelter 47,XXY) ainsi que la recherche de </strong><span style=\"color: rgb(124, 58, 237);\">microdélétions du chromosome Y</span><strong style=\"color: rgb(124, 58, 237);\"> (région AZF). En cas d'azoospermie obstructive par agénésie bilatérale des canaux déférents, la recherche de mutations du gène </strong><span style=\"color: rgb(124, 58, 237);\">CFTR (mucoviscidose) doit être réalisée chez les deux membres du couple avant toute tentative de PMA.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313306,
+          "text": "(a+b+c+d+e)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313307,
+          "text": "(b+c+d+e)",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 313308,
+          "text": "(b+c+d)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 313309,
+          "text": "(b+c)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313310,
+          "text": "(c)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "les examens complémentaires de première intention dans un couple consultant pour infertilité primaire de 3 ans, femme 30 ans bien réglée tabagique, homme 33 ans ANTCD cryptochidie unilatrale sont (RJ)\na. Caryotype pour l'homme\nb. hysterosalpingographie\nc. spermogramme\nd. échographie testiculaire\ne. bilan hormonal",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "les examens complémentaires de première intention dans un couple consultant pour infertilité primaire de 3 ans, femme 30 ans bien réglée tabagique, homme 33 ans ANTCD cryptochidie unilatrale sont (RJ)\na. Caryotype pour l'homme\nb. hysterosalpingographie\nc. spermogramme\nd. échographie testiculaire\ne. bilan hormonal",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "a-Faux.Le caryotype n’est pas systématique en première intention.Il est indiqué dans des cas particuliers :Azoospermie sévère ou non obstructiveAntécédents familiaux de maladies génétiquesRetard pubertaire, hypogonadismeb-VraiDans une infertilité primaire de 3 ans, l’HSG est systématique pour :Rechercher une obstruction tubaire (séquelle infectieuse, endométriose…).Évaluer la cavité utérine (synéchies, malformation, polype).c-VraiLe spermogramme est le premier examen à faire chez l’homme (simple, non invasif).-->Antécédent de cryptorchidie (même unilatérale) peut altérer la spermatogenèse (oligo-asthéno-tératospermie).d-VraiL’échographie testiculaire est indiquée pour :Mesurer le volume testiculaire.Rechercher une microlithiase (risque de cancer).Apprécier la structure testiculaire.e-VraiChez la femme : FSH, LH, E2, prolactine, TSH, AMH (évaluation réserve ovarienne, cycles réguliers n’exclut pas un syndrome d’ovaires micropolykystiques ou une insuffisance ovarienne).",
+      "original_id": 64154,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">a-Faux.</strong></p><p>Le caryotype n’est pas systématique en première intention.</p><p>Il est indiqué dans des cas particuliers :</p><ul><li><strong>Azoospermie</strong> sévère ou non obstructive</li><li>Antécédents familiaux de <strong>maladies génétiques</strong></li><li><strong>Retard pubertaire, hypogonadisme</strong></li></ul><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">b-Vrai</strong></p><p>Dans une <strong>infertilité primaire de 3 ans,</strong> l’HSG est systématique pour :</p><ul><li>Rechercher une obstruction tubaire (séquelle infectieuse, endométriose…).</li><li>Évaluer la cavité utérine (synéchies, malformation, polype).</li></ul><p><br></p><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">c-Vrai</strong></p><p>Le <strong>spermogramme</strong> est le premier examen à faire chez l’homme (simple, non invasif).</p><p>--&gt;Antécédent de cryptorchidie (même unilatérale) peut altérer la spermatogenèse (oligo-asthéno-tératospermie).</p><p><br></p><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">d-Vrai</strong></p><p>L’échographie testiculaire est indiquée pour :</p><ul><li>Mesurer le<strong> volume testiculaire</strong>.</li><li>Rechercher une <strong>microlithiase</strong> (risque de cancer).</li><li><strong>Apprécier la structure testiculaire</strong>.</li></ul><p><br></p><p><strong style=\"color: rgb(0, 138, 0); background-color: rgb(204, 232, 204);\">e-Vrai</strong></p><p>Chez la femme : FSH, LH, E2, prolactine, TSH, AMH (évaluation réserve ovarienne, cycles réguliers n’exclut pas un syndrome d’ovaires micropolykystiques ou une insuffisance ovarienne).</p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305819,
+          "text": "A+b+c+d+e",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 305820,
+          "text": "A+b+c+d",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305821,
+          "text": "A+c+d",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305822,
+          "text": "B+c+d+e",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305823,
+          "text": "B+c+d",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "En cas d'infertilité associée à une hyperandrogénie, il est utile de demander (RJ)\nA. Une échographie pelvienne endovaginale\nB.Un dosage de TSH\nC.Un dosage de 17-OHP\nD. Un dosage de testostérone\nE.Un dosage de prolactine",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "En cas d'infertilité associée à une hyperandrogénie, il est utile de demander (RJ)\nA. Une échographie pelvienne endovaginale\nB.Un dosage de TSH\nC.Un dosage de 17-OHP\nD. Un dosage de testostérone\nE.Un dosage de prolactine",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est A (a+b+c+d+e). Devant une infertilité avec signes d'excès d'androgènes (évoquant un SOPK ou une cause surrénalienne), le bilan de première intention inclut :• Échographie pelvienne (recherche de l'aspect de dystrophie ovarienne). • Dosage de Testostérone (confirmer l'hyperandrogénie).• Dosage de 17-OHP (éliminer une hyperplasie congénitale des surrénales). • Dosage de TSH et Prolactine (diagnostics différentiels fréquents des troubles du cycle et de l'infertilité). ",
+      "original_id": 62573,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est A (a+b+c+d+e).</strong></p><p>&nbsp;Devant une infertilité avec signes d'excès d'androgènes (évoquant un SOPK ou une cause surrénalienne), le bilan de première intention inclut :</p><p>• Échographie pelvienne (recherche de l'aspect de dystrophie ovarienne).&nbsp;</p><p>• Dosage de Testostérone (confirmer l'hyperandrogénie).</p><p>• Dosage de 17-OHP (éliminer une hyperplasie congénitale des surrénales).&nbsp;</p><p>• Dosage de TSH et Prolactine (diagnostics différentiels fréquents des troubles du cycle et de l'infertilité).&nbsp;</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305814,
+          "text": "En cas de Raccourcissement du cycle menstruel",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305815,
+          "text": "En cas d'antécédents de chimiothérapie",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305816,
+          "text": "En cas de prise en charge en AMP",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305817,
+          "text": "En cas d'antécédents familiaux de ménopause précoce",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 305818,
+          "text": "Afin de prédire les chances de grossesse en spontané ou après AMP",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Un bilan de la réserve ovarienne est indiqué (RF)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Un bilan de la réserve ovarienne est indiqué (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse fausse est E : Les tests de réserve ovarienne (FSH, AMH, compte des follicules antraux) sont utiles pour prédire la réponse à la stimulation en AMP, mais ils sont de mauvais prédicteurs des chances de grossesse spontanée Les autres propositions sont vraies car : Le bilan est indiqué en cas de cycles courts < 26 j (A), d'antécédents de chimiothérapie (B), de prise en charge en AMP (C) ou d'antécédents familiaux de ménopause précoce (D).",
+      "original_id": 62572,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse fausse est E</strong> : Les tests de réserve ovarienne (FSH, AMH, compte des follicules antraux) sont utiles pour prédire la réponse à la stimulation en AMP, </p><p>mais ils sont de mauvais prédicteurs des chances de grossesse spontanée&nbsp;</p><p>Les autres propositions sont vraies car : </p><p>Le bilan est indiqué en cas de cycles courts &lt; 26 j (A), d'antécédents de chimiothérapie (B), de prise en charge en AMP (C) ou d'antécédents familiaux de ménopause précoce (D).</p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P3 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251551,
+          "text": "Un hydrosalpinx",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251552,
+          "text": "Une obstruction tubaire proximale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 251553,
+          "text": "Des synéchies",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 251554,
+          "text": "Un petit kyste ovarien simple",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 251555,
+          "text": "Un utérus malformé",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Dans le cadre d'une infertilité, une hystérosalpingographie peut révéler (RF)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Dans le cadre d'une infertilité, une hystérosalpingographie peut révéler (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 50830,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": "6.1",
+      "tags": [
+        "Résidanat Alger 2022"
+      ],
+      "case_id": 6,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135970,
+          "text": "1+2+3+4+5",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135971,
+          "text": " 1+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135972,
+          "text": "2+4+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135973,
+          "text": "3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135974,
+          "text": " 2+3",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 364
+      },
+      "question": "Le médecin commence par l'interrogatoire à la recherche de: Cocher la réponse juste\n\n1 L'âge maternel et la durée de l'infertilité\n2 Date de mariage et le type de cohabitation\n3 Notion de chirurgie chez la femme\n4 La profession du mari\n5 Trouble de cycle chez madame",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le médecin commence par l'interrogatoire à la recherche de: Cocher la réponse juste\n\n1 L'âge maternel et la durée de l'infertilité\n2 Date de mariage et le type de cohabitation\n3 Notion de chirurgie chez la femme\n4 La profession du mari\n5 Trouble de cycle chez madame",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : L'interrogatoire recherche, \n-L'âge maternel et la durée de l'infertilité \n-Date de mariage et le type de cohabitation \n-Notion de chirurgie chez la femme (appendicectomie) \n-La profession du mari \n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\n\nRéponse 02 : La première étape est : \na/- Examen clinique du couple\nb/- Bilan de première intention qui comporte :\nLe bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \n\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \n\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\n\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\n\nIndications : \n> Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\n> Altérations modérées du sperme (oligospermie/asthénospermie).",
+      "original_id": 27640,
+      "clinical_case": "Un couple consulte pour désir de grossesse, sur une infertilité",
+      "display_title": "Question 6 - Question 1",
+      "question_year": 2022,
+      "native_case_id": 364,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : L'interrogatoire recherche, \r\n-L'âge maternel et la durée de l'infertilité \r\n-Date de mariage et le type de cohabitation \r\n-Notion de chirurgie chez la femme (appendicectomie) \r\n-La profession du mari \r\n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\r\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\r\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\r\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\r\n\r\nRéponse 02 : La première étape est : \r\na/- Examen clinique du couple\r\nb/- Bilan de première intention qui comporte :\r\nLe bilan d'infertilité du couple de première intention comporte : \r\n-Courbe ménothérmique\r\n- Échographie pelvienne (par voie endovaginale si possible)\r\n-Bilan hormonal de première intention\r\n-Sérologies, Bilan pré conceptionnel,\r\n-Spermogramme, spermocytogramme \r\n- Test post-coïtal (ou test de Hühner) \r\n- Hystérosalpingographie\r\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \r\n\r\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \r\n\r\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\r\n\r\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\r\n- Contournant l'obstacle cervical\r\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\r\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\r\n\r\nIndications : \r\n&gt; Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\r\n&gt; Altérations modérées du sperme (oligospermie/asthénospermie).</p>"
+    },
+    {
+      "id": "6.2",
+      "tags": [
+        "Résidanat Alger 2022"
+      ],
+      "case_id": 6,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135975,
+          "text": " 1+2+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135976,
+          "text": " 1+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135977,
+          "text": "1+2+3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 135978,
+          "text": "1",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 364
+      },
+      "question": "Quelle est la première étape diagnostique à faire : Cocher la réponse juste\n\n1 Examen clinique de monsieur et madame\n2 Demander une hystérosalpingographie chez madame\n3 Demander un spermogramme chez monsieur\n4 Faire une échographie chez monsieur et madame\n5 Faire une cœlioscopie chez madame",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Quelle est la première étape diagnostique à faire : Cocher la réponse juste\n\n1 Examen clinique de monsieur et madame\n2 Demander une hystérosalpingographie chez madame\n3 Demander un spermogramme chez monsieur\n4 Faire une échographie chez monsieur et madame\n5 Faire une cœlioscopie chez madame",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : L'interrogatoire recherche, \n-L'âge maternel et la durée de l'infertilité \n-Date de mariage et le type de cohabitation \n-Notion de chirurgie chez la femme (appendicectomie) \n-La profession du mari \n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\n\nRéponse 02 : La première étape est : \na/- Examen clinique du couple\nb/- Bilan de première intention qui comporte :\nLe bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \n\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \n\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\n\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\n\nIndications : \n> Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\n> Altérations modérées du sperme (oligospermie/asthénospermie).",
+      "original_id": 27641,
+      "clinical_case": "Un couple consulte pour désir de grossesse, sur une infertilité",
+      "display_title": "Question 6 - Question 2",
+      "question_year": 2022,
+      "native_case_id": 364,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : L'interrogatoire recherche, \r\n-L'âge maternel et la durée de l'infertilité \r\n-Date de mariage et le type de cohabitation \r\n-Notion de chirurgie chez la femme (appendicectomie) \r\n-La profession du mari \r\n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\r\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\r\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\r\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\r\n\r\nRéponse 02 : La première étape est : \r\na/- Examen clinique du couple\r\nb/- Bilan de première intention qui comporte :\r\nLe bilan d'infertilité du couple de première intention comporte : \r\n-Courbe ménothérmique\r\n- Échographie pelvienne (par voie endovaginale si possible)\r\n-Bilan hormonal de première intention\r\n-Sérologies, Bilan pré conceptionnel,\r\n-Spermogramme, spermocytogramme \r\n- Test post-coïtal (ou test de Hühner) \r\n- Hystérosalpingographie\r\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \r\n\r\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \r\n\r\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\r\n\r\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\r\n- Contournant l'obstacle cervical\r\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\r\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\r\n\r\nIndications : \r\n&gt; Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\r\n&gt; Altérations modérées du sperme (oligospermie/asthénospermie).</p>"
+    },
+    {
+      "id": "6.3",
+      "tags": [
+        "Résidanat Alger 2022"
+      ],
+      "case_id": 6,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135979,
+          "text": "3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135980,
+          "text": "3+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135981,
+          "text": " 1+2+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135982,
+          "text": " 1+2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135983,
+          "text": "2+3",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 364
+      },
+      "question": "Le bilan hormonal de la femme revient comme suivant: FSH<2 LH<2 Estradiol= 50pg\n- Quels examens demandez-vous : Cocher la réponse juste\n\n1 Scanner Abdominal\n2 IRM de la selle turcique\n3 Taux de prolactine sanguine\n4 Test au GnRh\n5 Sérologie chlamydia et mycoplasme",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le bilan hormonal de la femme revient comme suivant: FSH<2 LH<2 Estradiol= 50pg\n- Quels examens demandez-vous : Cocher la réponse juste\n\n1 Scanner Abdominal\n2 IRM de la selle turcique\n3 Taux de prolactine sanguine\n4 Test au GnRh\n5 Sérologie chlamydia et mycoplasme",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : L'interrogatoire recherche, \n-L'âge maternel et la durée de l'infertilité \n-Date de mariage et le type de cohabitation \n-Notion de chirurgie chez la femme (appendicectomie) \n-La profession du mari \n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\n\nRéponse 02 : La première étape est : \na/- Examen clinique du couple\nb/- Bilan de première intention qui comporte :\nLe bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \n\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \n\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\n\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\n\nIndications : \n> Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\n> Altérations modérées du sperme (oligospermie/asthénospermie).",
+      "original_id": 27642,
+      "clinical_case": "Un couple consulte pour désir de grossesse, sur une infertilité",
+      "display_title": "Question 6 - Question 3",
+      "question_year": 2022,
+      "native_case_id": 364,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : L'interrogatoire recherche, \r\n-L'âge maternel et la durée de l'infertilité \r\n-Date de mariage et le type de cohabitation \r\n-Notion de chirurgie chez la femme (appendicectomie) \r\n-La profession du mari \r\n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\r\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\r\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\r\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\r\n\r\nRéponse 02 : La première étape est : \r\na/- Examen clinique du couple\r\nb/- Bilan de première intention qui comporte :\r\nLe bilan d'infertilité du couple de première intention comporte : \r\n-Courbe ménothérmique\r\n- Échographie pelvienne (par voie endovaginale si possible)\r\n-Bilan hormonal de première intention\r\n-Sérologies, Bilan pré conceptionnel,\r\n-Spermogramme, spermocytogramme \r\n- Test post-coïtal (ou test de Hühner) \r\n- Hystérosalpingographie\r\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \r\n\r\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \r\n\r\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\r\n\r\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\r\n- Contournant l'obstacle cervical\r\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\r\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\r\n\r\nIndications : \r\n&gt; Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\r\n&gt; Altérations modérées du sperme (oligospermie/asthénospermie).</p>"
+    },
+    {
+      "id": "6.4",
+      "tags": [
+        "Résidanat Alger 2022"
+      ],
+      "case_id": 6,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135984,
+          "text": "2+3+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135985,
+          "text": "1+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135986,
+          "text": "3+4+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135987,
+          "text": " 1+2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135988,
+          "text": "1+2+3+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 364
+      },
+      "question": "Le taux de prolactine revient à 80ng/ml, que recherchez-vous? Cocher la réponse juste\n\n1 Une insuffisance rénale\n2 Une hypothyroïdie\n3 Un adénome hypophysaire\n4 Une notion de prise en charge médicamenteuse\n5 Un diabète",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le taux de prolactine revient à 80ng/ml, que recherchez-vous? Cocher la réponse juste\n\n1 Une insuffisance rénale\n2 Une hypothyroïdie\n3 Un adénome hypophysaire\n4 Une notion de prise en charge médicamenteuse\n5 Un diabète",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : L'interrogatoire recherche, \n-L'âge maternel et la durée de l'infertilité \n-Date de mariage et le type de cohabitation \n-Notion de chirurgie chez la femme (appendicectomie) \n-La profession du mari \n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\n\nRéponse 02 : La première étape est : \na/- Examen clinique du couple\nb/- Bilan de première intention qui comporte :\nLe bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \n\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \n\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\n\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\n\nIndications : \n> Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\n> Altérations modérées du sperme (oligospermie/asthénospermie).",
+      "original_id": 27643,
+      "clinical_case": "Un couple consulte pour désir de grossesse, sur une infertilité",
+      "display_title": "Question 6 - Question 4",
+      "question_year": 2022,
+      "native_case_id": 364,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : L'interrogatoire recherche, \r\n-L'âge maternel et la durée de l'infertilité \r\n-Date de mariage et le type de cohabitation \r\n-Notion de chirurgie chez la femme (appendicectomie) \r\n-La profession du mari \r\n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\r\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\r\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\r\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\r\n\r\nRéponse 02 : La première étape est : \r\na/- Examen clinique du couple\r\nb/- Bilan de première intention qui comporte :\r\nLe bilan d'infertilité du couple de première intention comporte : \r\n-Courbe ménothérmique\r\n- Échographie pelvienne (par voie endovaginale si possible)\r\n-Bilan hormonal de première intention\r\n-Sérologies, Bilan pré conceptionnel,\r\n-Spermogramme, spermocytogramme \r\n- Test post-coïtal (ou test de Hühner) \r\n- Hystérosalpingographie\r\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \r\n\r\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \r\n\r\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\r\n\r\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\r\n- Contournant l'obstacle cervical\r\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\r\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\r\n\r\nIndications : \r\n&gt; Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\r\n&gt; Altérations modérées du sperme (oligospermie/asthénospermie).</p>"
+    },
+    {
+      "id": "6.5",
+      "tags": [
+        "Résidanat Alger 2022"
+      ],
+      "case_id": 6,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135989,
+          "text": "Une ICSI",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135990,
+          "text": "Une vitaminothérapie",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135991,
+          "text": " Une Chirurgie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135992,
+          "text": "Un traitement par gonadotrophines",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135993,
+          "text": "Une insémination artificielle",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2022"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 364
+      },
+      "question": "Chez le mari le spermogramme retrouve une térato-asthéno spermie, que préconisez vous en première intention? Cocher la réponse juste",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Chez le mari le spermogramme retrouve une térato-asthéno spermie, que préconisez vous en première intention? Cocher la réponse juste",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : L'interrogatoire recherche, \n-L'âge maternel et la durée de l'infertilité \n-Date de mariage et le type de cohabitation \n-Notion de chirurgie chez la femme (appendicectomie) \n-La profession du mari \n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\n\nRéponse 02 : La première étape est : \na/- Examen clinique du couple\nb/- Bilan de première intention qui comporte :\nLe bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \n\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \n\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\n\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\n\nIndications : \n> Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\n> Altérations modérées du sperme (oligospermie/asthénospermie).",
+      "original_id": 27644,
+      "clinical_case": "Un couple consulte pour désir de grossesse, sur une infertilité",
+      "display_title": "Question 6 - Question 5",
+      "question_year": 2022,
+      "native_case_id": 364,
+      "is_cas_clinique": true,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : L'interrogatoire recherche, \r\n-L'âge maternel et la durée de l'infertilité \r\n-Date de mariage et le type de cohabitation \r\n-Notion de chirurgie chez la femme (appendicectomie) \r\n-La profession du mari \r\n-Trouble de cycle chez madame (Antécédents gynécologiques : ménarchie, régularité ou troubles du cycle, dysménorrhée, dyspareunie, gestité (IVG, FCS, GEU ... ), parité, infertilité primaire ou secondaire, endométriose. ATCD d'IST, de salpingite)\r\n-Mode de vie : quantification d'un éventuel tabagisme (qui diminue les chances de grossesse spontanée et en AMP), alcool, toxiques.\r\n-Antécédents médicaux pouvant retentir sur une grossesse ultérieure (exemple : diabète, lupus, syndrome des anticorps anti-phospholipides)\r\n-Antécédents génitaux : ectopie testiculaire / cryptorchidie, torsion ou traumatisme testiculaire, malformations, infections {1ST, oreillons), chimio-radiothérapie ...\r\n\r\nRéponse 02 : La première étape est : \r\na/- Examen clinique du couple\r\nb/- Bilan de première intention qui comporte :\r\nLe bilan d'infertilité du couple de première intention comporte : \r\n-Courbe ménothérmique\r\n- Échographie pelvienne (par voie endovaginale si possible)\r\n-Bilan hormonal de première intention\r\n-Sérologies, Bilan pré conceptionnel,\r\n-Spermogramme, spermocytogramme \r\n- Test post-coïtal (ou test de Hühner) \r\n- Hystérosalpingographie\r\n(La réponse juste : A ; L'hystérosalpingographie est un examen invasive qui doit être réalisée après une échographie) \r\n\r\nRéponse 03 : Aucune donnée clinique dans ce cas clinique nous fait suspecter un adénome à prolactine. Mais Le bilan hormonal montre un taux de LH et de FSH bas qui peut résulter d'un freinage par une hyperprolactinémie donc c'est l'association la plus concordante (réponse E) :) \r\n\r\nRéponse 04 : Devant une hyperprolactinémie on évoque soit : un adénome hypophysaire où une hypothyroïdie (qui peut causer une hyperprolactinémie). La prise en charge dans les deux cas est médicamenteuse\r\n\r\nRéponse 05 : Insémination intra-utérine : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine dans le but de favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\r\n- Contournant l'obstacle cervical\r\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés.\r\n(La preuve de la perméabilité tubaire est nécessaire avant de réaliser une IIU)\r\n\r\nIndications : \r\n&gt; Altérations de la glaire cervicale +++ par exemple en cas d'antécédent de conisation très haute. C'est en effet le col utérin qui sécrète la glaire cervicale, indispensable à une bonne migration des spermatozoïdes jusque dans la cavité utérine.\r\n&gt; Altérations modérées du sperme (oligospermie/asthénospermie).</p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P4 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135945,
+          "text": "Apprécié l’endomètre",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135946,
+          "text": "Rechercher des malformations utérines",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135947,
+          "text": "Explorer les ovaires",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135948,
+          "text": "Explorer les trompes",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 135949,
+          "text": "Explorer le myomètre",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Intérêt de l’échographie dans l’exploration du couple fertile : RF",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Intérêt de l’échographie dans l’exploration du couple fertile : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Échographie pelvienne par voie endovaginale +/- complétée d'une instillation intra-utérine de sérum physiologique (hystérosonographie) : Fait partie du bilan de première intention à la rechercher de : kystes ovariens, malformation utérine, explorer l'endomètre et le myomètre. Le compte du nombre des petits follicules antraux (2-5 mm) présents dans les ovaires à J2-J3 du cycle est le reflet de la réserve ovarienne folliculaire",
+      "original_id": 27635,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Échographie pelvienne par voie endovaginale +/- complétée d'une instillation intra-utérine de sérum physiologique (hystérosonographie) : Fait partie du bilan de première intention à la rechercher de : kystes ovariens, malformation utérine, explorer l'endomètre et le myomètre. Le compte du nombre des petits follicules antraux (2-5 mm) présents dans les ovaires à J2-J3 du cycle est le reflet de la réserve ovarienne folliculaire"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "P4 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135955,
+          "text": "L’infertilité tubaire",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135956,
+          "text": "L’infertilité inexpliquée",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135957,
+          "text": "Anomalie de spermogramme",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135958,
+          "text": "Troubles de l’ovulation",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135959,
+          "text": "Infection sexuellement transmissible",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "L’IAC est indiqué dans : RF",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "L’IAC est indiqué dans : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'insémination artificielle intra-utérine avec sperme du conjoint (IAC) ou (IIU) : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine\nBUT : favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés\n(La preuve de la perméabilité tubaire est\nnécessaire avant de réaliser une IIU)\nIndications : \n- Altération de la glaire cervicale\n- Altération modérée du sperme\n- Infection sexuellement transmissible\n- Troubles de l'ovulation",
+      "original_id": 27637,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "L'insémination artificielle intra-utérine avec sperme du conjoint (IAC) ou (IIU) : C'est l'insémination d'une préparation de spermatozoïdes dans la cavité utérine\nBUT : favoriser la rencontre spermatozoïdes-ovocyte dans les voies génitales féminines en :\n- Contournant l'obstacle cervical\n- Synchronisant et augmentant le nombre de spermatozoïdes mobiles à proximité du site de fécondation par IIU de spermatozoïdes préparés\n(La preuve de la perméabilité tubaire est\nnécessaire avant de réaliser une IIU)\nIndications : \n- Altération de la glaire cervicale\n- Altération modérée du sperme\n- Infection sexuellement transmissible\n- Troubles de l'ovulation"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P3 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135950,
+          "text": "Courbe ménothermique, échographie pelvienne, bilan hormonal, spermogramme, test de Huhner, HSG",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135951,
+          "text": "Echographie pelvienne, courbe ménothermique, bilan hormonal, HSG, test de Huhner, spermogramme",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135952,
+          "text": "Courbe ménothermique, spermogramme, bilan hormonal, test Huhner, échographie pelvienne, HSG",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135953,
+          "text": "Echographie pelvienne, courbe ménothermique, bilan hormonal, spermogramme, HSG, test de Huhner",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135954,
+          "text": "Echographie pelvienne, courbe ménothermique, spermogramme, bilan hormonal, test de Huhner, HSG",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Dans le cadre de l’exploration d’un couple infertile on demande (du moins invasif au plus invasif) : RJ",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Dans le cadre de l’exploration d’un couple infertile on demande (du moins invasif au plus invasif) : RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie",
+      "original_id": 27636,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Le bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135940,
+          "text": "2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135941,
+          "text": "1-2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135942,
+          "text": "1-2-3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135943,
+          "text": "3-4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135944,
+          "text": "3-5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "pour évaluer la réserve ovarienne chez une patiente âgée de 43 ans, infertile, consultant pour désire de grossesse, vous demandez : la RJ\n\n1 Une hystérosalpingographie\n2 Une coelioscopie diagnostique\n3 Une échographie ovarienne endovaginale à j 3 du cycle\n4 Un dosage de FSH/LH/OESTRADIOL/PRL à j3 du cycle\n5 Un dosage de l’Anti-Mullérienne hormone (AMH)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "pour évaluer la réserve ovarienne chez une patiente âgée de 43 ans, infertile, consultant pour désire de grossesse, vous demandez : la RJ\n\n1 Une hystérosalpingographie\n2 Une coelioscopie diagnostique\n3 Une échographie ovarienne endovaginale à j 3 du cycle\n4 Un dosage de FSH/LH/OESTRADIOL/PRL à j3 du cycle\n5 Un dosage de l’Anti-Mullérienne hormone (AMH)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'évaluation de la réserve ovarienne est réalisée par : \n- Une échographie ovarienne endovaginale à j 3 du cycle\n- Un dosage de l’Anti-Mullérienne hormone (AMH)",
+      "original_id": 27634,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "L'évaluation de la réserve ovarienne est réalisée par : \n- Une échographie ovarienne endovaginale à j 3 du cycle\n- Un dosage de l’Anti-Mullérienne hormone (AMH)"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135960,
+          "text": "1+2+3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135961,
+          "text": "4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135962,
+          "text": "2+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135963,
+          "text": "2+4",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 135964,
+          "text": "1+2+3+4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Cochez les bonnes réponses concernant l'infertilité\n\n1 Une infécondité est dite secondaire si on lui trouve une cause\n2 En cas d'infécondité, l'homme doit être exploré\n3 L'insémination intra utérine est un passage obligé avant le recours à la fécondation in vitro (FIV) dans des indications non tubaires\n4 En cas de FIV le risque de gémellité est plus important qu'en cas de grossesse naturelle\n5 La courbe mnémothermique plate est très évocatrice d'obstruction tubaire",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Cochez les bonnes réponses concernant l'infertilité\n\n1 Une infécondité est dite secondaire si on lui trouve une cause\n2 En cas d'infécondité, l'homme doit être exploré\n3 L'insémination intra utérine est un passage obligé avant le recours à la fécondation in vitro (FIV) dans des indications non tubaires\n4 En cas de FIV le risque de gémellité est plus important qu'en cas de grossesse naturelle\n5 La courbe mnémothermique plate est très évocatrice d'obstruction tubaire",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1 : Vrai, l'infertilité secondaire est l'impossibilité de concevoir après une ou plusieurs grossesses menées à terme. \n2 : Vrai, En cas d'infécondité l'homme doit être exploré \n3 : Faux, L’insémination intra-utérine et la fécondation in vitro ont chacune leurs indications\n4 : Vrai,  En cas de FIV le risque de gémellité est plus important qu'en cas de grossesse naturelle\n5 : Faux, Une courbe plate, sans ascension thermique, évoque une \"anovulation\" (absence d’ovulation).",
+      "original_id": 27638,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "1 : Vrai, l'infertilité secondaire est l'impossibilité de concevoir après une ou plusieurs grossesses menées à terme. \n2 : Vrai, En cas d'infécondité l'homme doit être exploré \n3 : Faux, L’insémination intra-utérine et la fécondation in vitro ont chacune leurs indications\n4 : Vrai,  En cas de FIV le risque de gémellité est plus important qu'en cas de grossesse naturelle\n5 : Faux, Une courbe plate, sans ascension thermique, évoque une \"anovulation\" (absence d’ovulation)."
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135965,
+          "text": "1+2+3+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 135966,
+          "text": "1+2+3+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135967,
+          "text": "1+2+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135968,
+          "text": "1+3+4+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135969,
+          "text": "1+2+3+4+5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "La PMA est indiquée dans le cadre d'un couple infertile présentant : la ou les RJ\n1 Imperméabilité tubaire chez la femme\n2 Dysovulation chez la femme\n3 Astheno-teratospermie chez l’homme\n4 Azospermie chez l’homme\n5 Maladie héréditaire grave chez l’un des 2 membres du couple",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "La PMA est indiquée dans le cadre d'un couple infertile présentant : la ou les RJ\n1 Imperméabilité tubaire chez la femme\n2 Dysovulation chez la femme\n3 Astheno-teratospermie chez l’homme\n4 Azospermie chez l’homme\n5 Maladie héréditaire grave chez l’un des 2 membres du couple",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La procréation médicalement assistée est indiqué dans le cadre d'un couple infertile présentant : \n- Imperméabilité tubaire chez la femme\n- Dysovulation chez la femme\n- Astheno-teratospermie chez l’homme\n- Azospermie chez l’homme\n- Maladie héréditaire grave chez l’un des 2 membres du couple",
+      "original_id": 27639,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "La procréation médicalement assistée est indiqué dans le cadre d'un couple infertile présentant : \n- Imperméabilité tubaire chez la femme\n- Dysovulation chez la femme\n- Astheno-teratospermie chez l’homme\n- Azospermie chez l’homme\n- Maladie héréditaire grave chez l’un des 2 membres du couple"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135994,
+          "text": "(125)",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 135995,
+          "text": "(123)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 135996,
+          "text": "(124)",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 135997,
+          "text": "(235)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 135998,
+          "text": "(245)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Pour l’exploration de l'infertilité d'origine tubaire on aura recours  : (RJ)\n\n1 l'hystérosalpingographie\n2 la coelioscopie\n3 l'hystéroscopie\n4 l'IRM pelvienne\n5 la sérologie chlamydienne",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Pour l’exploration de l'infertilité d'origine tubaire on aura recours  : (RJ)\n\n1 l'hystérosalpingographie\n2 la coelioscopie\n3 l'hystéroscopie\n4 l'IRM pelvienne\n5 la sérologie chlamydienne",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n\nParmi les bilans de 2ème intention : La Coelioscopie diagnostique : réalisée en cas d'anomalies des trompes à l'hystérographie, ou en cas de présence de facteurs de risques de pathologie tubaire. antécédent d'appendicite compliquée, de chirurgie pelvienne, de salpingite, de signes cliniques faisant suspecter une endométriose, d'une séropositivité pour Chlamydia trachomatis et/ou d'hydrosalpinx à l'échographie ou l'hystérographie.",
+      "original_id": 27645,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Le bilan d'infertilité du couple de première intention comporte : \n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention\n-Sérologies, Bilan pré conceptionnel,\n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n\nParmi les bilans de 2ème intention : La Coelioscopie diagnostique : réalisée en cas d'anomalies des trompes à l'hystérographie, ou en cas de présence de facteurs de risques de pathologie tubaire. antécédent d'appendicite compliquée, de chirurgie pelvienne, de salpingite, de signes cliniques faisant suspecter une endométriose, d'une séropositivité pour Chlamydia trachomatis et/ou d'hydrosalpinx à l'échographie ou l'hystérographie."
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 135999,
+          "text": "(125)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136000,
+          "text": "(123)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136001,
+          "text": "(124)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136002,
+          "text": "(345)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136003,
+          "text": "(245)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Le test post-coïtal de Hühner : (RJ)\n\n1 consiste à observer les réactions des spermatozoïdes en contact avec la glaire cervicale\n2 permet de s’assurer de la qualité de la glaire cervicale\n3 permet de voir si le sperme est de bonne qualité\n4 pratiqué en période pré ovulatoire après un rapport ayant eu lieu 8 a 12 h avant la consultation\n5 pratiqué en période post ovulatoire après un rapport ayant eu lieu 8 à 12 h avant la consultation",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le test post-coïtal de Hühner : (RJ)\n\n1 consiste à observer les réactions des spermatozoïdes en contact avec la glaire cervicale\n2 permet de s’assurer de la qualité de la glaire cervicale\n3 permet de voir si le sperme est de bonne qualité\n4 pratiqué en période pré ovulatoire après un rapport ayant eu lieu 8 a 12 h avant la consultation\n5 pratiqué en période post ovulatoire après un rapport ayant eu lieu 8 à 12 h avant la consultation",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Test post-coïtal (ou test de Hühner) : test ancien, pour s'assurer de la réalité des rapports sexuels ou lorsqu'on suspecte une étiologie qui pourrait être corrigé par une insémination intra-utérine.\nLe test de Hühner se fait au moment de l’ovulation et dans la suite d’un rapport sexuel idéalement précédé d’une abstinence de l’homme pendant 3 ou 4 jours. Effectué dans les 6 à 12 heures après, il consiste à regarder la mobilité des spermatozoïdes et si celle ci est bonne, le test est positif. Si le test est négatif, cela orientera vers une fécondation in vitro.\nIl sera couplé avec un spermogramme pour vérifier la fertilité de l’homme.",
+      "original_id": 27646,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Test post-coïtal (ou test de Hühner) : test ancien, pour s'assurer de la réalité des rapports sexuels ou lorsqu'on suspecte une étiologie qui pourrait être corrigé par une insémination intra-utérine.\nLe test de Hühner se fait au moment de l’ovulation et dans la suite d’un rapport sexuel idéalement précédé d’une abstinence de l’homme pendant 3 ou 4 jours. Effectué dans les 6 à 12 heures après, il consiste à regarder la mobilité des spermatozoïdes et si celle ci est bonne, le test est positif. Si le test est négatif, cela orientera vers une fécondation in vitro.\nIl sera couplé avec un spermogramme pour vérifier la fertilité de l’homme."
+    },
+    {
+      "id": "15.1",
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": 15,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136004,
+          "text": " Le 12 et 16éme jour du cycle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136005,
+          "text": "Le 15 et 19éme jour du cycle",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136006,
+          "text": "Le 11 et 15éme jour du cycle",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136007,
+          "text": " Le 20 et 24éme jour du cycle",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136008,
+          "text": "Le 10 et 15éme jour du cycle",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 365
+      },
+      "question": "la meilleur période pour les rapports sexuels de ce couple est entre : (1RJ)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "la meilleur période pour les rapports sexuels de ce couple est entre : (1RJ)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG",
+      "original_id": 27647,
+      "clinical_case": "Madame R.Nadia âgée de 30 ans, sans antécédents médico-chirurgicaux, consulte pour une infertilité primaire de 5 ans. Elle a un cycle régulier de 32 jours et des rapports sexuels réguliers entre le 10éme et le 14 éme jour du cycle.",
+      "display_title": "Question 15 - Question 1",
+      "question_year": 2019,
+      "native_case_id": 365,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG</p>"
+    },
+    {
+      "id": "15.2",
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": 15,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136009,
+          "text": "3.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136010,
+          "text": " 1.2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136011,
+          "text": "1.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136012,
+          "text": " 3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136013,
+          "text": "2.4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 365
+      },
+      "question": "Le moyen permettant de confirmer que son cycle est ovulatoire est : (cocher la réponse juste) :\n\n1 Dosage de LH\n2 Dosage de progestérone\n3 Dosage de HCG\n4 Courbe de température\n5 Dosage de la prolactine",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le moyen permettant de confirmer que son cycle est ovulatoire est : (cocher la réponse juste) :\n\n1 Dosage de LH\n2 Dosage de progestérone\n3 Dosage de HCG\n4 Courbe de température\n5 Dosage de la prolactine",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG",
+      "original_id": 27648,
+      "clinical_case": "Madame R.Nadia âgée de 30 ans, sans antécédents médico-chirurgicaux, consulte pour une infertilité primaire de 5 ans. Elle a un cycle régulier de 32 jours et des rapports sexuels réguliers entre le 10éme et le 14 éme jour du cycle.",
+      "display_title": "Question 15 - Question 2",
+      "question_year": 2019,
+      "native_case_id": 365,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG</p>"
+    },
+    {
+      "id": "15.3",
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": 15,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136014,
+          "text": "Il y a expulsion du follicule hors de l'ovaire",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136015,
+          "text": "Seule la fécondation permettra d'achever définitivement la méiose ovocytaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136016,
+          "text": "Elle se produit 36h après la décharge ovulatoire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136017,
+          "text": "C'est une réponse à une forte élévation de la LH",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136018,
+          "text": "La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 365
+      },
+      "question": "Concernant l'ovulation : (Cocher la réponse fausse)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Concernant l'ovulation : (Cocher la réponse fausse)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG",
+      "original_id": 27649,
+      "clinical_case": "Madame R.Nadia âgée de 30 ans, sans antécédents médico-chirurgicaux, consulte pour une infertilité primaire de 5 ans. Elle a un cycle régulier de 32 jours et des rapports sexuels réguliers entre le 10éme et le 14 éme jour du cycle.",
+      "display_title": "Question 15 - Question 3",
+      "question_year": 2019,
+      "native_case_id": 365,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG</p>"
+    },
+    {
+      "id": "15.4",
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": 15,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136019,
+          "text": "1+2+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136020,
+          "text": " 2+3+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136021,
+          "text": "1+2+5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136022,
+          "text": "1+2+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136023,
+          "text": "3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 365
+      },
+      "question": "Le pic de LH a pour conséquences : (cocher la réponse juste)\n\n1 L'ovulation du follicule\n2 La reprise de la méiose ovocytaire\n3 L'élévation de l'estradiol\n4 Formation de l'antrum\n5 L'arrêt de la division des cellules de la granulosa et la formation du corps jaune.",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Le pic de LH a pour conséquences : (cocher la réponse juste)\n\n1 L'ovulation du follicule\n2 La reprise de la méiose ovocytaire\n3 L'élévation de l'estradiol\n4 Formation de l'antrum\n5 L'arrêt de la division des cellules de la granulosa et la formation du corps jaune.",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG",
+      "original_id": 27650,
+      "clinical_case": "Madame R.Nadia âgée de 30 ans, sans antécédents médico-chirurgicaux, consulte pour une infertilité primaire de 5 ans. Elle a un cycle régulier de 32 jours et des rapports sexuels réguliers entre le 10éme et le 14 éme jour du cycle.",
+      "display_title": "Question 15 - Question 4",
+      "question_year": 2019,
+      "native_case_id": 365,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG</p>"
+    },
+    {
+      "id": "15.5",
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": 15,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136024,
+          "text": "Une échographie pelvienne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136025,
+          "text": " Un test de grossesse urinaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136026,
+          "text": " Un dosage de beta HCG sanguin",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136027,
+          "text": " Une cytologie cervicale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136028,
+          "text": " Une étude cytologique de la glaire cervicale",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 365
+      },
+      "question": "Après avoir expliquez à la patiente comment faire la courbe ménothermiques et sur la meilleure période pour les rapports sexuels. Deux mois plus tard, elle se présente pour une aménorrhée. Quel est le meilleur moyen pour un diagnostic de certitude d'une éventuelle grossesse : (cocher la réponse juste)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Après avoir expliquez à la patiente comment faire la courbe ménothermiques et sur la meilleure période pour les rapports sexuels. Deux mois plus tard, elle se présente pour une aménorrhée. Quel est le meilleur moyen pour un diagnostic de certitude d'une éventuelle grossesse : (cocher la réponse juste)",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG",
+      "original_id": 27651,
+      "clinical_case": "Madame R.Nadia âgée de 30 ans, sans antécédents médico-chirurgicaux, consulte pour une infertilité primaire de 5 ans. Elle a un cycle régulier de 32 jours et des rapports sexuels réguliers entre le 10éme et le 14 éme jour du cycle.",
+      "display_title": "Question 15 - Question 5",
+      "question_year": 2019,
+      "native_case_id": 365,
+      "is_cas_clinique": true,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : La meilleure période pour les rapports sexuels est : pendant un cycle régulier de 28 jours, une femme sera fertile entre le 10e et le 16e jour du cycle.\nDans notre cas : Il s'agit d'un cycle de 32 jours donc la meilleure période est entre Le 15ème et le 19ème jour du cycle\n\nRéponse 02 : Les moyens qui permettent d'affirmer que le cycle est ovulatoire sont, Le dosage de la progestérone et la courbe ménothermique\n\nRéponse 03 et 04 : L'ovulation,\n-L'ovocyte est issu de l'ovulation, L'ovocyte est un follicule arrivé à maturation dans l'ovaire et libéré dans les trompes de Fallope.\n-Seule la fécondation permettra d'achever définitivement la méiose ovocytaire\n-Elle se produit 36h après la décharge ovulatoire\n-C'est une réponse à une forte élévation de la LH\n-L'arrêt de la division des cellules de la granulosa et la formation du corps jaune suite au pic de LH\n-La folliculogénèse jusqu'au stade pré-ovulatoire est un processus rare\n\nRéponse 05 : Le diagnostic de la grossesse se fait par le dosage sanguin et/ou urinaire de la B-HCG</p>"
+    },
+    {
+      "id": "16.1",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136029,
+          "text": "Dosage plasmatique au troisième jour du cycle",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136030,
+          "text": "FSH-LH, prolactine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136031,
+          "text": "Réserve ovarienne : AMH-inhibine B",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136032,
+          "text": "Sérodiagnostic Chlamydia",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136033,
+          "text": " Des tests hormonaux dynamiques",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "Les examens biologiques qu'il convient de prescrire initialement à Mme B dans un premier temps sont : (Réponse fausse)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Les examens biologiques qu'il convient de prescrire initialement à Mme B dans un premier temps sont : (Réponse fausse)",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27652,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 1",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.2",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136034,
+          "text": "1+2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136035,
+          "text": "1+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136036,
+          "text": " 2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136037,
+          "text": "1+3",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136038,
+          "text": " 1+2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "Les examens d'imagerie demandée dans le cadre d'un bilan de stérilité chez cette patiente sont : (Réponse juste)\n\n1 Échographie pelvienne compte tenu de la masse latéro-utérine\n2 Scanner abdominopelvien\n3 Hystérosalpingographie en l’absence de signe infectieux et de grossesse\n4 Urographie intraveineuse\n5 Téléthorax",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Les examens d'imagerie demandée dans le cadre d'un bilan de stérilité chez cette patiente sont : (Réponse juste)\n\n1 Échographie pelvienne compte tenu de la masse latéro-utérine\n2 Scanner abdominopelvien\n3 Hystérosalpingographie en l’absence de signe infectieux et de grossesse\n4 Urographie intraveineuse\n5 Téléthorax",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27653,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 2",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.3",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136039,
+          "text": " 1+2+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136040,
+          "text": "1+2+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136041,
+          "text": "2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136042,
+          "text": " 1+3+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136043,
+          "text": " 2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "La masse latéro-utérine droite apparaît à l’échographie comme une formation kystique uniloculaire, sans végétation, sans hypervascularisation, à contenu régulièrement échogène. Compte tenu des caractéristiques échographiques du kyste et du contexte général, on peut évoquer: (Réponse juste)\n\n1 Un kyste endométriosique de l’ovaire\n2 Abcès de l’ovaire\n3 Un kyste dermoide\n4 Une grossesse extra-utérine\n5 Un kyste fonctionnel de l’ovaire (surtout lorsque le kyste fonctionnel est hémorragique)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "La masse latéro-utérine droite apparaît à l’échographie comme une formation kystique uniloculaire, sans végétation, sans hypervascularisation, à contenu régulièrement échogène. Compte tenu des caractéristiques échographiques du kyste et du contexte général, on peut évoquer: (Réponse juste)\n\n1 Un kyste endométriosique de l’ovaire\n2 Abcès de l’ovaire\n3 Un kyste dermoide\n4 Une grossesse extra-utérine\n5 Un kyste fonctionnel de l’ovaire (surtout lorsque le kyste fonctionnel est hémorragique)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27654,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 3",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.4",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136044,
+          "text": "La présence d’auto-anticorps dans le plasma séminal.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136045,
+          "text": "Spermogramme avec spermocytogramme et spermoculture",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136046,
+          "text": " Les dosages plasmatiques de FSH",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136047,
+          "text": "La microscopie électronique pour d’examiner l’ultrastructure de la cellule spermatique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136048,
+          "text": "Test post-coïtal ou test de HUHNER (TPC)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "Quel examen permet-il, dans un premier temps, d’apprécier le pouvoir fécondant de Mr B ? (Réponse juste)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Quel examen permet-il, dans un premier temps, d’apprécier le pouvoir fécondant de Mr B ? (Réponse juste)",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27655,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 4",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.5",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136049,
+          "text": "1+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136050,
+          "text": " 2+3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136051,
+          "text": "2+3+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136052,
+          "text": "1+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136053,
+          "text": "2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "L’ensemble du bilan de stérilité réalisé s'avère normal. Quels examens complémentaires paraissent nécessaires pour explorer le kyste ovarien et les troubles de la fertilité? (Réponse juste)\n\n1 Une Cœlioscopie\n2 Une hystéroscopie\n3 Le dosage plasmatique du CA 125\n4 Bilan infectieux : FNS, CRP, VS\n5 Dosage de la LH et testostérone",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "L’ensemble du bilan de stérilité réalisé s'avère normal. Quels examens complémentaires paraissent nécessaires pour explorer le kyste ovarien et les troubles de la fertilité? (Réponse juste)\n\n1 Une Cœlioscopie\n2 Une hystéroscopie\n3 Le dosage plasmatique du CA 125\n4 Bilan infectieux : FNS, CRP, VS\n5 Dosage de la LH et testostérone",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27656,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 5",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.6",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136054,
+          "text": " L'examen clinique",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136055,
+          "text": " La courbe thermique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136056,
+          "text": " La réaction immunologique de grossesse dans les urines",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136057,
+          "text": "L'échographie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136058,
+          "text": " Le dosage de Bêta HCG plasmatique",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "Alors que les examens prescrits sont en cours de réalisation, Mme B constate un retard de règles et des phénomènes de tension mammaire. Elle fait réaliser un test biologique de grossesse qui s'avère positif. Quel examen faut-il prévoir rapidement ? (Réponse juste)",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Alors que les examens prescrits sont en cours de réalisation, Mme B constate un retard de règles et des phénomènes de tension mammaire. Elle fait réaliser un test biologique de grossesse qui s'avère positif. Quel examen faut-il prévoir rapidement ? (Réponse juste)",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27657,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 6",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": "16.7",
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": 16,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136059,
+          "text": " 1+2+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136060,
+          "text": " 1+2+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136061,
+          "text": " 2+3+4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136062,
+          "text": " 1+3+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136063,
+          "text": "2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": 366
+      },
+      "question": "Compte tenu de la grossesse débutante, quels conseils faut-il donner à Mme B pour la prise en charge de son kyste de l'ovaire ? (Réponse juste)\n\n1 La découverte de la grossesse ne doit pas faire suspendre toutes les investigations complémentaires.\n2 Surveillance échographique du kyste en cours de grossesse\n3 Pas de chirurgie sytématique au cours de la grossesse en l'absence de symptômes\n4 Risque de torsion d'annexe imposant une chirurgie\n5 opérée d'emblée étant donée la taille",
+      "course_id": 879,
+      "has_media": false,
+      "statement": "Compte tenu de la grossesse débutante, quels conseils faut-il donner à Mme B pour la prise en charge de son kyste de l'ovaire ? (Réponse juste)\n\n1 La découverte de la grossesse ne doit pas faire suspendre toutes les investigations complémentaires.\n2 Surveillance échographique du kyste en cours de grossesse\n3 Pas de chirurgie sytématique au cours de la grossesse en l'absence de symptômes\n4 Risque de torsion d'annexe imposant une chirurgie\n5 opérée d'emblée étant donée la taille",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie",
+      "original_id": 27658,
+      "clinical_case": "Mme B, 35 ans, consulte pour la première fois pour un problème de stérilité. Elle est mariée depuis trois ans, et souhaite une grossesse, mais sans succès depuis 18 mois.\r\nSes antécédents sont les suivants ;\r\n- antécédents médicaux : néant ;\r\n- antécédents chirurgicaux péritonite appendiculaire à l'âge de 12 ans avec reprise chirurgicale quinze jours tard;\r\n- antécédents gynéco-obstétricaux : premières règles à 12 ans et demi, cycles réguliers de 28 jours, règles normales, durant trois jours, quelques, phénomènes douloureux en fin de règles depuis deux ans.\r\n- Elle n'a pas d'aménorrhée.\r\nL'examen clinique de Mme B montre :\r\n- examen mammaire : sans particularité, pas d'écoulement mamelonnaîre ;\r\n- caractères sexuels secondaires normaux ;\r\n- poids : 55 kg, taille : 1,65 m;\r\n- examen cervicovaginal normal, frottis normal ;\r\n- toucher vaginal : l'utérus est de taille normale, en bonne position. On perçoit une masse latéro- utérine droite d’environ 4 cm de diamètre, peu mobile, sensible.",
+      "display_title": "Question 16 - Question 7",
+      "question_year": 2019,
+      "native_case_id": 366,
+      "is_cas_clinique": true,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Réponse 01 : Les bilans de première intention devant une infertilité sont,\n-Courbe ménothérmique\n- Échographie pelvienne (par voie endovaginale si possible)\n-Bilan hormonal de première intention : FSH, LH et OEstradiolémie +/- AMH \n-Sérologies, Bilan pré conceptionnel : sérologie Chlamydia trachomatis \n-Spermogramme, spermocytogramme \n- Test post-coïtal (ou test de Hühner) \n- Hystérosalpingographie\n(Les tests hormonaux dynamiques font partie du bilan de 2ème intention)\n\nRéponse 03 : Les diagnostics à évoquer devant une masse kystique sont : \n- Abcès ovarien\n- Kyste endométriosique\n- Grossesse extra-utérine ovarienne\n- Kyste fonctionnel de l'ovaire\n\nRéponse 04 : Le pouvoir fécondant est apprécié par la réalisation d'un spermogramme ou spermocytogramme\n\nRéponse 05 : L'exploration du kyste de l'ovaire se fait : \n- Bilan infectieux (FNS, VS, CRP) : car on suspecte un abcès ovarien\n- Par cœlioscopie : car on suspecte aussi une grossesse extra-utérine \n\nRéponse 06 : Le diagnostic de grossesse repose sur le dosage sanguin et/ou urinaire de B-HCH\n\nRéponse 07 : La conduite à tenir devant un kyste de l'ovaire découvert lors d'une grossesse,\n-Surveillance échographique du kyste en cours de grossesse \n-Pas de chirurgie systématique au cours de la grossesse en l'absence de symptômes \n-Risque de torsion d'annexe imposant une chirurgie</p>"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136064,
+          "text": "Spermogramme",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136065,
+          "text": "Courbe thermique",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136066,
+          "text": "Hysterosalpingraphie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136067,
+          "text": "Echographie pelvienne chez la femme",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136068,
+          "text": "Bilan hormonal masculin et féminin",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - L’infertilité du couple",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 879,
+        "native_case_id": null
+      },
+      "question": "Dans le bilan d'exploration pour infertilité. Quel est l'examen non indispensable ?",
+      "course_id": 879,
+      "has_media": true,
+      "statement": "Dans le bilan d'exploration pour infertilité. Quel est l'examen non indispensable ?",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Courbe de température (= courbe ménothermique). \ninutile en pratique, sauf pour stresser les patientes et enlever du glamour dans un couple dont la sexualité est déjà fragilisée par le constat de leur\ninfertilité. Elle permet théoriquement d'évaluer de façon indirecte si les cycles sont ovulatoires ou non. En pratique, si une femme a des cycles réguliers de 28 jours, c'est qu'elle ovule.\n\nPour que la courbe soit fiable, il est important de respecter certaines conditions :\n   .débuter dès le premier jour des règles ;\n    .prendre la température rectale tous les matins, au réveil, avant le lever, si possible à la même heure ;\n    .utiliser le même thermomètre.\nLa température est ensuite reportée sur un graphique gradué au dixième de degré près, sous la forme d’un point. Sur le même graphique sont mentionnées les dates des règles, les dates des rapports sexuels, la survenue d’une fièvre ou d’un saignement. Le premier jour du cycle correspond au premier jour des règles.\n\nUne courbe de température normale comporte 4 phases :\n   1 première phase, plate, correspond à la phase de croissance folliculaire. L’ovulation survient au dernier jour de cette phase, qui est généralement le point le plus bas de la courbe (Nadir). De ce fait, on ne connaît la survenue d’une ovulation qu’à posteriori.\n   2 phase d’ascension thermique, de 3 à 5 dixièmes de degré.\n   3 phase de plateau thermique, elle dure 10 à 12 jours. En cas de grossesse, cette phase se prolonge et dépasse 16 jours parallèlement au retard des règles.\n   4 phase de chute de la température, qui survient la veille ou pendant les premiers jours des règles",
+      "original_id": 27659,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694354767.0237.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Courbe de température (= courbe ménothermique). \ninutile en pratique, sauf pour stresser les patientes et enlever du glamour dans un couple dont la sexualité est déjà fragilisée par le constat de leur\ninfertilité. Elle permet théoriquement d'évaluer de façon indirecte si les cycles sont ovulatoires ou non. En pratique, si une femme a des cycles réguliers de 28 jours, c'est qu'elle ovule.\n\nPour que la courbe soit fiable, il est important de respecter certaines conditions :\n   .débuter dès le premier jour des règles ;\n    .prendre la température rectale tous les matins, au réveil, avant le lever, si possible à la même heure ;\n    .utiliser le même thermomètre.\nLa température est ensuite reportée sur un graphique gradué au dixième de degré près, sous la forme d’un point. Sur le même graphique sont mentionnées les dates des règles, les dates des rapports sexuels, la survenue d’une fièvre ou d’un saignement. Le premier jour du cycle correspond au premier jour des règles.\n\nUne courbe de température normale comporte 4 phases :\n   1 première phase, plate, correspond à la phase de croissance folliculaire. L’ovulation survient au dernier jour de cette phase, qui est généralement le point le plus bas de la courbe (Nadir). De ce fait, on ne connaît la survenue d’une ovulation qu’à posteriori.\n   2 phase d’ascension thermique, de 3 à 5 dixièmes de degré.\n   3 phase de plateau thermique, elle dure 10 à 12 jours. En cas de grossesse, cette phase se prolonge et dépasse 16 jours parallèlement au retard des règles.\n   4 phase de chute de la température, qui survient la veille ou pendant les premiers jours des règles"
+    }
+  ]
+}

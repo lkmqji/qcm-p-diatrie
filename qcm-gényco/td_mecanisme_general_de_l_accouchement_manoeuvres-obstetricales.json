@@ -1,0 +1,3748 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:18.200Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178359821_w448av0",
+    "questions_count": 54
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332224,
+          "text": "L'occipito-sacrée.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332225,
+          "text": "L'occipito-pubienne.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332226,
+          "text": "L'oblique iliaque gauche antérieure.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332227,
+          "text": "L'oblique iliaque droite postérieure.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332228,
+          "text": "L'oblique iliaque gauche postérieure.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La variété de dégagement d'une présentation céphalique la plus fréquente est : (Cocher la réponse juste)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "La variété de dégagement d'une présentation céphalique la plus fréquente est : (Cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car l'occipito-sacrée (OS) est une variété de dégagement minoritaire (~2 à 5 % des cas du sommet), survenant après une rotation postérieure de l'occiput vers la concavité sacrée.B. vrai, car l’occipito-pubienne (OP) est la variété de dégagement directe de loin la plus fréquente (~98 % des cas), obtenue après rotation de l'occiput sous l'arcade pubienne.C. faux, car l'occipito-iliaque gauche antérieure (OIGA) est la variété d’engagement la plus fréquente (~57 % des cas) au détroit supérieur, et non une variété de dégagement.D. faux, car l'occipito-iliaque droite postérieure (OIDP) représente la deuxième variété d’engagement la plus fréquente (~33 % des cas) et non une variété de dégagement.E. faux, car l'occipito-iliaque gauche postérieure (OIGP) est une variété d’engagement oblique rare (~6 % des cas) au niveau du détroit supérieur. Supposition utile :  La mécanique obstétricale de la présentation du sommet comporte trois temps successifs : l'engagement (le plus souvent en oblique OIGA ou OIDP grâce au diamètre sous-occipito-bregmatique de 9,5 cm), la descente avec rotation intrapelvienne de 45° ou 135° ramenant l'occiput vers l'avant, et le dégagement (au détroit inférieur) qui s’effectue de manière quasi constante en occipito-pubien (OP) par un mouvement de déflexion (extension) autour de la symphyse pubienne.",
+      "original_id": 68045,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car l'occipito-sacrée (OS) est une variété de dégagement minoritaire (~2 à 5 % des cas du sommet), survenant après une rotation postérieure de l'occiput vers la concavité sacrée.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car l’occipito-pubienne (OP) est la variété de dégagement directe de loin la plus fréquente (~98 % des cas), obtenue après rotation de l'occiput sous l'arcade pubienne.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car l'occipito-iliaque gauche antérieure (OIGA) est la variété d’<strong>engagement</strong> la plus fréquente (~57 % des cas) au détroit supérieur, et non une variété de dégagement.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car l'occipito-iliaque droite postérieure (OIDP) représente la deuxième variété d’<strong>engagement</strong> la plus fréquente (~33 % des cas) et non une variété de dégagement.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car l'occipito-iliaque gauche postérieure (OIGP) est une variété d’<strong>engagement</strong> oblique rare (~6 % des cas) au niveau du détroit supérieur.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_1_0_img_0.webp\"> </span><strong style=\"color: rgb(124, 58, 237);\"> La mécanique obstétricale de la présentation du sommet comporte trois temps successifs : l'</strong><span style=\"color: rgb(124, 58, 237);\">engagement</span><strong style=\"color: rgb(124, 58, 237);\"> (le plus souvent en oblique OIGA ou OIDP grâce au diamètre sous-occipito-bregmatique de 9,5 cm), la </strong><span style=\"color: rgb(124, 58, 237);\">descente avec rotation</span><strong style=\"color: rgb(124, 58, 237);\"> intrapelvienne de 45° ou 135° ramenant l'occiput vers l'avant, et le </strong><span style=\"color: rgb(124, 58, 237);\">dégagement</span><strong style=\"color: rgb(124, 58, 237);\"> (au détroit inférieur) qui s’effectue de manière quasi constante en </strong><span style=\"color: rgb(124, 58, 237);\">occipito-pubien (OP) par un mouvement de déflexion (extension) autour de la symphyse pubienne.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279116,
+          "text": "4.1.2.3.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279117,
+          "text": "5.1.4.3.2",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279118,
+          "text": "4.1.3.2.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 279119,
+          "text": "4.1.3.5.2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279120,
+          "text": "4.3.1.5.2",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La mécanique obstétricale de l’accouchement se fait selon la séquence suivante (RJ)\n1- Amoindrissent.\n2- Descente et rotation.\n3- L’engagement proprement dit.\n4- Orientation.\n5- Expulsion.",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La mécanique obstétricale de l’accouchement se fait selon la séquence suivante (RJ)\n1- Amoindrissent.\n2- Descente et rotation.\n3- L’engagement proprement dit.\n4- Orientation.\n5- Expulsion.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C. VRAI : ",
+      "original_id": 56821,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>C. <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : </p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262277,
+          "text": "(acd)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262278,
+          "text": "(abc)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262279,
+          "text": "(bc)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 262280,
+          "text": "(bce)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262281,
+          "text": "(abcde)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "À dilatation complète en phase d'expulsion : (RJ)\na. L'accouchement en mode Vermelin est l'idéal, l'accoucheur dans ce cas réalise le dégagement du siège, des épaules et de la tête dernière.\nb. La manœuvre de LOVSET consiste à dégager les épaules en cas de relèvement des bras \nc. La manœuvre de BRACHT est réalisée si rétention de la tête au niveau du détroit inferieur\nd. La grande extraction du siège consiste à réaliser le dégagement des épaules et de la tête \ne. La manœuvre de Mauriceau permet de dégager la tête si rétention au DS",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "À dilatation complète en phase d'expulsion : (RJ)\na. L'accouchement en mode Vermelin est l'idéal, l'accoucheur dans ce cas réalise le dégagement du siège, des épaules et de la tête dernière.\nb. La manœuvre de LOVSET consiste à dégager les épaules en cas de relèvement des bras \nc. La manœuvre de BRACHT est réalisée si rétention de la tête au niveau du détroit inferieur\nd. La grande extraction du siège consiste à réaliser le dégagement des épaules et de la tête \ne. La manœuvre de Mauriceau permet de dégager la tête si rétention au DS",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_0.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_1.webp",
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_2.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A- Faux,  L’expulsion selon la méthode de Vermelin est une expectative armée où on laisser la femme accoucher d’elle-même. Cette attitude reproduit la physiologie, et l'expulsion du mobile fœtal résulte des seules forces des contractions utérines renforcées par les efforts expulsifs : Lorsque l'expulsion est progressive, l'obstétricien ne touche pas au siège.C- Vrai, Rétention de la tête au détroit inférieur peut s’observer en cas de dystocie du détroit inférieur (Osseuse ou des parties molles) ou d’épisiotomie mal faite. On aura recours à la manœuvre de Bracht. Elle consiste, lorsque les omoplates fœtales apparaissent à la vulve, de saisir le fœtus en plaçant les 2 pouces de part et d’autres des épines iliaques et les autres doigts de part et d’autre du rachis (Ou alors de tout simplement saisir le fœtus par les cuisses et les fesses). Puis, on relève lentement et sans brutalité le tronc vers le haut sans effort de traction, jusqu’à rabattre le dos de l’enfant sur le ventre de sa mère. D- Faux, La grande extraction de siège est un accouchement qui est totalement réalisé par l’obstétricien et s’oppose donc à la méthode de Vermelin.E- Faux, La manœuvre de Mauriceau permet de dégager la tête si rétention au DM (Détroit moyen). Petit rappel : (Garder l'essentiel)",
+      "original_id": 53340,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">A- Faux,</strong> &nbsp;L’expulsion selon la méthode de Vermelin est une expectative armée où on laisser la femme accoucher d’elle-même. Cette attitude reproduit la physiologie, et l'expulsion du mobile fœtal résulte des seules forces des contractions utérines renforcées par les efforts expulsifs : Lorsque l'expulsion est progressive, l'obstétricien ne touche pas au siège.</p><p><strong style=\"color: rgb(0, 138, 0);\">C- Vrai,</strong> Rétention de la tête au détroit inférieur peut s’observer en cas de <strong style=\"background-color: rgb(102, 185, 102);\">dystocie du détroit inférieur</strong> (Osseuse ou des parties molles) ou d’épisiotomie mal faite. On aura recours à la manœuvre de Bracht. Elle consiste, lorsque les omoplates fœtales apparaissent à la vulve, de saisir le fœtus en plaçant les 2 pouces de part et d’autres des épines iliaques et les autres doigts de part et d’autre du rachis (Ou alors de tout simplement saisir le fœtus par les cuisses et les fesses). Puis, on relève lentement et sans brutalité le tronc vers le haut sans effort de traction, jusqu’à rabattre le dos de l’enfant sur le ventre de sa mère.&nbsp;<img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_0.webp\"></p><p><strong style=\"color: rgb(230, 0, 0);\">D- Faux,</strong> La grande extraction de siège est un accouchement qui est <strong style=\"background-color: rgb(240, 102, 102);\">totalement réalisé par l’obstétricien</strong> et s’oppose donc à la méthode de Vermelin.</p><p><strong style=\"color: rgb(230, 0, 0);\">E- Faux,</strong> La manœuvre de Mauriceau permet de dégager la tête si rétention au DM (Détroit moyen). <img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_1.webp\"></p><p><br></p><p><br></p><p>Petit rappel : (Garder l'essentiel)</p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178359821_w448av0/session_1792178359821_w448av0_q_3_2_img_2.webp\"></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P1 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 262272,
+          "text": "(acd)",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 262273,
+          "text": "(ac)",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 262274,
+          "text": "(acde)",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 262275,
+          "text": "(cde)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 262276,
+          "text": "(abde)",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Parmi les éléments de bon pronostic pour accepter la voie basse dans cette présentation (RJ)\na. Des biométries fœtales au 50ème percentile. \nb. Un ERCF saltatoire avec un rythme de bat 150 bpm \nc. Un ERCF sinusoïdal avec rythme de base à 140 bpm\nd. Une tête non défléchie à la radio du contenu utérin\ne. Femme coopérante sans tares médico-chirurgicales",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les éléments de bon pronostic pour accepter la voie basse dans cette présentation (RJ)\na. Des biométries fœtales au 50ème percentile. \nb. Un ERCF saltatoire avec un rythme de bat 150 bpm \nc. Un ERCF sinusoïdal avec rythme de base à 140 bpm\nd. Une tête non défléchie à la radio du contenu utérin\ne. Femme coopérante sans tares médico-chirurgicales",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "C- Faux, Le rythme cardiaque fœtal (RCF) normal est compris entre 120 et 160 bpm, oscillant et réactif, sans aucune période de décélération.",
+      "original_id": 53339,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0);\">C- Faux,</strong> Le <strong>rythme cardiaque fœtal (RCF) normal</strong> est compris entre <strong>120 et 160 bpm</strong>, oscillant et réactif, sans aucune période de décélération.</p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252190,
+          "text": "L’apparition des contractions utérines.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252191,
+          "text": "La perte du bouchon muqueux.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 252192,
+          "text": "La formation du segment inférieur.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252193,
+          "text": "L’engagement de la présentation.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252194,
+          "text": "L’effacement du col utérin.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Parmi les signes suivants quel est le plus affirmatif du début du travail (RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les signes suivants quel est le plus affirmatif du début du travail (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50961,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212940,
+          "text": "Se fait lorsque le plus grand diamètre de la présentation a franchi le détroit inférieur",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212941,
+          "text": "Contre indique la pratique d'une césarienne",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212942,
+          "text": "Est l'une des conditions nécessaires pour une extraction par forceps",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 212943,
+          "text": "Se fait par le signe de Tarnier",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212944,
+          "text": "Est confirmé quand la distance acromio pubienne est supérieure à 7 cm",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le diagnostic de l'engagement (RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le diagnostic de l'engagement (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "1, 4 et 5  : Faux, Le diagnostic de l'engagement repose sur : Signe de Fabre : apprécié à la palpation par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent 3 : Vrai, L’extraction instrumentale par forceps est nécessaire pour aider une patiente à expulser son bébé lors d’un accouchement. Cette méthode est employée lorsque l’état du nourrisson est suspect ou quand la progression du mobile fœtal est trop longue. On recourt à une extraction instrumentale lorsque la tête du bébé est déjà engagée dans le bassin osseux, mais que sa sortie est compromise ou bloquée suite à des poussées insuffisantes ou inefficaces.4 : Faux, L'engagement ne contre-indique pas la césarienne. Les indications de la césarienne sont larges ",
+      "original_id": 43323,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p class=\"ql-align-justify\"><strong style=\"color: rgb(230, 0, 0);\">1, 4 et 5  : Faux</strong>, Le diagnostic de l'engagement repose sur : </p><p class=\"ql-align-justify\"><em><u>Signe de Fabre :</u></em> apprécié à la palpation par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est &lt;7cm.</p><p><em><u>Signe de Faraboeuf :</u></em> apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent </p><p><strong style=\"color: rgb(0, 138, 0);\">3 : Vrai</strong>, L’extraction instrumentale par forceps est nécessaire pour aider une patiente à expulser son bébé lors d’un accouchement. Cette méthode est employée lorsque l’état du nourrisson est suspect ou quand la progression du mobile fœtal est trop longue. On recourt à une extraction instrumentale lorsque la tête du bébé est déjà engagée dans le bassin osseux, mais que sa sortie est compromise ou bloquée suite à des poussées insuffisantes ou inefficaces.</p><p><strong style=\"color: rgb(230, 0, 0);\">4 : Faux,</strong> L'engagement ne contre-indique pas la césarienne. Les indications de la césarienne sont larges </p>"
+    },
+    {
+      "id": "7.1",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212755,
+          "text": "2.5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212756,
+          "text": "2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212757,
+          "text": "2.3.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212758,
+          "text": "2.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212759,
+          "text": "1.2.3.4.5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "Parmi les propositions suivantes lesquelles sont fausses (RF)\n\n1 L'étiologie la plus fréquente de la présentation du siège est la malformation utérine\n2 Le mode des pieds dans la présentation du siège est plus fréquent et plus eutocique\n3 La présentation de la face peut être confondue avec le siège complet, l’épaule avec le siège décomplété\n4 Dans le siège décomplété les jambes sont fléchies sur les cuisses c’est le mode des fesses\n5 Le foyer des BCF est perçu normalement au niveau sous ombilical coté du dos",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les propositions suivantes lesquelles sont fausses (RF)\n\n1 L'étiologie la plus fréquente de la présentation du siège est la malformation utérine\n2 Le mode des pieds dans la présentation du siège est plus fréquent et plus eutocique\n3 La présentation de la face peut être confondue avec le siège complet, l’épaule avec le siège décomplété\n4 Dans le siège décomplété les jambes sont fléchies sur les cuisses c’est le mode des fesses\n5 Le foyer des BCF est perçu normalement au niveau sous ombilical coté du dos",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43286,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 1",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.2",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212760,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 212761,
+          "text": "1.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212762,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212763,
+          "text": "1.3.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212764,
+          "text": "1.2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "Les données de l'examen clinique nous permettent de noter que (RJ)\n\n1 Le fœtus est très probablement eutrophique vu que la hauteur utérine (HU) est conforme à l’AG\n2 Il s'agit d'une présentation podalique mode des fesses\n3 Il s'agit d'une présentation du siège avec rupture tempestive de la poche des eaux\n4 Il s'agit d'une présentation podalique mode des pieds avec bruits cardiaques fœtaux (BCF) normaux\n5 Il s'agit d'une présentation podalique avec des signes de dystocie sous-jacente",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les données de l'examen clinique nous permettent de noter que (RJ)\n\n1 Le fœtus est très probablement eutrophique vu que la hauteur utérine (HU) est conforme à l’AG\n2 Il s'agit d'une présentation podalique mode des fesses\n3 Il s'agit d'une présentation du siège avec rupture tempestive de la poche des eaux\n4 Il s'agit d'une présentation podalique mode des pieds avec bruits cardiaques fœtaux (BCF) normaux\n5 Il s'agit d'une présentation podalique avec des signes de dystocie sous-jacente",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43287,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 2",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.3",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212765,
+          "text": "1.2",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212766,
+          "text": "1.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212767,
+          "text": "1.4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212768,
+          "text": "1.5",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 212769,
+          "text": "2.4",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "La patiente est en travail parce que : (RJ)\n\n1 Elle a des contractions régulières et rapprochés\n2 La poche des eaux est rompue\n3 La présentation est en voie d'engagement\n4 Le segment inférieur est bien formé\n5 Le col utérin est effacé et dilaté",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La patiente est en travail parce que : (RJ)\n\n1 Elle a des contractions régulières et rapprochés\n2 La poche des eaux est rompue\n3 La présentation est en voie d'engagement\n4 Le segment inférieur est bien formé\n5 Le col utérin est effacé et dilaté",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43288,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 3",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.4",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212770,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212771,
+          "text": "2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212772,
+          "text": "1.3.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212773,
+          "text": "1.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212774,
+          "text": "1.2.4",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "L’examen clinique rapporte quelque signe d’eutocie lesquels ? (RJ) :\n\n1 Contractions utérines régulières\n2 Segment inférieur bien formé\n3 Poche des eaux rompue\n4 Col effacé et dilaté\n5 Présentation mobile",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "L’examen clinique rapporte quelque signe d’eutocie lesquels ? (RJ) :\n\n1 Contractions utérines régulières\n2 Segment inférieur bien formé\n3 Poche des eaux rompue\n4 Col effacé et dilaté\n5 Présentation mobile",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43289,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 4",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.5",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212775,
+          "text": "Une souffrance fœtale aigue",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212776,
+          "text": "Une dystocie dynamique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212777,
+          "text": " Une procidence du cordon ombilical",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 212778,
+          "text": "Un relèvement des bras",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212779,
+          "text": "Une rétention de la tête dernière",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "Quel est le risque imminent chez cette parturiente (RJ) :",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Quel est le risque imminent chez cette parturiente (RJ) :",
+      "sub_index": 5,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43290,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 5",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.6",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212780,
+          "text": "3.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212781,
+          "text": "1.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212782,
+          "text": "1.2.3",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 212783,
+          "text": "1.2.3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212784,
+          "text": "4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "La parturiente est hospitalisée au bloc d’accouchement. Qu’elle sera votre attitude ? (RF)\n\n1 Réaliser une échographie obstétricale pour estimation du poids fœtal et l’insertion placentaire\n2 Réaliser une radio du contenu utérin pour éliminer une déflexion de la tête\n3 Réunir les éléments de bon pronostic pour accepter la voie basse\n4 Une version par manouvres externes (VME) peut être réalisée pour transformer la présentation\n5 Surveiller la rotation du dos en avant",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La parturiente est hospitalisée au bloc d’accouchement. Qu’elle sera votre attitude ? (RF)\n\n1 Réaliser une échographie obstétricale pour estimation du poids fœtal et l’insertion placentaire\n2 Réaliser une radio du contenu utérin pour éliminer une déflexion de la tête\n3 Réunir les éléments de bon pronostic pour accepter la voie basse\n4 Une version par manouvres externes (VME) peut être réalisée pour transformer la présentation\n5 Surveiller la rotation du dos en avant",
+      "sub_index": 6,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43291,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 6",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.7",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212785,
+          "text": "3.4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212786,
+          "text": "1.2.3",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212787,
+          "text": "1.2.3.4",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 212788,
+          "text": "1.2.3.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212789,
+          "text": "1.2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "A 6cm de la dilatation, la présentation est fixée en sacro-iliaque gauche antérieure\n- Parmi les critères d’acceptation de la voie basse dans la présentation du siège lesquelles sont fausses ? (RF)\n\n1 Un promonto-rétro-pubien à 90mm\n2 Une différence de 02cm entre les deux diamètres sacro cotyloïdiens\n3 Un goitre plongeant du fœtus engendrant une déflexion de la tête\n4 Un diamètre fœtal bipariétal à 106mm\n5 ERCF : rythme de base à 140bpm avec des accélérations",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "A 6cm de la dilatation, la présentation est fixée en sacro-iliaque gauche antérieure\n- Parmi les critères d’acceptation de la voie basse dans la présentation du siège lesquelles sont fausses ? (RF)\n\n1 Un promonto-rétro-pubien à 90mm\n2 Une différence de 02cm entre les deux diamètres sacro cotyloïdiens\n3 Un goitre plongeant du fœtus engendrant une déflexion de la tête\n4 Un diamètre fœtal bipariétal à 106mm\n5 ERCF : rythme de base à 140bpm avec des accélérations",
+      "sub_index": 7,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43292,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 7",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.8",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212790,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212791,
+          "text": "1.2.3.4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212792,
+          "text": "1.2.3.4.5",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 212793,
+          "text": "1.2.4.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212794,
+          "text": "2.3.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "L’échographie chez la parturiente : grossesse monofoetale, AC+, présentation du siège dos à gauche, estimation pondérale à 2900g, placenta normalement inséré, liquide amniotique réduit et tête fœtale non défléchie.\n- Parmi les critères d’acceptation de la voie basse chez notre parturiente ? (RJ) :\n\n1 Femme sans tares médico-chirurgicales ayant déjà accouché normalement un fœtus eutrophique\n2 Fœtus de poids eutrophique\n3 Un bassin cliniquement perméable\n4 Grossesse à terme, BCF bons et LA clair\n5 Une tête fœtale non défléchie",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "L’échographie chez la parturiente : grossesse monofoetale, AC+, présentation du siège dos à gauche, estimation pondérale à 2900g, placenta normalement inséré, liquide amniotique réduit et tête fœtale non défléchie.\n- Parmi les critères d’acceptation de la voie basse chez notre parturiente ? (RJ) :\n\n1 Femme sans tares médico-chirurgicales ayant déjà accouché normalement un fœtus eutrophique\n2 Fœtus de poids eutrophique\n3 Un bassin cliniquement perméable\n4 Grossesse à terme, BCF bons et LA clair\n5 Une tête fœtale non défléchie",
+      "sub_index": 8,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43293,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 8",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.9",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212795,
+          "text": "1.2.3",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212796,
+          "text": "1.2.3.5",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 212797,
+          "text": "2.3.4.5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212798,
+          "text": "1.5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212799,
+          "text": "1.4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "03 Heures plus tard, dilatation complète du col, BCF à 136bpm et siège engagé, qu’elle sera votre conduite à tenir ? (RF) :\n\n1 Césariser la patiente pour sauvetage materno-fœtale\n2 Réaliser une version par manœuvres internes (VMI)\n3 Faire une grande extraction de siège pour SFA\n4 Rassurer la parturiente, prendre certaines précautions et préparer la phase d’expulsion\n5 Pratiquer un forceps pour défaut d’expulsion",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "03 Heures plus tard, dilatation complète du col, BCF à 136bpm et siège engagé, qu’elle sera votre conduite à tenir ? (RF) :\n\n1 Césariser la patiente pour sauvetage materno-fœtale\n2 Réaliser une version par manœuvres internes (VMI)\n3 Faire une grande extraction de siège pour SFA\n4 Rassurer la parturiente, prendre certaines précautions et préparer la phase d’expulsion\n5 Pratiquer un forceps pour défaut d’expulsion",
+      "sub_index": 9,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43294,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 9",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": "7.10",
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": 7,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 212800,
+          "text": "Réaliser une manœuvre de Bracht",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 212801,
+          "text": " Le forceps d’expulsion peut être appliqué",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 212802,
+          "text": "Réaliser une manœuvre de Mauriceau",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 212803,
+          "text": "Réaliser une césarienne d’urgence pour sauvetage maternel",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 212804,
+          "text": "Réaliser une petite extraction du siège",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2024,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 1268
+      },
+      "question": "Au moment de l’expulsion et après dégagement du siège on assistera à un arrêt d’expulsion et le fœtus gaspe, qu’elle sera votre conduite ? (RJ) :",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Au moment de l’expulsion et après dégagement du siège on assistera à un arrêt d’expulsion et le fœtus gaspe, qu’elle sera votre conduite ? (RJ) :",
+      "sub_index": 10,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 43295,
+      "clinical_case": "Parturiente âgée de 32ans G2P1 (01 EVBP de 04ans) sans antécédents médico-chirurgicaux particuliers, consulte pour prise en charge de son accouchement sur grossesse de 40 SA+5j.\r\nLa première grossesse de déroulement normal soldée par un accouchement normal par voie basse, PN : 3200g \r\nGrossesse actuelle : de déroulement normal.\r\nExamen somatique : sans particularités.\r\nExamen obstétrical : utérus à grand axe longitudinal, contractions utérines de bonne intensité et régulières HU à 29 cm, BCF à 142 bat/min ; palpation des pôles fœtaux difficile.\r\nLe toucher vaginal retrouve un segment inferieur bien formé, col effacé, dilaté à 4cm, présentation podalique (siège décomplété) mobile, poche des eaux rompue accidentellement lors de ce dernier toucher vaginal (LA clair), le bassin est cliniquement perméable.",
+      "display_title": "Question 7 - Question 10",
+      "question_year": 2024,
+      "native_case_id": 1268,
+      "is_cas_clinique": true,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "Rattrapage 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 213064,
+          "text": "Diagramme de surveillance materno-foetale au cours de la grossesse.",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 213065,
+          "text": "Document médico-légal",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 213066,
+          "text": "Moyen de communication entre les différentes équipes médicales et paramédicales.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 213067,
+          "text": "Diagramme de surveillance des phénomènes dynamiques et mécaniques au cours du travail.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 213068,
+          "text": "Permet de dépister une anomalie pendant le travail",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Concernant le partogramme : (RF) ;",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Concernant le partogramme : (RF) ;",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le partogramme : Document médico-légal, c'est un diagramme de surveillance materno-foetale au cours du travail, Moyen de communication entre les différentes équipes médicales et paramédicales. Diagramme de surveillance des phénomènes dynamiques et mécaniques au cours du travail. Permet de dépister une anomalie pendant le travail",
+      "original_id": 43348,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"background-color: rgb(194, 133, 255);\">Le partogramme : </strong>Document médico-légal, c'est un diagramme de surveillance materno-foetale au cours du travail, Moyen de communication entre les différentes équipes médicales et paramédicales. Diagramme de surveillance des phénomènes dynamiques et mécaniques au cours du travail. Permet de dépister une anomalie pendant le travail</p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115051,
+          "text": "Permet l'ampliation du segment inferieur.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115052,
+          "text": "Permet l'effacement et la dilatation du col utérin qui sont simultanés chez la primigeste.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 115053,
+          "text": "Permet la progression du mobile foetal dans les étages du bassin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115054,
+          "text": "Permet la formation de la poche des eaux",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 115055,
+          "text": "Elle est totale intéressant le corps; le segment inferieur et le col",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La contraction utérine du travail : (RF)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La contraction utérine du travail : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle",
+      "original_id": 23410,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "P2 2022"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136555,
+          "text": "Est la quatrième et dernière étape du travail",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136556,
+          "text": "Correspond l’expulsion des annexes fœtales hors des voies génitales",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136557,
+          "text": "Survient dans la demi-heure qui suit l’accouchement",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136558,
+          "text": "L’administration d’ocytociques est systématique dès l’accouchement des épaules",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136559,
+          "text": "L’examen du délivre est systématique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2022"
+        ],
+        "type": "QCU",
+        "year": 2022,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "A propos de la délivrance : Réponse fausse",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "A propos de la délivrance : Réponse fausse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail. A l'état normale survient dans les 30min suivant l'expulsion du fœtus. 4 types de délivrance : \n- La délivrance spontanée. Sans aucune aide extérieure, le placenta se retire comme son nom l'indique de manière spontanée. ...\n-La délivrance naturelle. Ce type de délivrance s'effectue sans avoir recours à des médicaments ou encore à certains traitements. Toutefois, une traction modérée du cordon et une compression du fond utérin resteront nécessaire au bon déroulement de cette étape.\n-La délivrance dirigée. Contrairement aux deux différents types que nous venons de voir, ici, la délivrance est dirigée médicalement. Pour cela, l'équipe médicale va avoir recours à une injection d'ocytocine synthétique. L'objectif est de réduire la perte de sang et d'aider la jeune maman à accélérer le déroulement de la délivrance pendant l'accouchement. Bien entendu, il s'agit de réduire de manière drastique le risque d'hémorragie.\n-La délivrance artificielle. Pour finir, cette dernière méthode consiste à séparer manuellement le placenta de l'utérus. Elle s'applique dans une situation d'urgence, à savoir dans un cas d'hémorragie. Pour faire simple, cela se produit lorsque le placenta n'est que partiellement retiré, coincé ou logé dans l'utérus, et ce, dans les 30 minutes suivant l'accouchement.\n- L'examen du délivre est systématique",
+      "original_id": 27758,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2022,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694287757.3295.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La délivrance est l'expulsion du placenta et ses membranes hors des voies génitales, c’est la 3ème phase du travail. A l'état normale survient dans les 30min suivant l'expulsion du fœtus. 4 types de délivrance : \n- La délivrance spontanée. Sans aucune aide extérieure, le placenta se retire comme son nom l'indique de manière spontanée. ...\n-La délivrance naturelle. Ce type de délivrance s'effectue sans avoir recours à des médicaments ou encore à certains traitements. Toutefois, une traction modérée du cordon et une compression du fond utérin resteront nécessaire au bon déroulement de cette étape.\n-La délivrance dirigée. Contrairement aux deux différents types que nous venons de voir, ici, la délivrance est dirigée médicalement. Pour cela, l'équipe médicale va avoir recours à une injection d'ocytocine synthétique. L'objectif est de réduire la perte de sang et d'aider la jeune maman à accélérer le déroulement de la délivrance pendant l'accouchement. Bien entendu, il s'agit de réduire de manière drastique le risque d'hémorragie.\n-La délivrance artificielle. Pour finir, cette dernière méthode consiste à séparer manuellement le placenta de l'utérus. Elle s'applique dans une situation d'urgence, à savoir dans un cas d'hémorragie. Pour faire simple, cela se produit lorsque le placenta n'est que partiellement retiré, coincé ou logé dans l'utérus, et ce, dans les 30 minutes suivant l'accouchement.\n- L'examen du délivre est systématique"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136575,
+          "text": "41235.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136576,
+          "text": "51432.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136577,
+          "text": "41325.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136578,
+          "text": "41352.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136579,
+          "text": "43152",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La mécanique obstétricale de l’accouchement dans les présentations céphaliques se fait selon la séquence suivante : RJ\n\n1 Amoindrissement\n2 Descente et rotation\n3 Engagement proprement dit\n4 Orientation\n5 Expulsion",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La mécanique obstétricale de l’accouchement dans les présentations céphaliques se fait selon la séquence suivante : RJ\n\n1 Amoindrissement\n2 Descente et rotation\n3 Engagement proprement dit\n4 Orientation\n5 Expulsion",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les phénomènes mécaniques de l'accouchement se font selon l'ordre suite : \n1/- Orientation\n2/- Amoindrissement\n3/- Engagement\n4/- Descente et rotation\n5/- Dégagement",
+      "original_id": 27762,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les phénomènes mécaniques de l'accouchement se font selon l'ordre suite : \n1/- Orientation\n2/- Amoindrissement\n3/- Engagement\n4/- Descente et rotation\n5/- Dégagement"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P4 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136565,
+          "text": "Pour le diagnostic des déhiscences",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136566,
+          "text": "Systématique après extraction instrumentale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136567,
+          "text": "En cas de métrorragies en fin de travail",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136568,
+          "text": "En cas d’anomalies sévères du RCF au cours de la 2ème phase du travail",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136569,
+          "text": "Devant un état de choc",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Après un accouchement par voie basse II faut pratiquer une révision utérine : 1RF",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Après un accouchement par voie basse II faut pratiquer une révision utérine : 1RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La révision utérine après un accouchement n'est pas systématique. Réalisée en cas de : \n- Extraction instrumentale\n-Hémorragie de la délivrance\n- En cas d’anomalies sévères du RCF au cours de la 2ème phase du travail\n- Douleurs abdomino-pelviennes inhabituelles\n- En cas d'état de choc",
+      "original_id": 27760,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694287871.8253.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La révision utérine après un accouchement n'est pas systématique. Réalisée en cas de : \n- Extraction instrumentale\n-Hémorragie de la délivrance\n- En cas d’anomalies sévères du RCF au cours de la 2ème phase du travail\n- Douleurs abdomino-pelviennes inhabituelles\n- En cas d'état de choc"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136560,
+          "text": "Systématiquement pour le diagnostic d’une rupture utérine",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136561,
+          "text": "Après une extraction instrumentale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136562,
+          "text": "En cas de métrorragies en fin de travail",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136563,
+          "text": "En cas de troubles sévères du RCF au cours de la 2ème phase du travail",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136564,
+          "text": "Devant des douleurs abdomino-pelviennes inhabituelles",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Après un accouchement par voie basse il faut pratiquer une révision utérine : RF",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Après un accouchement par voie basse il faut pratiquer une révision utérine : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La révision utérine après un accouchement n'est pas systématique. Réalisée en cas de : \n- Extraction instrumentale\n-Hémorragie de la délivrance\n- En cas d’anomalies sévères du RCF au cours de la 2ème phase du travail\n-Devant des douleurs abdomino-pelviennes inhabituelles\n- En cas d'état de choc",
+      "original_id": 27759,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "La révision utérine après un accouchement n'est pas systématique. Réalisée en cas de : \n- Extraction instrumentale\n-Hémorragie de la délivrance\n- En cas d’anomalies sévères du RCF au cours de la 2ème phase du travail\n-Devant des douleurs abdomino-pelviennes inhabituelles\n- En cas d'état de choc"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "Résidanat Alger 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136917,
+          "text": "2+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136918,
+          "text": "3+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136919,
+          "text": "1+3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136920,
+          "text": "1+2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136921,
+          "text": "4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Les critères permettant d’affirmer qu’une femme à terme est en début de travail sont : RJ \n\n1 La perte du bouchon muqueux\n2 La présence de contractions utérines\n3 La rupture des membranes\n4 La modification du col utérin\n5 L’engagement de la tête fœtale",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les critères permettant d’affirmer qu’une femme à terme est en début de travail sont : RJ \n\n1 La perte du bouchon muqueux\n2 La présence de contractions utérines\n3 La rupture des membranes\n4 La modification du col utérin\n5 L’engagement de la tête fœtale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27831,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P4 2020",
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136912,
+          "text": "Commence avec la rupture des membranes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136913,
+          "text": "Nécessite une bonne dynamique utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136914,
+          "text": "Arrêt de l'épreuve si ARCF",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136915,
+          "text": "Surveillance régulière de la progression du travail",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136916,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020",
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Epreuve du travail :",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Epreuve du travail :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L’épreuve du travail : L’épreuve du travail est une confrontation céphalo-pelvienne visant à faire naître par les voies naturelles un enfant vivant sans souffrance fœtale et sain neurologiquement. Elle pourra être arrêtée à tout moment pour permettre l’extraction par voie haute en cas de SFA. Elle est indiquée seulement si la présentation est céphalique\n\n-Indications : Disproportion céphalo-pelvienne modérée :\n– bassin limite (PRP > 8,5 cm et indice de Magnin > 20 cm), ou bien,\n– volume fœtal important (BIP > 100 mm).\n\n-Contre-indications :\n– MIU,\n– malformation fœtale grave,\n– utérus fragilisé par une césarienne corporéale ou 2 césariennes segmentaires.\n\n1-Commence avec la rupture des membranes\n2-Nécessite une bonne dynamique utérine\n3-Arrêt de l'épreuve si ARCF\n4-Surveillance régulière de la progression du travail",
+      "original_id": 27830,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "L’épreuve du travail : L’épreuve du travail est une confrontation céphalo-pelvienne visant à faire naître par les voies naturelles un enfant vivant sans souffrance fœtale et sain neurologiquement. Elle pourra être arrêtée à tout moment pour permettre l’extraction par voie haute en cas de SFA. Elle est indiquée seulement si la présentation est céphalique\n\n-Indications : Disproportion céphalo-pelvienne modérée :\n– bassin limite (PRP > 8,5 cm et indice de Magnin > 20 cm), ou bien,\n– volume fœtal important (BIP > 100 mm).\n\n-Contre-indications :\n– MIU,\n– malformation fœtale grave,\n– utérus fragilisé par une césarienne corporéale ou 2 césariennes segmentaires.\n\n1-Commence avec la rupture des membranes\n2-Nécessite une bonne dynamique utérine\n3-Arrêt de l'épreuve si ARCF\n4-Surveillance régulière de la progression du travail"
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P4 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136585,
+          "text": "Un mouvement de flexion",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136586,
+          "text": "L’orientation en oblique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136587,
+          "text": "L’asynclitisme",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136588,
+          "text": "Des déformations plastiques",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136589,
+          "text": "Toutes ces propositions",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "﻿La tête fœtale s’accommode au détroit supérieur grâce à : (Réponse juste)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "﻿La tête fœtale s’accommode au détroit supérieur grâce à : (Réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'orientation en oblique, la flexion de la tête et l'asynclitisme permettent l’accommodation de la tête fœtale au détroit supérieur  \nLes phénomènes plastiques : « c’est l’ensemble de déformations subies par le fœtus lors de son passage dans la filière pelvi-génitale maternelle » :\n-Déformation intrinsèques : réduction de certain diamètre; bi acromial par tassement\n-Chevauchement des os de crane \n-Déformation portant sur les plans superficiels",
+      "original_id": 27764,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "L'orientation en oblique, la flexion de la tête et l'asynclitisme permettent l’accommodation de la tête fœtale au détroit supérieur  \nLes phénomènes plastiques : « c’est l’ensemble de déformations subies par le fœtus lors de son passage dans la filière pelvi-génitale maternelle » :\n-Déformation intrinsèques : réduction de certain diamètre; bi acromial par tassement\n-Chevauchement des os de crane \n-Déformation portant sur les plans superficiels"
+    },
+    {
+      "id": 17,
+      "tags": [
+        "Résidanat Alger 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 259306,
+          "text": "2.4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 259307,
+          "text": "3.5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 259308,
+          "text": "1.3",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 259309,
+          "text": "1.2",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 259310,
+          "text": "4.5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Les critères permettant d'affirmer qu'une femme à terme est en début de travail sont : RJ\n1. La perte du bouchon muqueux\n2. La présence de contractions utérines\n3. La rupture des membranes\n4. La modification du col utérin\n5. L'engagement de la tête fœtale",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les critères permettant d'affirmer qu'une femme à terme est en début de travail sont : RJ\n1. La perte du bouchon muqueux\n2. La présence de contractions utérines\n3. La rupture des membranes\n4. La modification du col utérin\n5. L'engagement de la tête fœtale",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 52514,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P4 2019",
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136610,
+          "text": "Est au-dessus du détroit supérieur",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136611,
+          "text": "Franchi le détroit supérieur",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136612,
+          "text": "Franchi le détroit moyen",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136613,
+          "text": "A franchi le détroit inférieur",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136614,
+          "text": "A franchi la vulve",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2019",
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Une présentation n'est pas engagée lorsque son plus grand diamètre : (réponse juste)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Une présentation n'est pas engagée lorsque son plus grand diamètre : (réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation. Lorsque ce dernier est supérieur au diamètre du détroit supérieur il n'y aura pas d'engagement",
+      "original_id": 27769,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation. Lorsque ce dernier est supérieur au diamètre du détroit supérieur il n'y aura pas d'engagement"
+    },
+    {
+      "id": "19.1",
+      "tags": [
+        "P3 2019",
+        "P2 2019"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136615,
+          "text": "2+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136616,
+          "text": "2+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136617,
+          "text": "1+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136618,
+          "text": "1+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136619,
+          "text": "4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 368
+      },
+      "question": "Pour affirmez que madame B. est en travai il faut : (cocher l'association juste)\n\n1 Présence de contractions utérines douloureuses irrégulières\n2 Présence de contractions utérines régulières\n3 Ampliation du segment inférieur\n4 Modifications cervicales\n5 Engagement de la présentation",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Pour affirmez que madame B. est en travai il faut : (cocher l'association juste)\n\n1 Présence de contractions utérines douloureuses irrégulières\n2 Présence de contractions utérines régulières\n3 Ampliation du segment inférieur\n4 Modifications cervicales\n5 Engagement de la présentation",
+      "sub_index": 1,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27770,
+      "clinical_case": "Madame B. 23 ans, primigeste, se présente en salle de travail pour accoucher. Son terme théorique est de 39 semaines d’aménorrhée et 4 jours. La grossesse s'est déroulée sans problème particulier. Les sérologies en début de grossesse étaient les suivantes : Rubéole et Toxoplasmose immunisée, VIH -, Ag HbS TPHA VDRL -. Son groupe sanguin est O rhésus négatif, avec des RAI au dernier trimestre négatives. Une semaine auparavant, en consultation, l’examen clinique trouvait une hauteur utérine à 33 centimètres, un col médian ramolli, fermé, mi-long. La présentation était céphalique haute et mobile.",
+      "display_title": "Question 19 - Question 1",
+      "question_year": 2019,
+      "native_case_id": 368,
+      "is_cas_clinique": true,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292625.7142.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est &lt;7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)</p>"
+    },
+    {
+      "id": "19.2",
+      "tags": [
+        "P3 2019",
+        "P2 2019"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136620,
+          "text": " 1+2+3+4+5",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136621,
+          "text": " 1+2+4",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136622,
+          "text": " 2+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136623,
+          "text": " 1+3+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136624,
+          "text": " 2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 368
+      },
+      "question": "Quels autres éléments de l'examen clinique recherchez-vous particulièrement à l'entrée en salle de travail chez la mère ? (cocher la réponse juste)\n\n1 La mesure de la tension artérielle\n2 Bandelette urinaire (protéines, nitrites)\n3 Etat générale\n4 Saignements.\n5 Du pouls et de la température",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Quels autres éléments de l'examen clinique recherchez-vous particulièrement à l'entrée en salle de travail chez la mère ? (cocher la réponse juste)\n\n1 La mesure de la tension artérielle\n2 Bandelette urinaire (protéines, nitrites)\n3 Etat générale\n4 Saignements.\n5 Du pouls et de la température",
+      "sub_index": 2,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27771,
+      "clinical_case": "Madame B. 23 ans, primigeste, se présente en salle de travail pour accoucher. Son terme théorique est de 39 semaines d’aménorrhée et 4 jours. La grossesse s'est déroulée sans problème particulier. Les sérologies en début de grossesse étaient les suivantes : Rubéole et Toxoplasmose immunisée, VIH -, Ag HbS TPHA VDRL -. Son groupe sanguin est O rhésus négatif, avec des RAI au dernier trimestre négatives. Une semaine auparavant, en consultation, l’examen clinique trouvait une hauteur utérine à 33 centimètres, un col médian ramolli, fermé, mi-long. La présentation était céphalique haute et mobile.",
+      "display_title": "Question 19 - Question 2",
+      "question_year": 2019,
+      "native_case_id": 368,
+      "is_cas_clinique": true,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292625.7142.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est &lt;7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)</p>"
+    },
+    {
+      "id": "19.3",
+      "tags": [
+        "P3 2019",
+        "P2 2019"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136625,
+          "text": " La hauteur utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136626,
+          "text": "Auscultation des bruits du cœur au stéthoscope de Pinard",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136627,
+          "text": "Etat des membranes.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136628,
+          "text": "Présentation (type, et hauteur).",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136629,
+          "text": "Toutes sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 368
+      },
+      "question": "Les examens cliniques permettent d'évaluer le fœtus : (cocher la réponse juste)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Les examens cliniques permettent d'évaluer le fœtus : (cocher la réponse juste)",
+      "sub_index": 3,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27772,
+      "clinical_case": "Madame B. 23 ans, primigeste, se présente en salle de travail pour accoucher. Son terme théorique est de 39 semaines d’aménorrhée et 4 jours. La grossesse s'est déroulée sans problème particulier. Les sérologies en début de grossesse étaient les suivantes : Rubéole et Toxoplasmose immunisée, VIH -, Ag HbS TPHA VDRL -. Son groupe sanguin est O rhésus négatif, avec des RAI au dernier trimestre négatives. Une semaine auparavant, en consultation, l’examen clinique trouvait une hauteur utérine à 33 centimètres, un col médian ramolli, fermé, mi-long. La présentation était céphalique haute et mobile.",
+      "display_title": "Question 19 - Question 3",
+      "question_year": 2019,
+      "native_case_id": 368,
+      "is_cas_clinique": true,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292625.7142.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est &lt;7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)</p>"
+    },
+    {
+      "id": "19.4",
+      "tags": [
+        "P3 2019",
+        "P2 2019"
+      ],
+      "case_id": 19,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136630,
+          "text": " 2+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136631,
+          "text": " 2+4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136632,
+          "text": " 1+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136633,
+          "text": "1+3",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136634,
+          "text": " 4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019",
+          "P2 2019"
+        ],
+        "type": "Cas clinique (QCM)",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": 368
+      },
+      "question": "La patiente est en effet en début de travail. Vous cherchez à savoir si la présentation est engagée :(cocher l'association juste)\n\n1 Cela signifie qu'elle est en contact du détroit supérieur\n2 Que son plus grand diamètre a franchi le détroit supérieur\n3 Signe de Farabeuf est négatif c'est à dire que deux doigts intra vaginaux dirigés vers la deuxième vertèbre sacrée ne sont pas arrêtés par la tête fœtale.\n4 Le moignon de l'épaule fœtale est à moins de quatre travers de doigt de la symphyse pubienne\n5 Le moignon de l'épaule fœtale est à plus de 07 cm de la symphyse pubienne.",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "La patiente est en effet en début de travail. Vous cherchez à savoir si la présentation est engagée :(cocher l'association juste)\n\n1 Cela signifie qu'elle est en contact du détroit supérieur\n2 Que son plus grand diamètre a franchi le détroit supérieur\n3 Signe de Farabeuf est négatif c'est à dire que deux doigts intra vaginaux dirigés vers la deuxième vertèbre sacrée ne sont pas arrêtés par la tête fœtale.\n4 Le moignon de l'épaule fœtale est à moins de quatre travers de doigt de la symphyse pubienne\n5 Le moignon de l'épaule fœtale est à plus de 07 cm de la symphyse pubienne.",
+      "sub_index": 4,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27773,
+      "clinical_case": "Madame B. 23 ans, primigeste, se présente en salle de travail pour accoucher. Son terme théorique est de 39 semaines d’aménorrhée et 4 jours. La grossesse s'est déroulée sans problème particulier. Les sérologies en début de grossesse étaient les suivantes : Rubéole et Toxoplasmose immunisée, VIH -, Ag HbS TPHA VDRL -. Son groupe sanguin est O rhésus négatif, avec des RAI au dernier trimestre négatives. Une semaine auparavant, en consultation, l’examen clinique trouvait une hauteur utérine à 33 centimètres, un col médian ramolli, fermé, mi-long. La présentation était céphalique haute et mobile.",
+      "display_title": "Question 19 - Question 4",
+      "question_year": 2019,
+      "native_case_id": 368,
+      "is_cas_clinique": true,
+      "question_period": "P3 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292625.7142.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Réponse 01 : Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.\n\nRéponse 02 et 03 : Il faut toujours commencer par l'évaluation de l'état hémodynamique maternelle et la vitalité fœtale par : \n- Chez la mère : La mesure de la tension artérielle, Bandelette urinaire (protéines, nitrites), Etat générale, Saignements, pouls et température.\n- Chez le fœtus : Auscultation des bruits du cœur au stéthoscope de Pinard, (à compléter par un ERCF)\n\nRéponse 04 : L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est &lt;7cm (ou inférieure à 4 travers de doigts) \n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)</p>"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136605,
+          "text": "2+4",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136606,
+          "text": "1+2+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136607,
+          "text": "1+2+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136608,
+          "text": "2+3+4",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136609,
+          "text": "3+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Une femme enceinte à terme est en début de travail en cas de : (Réponse juste)\n\n1 Diminution des mouvements du fœtus\n2 Modification du col utérin\n3 Rupture des membranes\n4 Présence de contractions utérines régulières et devenant douloureuses\n5 Présentation céphalique appliquée",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Une femme enceinte à terme est en début de travail en cas de : (Réponse juste)\n\n1 Diminution des mouvements du fœtus\n2 Modification du col utérin\n3 Rupture des membranes\n4 Présence de contractions utérines régulières et devenant douloureuses\n5 Présentation céphalique appliquée",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27768,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136635,
+          "text": "Tête mobile : l'excavation est vide au toucher vaginal, le doigt perçoit la présentation et la refoule en lui imprimant des mouvements de ballottement",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136636,
+          "text": "Tête appliquée : le doigt vaginal perçoit la présentation au contact de l'aire du détroit supérieur, il peut la refouler par des mouvements de faible amplitude,",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136637,
+          "text": "Tête fixée : le doigt vaginal ne peut plus refouler la tête qui est cependant engagée.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136638,
+          "text": "La descente de la tête fœtale se fait dans l'excavation pelvienne",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136639,
+          "text": "L'engagement est diagnostiqué grâce à l'interrogatoire, à l'inspection, à la palpation abdominale et au toucher vaginal.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "On retiendra les notions de : (Réponse fausse)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "On retiendra les notions de : (Réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "-Tête mobile : l'excavation est vide au toucher vaginal, le doigt perçoit la présentation et la refoule en lui imprimant des mouvements de ballottement\n-Tête appliquée : le doigt vaginal perçoit la présentation au contact de l'aire du détroit supérieur, il peut la refouler par des mouvements de faible amplitude,\n-Tête fixée : le doigt vaginal ne peut plus refouler la tête qui est cependant engagée.\n\nRéponse fausse : E, L'engagement est diagnostiqué grâce à la palpation abdominale et au toucher vaginal",
+      "original_id": 27774,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "-Tête mobile : l'excavation est vide au toucher vaginal, le doigt perçoit la présentation et la refoule en lui imprimant des mouvements de ballottement\n-Tête appliquée : le doigt vaginal perçoit la présentation au contact de l'aire du détroit supérieur, il peut la refouler par des mouvements de faible amplitude,\n-Tête fixée : le doigt vaginal ne peut plus refouler la tête qui est cependant engagée.\n\nRéponse fausse : E, L'engagement est diagnostiqué grâce à la palpation abdominale et au toucher vaginal"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136640,
+          "text": "La concordance des axes (poussée utérine et DS).",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136641,
+          "text": "La flexion de la tête fœtale.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136642,
+          "text": "L'orientation de la tête fœtale.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136643,
+          "text": "Des phénomènes d'accommodation.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136644,
+          "text": "Le synclitisme et des déformations plastiques.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Plusieurs mécanismes interviennent lors du 1er temps de l'accouchement : (réponse fausse)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Plusieurs mécanismes interviennent lors du 1er temps de l'accouchement : (réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les premières étapes de l'accouchement préparent à l'engagement par: \n1/- Orientation (concordance des axes et accommodation de la tête fœtale) \n2/- Amoindrissement par flexion de la tête fœtale",
+      "original_id": 27775,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "Les premières étapes de l'accouchement préparent à l'engagement par: \n1/- Orientation (concordance des axes et accommodation de la tête fœtale) \n2/- Amoindrissement par flexion de la tête fœtale"
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136645,
+          "text": "Commence avec la rupture des membranes",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136646,
+          "text": "Nécessite une bonne dynamique utérine",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136647,
+          "text": "Arrêt de l'épreuve si RCF est pathologique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136648,
+          "text": "Surveillance régulière de la progression du travail",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136649,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "L'épreuve du travail : (1RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "L'épreuve du travail : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 27776,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136650,
+          "text": "1,3,4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136651,
+          "text": "2,3,5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136652,
+          "text": "1,2,4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136653,
+          "text": "2,4,5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136654,
+          "text": "1,4,5",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La présentation fœtale est engagée (Association juste)\n\n1 Ce diagnostic est avant tout clinique\n2 Ce diagnostic impose la réalisation d’une échographie par voie vaginale\n3 Grâce aux données de la palpation utérine\n4 Grâce aux données du toucher vaginal\n5 Grâce au signe FARABEUF",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "La présentation fœtale est engagée (Association juste)\n\n1 Ce diagnostic est avant tout clinique\n2 Ce diagnostic impose la réalisation d’une échographie par voie vaginale\n3 Grâce aux données de la palpation utérine\n4 Grâce aux données du toucher vaginal\n5 Grâce au signe FARABEUF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27777,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694291607.918.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)"
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P1 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136595,
+          "text": "La flexion",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136596,
+          "text": "L'orientation en transverse.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136597,
+          "text": "Une déformation sagittale du crâne dans les variétés antérieures",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136598,
+          "text": "L'asynclitisme (ou inclinaison latérale)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136599,
+          "text": "Les déformations plastiques.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "L'accommodation de la tête fœtale au détroit supérieur comprend : (Réponse fausse)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "L'accommodation de la tête fœtale au détroit supérieur comprend : (Réponse fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'orientation en oblique, la flexion de la tête et l'asynclitisme permettent l’accommodation de la tête fœtale au détroit supérieur  \nLes phénomènes plastiques : « c’est l’ensemble de déformations subies par le fœtus lors de son passage dans la filière pelvi-génitale maternelle » :\n-Déformation intrinsèques : réduction de certain diamètre; bi acromial par tassement\n-Chevauchement des os de crane \n-Déformation portant sur les plans superficiels",
+      "original_id": 27766,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "L'orientation en oblique, la flexion de la tête et l'asynclitisme permettent l’accommodation de la tête fœtale au détroit supérieur  \nLes phénomènes plastiques : « c’est l’ensemble de déformations subies par le fœtus lors de son passage dans la filière pelvi-génitale maternelle » :\n-Déformation intrinsèques : réduction de certain diamètre; bi acromial par tassement\n-Chevauchement des os de crane \n-Déformation portant sur les plans superficiels"
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P3 2018",
+        "Rattrapage 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136679,
+          "text": "Contractions utérines",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136680,
+          "text": "Engagement de la présentation",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136681,
+          "text": "Effacement du col utérin",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136682,
+          "text": "Emission du bouchon muqueux",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136683,
+          "text": "Formation du segment inferieur",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2018",
+          "Rattrapage 2017"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3 / Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Parmi les signes suivants quel est le plus affirmatif du début de travail : (1RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les signes suivants quel est le plus affirmatif du début de travail : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27783,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3 / Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 27,
+      "tags": [
+        "P2 2018",
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136684,
+          "text": "La dilatation du col utérin",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136685,
+          "text": "L'expulsion du placenta",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136686,
+          "text": "La rupture de la poche des eaux",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136687,
+          "text": "La détermination de la présentation fœtale",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136688,
+          "text": "L'augmentation des échanges fœto-placentaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018",
+          "P3 2017"
+        ],
+        "type": "QCM",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le rôle de la contraction utérine est  (Cochez les RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le rôle de la contraction utérine est  (Cochez les RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta",
+      "original_id": 27784,
+      "clinical_case": null,
+      "display_title": "Question 27",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta"
+    },
+    {
+      "id": 28,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136665,
+          "text": "Apparition de contractions utérines",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136666,
+          "text": "Formation du segment inferieur",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136667,
+          "text": "Emission du bouchon muqueux",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136668,
+          "text": "Engagement de la présentation",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136669,
+          "text": "Effacement du col",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Parmi les signes suivants quel est le plus affirmatif du travail : (1RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les signes suivants quel est le plus affirmatif du travail : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27780,
+      "clinical_case": null,
+      "display_title": "Question 28",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 29,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136674,
+          "text": "Elles sont régulières",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136675,
+          "text": "Intermittentes",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136676,
+          "text": "Totales",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136677,
+          "text": "Appelées contractions de braxton-hicks",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136678,
+          "text": "Involontaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Parmi les caractéristiques des contractions du travail : (1RF)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Parmi les caractéristiques des contractions du travail : (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n\nRemarques : Les contractions de Braxton-Hicks Elles sont souvent associées au « faux travail ». Elles peuvent survenir tout au long de la grossesse, mais elles sont plus fréquentes au 3e trimestre. Certaines femmes enceintes les ressentent durant les 3 derniers mois de leur grossesse",
+      "original_id": 27782,
+      "clinical_case": null,
+      "display_title": "Question 29",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n\nRemarques : Les contractions de Braxton-Hicks Elles sont souvent associées au « faux travail ». Elles peuvent survenir tout au long de la grossesse, mais elles sont plus fréquentes au 3e trimestre. Certaines femmes enceintes les ressentent durant les 3 derniers mois de leur grossesse"
+    },
+    {
+      "id": 30,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136689,
+          "text": "Le plus grand diamètre de la présentation a franchit le DS",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136690,
+          "text": "La distance entre l'acromion et la symphyse pubienne est inférieur a 7 cm dans la présentation céphalique",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136691,
+          "text": "Les doigts au TV arrivant facilement à toucher la première pièce sacrée",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136692,
+          "text": "La distance acromio-publenne est inférieure à 4 travers de doigts",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Une présentation est dite engagée quand ? (1RF)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Une présentation est dite engagée quand ? (1RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27785,
+      "clinical_case": null,
+      "display_title": "Question 30",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292084.4391.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)"
+    },
+    {
+      "id": 31,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136655,
+          "text": "La fixation de la présentation au DS",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136656,
+          "text": "Le frenchissement du DS par le plus grand diamètre de la présentation",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136657,
+          "text": "Le passage au niveau de l'excavation jusqu'au DI",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136658,
+          "text": "La passage du DI",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136659,
+          "text": "L'application de la présentation au niveau du DS",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "L'engagement de la présentation est : (1RJ)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "L'engagement de la présentation est : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27778,
+      "clinical_case": null,
+      "display_title": "Question 31",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694291681.3098.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)"
+    },
+    {
+      "id": 32,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136660,
+          "text": "La nature des contractions",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136661,
+          "text": "L'état du segment inférieur",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136662,
+          "text": "L'état du col utérin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136663,
+          "text": "L'état des membranes",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136664,
+          "text": "La rotation intra-pelvienne de la présentation",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Les phénomènes dynamiques (physiologique de l'accouchement) font étudier : (RF)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les phénomènes dynamiques (physiologique de l'accouchement) font étudier : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les phénomènes dynamiques de l'accouchement sont principalement représentée par Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n\n(La rotation intra-pelvienne de la présentation fait partie des phénomènes mécaniques de l'accouchement)",
+      "original_id": 27779,
+      "clinical_case": null,
+      "display_title": "Question 32",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les phénomènes dynamiques de l'accouchement sont principalement représentée par Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n\n(La rotation intra-pelvienne de la présentation fait partie des phénomènes mécaniques de l'accouchement)"
+    },
+    {
+      "id": 33,
+      "tags": [
+        "P2 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136670,
+          "text": "Une poche des eaux plate pendant le travail est un signe de bon pronostic",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136671,
+          "text": "La rupture tempestive est la meilleure type de rupture de la poche des eaux au moment d'expulsion",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136672,
+          "text": "La rupture intempestive se fait à dilatation complète",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136673,
+          "text": "La rupture précoce peut être d'origine infectieuse ou mécanique",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Concernant la poche des eaux : (RF)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "Concernant la poche des eaux : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La poche des eaux : « la partie des membranes du pole inférieur de l’œuf située en regard de l’aire de dilatation cervicale. »\nIl est impératif de respecter l’intégrité de la PE : \n-Rôle protecteur du fœtus contre le risque infectieux\n-Rôle protecteur contre les traumatismes\n-Rôle favorisant la dilatation du col (cône dilatateur du col)\n\nLa rupture des Membranes peut être :\n-Prématurée (RPM) : avant tout début de travail.\n-Précoce : en tout début de travail\n-Intempestive : a dilatation incomplète\n- Tempestive (idéal) : à dilatation complète\n\nUne poche des eaux plate pendant le travail est un signe de bon pronostic",
+      "original_id": 27781,
+      "clinical_case": null,
+      "display_title": "Question 33",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694291900.3828.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La poche des eaux : « la partie des membranes du pole inférieur de l’œuf située en regard de l’aire de dilatation cervicale. »\nIl est impératif de respecter l’intégrité de la PE : \n-Rôle protecteur du fœtus contre le risque infectieux\n-Rôle protecteur contre les traumatismes\n-Rôle favorisant la dilatation du col (cône dilatateur du col)\n\nLa rupture des Membranes peut être :\n-Prématurée (RPM) : avant tout début de travail.\n-Précoce : en tout début de travail\n-Intempestive : a dilatation incomplète\n- Tempestive (idéal) : à dilatation complète\n\nUne poche des eaux plate pendant le travail est un signe de bon pronostic"
+    },
+    {
+      "id": 34,
+      "tags": [
+        "P4 2017",
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136713,
+          "text": "1+3+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136714,
+          "text": "1+2+4+5",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136715,
+          "text": "1+2+4+5+6",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136716,
+          "text": "3+4+5+6",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136717,
+          "text": "1+2+3+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017",
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4 / P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Les caractères cliniques de la contraction utérine au cours du travail :\n\n1 Involontaire et totales\n2 Intermittentes et rythmées relativement régulières\n3 Partielles\n4 Involontaires\n5 progressives\n6 douloureuses",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les caractères cliniques de la contraction utérine au cours du travail :\n\n1 Involontaire et totales\n2 Intermittentes et rythmées relativement régulières\n3 Partielles\n4 Involontaires\n5 progressives\n6 douloureuses",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta",
+      "original_id": 27790,
+      "clinical_case": null,
+      "display_title": "Question 34",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4 / P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta"
+    },
+    {
+      "id": 35,
+      "tags": [
+        "P4 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136718,
+          "text": "1+2+4+5",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136719,
+          "text": "1+2+3+4",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136720,
+          "text": "2+3+4+5",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136721,
+          "text": "1+2+4+5",
+          "letter": "D",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "La CU elle est responsable, pendant le travail (1 RJ) \n\n1 Formation et ampliation du segment inférieur\n2 Effacement et dilatation du col\n3 Clivage des membranes et formation de la poche des eaux\n4 Progression du mobile fœtal et son expulsion hors des voies génitales\n5 Diminution de la pression dans la chambre intervilleuse pour permettre une oxygénation correcte",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "La CU elle est responsable, pendant le travail (1 RJ) \n\n1 Formation et ampliation du segment inférieur\n2 Effacement et dilatation du col\n3 Clivage des membranes et formation de la poche des eaux\n4 Progression du mobile fœtal et son expulsion hors des voies génitales\n5 Diminution de la pression dans la chambre intervilleuse pour permettre une oxygénation correcte",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta",
+      "original_id": 27791,
+      "clinical_case": null,
+      "display_title": "Question 35",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta"
+    },
+    {
+      "id": 36,
+      "tags": [
+        "P4 2017",
+        "P2 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136708,
+          "text": "Le fœtus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136709,
+          "text": "La contraction utérine",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136710,
+          "text": "Le bassin",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136711,
+          "text": "Le col",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136712,
+          "text": "Le périnée",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2017",
+          "P2 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P4 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le moteur de l'accouchement : (1RJ)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le moteur de l'accouchement : (1RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta",
+      "original_id": 27789,
+      "clinical_case": null,
+      "display_title": "Question 36",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta"
+    },
+    {
+      "id": 37,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136732,
+          "text": "Apparition des contractions de Braxton-Hicks",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 136733,
+          "text": "Apparition de la rétraction utérine",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136734,
+          "text": "Diminution du tonus de base",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136735,
+          "text": "Rupture prématurée des membranes",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136736,
+          "text": "Métrorragie lors du toucher vaginal",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCM",
+        "year": 2017,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le diagnostic du travail repose sur : (Les RF)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le diagnostic du travail repose sur : (Les RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27794,
+      "clinical_case": null,
+      "display_title": "Question 37",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 38,
+      "tags": [
+        "P3 2017"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136698,
+          "text": "La palpation de l'utérus",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136699,
+          "text": "La tocographie",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136700,
+          "text": "L'échographie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136701,
+          "text": "L'intensité de la contraction utérine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136702,
+          "text": "L'enregistrement du rythme cardiaque fœtal",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2017"
+        ],
+        "type": "QCU",
+        "year": 2017,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le meilleur moyen d'étude de la contraction utérin :",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le meilleur moyen d'étude de la contraction utérin :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta\n\nLa tocographie est le meilleur moyen d'étude de la contraction utérine",
+      "original_id": 27787,
+      "clinical_case": null,
+      "display_title": "Question 38",
+      "question_year": 2017,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "Les contractions utérines CU sont le » moteur » de l’accouchement\n\na)\tCaractères des CU :\n-Involontaires \n-Intermittentes, rythmées (fréquence augmente du début à la fin de travail : chaque 15-20min puis 2-3min)\n-Totales : de haut en bas intéressant les différentes parties de l’utérus\n-Douloureuses\n-Progressives : \n.Dans leurs durée : 15-20sec→60sec\n.Dans leur intensité\n.Dans leur fréquence : chaque 15- 20min A 2-3min\n\nb) Action des CU : \n- Formation et ampliation du segment inférieur\n- Effacement-dilatation du col\n- Formation de la poche des eaux\n- Accommodation du fœtus dans la filière pelvigénitale maternelle\n- Expulsion du placenta\n\nLa tocographie est le meilleur moyen d'étude de la contraction utérine"
+    },
+    {
+      "id": 39,
+      "tags": [
+        "Résidanat Alger 2014"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136922,
+          "text": "La perte du bouchon muqueux",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136923,
+          "text": "La présence de contractions utérines",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136924,
+          "text": "La rupture des membranes",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136925,
+          "text": "La modification du col utérin",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136926,
+          "text": "L'engagement de la tête",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2014"
+        ],
+        "type": "QCU",
+        "year": 2014,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Le critère permettant d'affirmer qu'une femme à terme est en début de travail est : (Cocher la réponse juste)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Le critère permettant d'affirmer qu'une femme à terme est en début de travail est : (Cocher la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation.",
+      "original_id": 27832,
+      "clinical_case": null,
+      "display_title": "Question 39",
+      "question_year": 2014,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Critères du début de travail :\n•\tApparition des contractions utérines ayant acquis des caractères particuliers propres au travail avec modifications cervicales +++ vont définir le travail.\n•\tLes autres signes non formels :\n-Formation du SI.\n-Émission du bouchon muqueux : paquet de glaire sanguinolente qui n’est pas significative chez la multipare dans la mesure où l’émission peut avoir lieu avant tout début de travail.\n-Engagement de la présentation."
+    },
+    {
+      "id": 40,
+      "tags": [
+        "Résidanat Alger 2012"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136927,
+          "text": "La perte du bouchon muqueux.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136928,
+          "text": "La présence de contractions utérines.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136929,
+          "text": "La rupture des membranes.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136930,
+          "text": "La modification du col utérin.",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 136931,
+          "text": "L'engagement de la tête.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2012"
+        ],
+        "type": "QCU",
+        "year": 2012,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Les critères permettant d'affirmer qu’une femme ayant une grossesse à terme est en début de travail sont : (Cochez la réponse juste)",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Les critères permettant d'affirmer qu’une femme ayant une grossesse à terme est en début de travail sont : (Cochez la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 27833,
+      "clinical_case": null,
+      "display_title": "Question 40",
+      "question_year": 2012,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 41,
+      "tags": [
+        "Résidanat Alger 2011"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136932,
+          "text": "A franchi le détroit inférieur",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136933,
+          "text": "A franchi le détroit moyen.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 136934,
+          "text": "A franchi le détroit supérieur.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 136935,
+          "text": "A franchi la vulve.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136936,
+          "text": "Est au dessus du détroit supérieur.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2011"
+        ],
+        "type": "QCU",
+        "year": 2011,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "En obstétrique, une présentation est engagée lorsque son plus grand diamètre : (Cochez la réponse juste)",
+      "course_id": 884,
+      "has_media": true,
+      "statement": "En obstétrique, une présentation est engagée lorsque son plus grand diamètre : (Cochez la réponse juste)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)",
+      "original_id": 27834,
+      "clinical_case": null,
+      "display_title": "Question 41",
+      "question_year": 2011,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694292365.8311.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>L'engagement est définit par le franchissement de l'un des diamètres du détroit supérieur par le plus grand diamètre de la présentation.\nLe diagnostic se fait par : \n-Signe de Fabre : apprécié à la palpation abdominale par la mesure de la distance acromio-pubienne (acromion du fœtus) on dit que la présentation est engagée, lorsque cette distance est <7cm.\n-Signe de Faraboeuf : apprécié au TV ; on dit que la présentation est engagée lorsque les 2 doigts vaginaux (index et médius) introduits en direction de la deuxième vertèbre sacrée sont arrêtés par la présentation contre laquelle ils butent (voir image)"
+    },
+    {
+      "id": 42,
+      "tags": [
+        "Résidanat Alger 2011"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 136737,
+          "text": "1+3+4",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 136738,
+          "text": "1+2+3",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 136739,
+          "text": "2+3+4",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 136740,
+          "text": "1+3+5",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 136741,
+          "text": "2+4+5",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Résidanat Alger 2011"
+        ],
+        "type": "QCU",
+        "year": 2011,
+        "module": "Gynécologie - TD : Mécanisme général de l'accouchement & manoeuvres-obstétricales",
+        "period": "Résidanat",
+        "series": "Mystidia Exams",
+        "course_id": 884,
+        "native_case_id": null
+      },
+      "question": "Quels sont les critères d’acceptation d'une tentative d’accouchement par voie basse ? (Cochez l’association juste)\n\n1 Multiparité.\n2 Poids fœtal inférieur à 3.800 g.\n3 Radio-pelvimétrie normale.\n4 Présentation longitudinale.\n5 Présentation transverse.",
+      "course_id": 884,
+      "has_media": false,
+      "statement": "Quels sont les critères d’acceptation d'une tentative d’accouchement par voie basse ? (Cochez l’association juste)\n\n1 Multiparité.\n2 Poids fœtal inférieur à 3.800 g.\n3 Radio-pelvimétrie normale.\n4 Présentation longitudinale.\n5 Présentation transverse.",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Les critères d’acceptation d'une tentative d’accouchement par voie basse sont : \n- Multiparité.\n- Poids fœtal inférieur à 3.800 g.\n- Radio-pelvimétrie normale.",
+      "original_id": 27795,
+      "clinical_case": null,
+      "display_title": "Question 42",
+      "question_year": 2011,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Résidanat",
+      "croq_answer_html": "",
+      "explanation_html": "Les critères d’acceptation d'une tentative d’accouchement par voie basse sont : \n- Multiparité.\n- Poids fœtal inférieur à 3.800 g.\n- Radio-pelvimétrie normale."
+    }
+  ]
+}

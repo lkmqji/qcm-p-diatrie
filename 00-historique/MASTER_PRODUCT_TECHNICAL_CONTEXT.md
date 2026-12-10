@@ -1,11 +1,11 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-05 21:00:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.7.9 / versionCode 46).*
+*Dernière mise à jour : 2026-12-10 18:15:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.0 / versionCode 47).*
 
 ---
 
 ## 1. Vision du Produit & Résumé Exécutif
-**PédiaDrill** est une Progressive Web App (PWA) médicale autonome et une application Android native (Capacitor 8) d'entraînement intensif au concours de résidanat et aux examens de 5ème année de médecine (multi-modules : **Pédiatrie & Chirurgie Pédiatrique** — 35 cours / **1 904 QCM/CROQ**, et **Psychiatrie & Pédopsychiatrie** — 22 cours & séries incluant `ECOS 1` et `ECOS 2` / **901 QCM/CROQ**, soit **2 805 questions** assainies et prêtes hors-ligne). Elle combine :
+**PédiaDrill** est une Progressive Web App (PWA) médicale autonome et une application Android native (Capacitor 8) d'entraînement intensif au concours de résidanat et aux examens de 5ème année de médecine (multi-modules : **Pédiatrie & Chirurgie Pédiatrique** — 35 cours / **1 904 QCM/CROQ**, **Psychiatrie & Pédopsychiatrie** — 22 cours & séries incluant `ECOS 1` et `ECOS 2` / **901 QCM/CROQ**, et **Gynécologie - Obstétrique** — 43 cours / **2 470 QCM/CROQ**, soit **5 275 questions** assainies et prêtes hors-ligne). Elle combine :
 1. **Un moteur de répétition espacée adaptatif (Spaced Repetition System)** calibré pour l'ancrage mnésique concours avec plafonnement dynamique à 10 paliers, pénalités d'erreurs dégressives, retrait sécurisé par `uid`, mise en sommeil journalière sans pénalité, favoris (`flaggedQuestions`), perles cliniques personnelles (`personalNotes`) et tombstones de notes supprimées (`dismissedNoteUids`).
 2. **Des modes d'entraînement ciblés & un mode Concours Blanc chronométré** :
    - 6 modes de drill ciblés sur le Dashboard (*Tout*, *Mes fautes*, *Favoris*, *Cas cliniques*, *CROQ*, *Jamais vues*) avec compteurs en direct et CTA dynamique.
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 46, versionName 1.7.9)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 47, versionName 1.8.0)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -61,13 +61,16 @@ qcm-p-diatrie/
 │       ├── lucide.min.js                   # Lucide Icons UMD local (offline-first)
 │       └── confetti.browser.min.js         # Canvas Confetti local compacté (-25%, vérifié vm.Script)
 ├── public/                                 # Assets statiques publics
+├── qcm-gényco/                             # Fichiers sources JSON des 43 cours de gynécologie-obstétrique (2 470 QCM)
 ├── qcm-psy/                                # Fichiers sources JSON assainis des 22 cours & séries ECOS de psychiatrie (901 QCM)
 ├── src/
 │   ├── data/
 │   │   ├── chapters.js / chapters.json     # 35 chapitres de pédiatrie (parité 100% .json <-> .js)
 │   │   ├── questions.js / questions.json   # 1 904 questions de pédiatrie assainies & dédoublonnées
 │   │   ├── psy_chapters.js / .json         # 22 chapitres/séries de psychiatrie dont ECOS 1 & ECOS 2 (parité 100% .json <-> .js)
-│   │   └── psy_questions.js / .json        # 901 questions de psychiatrie assainies & dédoublonnées
+│   │   ├── psy_questions.js / .json        # 901 questions de psychiatrie assainies & dédoublonnées
+│   │   ├── gyneco_chapters.js / .json      # 43 chapitres de gynécologie-obstétrique (parité 100% .json <-> .js)
+│   │   └── gyneco_questions.js / .json     # 2 470 questions de gynécologie-obstétrique assainies & dédoublonnées
 │   ├── services/
 │   │   ├── moduleCatalog.js                # Cursus (6 années, 46 modules), uidPrefix dynamique, getExamCountdown DST-safe
 │   │   ├── storageScope.js                 # Partitionnement par module + énumération complète pour sauvegardes v3
@@ -107,7 +110,7 @@ qcm-p-diatrie/
 │   ├── translateService.test.js            # Préférences, chunks longs, préservation \n\n, sync Firestore & garde sélection (8 tests)
 │   ├── studyAndLessonTracker.test.js       # StudyTracker DST/invariants/lecture seule/goal & LessonTracker timer global/tombstones/isolation (10 tests)
 │   ├── quickGestures.test.js               # Gestes rapides souris/tactile, contextes Arène/Cas cliniques/Concours Blanc & cooldown 650 ms (11 tests)
-│   ├── dataIntegrity.test.js               # Intégrité 100% des 2 banques + ECOS 1 & ECOS 2 (parité .json/.js, 0 doublon, 0 orphelin, 0 HTML/ctrl/null) (8 tests)
+│   ├── dataIntegrity.test.js               # Intégrité 100% des 3 banques (Pédiatrie, Psychiatrie, Gynécologie) + ECOS 1 & ECOS 2 (parité .json/.js, 0 doublon, 0 orphelin, 0 HTML/ctrl/null) (8 tests)
 │   └── bundleAndViews.test.js              # Intégrité bundle prod, 0 alert/confirm/onclick/unscoped Lucide, PWA, thème clair, modales & flux UI (9 tests)
 ├── vendor/                                 # Miroir racine des vendors locaux pour Vercel
 ├── icon-192.png / icon-512.png             # Icônes PWA PNG racine
@@ -120,6 +123,7 @@ qcm-p-diatrie/
 ├── build.cjs                               # Copie vendors compactés, icônes PNG/SVG, agentation.bundle.js et dist/
 ├── build-bundle.cjs                        # Assemblage 22 modules ES -> IIFE, CSS sync, SW version sync, index.html & dist/
 ├── build-psy-data.cjs                      # Générateur/normalisateur des données Psychiatrie (QROC -> CROQ)
+├── build-gyneco-data.cjs                   # Générateur/normalisateur des données Gynécologie-Obstétrique (QROC -> CROQ, nettoyage HTML/doublons)
 ├── server.cjs                              # Serveur HTTP local durci (décodage URI sûr & confinement strict publicDir)
 ├── lancer-app.bat / start-local.bat        # Lancement local rapide
 ├── build-apk.bat                           # Automatisation compilation Android (:app:assembleDebug)

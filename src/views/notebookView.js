@@ -392,7 +392,7 @@ function groupNotesByChapterAndQuestion(notes) {
 
   notes.forEach(note => {
     const fullQ = notebookFindQuestion(note.questionUid);
-    const noteCtx = note.questionUid && note.questionUid.startsWith('psy_')
+    const noteCtx = note.questionUid && (note.questionUid.startsWith('psy_') || note.questionUid.startsWith('gyneco_'))
       ? resolveAiModuleContext({ uid: note.questionUid })
       : null;
     const noteChapFallback = noteCtx ? noteCtx.defaultChapter : defaultGeneralChap;

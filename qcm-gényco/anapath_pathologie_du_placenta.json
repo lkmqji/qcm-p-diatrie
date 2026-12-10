@@ -1,0 +1,1954 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:20.357Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "Anapath : Pathologie du placenta",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792178556801_k2jc5s1",
+    "questions_count": 28
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P1 2027"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 332259,
+          "text": "La môle hydatiforme complète présente une double population de villosités choriales normales et de villosités hydropiques.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 332260,
+          "text": "La môle hydatiforme complète se caractérise par une hyperplasie trophoblastique circonférentielle (touchant à la fois le cyto- et le syncytiotrophoblaste) et une absence totale de structures embryonnaires.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 332261,
+          "text": "L'immunohistochimie pour la protéine p57 montre une positivité nucléaire forte et diffuse dans le stroma des villosités d'une môle complète.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 332262,
+          "text": "La môle hydatiforme partielle possède un caryotype presque toujours diploïde d'origine exclusivement paternelle (androgénétique)",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 332263,
+          "text": "Les citernes hydrophiles centrales sont une caractéristique histologique exclusive du choriocarcinome invasif.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2027"
+        ],
+        "type": "QCU",
+        "year": 2027,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Parmi les propositions suivantes concernant les caractéristiques histopathologiques des môles hydatiformes, laquelle est exacte ?",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Parmi les propositions suivantes concernant les caractéristiques histopathologiques des môles hydatiformes, laquelle est exacte ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_1_0_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car la présence d'une double population villositaire (villosités de taille normale associées à des villosités dystrophiques hydropiques) est le trait histologique caractéristique de la môle hydatiforme partielle ; dans la môle complète, la dégénérescence hydropique touche la totalité des villosités choriales.B. vrai, car la môle hydatiforme complète se définit histologiquement par une hyperplasie trophoblastique circonférentielle (intéressant le cyto- et le syncytiotrophoblaste), une distension hydropique généralisée du stroma villositaire et l'absence totale de structures fœtales, d'amnios ou d’hématies fœtales.C. faux, car la protéine p57 (p57KIP2) dérive d'un gène soumis à empreinte parentale maternelle ; du fait de son origine exclusivement paternelle (androgénétique), la môle complète se caractérise par une négativité (extinction du marquage immunohistochimique) dans les cellules du stroma et du cytotrophoblaste villositaire.D. faux, car la môle partielle possède un caryotype triploïde (généralement 69,XXY, 69,XXX ou 69,XYY) issu de la fécondation d'un ovocyte normal par deux spermatozoïdes (diandrie) ; c'est la môle complète qui est diploïde (46,XX ou 46,XY) et purement paternelle.E. faux, car les citernes hydrophiles centrales sont une altération de l'axe des villosités choriales môlaires, alors que le choriocarcinome est une tumeur trophoblastique invasive caractérisée histologiquement par l'absence totale de villosités choriales. Supposition utile :  En anatomopathologie, le diagnostic différentiel entre môle complète, môle partielle et avortement hydropique repose sur le couplage de l'histologie, de l'immunohistochimie p57 (négative dans la môle complète, positive dans la môle partielle et l'avortement non môlaire) et de la ploïdie (diploïdie androgénote pour la môle complète, triploïdie pour la môle partielle). Le suivi après évacuation de toute môle repose sur la surveillance hebdomadaire du taux sérique de β-hCG jusqu'à négativation complète pour dépister la survenue d’une maladie trophoblastique persistante.",
+      "original_id": 68052,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2027,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car la présence d'une double population villositaire (villosités de taille normale associées à des villosités dystrophiques hydropiques) est le trait histologique caractéristique de la môle hydatiforme <strong>partielle</strong> ; dans la môle complète, la dégénérescence hydropique touche la totalité des villosités choriales.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car la môle hydatiforme complète se définit histologiquement par une hyperplasie trophoblastique circonférentielle (intéressant le cyto- et le syncytiotrophoblaste), une distension hydropique généralisée du stroma villositaire et l'absence totale de structures fœtales, d'amnios ou d’hématies fœtales.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car la protéine p57 (p57KIP2) dérive d'un gène soumis à empreinte parentale maternelle ; du fait de son origine exclusivement paternelle (androgénétique), la môle complète se caractérise par une <strong>négativité</strong> (extinction du marquage immunohistochimique) dans les cellules du stroma et du cytotrophoblaste villositaire.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car la môle partielle possède un caryotype <strong>triploïde</strong> (généralement 69,XXY, 69,XXX ou 69,XYY) issu de la fécondation d'un ovocyte normal par deux spermatozoïdes (diandrie) ; c'est la môle complète qui est diploïde (46,XX ou 46,XY) et purement paternelle.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car les citernes hydrophiles centrales sont une altération de l'axe des villosités choriales môlaires, alors que le choriocarcinome est une tumeur trophoblastique invasive caractérisée histologiquement par l'<strong>absence totale de villosités choriales</strong>.</p><p> </p><p><strong style=\"color: rgb(124, 58, 237);\">Supposition utile :</strong><span style=\"color: rgb(124, 58, 237);\"><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_1_0_img_0.webp\"> </span><strong style=\"color: rgb(124, 58, 237);\"> En anatomopathologie, le diagnostic différentiel entre môle complète, môle partielle et avortement hydropique repose sur le couplage de l'histologie, de l'immunohistochimie </strong><span style=\"color: rgb(124, 58, 237);\">p57</span><strong style=\"color: rgb(124, 58, 237);\"> (négative dans la môle complète, positive dans la môle partielle et l'avortement non môlaire) et de la ploïdie (diploïdie androgénote pour la môle complète, triploïdie pour la môle partielle). Le suivi après évacuation de toute môle repose sur la surveillance hebdomadaire du taux sérique de </strong><span style=\"color: rgb(124, 58, 237);\">β-hCG jusqu'à négativation complète pour dépister la survenue d’une maladie trophoblastique persistante.</span></p><p><br></p>"
+    },
+    {
+      "id": 2,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 320002,
+          "text": "Une chorioamniotite aiguë bactérienne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 320003,
+          "text": "Un infarctus placentaire ancien",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 320004,
+          "text": "Une villite d'étiologie indéterminée",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 320005,
+          "text": "Une môle hydatiforme complète",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 320006,
+          "text": "Un chorioangiome placentaire",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Lors de l'examen macroscopique d'un placenta à terme, vous observez une zone nodulaire, ferme de couleur blanc-jaunâtre, mesurant 3cm de diamètre. A l'histologie, les villosités choriales de cette zone présentent une nécrose de coagulation avec persistance des contours villositaires et disparition des noyaux du syncytiotrophoblaste, entourées d'un réseau de fibrine. A quelle lésion placentaire correspond cette description ?",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Lors de l'examen macroscopique d'un placenta à terme, vous observez une zone nodulaire, ferme de couleur blanc-jaunâtre, mesurant 3cm de diamètre. A l'histologie, les villosités choriales de cette zone présentent une nécrose de coagulation avec persistance des contours villositaires et disparition des noyaux du syncytiotrophoblaste, entourées d'un réseau de fibrine. A quelle lésion placentaire correspond cette description ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_2_1_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. faux, car la chorioamniotite est une infection de la cavité amniotique et des membranes qui se traduit par un liquide sale ou purulent et un infiltrat massif de polynucléaires, et non par une zone nodulaire circonscrite de nécrose.B. vrai, car la description d'une zone nodulaire ferme et blanc-jaunâtre associée à une histologie montrant des villosités en nécrose de coagulation (villosités \"fantômes\" avec disparition des noyaux mais contours préservés) entourées de fibrine est caractéristique d'un infarctus placentaire ancien.C. faux, car une villite se définit par une infiltration inflammatoire chronique (lymphocytes, histiocytes) au sein du stroma des villosités et non par un processus de nécrose de coagulation.D. faux, car la môle hydatiforme complète se présente macroscopiquement comme des vésicules en « grappes de raisin » et histologiquement par des villosités hydropiques volumineuses, avasculaires, avec une hyperplasie du trophoblaste.E. faux, car le chorioangiome est une tumeur vasculaire bénigne (hamartome) du placenta et ne présente pas cet aspect de nécrose tissulaire ischémique.Supposition utile :)  La présence d'infarctus placentaires, surtout s'ils sont multiples ou étendus, est le témoin d'une insuffisance utéro-placentaire chronique. On les retrouve fréquemment dans les pathologies vasculaires de la grossesse comme la prééclampsie ou l'hypertension artérielle gravidique.>Source: :diapo2026&kb gynécologie 2019",
+      "original_id": 65494,
+      "clinical_case": null,
+      "display_title": "Question 2",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(229, 72, 58);\">A. faux,</strong> car la chorioamniotite est une infection de la cavité amniotique et des membranes qui se traduit par un liquide sale ou purulent et un infiltrat massif de polynucléaires, et non par une zone nodulaire circonscrite de nécrose.</p><p><strong style=\"color: rgb(31, 174, 91);\">B. vrai,</strong> car la description d'une zone nodulaire ferme et blanc-jaunâtre associée à <span style=\"background-color: rgb(204, 232, 204);\">une histologie montrant des villosités en nécrose de coagulation (villosités \"fantômes\" avec disparition des noyaux mais contours préservés)</span> entourées de fibrine est caractéristique d'un <strong>infarctus placentaire ancien</strong>.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car une villite se définit par une infiltration inflammatoire chronique (lymphocytes, histiocytes) au sein du stroma des villosités et non par un processus de nécrose de coagulation.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car la môle hydatiforme complète se présente macroscopiquement comme des vésicules en « grappes de raisin » et histologiquement par des villosités hydropiques volumineuses, avasculaires, avec une hyperplasie du trophoblaste.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car le chorioangiome est une tumeur vasculaire bénigne (hamartome) du placenta et ne présente pas cet aspect de nécrose tissulaire ischémique.</p><p><br></p><p><strong style=\"background-color: rgb(235, 214, 255); color: rgb(107, 63, 160);\">Supposition utile :)</strong><span style=\"background-color: rgb(235, 214, 255);\"> </span><strong style=\"background-color: rgb(235, 214, 255);\"> La présence d'infarctus placentaires, surtout s'ils sont multiples ou étendus, est le témoin d'une </strong><span style=\"background-color: rgb(235, 214, 255);\">insuffisance utéro-placentaire</span><strong style=\"background-color: rgb(235, 214, 255);\"> chronique. On les retrouve fréquemment dans les pathologies vasculaires de la grossesse comme la </strong><span style=\"background-color: rgb(235, 214, 255);\">prééclampsie ou l'hypertension artérielle gravidique.</span></p><p><img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_2_1_img_0.webp\"></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source: :diapo2026&amp;kb gynécologie 2019</u></em></strong></p><p><br></p><p><br></p>"
+    },
+    {
+      "id": 3,
+      "tags": [
+        "Rattrapage 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 319997,
+          "text": "Une chorioamniotite d'origine bactérienne",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 319998,
+          "text": "Une maturation placentaire précoce",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 319999,
+          "text": "Une réaction d'hypersensibilité de type médicamenteuse",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 320000,
+          "text": "Une ischémie aigue des membranes causée par un hématome",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 320001,
+          "text": "une métaplasie squameuse physiologique de l'épithelium amniotique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Une patiente accouche prématurément à 28 semaines d'aménorrhée dans un contexte de rupture prématurée des membranes et de fièvre. L'examen anatomopathologique des membranes placentaires montre une infiltration diffuse et massive du chorion et de l'amnios par des polynucléaires neutrophiles. Quel est le diagnostic histologique ?",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Une patiente accouche prématurément à 28 semaines d'aménorrhée dans un contexte de rupture prématurée des membranes et de fièvre. L'examen anatomopathologique des membranes placentaires montre une infiltration diffuse et massive du chorion et de l'amnios par des polynucléaires neutrophiles. Quel est le diagnostic histologique ?",
+      "sub_index": null,
+      "media_urls": [
+        "https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_3_2_img_0.webp"
+      ],
+      "croq_answer": null,
+      "explanation": "A. vrai, car la chorioamniotite est définie comme une infection de la cavité amniotique et des membranes placentaires, survenant classiquement suite à une rupture prématurée des membranes (RPM) ; sur le plan histologique, elle se caractérise par une infiltration diffuse et massive du chorion et de l'amnios par des polynucléaires neutrophiles, signant un processus inflammatoire aigu d'origine bactérienne,,.B. faux, car la maturation placentaire précoce est un processus de sénescence tissulaire lié à une insuffisance placentaire (souvent rencontrée dans la prééclampsie) et se manifeste par des remaniements vasculaires ou des infarctus, mais ne comporte pas d'infiltrat inflammatoire aigu de neutrophiles,.C. faux, car une réaction d'hypersensibilité médicamenteuse se traduirait histologiquement par des lésions de type vascularite ou un infiltrat riche en éosinophiles, et non par une infiltration massive de neutrophiles spécifiquement localisée aux membranes placentaires.D. faux, car une ischémie aiguë causée par un hématome (comme dans l'HRP) entraîne une nécrose de coagulation avec persistance des contours villositaires (\"villosités fantômes\") et des dépôts de fibrine, et non un infiltrat inflammatoire diffus de neutrophiles qui est le propre de l'infection,.E. faux, car la métaplasie squameuse de l'épithélium amniotique est une modification morphologique bénigne et physiologique (remplacement de l'épithélium cylindrique par un épithélium pavimenteux stratifié) qui ne s'accompagne d'aucun signe d'inflammation aiguë.Supposition utile :)  La chorioamniotite constitue une urgence obstétricale absolue car elle impose une extraction fœtale immédiate (souvent par césarienne) et une antibiothérapie parentérale ; elle représente une contre-indication formelle à la tocolyse, car le retard de l'accouchement exposerait le fœtus à un risque majeur de sepsis néonatal et de séquelles neurologiques par leucomalacie périventriculaire,.>Source: :diapo2026&kb gynécologie 2019",
+      "original_id": 65493,
+      "clinical_case": null,
+      "display_title": "Question 3",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(31, 174, 91);\">A. vrai,</strong> car la chorioamniotite est définie comme une infection de la cavité amniotique et des membranes placentaires, survenant classiquement suite à une rupture prématurée des membranes (RPM) ; sur le plan histologique, elle se caractérise par une infiltration diffuse et massive du chorion et de l'amnios par des polynucléaires neutrophiles, signant un processus inflammatoire aigu d'origine bactérienne,,.<img src=\"https://mmrusadmemqimglqgtzf.supabase.co/storage/v1/object/public/mystidia-media/sessions/session_1792178556801_k2jc5s1/session_1792178556801_k2jc5s1_q_3_2_img_0.webp\"></p><p><strong style=\"color: rgb(229, 72, 58);\">B. faux,</strong> car la maturation placentaire précoce est un processus de sénescence tissulaire lié à une insuffisance placentaire (souvent rencontrée dans la prééclampsie) et se manifeste par des remaniements vasculaires ou des infarctus, mais ne comporte pas d'infiltrat inflammatoire aigu de neutrophiles,.</p><p><strong style=\"color: rgb(229, 72, 58);\">C. faux,</strong> car une réaction d'hypersensibilité médicamenteuse se traduirait histologiquement par des lésions de type vascularite ou un infiltrat riche en éosinophiles, et non par une infiltration massive de neutrophiles spécifiquement localisée aux membranes placentaires.</p><p><strong style=\"color: rgb(229, 72, 58);\">D. faux,</strong> car une ischémie aiguë causée par un hématome (comme dans l'HRP) entraîne une nécrose de coagulation avec persistance des contours villositaires (\"villosités fantômes\") et des dépôts de fibrine, et non un infiltrat inflammatoire diffus de neutrophiles qui est le propre de l'infection,.</p><p><strong style=\"color: rgb(229, 72, 58);\">E. faux,</strong> car la métaplasie squameuse de l'épithélium amniotique est une modification morphologique bénigne et physiologique (remplacement de l'épithélium cylindrique par un épithélium pavimenteux stratifié) qui ne s'accompagne d'aucun signe d'inflammation aiguë.</p><p><br></p><p><strong style=\"color: rgb(107, 63, 160); background-color: rgb(235, 214, 255);\">Supposition utile :)</strong><span style=\"background-color: rgb(235, 214, 255);\"> </span><strong style=\"background-color: rgb(235, 214, 255);\"> La chorioamniotite constitue une </strong><span style=\"background-color: rgb(235, 214, 255);\">urgence obstétricale absolue car elle impose une extraction fœtale immédiate (souvent par césarienne) et une antibiothérapie parentérale ; elle représente une contre-indication formelle à la tocolyse, car le retard de l'accouchement exposerait le fœtus à un risque majeur de sepsis néonatal et de séquelles neurologiques par leucomalacie périventriculaire,.</span></p><p><br></p><p><br></p><p><span style=\"background-color: rgb(235, 214, 255);\">&gt;</span><strong style=\"background-color: rgb(250, 250, 250);\"><em><u>Source: :diapo2026&amp;kb gynécologie 2019</u></em></strong></p>"
+    },
+    {
+      "id": 4,
+      "tags": [
+        "P3 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 313361,
+          "text": "La mole hydatiforme",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 313362,
+          "text": "Le choriocarcinome",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 313363,
+          "text": "La grossesse ectopique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 313364,
+          "text": "Le carcinome séreux",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 313365,
+          "text": "La mole invasive",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La présence de villosités choriales volumineuses dans le myomètre caractérise : (RJ)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "La présence de villosités choriales volumineuses dans le myomètre caractérise : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A-FauxLa môle hydatiforme (complète ou partielle) contient des villosités choriales volumineuses, œdémateuses.Mais elles restent confinées à la cavité utérine ; elle n’envahit pas le myomètre.B-Faux.Le choriocarcinome est une tumeur trophoblastique maligne.Il n’y a pas de villosités chorialesC-Faux.La grossesse ectopique (tubaire, ovarienne, etc.) contient des villosités choriales normales (non volumineuses).De plus, elle n’est pas dans le myomètre D-Faux.Le carcinome séreux ovarien ou endométrial est une tumeur épithéliale maligne.Il n’y a pas de villosités choriales.E-VraiLa môle invasive (ou môle hydatiforme invasive) se définit par la présence de villosités choriales hydatiformes (volumineuses, œdémateuses) qui envahissent le myomètre",
+      "original_id": 64165,
+      "clinical_case": null,
+      "display_title": "Question 4",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">A-Faux</strong></p><p>La môle hydatiforme (complète ou partielle) contient des villosités choriales volumineuses, œdémateuses.</p><p>Mais elles restent confinées à la cavité utérine ; elle <span style=\"color: rgb(255, 153, 0);\">n’envahit pas le myomètre.</span></p><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">B-Faux.</strong></p><p>Le choriocarcinome est une tumeur trophoblastique maligne.</p><ul><li><span style=\"background-color: rgb(255, 255, 102);\">Il n’y a pas de villosités choriales</span></li></ul><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">C-Faux.</strong></p><p>La grossesse ectopique (tubaire, ovarienne, etc.) contient des villosités choriales normales<strong> (non volumineuses</strong>).</p><ul><li>De plus, elle n’est pas dans le myomètre&nbsp;</li></ul><p><strong style=\"background-color: rgb(250, 204, 204); color: rgb(230, 0, 0);\">D-Faux.</strong></p><p>Le carcinome séreux ovarien ou endométrial est une tumeur épithéliale maligne.</p><ul><li><span style=\"background-color: rgb(255, 255, 102);\">Il n’y a pas de villosités choriales</span>.</li></ul><p><strong style=\"color: rgb(230, 0, 0); background-color: rgb(250, 204, 204);\">E-Vrai</strong></p><p><span style=\"color: rgb(15, 17, 21);\">La môle invasive (ou môle hydatiforme invasive) se définit par la présence de villosités choriales hydatiformes (volumineuses, œdémateuses) qui envahissent le myomètre</span></p><p><br></p>"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 306004,
+          "text": "Une tumeur germinale bénigne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 306005,
+          "text": "Fait partie des tumeurs placentaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 306006,
+          "text": "Peut siéger au niveau de l'ovaire ou de l'endomètre",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 306007,
+          "text": "a+b",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 306008,
+          "text": "b+c",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "le choriocarcinome correspond à (RJ)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "le choriocarcinome correspond à (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est E (b+c).• Explication : Le choriocarcinome fait partie des tumeurs trophoblastiques gestationnelles (placentaires). Il peut être primitif (siégeant au niveau de l'ovaire) ou secondaire à une grossesse, une môle ou un avortement (siégeant alors dans l'endomètre).A-fausse : Ce n'est pas une tumeur bénigne, mais une tumeur hautement maligne et très agressive.",
+      "original_id": 62610,
+      "clinical_case": null,
+      "display_title": "Question 5",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est E (b+c).</strong></p><p>• Explication : Le choriocarcinome fait partie des tumeurs trophoblastiques gestationnelles (placentaires). Il peut être primitif (siégeant au niveau de l'ovaire) ou secondaire à une grossesse, une môle ou un avortement (siégeant alors dans l'endomètre).</p><p><br></p><p>A-fausse : Ce n'est pas une tumeur bénigne, mais une tumeur hautement maligne et très agressive.</p><p><br></p>"
+    },
+    {
+      "id": 6,
+      "tags": [
+        "2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305949,
+          "text": "Est caractéristique d'une mole hydatiforme",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305950,
+          "text": "Présente à l'histologie des villosités hydropiques avasculaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305951,
+          "text": "Est constitué exclusivement de trophoblaste et d'hémorragie",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305952,
+          "text": "a+b sont justes",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 305953,
+          "text": "b+c sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": null,
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Un produit d'avortement comportantun materiel trophoblastique en grappes de\nraisins (RJ) :",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Un produit d'avortement comportantun materiel trophoblastique en grappes de\nraisins (RJ) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Réponse juste : D : a+b sont justes.• Explication : la môle hydatiforme est décrite comme une masse présentant un aspect en grappe de raisincomposé de multiples vésicules kystiques. L'examen microscopique confirme que ces vésicules sont des villosités hydropiques, œdémateuses et avasculaires (absence de vaisseaux sanguins). C- fausse car la môle hydatiforme est avant tout définie par une anomalie des villosités choriales (dégénérescence œdémateuse et hydropique). Dire qu'elle n'est faite que de trophoblaste et de sang ignore la structure fondamentale de la môle qui est la vésicule (villosité modifiée).",
+      "original_id": 62599,
+      "clinical_case": null,
+      "display_title": "Question 6",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": null,
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1771704706.2974.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">Réponse juste : D : a+b sont justes.</strong></p><p><br></p><p>• Explication : la môle hydatiforme est décrite comme une masse présentant un aspect en grappe de raisincomposé de multiples vésicules kystiques. L'examen microscopique confirme que ces vésicules sont des villosités hydropiques, œdémateuses et avasculaires (absence de vaisseaux sanguins).&nbsp;</p><p><br></p><p>C- fausse car la môle hydatiforme est avant tout définie par une anomalie des villosités choriales (dégénérescence œdémateuse et hydropique). Dire qu'elle n'est faite que de trophoblaste et de sang ignore la structure fondamentale de la môle qui est la vésicule (villosité modifiée).</p><p><br></p>"
+    },
+    {
+      "id": 7,
+      "tags": [
+        "P2 2026"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 305914,
+          "text": "une artère et une veine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 305915,
+          "text": "deux veines et une artère",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 305916,
+          "text": "la gelée de Wharton",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 305917,
+          "text": "une veine et deux artères",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 305918,
+          "text": "la lame choriale et la lame amniotique.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2026"
+        ],
+        "type": "QCU",
+        "year": 2026,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Dans le cordon ombilical, on retrouve (RJ) :",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Dans le cordon ombilical, on retrouve (RJ) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La réponse juste est  : DD-Rappel anatomique : Le cordon contient :2 artères ombilicales (sang fœtal vers placenta)1 veine ombilicale (sang oxygéné vers fœtus)E-faux ; lame choriale et la lame amniotique sont des composantes des membranes placentaires et non du contenu interne du cordon lui-même. C-Bien que la gelée de Wharton soit présente et entoure le cordon , elle n'est pas le repère vasculaire principal recherché.",
+      "original_id": 62592,
+      "clinical_case": null,
+      "display_title": "Question 7",
+      "question_year": 2026,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1771702780.7285.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(0, 138, 0);\">La réponse juste est  : D</strong></p><p><br></p><p>D-Rappel anatomique :&nbsp;</p><p>Le cordon contient :</p><p>2 artères ombilicales (sang fœtal vers placenta)</p><p>1 veine ombilicale (sang oxygéné vers fœtus)</p><p>E-faux ; lame choriale et la lame amniotique sont des composantes des membranes placentaires et non du contenu interne du cordon lui-même.&nbsp;</p><p>C-Bien que la gelée de Wharton soit présente et entoure le cordon , elle n'est pas le repère vasculaire principal recherché.</p><p><br></p>"
+    },
+    {
+      "id": 8,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279974,
+          "text": "Kystiques, de grandes taille",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279975,
+          "text": "Hydropiques ( l’axe conjonctif est œdématié )",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279976,
+          "text": "Dotées d’un axe avasculaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279977,
+          "text": "Bordées d’un trophoblaste hyperplasique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279978,
+          "text": "Revêtues par des cytotrophoblastes réguliers non hyperplasique et de syncytiotrophoblastes hyperplasiques",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La mole hydatiforme est caractérisée par des villosités : RF",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "La mole hydatiforme est caractérisée par des villosités : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "E. FAUX : la môle hydatiforme se caractérise par des villosités choriales qui sont œdémateuses et revêtues par le syncytiotrophoblaste et le cytotrophoblaste hyperplasiques.",
+      "original_id": 57124,
+      "clinical_case": null,
+      "display_title": "Question 8",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>E. <span style=\"color: rgb(230, 0, 0);\">FAUX</span> : </p><p><span style=\"color: rgb(10, 10, 10);\">la môle hydatiforme se caractérise par des villosités choriales qui sont œdémateuses et revêtues par le syncytiotrophoblaste et</span><span style=\"color: rgb(10, 10, 10); background-color: rgb(255, 153, 0);\"> le cytotrophoblaste hyperplasiques.</span></p>"
+    },
+    {
+      "id": 9,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279989,
+          "text": "Un choriocarcinome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279990,
+          "text": "Une mole hydatiforme",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279991,
+          "text": "Un chorioadénome destruens",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279992,
+          "text": "Un infarctus placentaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279993,
+          "text": "Un kyste hydatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La cavité utérine est comblée par de nombreuses vésicules kystiques en grappes de raisin. Quelle est cette lésion ? (RJ)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "La cavité utérine est comblée par de nombreuses vésicules kystiques en grappes de raisin. Quelle est cette lésion ? (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "B . VRAI : Môle hydatiformeDescription : Prolifération anormale du tissu placentaire formant des kystes translucides de la taille d'un raisin, reliés par des filaments.Caractéristique : Absence fréquente de fœtus ou de poche des eaux.Diagnostic : Confirmé par l'examen échographique et l'analyse anatomopathologique. ",
+      "original_id": 57127,
+      "clinical_case": null,
+      "display_title": "Question 9",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p>B . <span style=\"color: rgb(0, 138, 0);\">VRAI</span> : </p><p><strong>Môle hydatiforme</strong></p><ul><li><strong>Description :</strong>&nbsp;Prolifération anormale du tissu placentaire formant des kystes translucides de la <span style=\"color: rgb(0, 102, 204);\">taille d'un raisin</span>, reliés par des filaments.</li><li><strong>Caractéristique :</strong>&nbsp;Absence fréquente de fœtus ou de poche des eaux.</li><li><strong>Diagnostic :</strong>&nbsp;Confirmé par l'examen échographique et l'analyse anatomopathologique.&nbsp;</li></ul><p><br></p>"
+    },
+    {
+      "id": 10,
+      "tags": [
+        "Rattrapage 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279999,
+          "text": "Des massifs de cellules syncytio-et cytotrophoblastiques",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 280000,
+          "text": "Des cellules cytotrophoblastiques avec des anomalies cytonucléaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 280001,
+          "text": "Des lacunes vasculaires et des foyers d'hémorragies",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 280002,
+          "text": "Des villosités choriales infiltrant le myomètre",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 280003,
+          "text": "Des amas polymorphes infiltrant le myomètre",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome est caractérisé par : (RF)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "Le choriocarcinome est caractérisé par : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome est une tumeur maligne trophoblastique, caractérisée par des massifs de cytotrophoblastes et syncytiotrophoblastes, des atypies nucléaires, foyers d’hémorragie, et une infiltration myométriale, mais sans villosités chorialesE. FAUX :  - la présence  Des villosités choriales infiltrant le myomètre orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.",
+      "original_id": 57129,
+      "clinical_case": null,
+      "display_title": "Question 10",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><span class=\"ql-size-large\">Le </span><strong class=\"ql-size-large\">choriocarcinome</strong> est une tumeur maligne <strong style=\"color: rgb(255, 153, 0);\">trophoblastique</strong>, caractérisée par des <strong style=\"color: rgb(0, 138, 0);\">massifs de cytotrophoblastes et syncytiotrophoblastes</strong>, <span style=\"color: rgb(0, 138, 0);\">des </span><strong style=\"color: rgb(0, 138, 0);\">atypies nucléaires, foyers d’hémorragie</strong>, et <span style=\"color: rgb(0, 138, 0);\">une </span><strong style=\"color: rgb(0, 138, 0);\">infiltration myométriale</strong><span style=\"color: rgb(0, 138, 0);\">,</span> mais <strong style=\"color: rgb(230, 0, 0);\">sans villosités choriales</strong></p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">E. FAUX : </strong></p><p>&nbsp;- la présence  <span style=\"background-color: rgb(229, 231, 235);\">Des villosités choriales infiltrant le myomètre </span>orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.</p>"
+    },
+    {
+      "id": 11,
+      "tags": [
+        "P3 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279585,
+          "text": "Est une tumeur hautement maligne.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279586,
+          "text": "Est constitué de cytotrophoblaste et de syncytiotrophoblaste.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 279587,
+          "text": "Peut faire suite à une mole invasive.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279588,
+          "text": "S’accompagne d’une élévation du taux de BHCG.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279589,
+          "text": "Présente des villosités choriales anormales.",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome : (RF)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "Le choriocarcinome : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome est une tumeur maligne trophoblastique, caractérisée par des massifs de cytotrophoblastes et syncytiotrophoblastes, des atypies nucléaires, foyers d’hémorragie, et une infiltration myométriale, mais sans villosités chorialesE. FAUX :  - la présence  Des villosités choriales infiltrant le myomètre orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.",
+      "original_id": 56913,
+      "clinical_case": null,
+      "display_title": "Question 11",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Le <strong>choriocarcinome</strong> est une tumeur maligne <strong style=\"color: rgb(255, 153, 0);\">trophoblastique</strong>, caractérisée par des <strong style=\"color: rgb(0, 138, 0);\">massifs de cytotrophoblastes et syncytiotrophoblastes</strong>, <span style=\"color: rgb(0, 138, 0);\">des </span><strong style=\"color: rgb(0, 138, 0);\">atypies nucléaires, foyers d’hémorragie</strong>, et <span style=\"color: rgb(0, 138, 0);\">une </span><strong style=\"color: rgb(0, 138, 0);\">infiltration myométriale</strong><span style=\"color: rgb(0, 138, 0);\">,</span> mais <strong style=\"color: rgb(230, 0, 0);\">sans villosités choriales</strong></p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">E. FAUX : </strong></p><p>&nbsp;- la présence  <span style=\"background-color: rgb(229, 231, 235);\">Des villosités choriales infiltrant le myomètre </span>orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.</p>"
+    },
+    {
+      "id": 12,
+      "tags": [
+        "P2 2025"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 279315,
+          "text": "La môle invasive.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 279316,
+          "text": "Le choriocarcinome gravidique.",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 279317,
+          "text": "La môle hydatiforme partielle.",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 279318,
+          "text": "La môle hydatiforme complète.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 279319,
+          "text": "La grossesse jeune arrêtée.",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2025"
+        ],
+        "type": "QCU",
+        "year": 2025,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Parmi ces pathologies, laquelle se caractérise par l’absence de villosités choriales (RJ) :",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "Parmi ces pathologies, laquelle se caractérise par l’absence de villosités choriales (RJ) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome est une tumeur maligne trophoblastique, caractérisée par des massifs de cytotrophoblastes et syncytiotrophoblastes, des atypies nucléaires, foyers d’hémorragie, et une infiltration myométriale, mais sans villosités chorialesE. FAUX :  - la présence  Des villosités choriales infiltrant le myomètre orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.",
+      "original_id": 56860,
+      "clinical_case": null,
+      "display_title": "Question 12",
+      "question_year": 2025,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<p>Le <strong>choriocarcinome</strong> est une tumeur maligne <strong style=\"color: rgb(255, 153, 0);\">trophoblastique</strong>, caractérisée par des <strong style=\"color: rgb(0, 138, 0);\">massifs de cytotrophoblastes et syncytiotrophoblastes</strong>, <span style=\"color: rgb(0, 138, 0);\">des </span><strong style=\"color: rgb(0, 138, 0);\">atypies nucléaires, foyers d’hémorragie</strong>, et <span style=\"color: rgb(0, 138, 0);\">une </span><strong style=\"color: rgb(0, 138, 0);\">infiltration myométriale</strong><span style=\"color: rgb(0, 138, 0);\">,</span> mais <strong style=\"color: rgb(230, 0, 0);\">sans villosités choriales</strong></p><p><br></p><p><strong style=\"color: rgb(230, 0, 0);\">E. FAUX : </strong></p><p>&nbsp;- la présence  <span style=\"background-color: rgb(229, 231, 235);\">Des villosités choriales infiltrant le myomètre </span>orienterait plutôt vers une tumeur molaire persistante ou une mole invasive.</p>"
+    },
+    {
+      "id": 13,
+      "tags": [
+        "Rattrapage 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 252245,
+          "text": "Est fréquente dans le second trimestre",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 252246,
+          "text": "Peut être diploïde ou triploïde",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 252247,
+          "text": "Évolue toujours vers le choriocarcinome",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 252248,
+          "text": "L’origine infectieuse est retrouvée à chaque fois",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 252249,
+          "text": "Ne survient jamais avant 30 ans",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "Rattrapage 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "Rattrapage",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La maladie molaire (RJ) :",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "La maladie molaire (RJ) :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "",
+      "original_id": 50972,
+      "clinical_case": null,
+      "display_title": "Question 13",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "Rattrapage",
+      "croq_answer_html": "",
+      "explanation_html": "<p><br></p><p><br></p>"
+    },
+    {
+      "id": 14,
+      "tags": [
+        "P3 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 251701,
+          "text": "est toujours présente dans le choriocarcinome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 251702,
+          "text": "représente l'unité fonctionnelle et structurale du placenta",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 251703,
+          "text": "sa présence est synonyme de maladie molaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 251704,
+          "text": "elle peut persister indéfiniment après l'accouchement",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 251705,
+          "text": "est toujours d'aspect hydropique dans les fausses couches précoces",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La villosité choriale est :(RJ)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "La villosité choriale est :(RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "A- Faux, Les villosités choriales sont absent dans le choriocarcinome SAUF dans le choriocarcinome intra placentaire ou il est entouré de villosités.C-Faux, La villosité choriale est l'unité fonctionnelle et structurale du placenta EN dehors des états pathologiques comme les maladies trophoblastiques gestationnelles (MTG). ",
+      "original_id": 50860,
+      "clinical_case": null,
+      "display_title": "Question 14",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1724185579.2761.png\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p><strong style=\"color: rgb(230, 0, 0);\">A- Faux</strong>, Les villosités choriales sont absent dans le choriocarcinome SAUF dans le choriocarcinome intra placentaire ou il est entouré de villosités.</p><p><strong style=\"color: rgb(230, 0, 0);\">C-Faux,</strong> La villosité choriale est l'unité fonctionnelle et structurale du placenta EN dehors des états pathologiques comme les maladies trophoblastiques gestationnelles (MTG). </p>"
+    },
+    {
+      "id": 15,
+      "tags": [
+        "P2 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 228139,
+          "text": "Peut être partielle ou complète.",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 228140,
+          "text": "Rencontrée le plus souvent au 1er trimestre.",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 228141,
+          "text": "Les villosités choriales ne sont pas observées.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 228142,
+          "text": "Souvent liées à des anomalies chromosomiques.",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 228143,
+          "text": "Peut être récidivante",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "la mole hydatiforme (RF)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "la mole hydatiforme (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 46289,
+      "clinical_case": null,
+      "display_title": "Question 15",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 16,
+      "tags": [
+        "P1 2024"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 221189,
+          "text": "Est exclusivement gestationnel",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 221190,
+          "text": "Fait toujours suite à une môle hydatiforme",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 221191,
+          "text": "Se compose de massifs de syncytio-et cyto-trophoblastiques.",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 221192,
+          "text": "Présente des villosités choriales avasculaires",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 221193,
+          "text": "Ne donne jamais de métastases",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2024"
+        ],
+        "type": "QCU",
+        "year": 2024,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome (RJ)",
+      "course_id": 888,
+      "has_media": false,
+      "statement": "Le choriocarcinome (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": null,
+      "original_id": 44962,
+      "clinical_case": null,
+      "display_title": "Question 16",
+      "question_year": 2024,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": ""
+    },
+    {
+      "id": 17,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114549,
+          "text": "Des massifs de cellules syncytio-et cytotrophoblastiques",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 114550,
+          "text": "Des cellules cytotrophoblastiques avec des anomalies cytonucléaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114551,
+          "text": "Des lacunes vasculaires et des foyers d'hémorragies",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114552,
+          "text": "Des villosités choriales infiltrant le myomètre",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 114553,
+          "text": "Des amas polymorphes infiltrant le myomètre",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome est caractérisé par : (RF)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Le choriocarcinome est caractérisé par : (RF)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.\n\n(Les villosités choriales infiltrant le myomètre sont retrouvé dans le cas de Mole invasive)",
+      "original_id": 23309,
+      "clinical_case": null,
+      "display_title": "Question 17",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211056.2946.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.\n\n(Les villosités choriales infiltrant le myomètre sont retrouvé dans le cas de Mole invasive)"
+    },
+    {
+      "id": 18,
+      "tags": [
+        "P3 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114544,
+          "text": "Un choriocarcinome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227793,
+          "text": "Une mole hydatiforme",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 227794,
+          "text": "Un chorioadénome destruens",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227795,
+          "text": "Un infarctus placentaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227796,
+          "text": "Un kyste hydatique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La cavité utérine est comblée par de nombreuses vésicules kystiques en grappes de raisin. Quelle est cette lésion ? (RJ)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "La cavité utérine est comblée par de nombreuses vésicules kystiques en grappes de raisin. Quelle est cette lésion ? (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole hydatiforme est caractérisée macroscopiquement par : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n(corrigé type faux)",
+      "original_id": 23308,
+      "clinical_case": null,
+      "display_title": "Question 18",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694210792.0142.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>La mole hydatiforme est caractérisée macroscopiquement par : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n(corrigé type faux)</p>"
+    },
+    {
+      "id": 19,
+      "tags": [
+        "P2 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115334,
+          "text": "Des villosités choriales distendues",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 115335,
+          "text": "Un axe chorial avasculaire et œdématié",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 115336,
+          "text": "Un revêtement cyto et syncytiotrophoblaste hyperplasique",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 115337,
+          "text": "Une infiltration du myomètre par des villosités choriales anormales",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 115338,
+          "text": "Une dégénérescence bulleuse du trophoblaste",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La môle invasive se caractérise par : (RJ)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "La môle invasive se caractérise par : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole invasive (Chorioadénomedéstruens) : \n•Complication de la mole hydatiforme\n•Les vésicules molaires pénètrent le myomètre pouvant parfois perforer l’utérus.\n\nMacroscopiquement : la paroi utérine présente des fissures perpendiculaires a l’axe de la cavité.\n\nMicroscopiquement : villosités choriales dans le myomètre accompagnées de trophoblaste hyperplasique avec des foyers d’hémorragie et de nécrose",
+      "original_id": 23467,
+      "clinical_case": null,
+      "display_title": "Question 19",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211193.5464.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole invasive (Chorioadénomedéstruens) : \n•Complication de la mole hydatiforme\n•Les vésicules molaires pénètrent le myomètre pouvant parfois perforer l’utérus.\n\nMacroscopiquement : la paroi utérine présente des fissures perpendiculaires a l’axe de la cavité.\n\nMicroscopiquement : villosités choriales dans le myomètre accompagnées de trophoblaste hyperplasique avec des foyers d’hémorragie et de nécrose"
+    },
+    {
+      "id": 20,
+      "tags": [
+        "P1 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 114978,
+          "text": "Se caractérise par des villosités choriales distendues hydropiques avasculaires à revêtement trophoblastique hyperplasique",
+          "letter": "A",
+          "is_correct": true
+        },
+        {
+          "id": 114979,
+          "text": "Est une pathologie inflammatoire rare",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 114980,
+          "text": "Se présente par des villosités revêtues de cellules syncitio et cytotrophoblastiques atypiques",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 114981,
+          "text": "Se caractérise par la présence d'embryon",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 114982,
+          "text": "Toutes les réponses sont justes",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La mole hydatiforme RJ",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "La mole hydatiforme RJ",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.",
+      "original_id": 23396,
+      "clinical_case": null,
+      "display_title": "Question 20",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211466.9692.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses."
+    },
+    {
+      "id": 21,
+      "tags": [
+        "P1 2023"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 115013,
+          "text": "Est une tumeur maligne",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 227797,
+          "text": "Est une tumeur germinale",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 227798,
+          "text": "Est faite de massifs de cellules syncitio et cytotrophoblastiques atypiques",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 227799,
+          "text": "Se caractérise par l'absence de villosités choriales au sein de la prolifération",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 227800,
+          "text": "Toutes les réponses sont fausses",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2023"
+        ],
+        "type": "QCU",
+        "year": 2023,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome non gestationnel : RF",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Le choriocarcinome non gestationnel : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales SAUF dans le choriocarcinome intra-placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.",
+      "original_id": 23403,
+      "clinical_case": null,
+      "display_title": "Question 21",
+      "question_year": 2023,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211528.8878.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div><p>Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales SAUF dans le choriocarcinome intra-placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.</p>"
+    },
+    {
+      "id": 22,
+      "tags": [
+        "P3 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137884,
+          "text": "Est une tumeur exclusivement utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137885,
+          "text": "Donne fréquemment des métastases ganglionnaires",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137886,
+          "text": "Se caractérise par des massifs de tissu trophoblastique malin mêlé à des villosités choriales avasculaires",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137887,
+          "text": "Est une tumeur dysembryoplastique",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137888,
+          "text": "Est une prolifération des cellules syncitiotrophoblastiques avec atypies mineurs sur un fond nécrotico-hémorragiques",
+          "letter": "E",
+          "is_correct": true
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome :",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Le choriocarcinome :",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.",
+      "original_id": 28031,
+      "clinical_case": null,
+      "display_title": "Question 22",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211579.5812.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%."
+    },
+    {
+      "id": 23,
+      "tags": [
+        "P2 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137829,
+          "text": "placenta vésiculaire",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137830,
+          "text": "présence de structures embryonnaires",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137831,
+          "text": "l’évolution possible vers une môle invasive",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137832,
+          "text": "des villosités choriales kystiques avasculaires",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137833,
+          "text": "une hyperplasie trophoblastique diffuse",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le mole hydatiforme se caractérise par : RF",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Le mole hydatiforme se caractérise par : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome",
+      "original_id": 28020,
+      "clinical_case": null,
+      "display_title": "Question 23",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211690.5215.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome"
+    },
+    {
+      "id": 24,
+      "tags": [
+        "P1 2021"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137779,
+          "text": "est la forme la plus agressive des maladie, trophoblastiques",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137780,
+          "text": "donne des métastases pulmonaires et cérébrales",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137781,
+          "text": "comporte des villosités choriales tapissées de deux populations cellulaires",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137782,
+          "text": "présente des emboles vasculaires fréquents",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137783,
+          "text": "présente des atypies cytonucléaires et des mitoses marquées",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2021"
+        ],
+        "type": "QCU",
+        "year": 2021,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Le choriocarcinome : RF",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Le choriocarcinome : RF",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.",
+      "original_id": 28010,
+      "clinical_case": null,
+      "display_title": "Question 24",
+      "question_year": 2021,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211727.0066.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%."
+    },
+    {
+      "id": 25,
+      "tags": [
+        "P4 2020",
+        "P2 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137427,
+          "text": "Hyperplasie trophoblastiques focale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137428,
+          "text": "Villosités uniformément hydropiques avasculaires avec des citernes centrales",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137429,
+          "text": "Population de grandes et petites villosités",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137430,
+          "text": "Villosités hydropiques de taille supérieure à 0,5 mm",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137431,
+          "text": "Contour villeux irrégulier avec souvent des inclusions trophoblastiques multicellulaires",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P4 2020",
+          "P2 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P4 / P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Toutes les caractéristiques sont des critères de diagnostic de la mole hydatiforme partielle : (Cocher la proposition fausse)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Toutes les caractéristiques sont des critères de diagnostic de la mole hydatiforme partielle : (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome",
+      "original_id": 27938,
+      "clinical_case": null,
+      "display_title": "Question 25",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P4 / P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211778.7557.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome"
+    },
+    {
+      "id": 26,
+      "tags": [
+        "P1 2020"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137297,
+          "text": "Présente macroscopiquement des fissures perpendiculaires à l’axe de la cavité de la paroi utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137298,
+          "text": "Est constituée de villosités molaires pénétrant le myomètre",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137299,
+          "text": "N'évolue pas vers la métastase pulmonaire",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137300,
+          "text": "Peut entraîner une perforation de la paroi utérine",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137301,
+          "text": "Est composé de trophoblaste hyperplasique",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P1 2020"
+        ],
+        "type": "QCU",
+        "year": 2020,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P1",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "La mole invasive : (Cocher la proposition fausse)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "La mole invasive : (Cocher la proposition fausse)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole invasive (Chorioadénomedéstruens) : \n•Complication de la mole hydatiforme\n•Les vésicules molaires pénètrent le myomètre pouvant parfois perforer l’utérus.\n\nMacroscopiquement : la paroi utérine présente des fissures perpendiculaires a l’axe de la cavité.\n\nMicroscopiquement : villosités choriales dans le myomètre accompagnées de trophoblaste hyperplasique avec des foyers d’hémorragie et de nécrose\n\nPeut évoluer vers le choriocarcinome et donner des métastases",
+      "original_id": 27908,
+      "clinical_case": null,
+      "display_title": "Question 26",
+      "question_year": 2020,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P1",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211891.6959.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole invasive (Chorioadénomedéstruens) : \n•Complication de la mole hydatiforme\n•Les vésicules molaires pénètrent le myomètre pouvant parfois perforer l’utérus.\n\nMacroscopiquement : la paroi utérine présente des fissures perpendiculaires a l’axe de la cavité.\n\nMicroscopiquement : villosités choriales dans le myomètre accompagnées de trophoblaste hyperplasique avec des foyers d’hémorragie et de nécrose\n\nPeut évoluer vers le choriocarcinome et donner des métastases"
+    },
+    {
+      "id": 27,
+      "tags": [
+        "P3 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137567,
+          "text": "Le choriocarcinome",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137568,
+          "text": "La môle hydatiforme",
+          "letter": "B",
+          "is_correct": true
+        },
+        {
+          "id": 137569,
+          "text": "Le kyste hydatique tubaire",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137570,
+          "text": "La tuberculose placentaire",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137571,
+          "text": "Le placenta à terme",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "Une hyperplasie trophoblastique accompagnée d'un œdème important, de l'atrophie villositaire avasculaire, est observée dans (RJ)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "Une hyperplasie trophoblastique accompagnée d'un œdème important, de l'atrophie villositaire avasculaire, est observée dans (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome",
+      "original_id": 27967,
+      "clinical_case": null,
+      "display_title": "Question 27",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694211991.9102.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>La mole hydatiforme : Forme bénigne de maladies trophoblastiques gestationnelle. Pathologie rare dans les pays développés. Le risque augmente avec l'âge maternel et les conditions socio-économiques défavorables.\n•Clinique :\n-Métrorragie du 1er trimestre de grossesse : saignements continu.\n-utérus augmenté de volume par rapport à l’âge de la grossesse.\n•Biologie : taux de BHCG très élevé.\n•Radiologique :\n-images anéchogènes en flocons de neige du contenu intra-utérin».\n-présence de multiples kystes ; sans sac ovulaire ; ni structure embryonnaire.\n\nMacroscopiquement : \n-Aspect typique du placenta vésiculaire en grappes de raisins.\n-Vésicules de taille variable a contenu liquide clair,\n-Absence d’embryon.\n\nMicroscopiquement : Villosités choriales distendues par un œdème de leur axe qui est avasculaire et bordées par un cyto et syncytiotrophoblastes hyperplasique avec dégénérescence bulleuses.\n\nÉvolution : Peut évoluer vers la mole invasive ou vers le choriocarcinome"
+    },
+    {
+      "id": 28,
+      "tags": [
+        "P2 2019"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137482,
+          "text": "Une tumeur épithéliale",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137483,
+          "text": "Une tumeur de malignité intermédiaire",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137484,
+          "text": "Fait de massifs de villosités revêtues de cellules syncitio et cytotrophoblastes atypiques",
+          "letter": "C",
+          "is_correct": false
+        },
+        {
+          "id": 137485,
+          "text": "Se caractérise par une prolifération de cellules synentio et cytotrophoblastes atypiques sans villosités choriales",
+          "letter": "D",
+          "is_correct": true
+        },
+        {
+          "id": 137486,
+          "text": "Toujours présent au niveau du corps utérin",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P2 2019"
+        ],
+        "type": "QCU",
+        "year": 2019,
+        "module": "Gynécologie - Anapath : Pathologie du placenta",
+        "period": "P2",
+        "series": "Mystidia Exams",
+        "course_id": 888,
+        "native_case_id": null
+      },
+      "question": "﻿Le choriocarcinome est : (RJ)",
+      "course_id": 888,
+      "has_media": true,
+      "statement": "﻿Le choriocarcinome est : (RJ)",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%.",
+      "original_id": 27950,
+      "clinical_case": null,
+      "display_title": "Question 28",
+      "question_year": 2019,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P2",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694212040.0681.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>Le choriocarcinome : \n•\tPeut-être : d’emblée primitif ou constitue une suite défavorable d’une mole.\n•\tTumeur hautement maligne.\n•\tClinique :\n-↗ volume utérin très important\n-Révélé par des hémorragies ou des métastases surtout pulmonaire (44% des cas)\n•\tDiagnostic est fait par l’imagerie (écho, TDM IRM) et par le dosage des β HCG.\n•\tÉvolution : infiltration locorégionales ; vagin, col.\n•\tMétastases pulmonaires fréquentes. \n\nMacroscopiquement : Masse charnue d’aspect rougeâtre foncé voire noirâtre, hémorragique, nécrosée comblant la cavité utérine et infiltrant le myomètre (Nodules friables et hémorragiques a centre nécrotique à développement intra-cavitaire et/ou intra-mural infiltrant toute la paroi utérine) Cette tumeur est mal limitée, infiltrante. \n\nMicroscopiquement : \n-Absence de villosités choriales sauf dans le choriocarcinome intra placentaire ou il est entouré de villosités\n- Présence de Massifs de cellules syncitio, cytotrophoblastiques et des cellules intermédiaires avec anomalies cytonucléaires, baignant dans l’hémorragie au contact de lacunes vasculaires.\n-IHC : HCG+\n-Les images de mitose (typiques et atypiques) sont fréquentes index mitotique élevé ki67 à 90%."
+    }
+  ]
+}

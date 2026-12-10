@@ -1,0 +1,83 @@
+{
+  "version": "2.0",
+  "exported_at": "2026-12-10T16:58:30.571Z",
+  "app": "Mystidia Cursus Medical Explorer",
+  "course": {
+    "title": "TD : Curage et Curetage",
+    "module": "Gynécologie",
+    "year": "5ème Année (DFASM2)",
+    "session_id": "session_1792179344999_op5sc0n",
+    "questions_count": 1
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tags": [
+        "P3 2018"
+      ],
+      "case_id": null,
+      "is_croq": false,
+      "options": [
+        {
+          "id": 137207,
+          "text": "Perforation utérine",
+          "letter": "A",
+          "is_correct": false
+        },
+        {
+          "id": 137208,
+          "text": "Déchirure du col",
+          "letter": "B",
+          "is_correct": false
+        },
+        {
+          "id": 137209,
+          "text": "Inversion utérine",
+          "letter": "C",
+          "is_correct": true
+        },
+        {
+          "id": 137210,
+          "text": "Synéchie",
+          "letter": "D",
+          "is_correct": false
+        },
+        {
+          "id": 137211,
+          "text": "Endométrite",
+          "letter": "E",
+          "is_correct": false
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "P3 2018"
+        ],
+        "type": "QCU",
+        "year": 2018,
+        "module": "Gynécologie - TD : Curage et Curetage",
+        "period": "P3",
+        "series": "Mystidia Exams",
+        "course_id": 1082,
+        "native_case_id": null
+      },
+      "question": "Les complications d'un curetage évacuateur sont : Réponse fausse",
+      "course_id": 1082,
+      "has_media": true,
+      "statement": "Les complications d'un curetage évacuateur sont : Réponse fausse",
+      "sub_index": null,
+      "media_urls": [],
+      "croq_answer": null,
+      "explanation": "– Les Complications d'un curetage évacuateur sont :\n– Perforation utérine,\n– vacuité utérine incomplète,\n– endométrite,\n– pelvipéritonite,\n– septicémie,\n– synéchies utérines,\n– stérilité secondaire,\n– béance cervico-isthmique.\n– Déchirure du col",
+      "original_id": 27889,
+      "clinical_case": null,
+      "display_title": "Question 1",
+      "question_year": 2018,
+      "native_case_id": null,
+      "is_cas_clinique": false,
+      "question_period": "P3",
+      "croq_answer_html": "",
+      "explanation_html": "<div class=\"explanation-image-wrapper\" style=\"text-align: center; margin: 10px 0;\"><img class=\"explanation-img\" src=\"https://backend.mystidia-exams.com/storage/images/explanation/1694039594.7739.jpg\" alt=\"Illustration de l'explication\" style=\"max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; border: 1px solid #CBD5E1;\" /></div>– Les Complications d'un curetage évacuateur sont :\n– Perforation utérine,\n– vacuité utérine incomplète,\n– endométrite,\n– pelvipéritonite,\n– septicémie,\n– synéchies utérines,\n– stérilité secondaire,\n– béance cervico-isthmique.\n– Déchirure du col"
+    }
+  ]
+}

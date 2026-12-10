@@ -111,6 +111,8 @@ const pediaChaptersJs = readDataScript('chapters.js', true);
 const pediaQuestionsJs = readDataScript('questions.js', true);
 const psyChaptersJs = readDataScript('psy_chapters.js', false);
 const psyQuestionsJs = readDataScript('psy_questions.js', false);
+const gynecoChaptersJs = readDataScript('gyneco_chapters.js', false);
+const gynecoQuestionsJs = readDataScript('gyneco_questions.js', false);
 
 const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar -->\n  <script src="agentation.bundle.js"></script>`;
 
@@ -128,6 +130,10 @@ ${pediaQuestionsJs}
   ${psyChaptersJs ? `<script>\n${psyChaptersJs}\n  </script>` : ''}
 
   ${psyQuestionsJs ? `<script>\n${psyQuestionsJs}\n  </script>` : ''}
+
+  ${gynecoChaptersJs ? `<script>\n${gynecoChaptersJs}\n  </script>` : ''}
+
+  ${gynecoQuestionsJs ? `<script>\n${gynecoQuestionsJs}\n  </script>` : ''}
 
   <script>
 ${bundle}

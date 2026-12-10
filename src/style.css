@@ -5668,6 +5668,12 @@ body.modal-open .arena-ai-floating-btn {
   border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
+.session-module-pill.mod-gyneco {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
 .lesson-module-pills .course-pill-btn {
   font-size: 0.72rem;
   padding: 3px 9px;
