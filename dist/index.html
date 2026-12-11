@@ -6858,6 +6858,9 @@ body.modal-open .arena-ai-floating-btn {
 
 .module-header-right {
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .btn-change-module-pill {
@@ -8265,29 +8268,34 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .dashboard-module-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .dash-mod-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
   cursor: pointer;
   transition: var(--transition);
 }
 
-.dash-mod-pill:hover {
+.dash-mod-pill:hover:not(:disabled) {
   border-color: var(--cyan);
   color: var(--text-main);
 }
@@ -8297,6 +8305,23 @@ body.modal-open .arena-ai-floating-btn {
   border-color: var(--cyan);
   color: var(--cyan);
   box-shadow: 0 0 10px rgba(0, 212, 255, 0.16);
+}
+
+.dash-mod-pill.is-unavailable,
+.dash-mod-pill:disabled {
+  opacity: 0.42;
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+[data-theme="light"] .dash-mod-pill.is-unavailable,
+[data-theme="light"] .dash-mod-pill:disabled {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.08);
 }
 
 /* Clickable Secondary Sub-Stat Buttons */
@@ -11294,6 +11319,11 @@ body.arena-zen-mode .arena-top-bar {
     flex-wrap: wrap;
   }
 
+  .dashboard-module-pills {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .modules-grid-container {
     grid-template-columns: 1fr;
   }
@@ -11368,7 +11398,6 @@ body.arena-zen-mode .arena-top-bar {
   .translate-lang-chip,
   .btn-translate-footer,
   .btn-arena-tool,
-  .dash-mod-pill,
   .btn-change-module-pill,
   .btn-snooze-question,
   .btn-start-clinical-case,
@@ -11377,6 +11406,12 @@ body.arena-zen-mode .arena-top-bar {
     min-height: 40px;
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+
+  .dash-mod-pill {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 0.68rem;
   }
 }
 
@@ -13607,9 +13642,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.0</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.1</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.0</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.1</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>
@@ -14585,7 +14620,7 @@ window.GYNECO_QUESTIONS = [{"uid":"gyneco_accouchement_de_la_face_front_et_epaul
 
   <script>
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.0)
+// PédiaDrill Unified Client Bundle (v1.8.1)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -21567,7 +21602,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.0';
+const CURRENT_APP_VERSION = '1.8.1';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -24978,6 +25013,25 @@ function renderModuleSelectorUI() {
   refreshLucide(container);
 }
 
+const COMPACT_MODULE_LABELS = {
+  pediatrie: 'Pédiatrie',
+  locomoteur_5: 'Locomoteur',
+  gynecologie_5: 'Gynéco-Obst.',
+  urologie_nephro_5: 'Uro-Néphro',
+  endocrinologie_5: 'Endocrino',
+  psychiatrie: 'Psychiatrie'
+};
+
+function getCompactModuleLabel(mod) {
+  if (!mod) return '';
+  if (COMPACT_MODULE_LABELS[mod.id]) return COMPACT_MODULE_LABELS[mod.id];
+  return String(mod.title || '')
+    .split('&')[0]
+    .split('(')[0]
+    .split(' - ')[0]
+    .trim();
+}
+
 function renderDashboardExamBanner(countdown, _metrics) {
   const container = document.getElementById('dashboard-exam-banner-container');
   if (!container) return;
@@ -24985,11 +25039,11 @@ function renderDashboardExamBanner(countdown, _metrics) {
   const activeMod = getActiveModule();
   const activeModId = getActiveModuleId();
   const modTitle = activeMod ? activeMod.title : 'Pédiatrie';
-  const yearTitle = activeMod ? `${activeMod.yearNumber || 5}ème Année` : '5ème Année';
+  const activeYearNumber = activeMod ? (activeMod.yearNumber || 5) : 5;
+  const yearTitle = `${activeYearNumber}ème Année`;
 
-  const availableModules = getAllYearsWithModules()
-    .flatMap(y => y.modules)
-    .filter(m => m.available);
+  const activeYearData = getAllYearsWithModules().find(y => y.year === activeYearNumber);
+  const yearModules = activeYearData ? activeYearData.modules : [];
 
   let dateText = '';
   if (countdown.hasDate) {
@@ -25001,11 +25055,16 @@ function renderDashboardExamBanner(countdown, _metrics) {
     dateText = `Aucune date d'examen définie • <em>Cliquer pour fixer la date</em>`;
   }
 
-  const pillsHtml = availableModules.map(m => {
+  const pillsHtml = yearModules.map(m => {
     const isActive = m.id === activeModId;
+    const isAvailable = Boolean(m.available);
+    const shortLabel = getCompactModuleLabel(m);
+    const titleAttr = isAvailable
+      ? `Activer le module ${m.title}`
+      : `${m.title} — En cours de numérisation`;
     return `
-      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" title="Activer le module ${escapeHtml(m.title)}">
-        <span>${escapeHtml(m.title)}</span>
+      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}${isAvailable ? '' : ' is-unavailable'}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" ${isAvailable ? '' : 'disabled aria-disabled="true"'} title="${escapeHtml(titleAttr)}">
+        <span>${escapeHtml(shortLabel)}</span>
       </button>
     `;
   }).join('');
@@ -25051,7 +25110,7 @@ function renderDashboardExamBanner(countdown, _metrics) {
 
   const pillsWrap = document.getElementById('dashboard-module-pills');
   if (pillsWrap && typeof pillsWrap.querySelectorAll === 'function') {
-    pillsWrap.querySelectorAll('[data-dash-module]').forEach(btn => {
+    pillsWrap.querySelectorAll('[data-dash-module]:not([disabled])').forEach(btn => {
       btn.onclick = () => {
         const targetId = btn.getAttribute('data-dash-module');
         if (!targetId || targetId === getActiveModuleId()) return;

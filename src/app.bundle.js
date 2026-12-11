@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.0)
+// PédiaDrill Unified Client Bundle (v1.8.1)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -6981,7 +6981,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.0';
+const CURRENT_APP_VERSION = '1.8.1';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -10392,6 +10392,25 @@ function renderModuleSelectorUI() {
   refreshLucide(container);
 }
 
+const COMPACT_MODULE_LABELS = {
+  pediatrie: 'Pédiatrie',
+  locomoteur_5: 'Locomoteur',
+  gynecologie_5: 'Gynéco-Obst.',
+  urologie_nephro_5: 'Uro-Néphro',
+  endocrinologie_5: 'Endocrino',
+  psychiatrie: 'Psychiatrie'
+};
+
+function getCompactModuleLabel(mod) {
+  if (!mod) return '';
+  if (COMPACT_MODULE_LABELS[mod.id]) return COMPACT_MODULE_LABELS[mod.id];
+  return String(mod.title || '')
+    .split('&')[0]
+    .split('(')[0]
+    .split(' - ')[0]
+    .trim();
+}
+
 function renderDashboardExamBanner(countdown, _metrics) {
   const container = document.getElementById('dashboard-exam-banner-container');
   if (!container) return;
@@ -10399,11 +10418,11 @@ function renderDashboardExamBanner(countdown, _metrics) {
   const activeMod = getActiveModule();
   const activeModId = getActiveModuleId();
   const modTitle = activeMod ? activeMod.title : 'Pédiatrie';
-  const yearTitle = activeMod ? `${activeMod.yearNumber || 5}ème Année` : '5ème Année';
+  const activeYearNumber = activeMod ? (activeMod.yearNumber || 5) : 5;
+  const yearTitle = `${activeYearNumber}ème Année`;
 
-  const availableModules = getAllYearsWithModules()
-    .flatMap(y => y.modules)
-    .filter(m => m.available);
+  const activeYearData = getAllYearsWithModules().find(y => y.year === activeYearNumber);
+  const yearModules = activeYearData ? activeYearData.modules : [];
 
   let dateText = '';
   if (countdown.hasDate) {
@@ -10415,11 +10434,16 @@ function renderDashboardExamBanner(countdown, _metrics) {
     dateText = `Aucune date d'examen définie • <em>Cliquer pour fixer la date</em>`;
   }
 
-  const pillsHtml = availableModules.map(m => {
+  const pillsHtml = yearModules.map(m => {
     const isActive = m.id === activeModId;
+    const isAvailable = Boolean(m.available);
+    const shortLabel = getCompactModuleLabel(m);
+    const titleAttr = isAvailable
+      ? `Activer le module ${m.title}`
+      : `${m.title} — En cours de numérisation`;
     return `
-      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" title="Activer le module ${escapeHtml(m.title)}">
-        <span>${escapeHtml(m.title)}</span>
+      <button type="button" class="dash-mod-pill ${isActive ? 'active' : ''}${isAvailable ? '' : ' is-unavailable'}" data-dash-module="${escapeHtml(m.id)}" aria-pressed="${isActive ? 'true' : 'false'}" ${isAvailable ? '' : 'disabled aria-disabled="true"'} title="${escapeHtml(titleAttr)}">
+        <span>${escapeHtml(shortLabel)}</span>
       </button>
     `;
   }).join('');
@@ -10465,7 +10489,7 @@ function renderDashboardExamBanner(countdown, _metrics) {
 
   const pillsWrap = document.getElementById('dashboard-module-pills');
   if (pillsWrap && typeof pillsWrap.querySelectorAll === 'function') {
-    pillsWrap.querySelectorAll('[data-dash-module]').forEach(btn => {
+    pillsWrap.querySelectorAll('[data-dash-module]:not([disabled])').forEach(btn => {
       btn.onclick = () => {
         const targetId = btn.getAttribute('data-dash-module');
         if (!targetId || targetId === getActiveModuleId()) return;

@@ -6819,6 +6819,9 @@ body.modal-open .arena-ai-floating-btn {
 
 .module-header-right {
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .btn-change-module-pill {
@@ -8226,29 +8229,34 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .dashboard-module-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .dash-mod-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
   cursor: pointer;
   transition: var(--transition);
 }
 
-.dash-mod-pill:hover {
+.dash-mod-pill:hover:not(:disabled) {
   border-color: var(--cyan);
   color: var(--text-main);
 }
@@ -8258,6 +8266,23 @@ body.modal-open .arena-ai-floating-btn {
   border-color: var(--cyan);
   color: var(--cyan);
   box-shadow: 0 0 10px rgba(0, 212, 255, 0.16);
+}
+
+.dash-mod-pill.is-unavailable,
+.dash-mod-pill:disabled {
+  opacity: 0.42;
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+[data-theme="light"] .dash-mod-pill.is-unavailable,
+[data-theme="light"] .dash-mod-pill:disabled {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.08);
 }
 
 /* Clickable Secondary Sub-Stat Buttons */
@@ -11255,6 +11280,11 @@ body.arena-zen-mode .arena-top-bar {
     flex-wrap: wrap;
   }
 
+  .dashboard-module-pills {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .modules-grid-container {
     grid-template-columns: 1fr;
   }
@@ -11329,7 +11359,6 @@ body.arena-zen-mode .arena-top-bar {
   .translate-lang-chip,
   .btn-translate-footer,
   .btn-arena-tool,
-  .dash-mod-pill,
   .btn-change-module-pill,
   .btn-snooze-question,
   .btn-start-clinical-case,
@@ -11338,6 +11367,12 @@ body.arena-zen-mode .arena-top-bar {
     min-height: 40px;
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+
+  .dash-mod-pill {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 0.68rem;
   }
 }
 

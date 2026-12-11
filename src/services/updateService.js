@@ -3,7 +3,7 @@
 import { sanitizeUrl } from '../utils/formatters.js';
 import { showAppToast, openModal, closeModal } from '../utils/uiDialogs.js';
 
-export const CURRENT_APP_VERSION = '1.8.0';
+export const CURRENT_APP_VERSION = '1.8.1';
 export const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 export const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown

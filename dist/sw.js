@@ -1,5 +1,5 @@
 // PédiaDrill Service Worker - Resilient Offline-First Cache & Fast Launch
-const CACHE_NAME = 'pedia-drill-v1.8.0';
+const CACHE_NAME = 'pedia-drill-v1.8.1';
 const EXTERNAL_CACHE_NAME = 'pedia-drill-external-v1';
 const MAX_EXTERNAL_CACHE_ENTRIES = 200;
 

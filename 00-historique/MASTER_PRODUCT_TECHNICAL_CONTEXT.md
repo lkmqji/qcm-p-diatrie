@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-10 18:15:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.0 / versionCode 47).*
+*Dernière mise à jour : 2026-12-11 12:10:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.1 / versionCode 48).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 47, versionName 1.8.0)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 48, versionName 1.8.1)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -131,7 +131,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.7.5, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.8.1, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -252,7 +252,7 @@ qcm-p-diatrie/
 - Ergonomie mobile & fiabilité : bouton explicite de fermeture `.translate-close-btn`, placement **sous** la sélection sur `(pointer: coarse)` pour éviter la barre native Android Copier/Partager, suivi au scroll/resize, séquences anti-réponses obsolètes, bouton **« Mentionner »** vers le Chat IA résolvant `[data-question-uid]` multi-vues, et enrichissement Gemini IA (*Sens médical*).
 
 ### 3.10. Dashboard, Onboarding, Paramètres & Raccourcis Clavier (`src/views/dashboardView.js`, `src/app.js`)
-- **Header modulaire non imbriqué** : pilules 1-clic `.dash-mod-pill` pour basculer entre Pédiatrie et Psychiatrie, bouton date d'examen et bouton catalogue complet 6 années / 46 modules.
+- **Header modulaire non imbriqué** : grille compacte à 2 colonnes (`.dashboard-module-pills` en `repeat(2, minmax(0, 1fr))` sur desktop et mobile) affichant **tous les modules de l'année sélectionnée** avec noms courts compacts (`.dash-mod-pill` réduit via `COMPACT_MODULE_LABELS` / `getCompactModuleLabel()`), les modules non encore disponibles étant grisés et désactivés (`disabled`, `.is-unavailable`, `aria-disabled="true"`), accompagnée du bouton date d'examen et du bouton catalogue complet 6 années / 46 modules.
 - **Checklist d'Onboarding (`#dashboard-onboarding-card`)** : guide en 3 étapes (Date d'examen, Clé Gemini, Sync Google) avec liens profonds, masquage automatique à complétion ou fermeture définitive (`pedia_onboarding_dismissed`).
 - **Sous-statistiques cliquables** : liens profonds vers le Carnet filtré (`unmastered`) ou les Statistiques.
 - **Paramètres complets (`#modal-settings`)** : sélecteur cursus 6 ans, date d'examen avec aperçu DST-safe, objectif quotidien (auto vs fixe), apparence (Thème Sombre/Clair/Système + taille de police `sm`/`md`/`lg`), mode cas cliniques, traduction au surlignage, clés Gemini + bascule **opt-in** sync cloud des clés, sauvegarde/restauration locale v3, réinitialisation sécurisée de la progression, et vérification des mises à jour.
@@ -300,7 +300,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.7.9` (`versionCode 46`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.8.1` (`versionCode 48`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
