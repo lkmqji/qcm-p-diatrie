@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.2)
+// PédiaDrill Unified Client Bundle (v1.8.3)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -7005,7 +7005,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.2';
+const CURRENT_APP_VERSION = '1.8.3';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -17178,14 +17178,14 @@ function openChaptersModal() {
       : '';
 
     item.innerHTML = `
-      <div class="chapter-checkbox-wrap" style="flex:1;min-width:0;">
-        <input type="checkbox" ${isChecked ? 'checked' : ''} style="accent-color:var(--cyan);width:16px;height:16px;flex-shrink:0;">
-        <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
-          <span style="font-size:0.88rem;font-weight:600;">${escapeHtml(chap.title)}</span>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-muted);">
+      <div class="chapter-checkbox-wrap">
+        <input type="checkbox" class="chapter-item-checkbox" ${isChecked ? 'checked' : ''}>
+        <div class="chapter-item-body">
+          <span class="chapter-item-title">${escapeHtml(chap.title)}</span>
+          <div class="chapter-item-meta">
             <span>${masteredQ}/${totalQ} maîtrisées (${pct}%)</span>
-            <div style="width:68px;height:4px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
-              <div style="width:${pct}%;height:100%;background:${pct >= 100 ? 'var(--emerald)' : 'var(--cyan)'};"></div>
+            <div class="chapter-progress-track">
+              <div class="chapter-progress-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--emerald)' : 'var(--cyan)'};"></div>
             </div>
             ${mistakePill}
           </div>
