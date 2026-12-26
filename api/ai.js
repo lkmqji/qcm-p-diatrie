@@ -10,8 +10,8 @@ export const DEFAULT_FLASH_MODELS = [
   'gemini-2.5-flash-lite',
 ];
 
-const MAX_PROMPT_CHARS = 36000;
-const MAX_SYSTEM_CHARS = 18000;
+const MAX_PROMPT_CHARS = 120000;
+const MAX_SYSTEM_CHARS = 80000;
 const MAX_OUTPUT_TOKENS_CAP = 3000;
 const GLOBAL_DEADLINE_MS = 24000;
 const AUTH_QUARANTINE_MS = 30 * 60 * 1000; // 30 min

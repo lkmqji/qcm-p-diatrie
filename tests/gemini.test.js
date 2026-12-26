@@ -395,6 +395,28 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
     assert.ok(cleaned.includes('my_var_1'));
   });
 
+  it('accepts large clinical-case systemInstruction (>25k chars) on /api/ai without 413 PAYLOAD_TOO_LARGE', async () => {
+    process.env.GEMINI_API_KEYS = 'k-large-case';
+    globalThis.fetch = async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return { candidates: [{ content: { parts: [{ text: 'Réponse dossier long OK' }] } }] };
+      }
+    });
+
+    const longSystem = 'Dossier clinique complet. '.repeat(1200); // ~30k chars
+    assert.ok(longSystem.length > 25000);
+    const res = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Explique la question 8', systemInstruction: longSystem })
+    }));
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.text, 'Réponse dossier long OK');
+  });
+
   it('ensures api/gemini.js is removed and client bundle contains zero legacy key UI/headers', () => {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, 'api', 'gemini.js')), false, 'api/gemini.js must be deleted');
     assert.equal(fs.existsSync(path.join(ROOT_DIR, 'api', 'ai.js')), true, 'api/ai.js must exist');

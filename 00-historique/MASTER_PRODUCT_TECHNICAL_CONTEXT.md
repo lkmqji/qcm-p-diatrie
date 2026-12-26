@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
 *Dernière mise à jour : 2026-12-26 18:45:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.7 / versionCode 54).*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.8 / versionCode 55).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 54, versionName 1.8.7)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 55, versionName 1.8.8)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -53,7 +53,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.7) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.8) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.8.7, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.8.8, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -167,7 +167,7 @@ qcm-p-diatrie/
 - **Architecture Zéro Clé Client (`100 % Serveur /api/ai`)** :
   - Suppression définitive de `api/gemini.js`, de tout formulaire/stockage de clés API côté client (`pedia_gemini_key`, `settings-gemini-key`, `x-goog-api-key`, `NO_API_KEY_CONFIGURED`), et de toute synchronisation de clés dans Firestore.
   - Purge automatique au démarrage (`purgeLegacyAiStorage()`) des 5 anciennes clés `localStorage` et suppression définitive dans Firestore via `FieldValue.delete()` (`_cleanupLegacyGeminiFieldsInProfile()`) dès qu'un profil hérité contient encore `settings.geminiApiKey` ou `settings.syncGeminiKeys`.
-  - Endpoint Edge Vercel unique **`/api/ai`** (`api/ai.js`) : support multi-clés (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), cascade Flash dynamique pilotable par `GEMINI_MODELS`, rotation Round-Robin, **circuit-breaker mémoire par instance** (`401/403` : `30 min`, `429` : `60 s`, `404` global : `10 min`, `404` restriction projet : rotation clé), retry automatique sans `thinkingConfig` sur `HTTP 400`, deadline globale `24 s` et sonde santé `GET /api/ai`.
+  - Endpoint Edge Vercel unique **`/api/ai`** (`api/ai.js`) : support multi-clés (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), cascade Flash dynamique pilotable par `GEMINI_MODELS`, rotation Round-Robin, **circuit-breaker mémoire par instance** (`401/403` : `30 min`, `429` : `60 s`, `404` global : `10 min`, `404` restriction projet : rotation clé), retry automatique sans `thinkingConfig` sur `HTTP 400`, plafonds larges pour dossiers cliniques longs (`MAX_PROMPT_CHARS = 120000`, `MAX_SYSTEM_CHARS = 80000`), deadline globale `24 s` et sonde santé `GET /api/ai`.
   - Relais local transparent dans `server.cjs` (`/api/ai`) : proxie vers Vercel par défaut en dev local (zéro `.env` requis), ou exécute `api/ai.js` localement si un `.env` contenant des clés Gemini est présent.
 - **Résilience Client & Erreurs Typées (`summarizeGeminiError`)** :
   - Appel unique vers `/api/ai` avec **1 retry automatique silencieux après `800 ms`** sur erreurs transitoires (`502/503/504`/timeout).

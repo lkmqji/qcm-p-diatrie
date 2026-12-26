@@ -107,3 +107,16 @@
 - **Versionning** : incrémentation vers `v1.8.7` (`versionCode 54`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
 - **Contenu de la release** : suppression définitive de l'ancien système de clés API client (`api/gemini.js`, UI/stockage `localStorage`, sync Firestore) et mise en production de l'architecture 100 % serveur `/api/ai` (pool multi-clés, `GEMINI_MODELS`, circuit-breaker mémoire, purge automatique `localStorage` + `FieldValue.delete()`, UI Zéro Configuration).
 - **Déploiement** : compilation des bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.7`), synchronisation Capacitor Android (`cap sync android`), build APK local (`build-apk.bat`), push sur `main` (Vercel) et tag `v1.8.7` (GitHub Actions Release Android `PediaDrill.apk`).
+
+## 18:49 — Correctif `AI_BAD_REQUEST: Requête trop volumineuse` dans le Chat IA
+- **Cause identifiée** : les plafonds de `api/ai.js` (`MAX_SYSTEM_CHARS = 18000`, `MAX_PROMPT_CHARS = 36000`) rejetaient avec `HTTP 413` les longs dossiers de cas cliniques / ECOS envoyés en `systemInstruction` par `askAboutQuestion()` ainsi que les historiques de conversation étendus.
+- **Corrections apportées** :
+  - `api/ai.js` : relèvement des plafonds de sécurité à `MAX_PROMPT_CHARS = 120000` et `MAX_SYSTEM_CHARS = 80000`.
+  - `src/services/gemini.js` : ajout de `trimChatHistory()` (conservation des messages les plus récents sous `24 000` caractères) et de `clampClientText()` garantissant l'envoi sécurisé dans `_performProxyRequest()` sans jamais couper la question active de l'étudiant.
+  - `tests/gemini.test.js` : ajout d'un test vérifiant le succès `200 OK` d'un `systemInstruction` de dossier clinique long (`> 25 000` caractères).
+- **Vérification** : rebuild `node build-bundle.cjs`, `node -c` et tests `tests/gemini.test.js` validés.
+
+## 18:55 — Release v1.8.8 (versionCode 55) : Déploiement du correctif `AI_BAD_REQUEST` (dossiers cliniques longs)
+- **Versionning** : incrémentation vers `v1.8.8` (`versionCode 55`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Contenu** : relèvement des plafonds `api/ai.js` (`MAX_PROMPT_CHARS = 120000`, `MAX_SYSTEM_CHARS = 80000`), `trimChatHistory()` / `clampClientText()` dans `src/services/gemini.js`, test unitaire dossier long dans `tests/gemini.test.js`.
+- **Déploiement** : bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.8`), `cap sync android`, `build-apk.bat`, push `main` (Vercel) et tag `v1.8.8` (GitHub Actions Release Android).

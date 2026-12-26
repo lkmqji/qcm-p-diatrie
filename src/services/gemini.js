@@ -239,6 +239,31 @@ export function cleanLatexMath(str) {
   return res.trim();
 }
 
+const MAX_CLIENT_PROMPT_CHARS = 100000;
+const MAX_CLIENT_SYSTEM_CHARS = 65000;
+const MAX_CHAT_HISTORY_CHARS = 24000;
+
+function trimChatHistory(history = [], maxChars = MAX_CHAT_HISTORY_CHARS) {
+  if (!Array.isArray(history) || history.length === 0) return '';
+  const formatted = [];
+  let totalLen = 0;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const m = history[i];
+    if (!m || !m.text) continue;
+    const line = `${m.role === 'user' ? 'Étudiant' : 'Tuteur IA'} : ${String(m.text).trim()}`;
+    if (totalLen + line.length > maxChars && formatted.length > 0) break;
+    formatted.unshift(line);
+    totalLen += line.length + 2;
+  }
+  return formatted.join('\n\n');
+}
+
+function clampClientText(text, maxChars) {
+  const s = String(text || '');
+  if (s.length <= maxChars) return s;
+  return `${s.slice(0, maxChars)}\n[... contexte tronqué ...]`;
+}
+
 function createTypedAiError(code, message, retryable = false) {
   const err = new Error(message);
   err.code = code;
@@ -393,8 +418,8 @@ export class GeminiService {
           'X-Pedia-Client': 'pedia-drill-app'
         },
         body: JSON.stringify({
-          prompt,
-          systemInstruction: systemInstruction || '',
+          prompt: clampClientText(prompt, MAX_CLIENT_PROMPT_CHARS),
+          systemInstruction: systemInstruction ? clampClientText(systemInstruction, MAX_CLIENT_SYSTEM_CHARS) : '',
           maxTokens,
           responseMimeType: options && options.responseMimeType ? options.responseMimeType : undefined,
           preferredModel: this.lastSuccessfulModel || this.activeModel
@@ -884,8 +909,10 @@ Consignes strictes (style sec et direct) :
     if (!conversationHistory || conversationHistory.length === 0) {
       promptWithContext = `Voici ma question sur ce QCM : "${userMessage}"`;
     } else {
-      const historyStr = conversationHistory.map((m) => `${m.role === 'user' ? 'Étudiant' : 'Tuteur IA'} : ${m.text}`).join('\n\n');
-      promptWithContext = `Historique de la discussion :\n${historyStr}\n\nNouvelle question de l'étudiant : "${userMessage}"`;
+      const historyStr = trimChatHistory(conversationHistory, MAX_CHAT_HISTORY_CHARS);
+      promptWithContext = historyStr
+        ? `Historique de la discussion :\n${historyStr}\n\nNouvelle question de l'étudiant : "${userMessage}"`
+        : `Voici ma question sur ce QCM : "${userMessage}"`;
     }
 
     try {
