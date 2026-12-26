@@ -279,7 +279,7 @@ export class QueueEngine {
         this.cursor = Math.min(Math.max(0, parsed.cursor || 0), Math.max(0, this.queue.length - 1));
         this.selectedChapterIds = Array.isArray(parsed.selectedChapterIds) ? parsed.selectedChapterIds : [];
         this.selectedChaptersUpdatedAt = Number(parsed.selectedChaptersUpdatedAt || 0);
-        this.totalMistakesCount = Number(parsed.totalMistakesCount || 0);
+        this.totalMistakesCount = this._computeScopedMistakesCount(this.stats, activeMod);
         this.activeDrillMode = typeof parsed.activeDrillMode === 'string' ? parsed.activeDrillMode : 'all';
 
         const rawSnoozed = (parsed.snoozedQuestions && typeof parsed.snoozedQuestions === 'object') ? parsed.snoozedQuestions : {};
@@ -1072,10 +1072,14 @@ ${expText}`;
     let remainingDistinctQuestions = 0;
     let totalIterationsRequired = 0;
     let masteredCount = 0;
+    let totalMistakes = 0;
 
     for (let i = 0; i < totalPoolCount; i++) {
       const q = this.allQuestions[i];
       const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+      if (typeof st.mistakes === 'number' && st.mistakes > 0) {
+        totalMistakes += st.mistakes;
+      }
       if (st.done) {
         masteredCount++;
       } else {
@@ -1096,7 +1100,7 @@ ${expText}`;
       masteredCount,
       progressPct,
       queueLength: this.queue.length,
-      totalMistakes: this.totalMistakesCount,
+      totalMistakes,
       selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0,
       flaggedCount: this.getFlaggedCount(),
       activeDrillMode: this.activeDrillMode || 'all'
@@ -1169,6 +1173,18 @@ ${expText}`;
     }
   }
 
+  _computeScopedMistakesCount(statsObj = this.stats, moduleId = null) {
+    if (!statsObj || typeof statsObj !== 'object') return 0;
+    const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
+    let sum = 0;
+    for (const [uid, st] of Object.entries(statsObj)) {
+      if (doesQuestionBelongToModule(uid, targetMod) && st && typeof st.mistakes === 'number' && st.mistakes > 0) {
+        sum += st.mistakes;
+      }
+    }
+    return sum;
+  }
+
   getModuleMistakesCount(moduleId = null) {
     try {
       const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
@@ -1184,13 +1200,7 @@ ${expText}`;
         }
       }
       if (!statsObj) return 0;
-      let sum = 0;
-      for (const [uid, st] of Object.entries(statsObj)) {
-        if (doesQuestionBelongToModule(uid, targetMod) && st && typeof st.mistakes === 'number') {
-          sum += st.mistakes;
-        }
-      }
-      return sum;
+      return this._computeScopedMistakesCount(statsObj, targetMod);
     } catch {
       return 0;
     }
@@ -1626,7 +1636,7 @@ ${expText}`;
           this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
         }
       }
-      if (typeof merged.totalMistakesCount === 'number') this.totalMistakesCount = merged.totalMistakesCount;
+      this.totalMistakesCount = this._computeScopedMistakesCount(this.stats, activeMod);
       if (typeof merged.activeDrillMode === 'string') this.activeDrillMode = merged.activeDrillMode;
 
       if (merged.snoozedQuestions && typeof merged.snoozedQuestions === 'object') {

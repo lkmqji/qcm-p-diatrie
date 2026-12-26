@@ -112,7 +112,7 @@ export function mergeStates(local, remote) {
         : (Array.isArray(local.selectedChapterIds) ? local.selectedChapterIds : []);
     })(),
     selectedChaptersUpdatedAt: Math.max(Number(local.selectedChaptersUpdatedAt || 0), Number(remote.selectedChaptersUpdatedAt || 0)),
-    totalMistakesCount: Math.max(local.totalMistakesCount || 0, remote.totalMistakesCount || 0),
+    totalMistakesCount: 0,
     snoozedQuestions: {
       ...((remote && remote.snoozedQuestions) || {}),
       ...((local && local.snoozedQuestions) || {})
@@ -204,6 +204,15 @@ export function mergeStates(local, remote) {
       merged.stats[uid] = { ...r, target: Math.min(10, r.target || 3) };
     }
   }
+
+  // Always derive totalMistakesCount from merged per-question stats to avoid cross-module leaks
+  let mergedMistakesSum = 0;
+  for (const st of Object.values(merged.stats)) {
+    if (st && typeof st.mistakes === 'number' && st.mistakes > 0) {
+      mergedMistakesSum += st.mistakes;
+    }
+  }
+  merged.totalMistakesCount = mergedMistakesSum;
 
   // Merge reasoning notes without loss in lean format (excluding dismissed auto-healed notes)
   const notesMap = new Map();
@@ -1027,6 +1036,11 @@ export class FirebaseSyncService {
   switchListeningModule(newModuleId) {
     const normalizedMod = normalizeModuleId(newModuleId);
     this.lastLocalModuleSwitchTimestamp = Date.now();
+    // Cancel any pending debounced push from the previous module so it never writes into the new module
+    if (this.autoPushTimer) {
+      clearTimeout(this.autoPushTimer);
+      this.autoPushTimer = null;
+    }
     if (!this.user || !this.isInitialized) return;
     if (this.activeListeningModuleId === normalizedMod) return;
 

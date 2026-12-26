@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.1)
+// PédiaDrill Unified Client Bundle (v1.8.2)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -2344,7 +2344,7 @@ class QueueEngine {
         this.cursor = Math.min(Math.max(0, parsed.cursor || 0), Math.max(0, this.queue.length - 1));
         this.selectedChapterIds = Array.isArray(parsed.selectedChapterIds) ? parsed.selectedChapterIds : [];
         this.selectedChaptersUpdatedAt = Number(parsed.selectedChaptersUpdatedAt || 0);
-        this.totalMistakesCount = Number(parsed.totalMistakesCount || 0);
+        this.totalMistakesCount = this._computeScopedMistakesCount(this.stats, activeMod);
         this.activeDrillMode = typeof parsed.activeDrillMode === 'string' ? parsed.activeDrillMode : 'all';
 
         const rawSnoozed = (parsed.snoozedQuestions && typeof parsed.snoozedQuestions === 'object') ? parsed.snoozedQuestions : {};
@@ -3137,10 +3137,14 @@ ${expText}`;
     let remainingDistinctQuestions = 0;
     let totalIterationsRequired = 0;
     let masteredCount = 0;
+    let totalMistakes = 0;
 
     for (let i = 0; i < totalPoolCount; i++) {
       const q = this.allQuestions[i];
       const st = this.stats[q.uid] || { target: 3, current: 0, mistakes: 0, done: false };
+      if (typeof st.mistakes === 'number' && st.mistakes > 0) {
+        totalMistakes += st.mistakes;
+      }
       if (st.done) {
         masteredCount++;
       } else {
@@ -3161,7 +3165,7 @@ ${expText}`;
       masteredCount,
       progressPct,
       queueLength: this.queue.length,
-      totalMistakes: this.totalMistakesCount,
+      totalMistakes,
       selectedChaptersCount: this.selectedChapterIds ? this.selectedChapterIds.length : 0,
       flaggedCount: this.getFlaggedCount(),
       activeDrillMode: this.activeDrillMode || 'all'
@@ -3234,6 +3238,18 @@ ${expText}`;
     }
   }
 
+  _computeScopedMistakesCount(statsObj = this.stats, moduleId = null) {
+    if (!statsObj || typeof statsObj !== 'object') return 0;
+    const targetMod = normalizeModuleId(moduleId || this.activeModuleId || getActiveModuleId());
+    let sum = 0;
+    for (const [uid, st] of Object.entries(statsObj)) {
+      if (doesQuestionBelongToModule(uid, targetMod) && st && typeof st.mistakes === 'number' && st.mistakes > 0) {
+        sum += st.mistakes;
+      }
+    }
+    return sum;
+  }
+
   getModuleMistakesCount(moduleId = null) {
     try {
       const targetMod = normalizeModuleId(moduleId || getActiveModuleId());
@@ -3249,13 +3265,7 @@ ${expText}`;
         }
       }
       if (!statsObj) return 0;
-      let sum = 0;
-      for (const [uid, st] of Object.entries(statsObj)) {
-        if (doesQuestionBelongToModule(uid, targetMod) && st && typeof st.mistakes === 'number') {
-          sum += st.mistakes;
-        }
-      }
-      return sum;
+      return this._computeScopedMistakesCount(statsObj, targetMod);
     } catch {
       return 0;
     }
@@ -3691,7 +3701,7 @@ ${expText}`;
           this.initSession(this.selectedChapterIds, { preserveTimestamp: true });
         }
       }
-      if (typeof merged.totalMistakesCount === 'number') this.totalMistakesCount = merged.totalMistakesCount;
+      this.totalMistakesCount = this._computeScopedMistakesCount(this.stats, activeMod);
       if (typeof merged.activeDrillMode === 'string') this.activeDrillMode = merged.activeDrillMode;
 
       if (merged.snoozedQuestions && typeof merged.snoozedQuestions === 'object') {
@@ -5636,7 +5646,7 @@ function mergeStates(local, remote) {
         : (Array.isArray(local.selectedChapterIds) ? local.selectedChapterIds : []);
     })(),
     selectedChaptersUpdatedAt: Math.max(Number(local.selectedChaptersUpdatedAt || 0), Number(remote.selectedChaptersUpdatedAt || 0)),
-    totalMistakesCount: Math.max(local.totalMistakesCount || 0, remote.totalMistakesCount || 0),
+    totalMistakesCount: 0,
     snoozedQuestions: {
       ...((remote && remote.snoozedQuestions) || {}),
       ...((local && local.snoozedQuestions) || {})
@@ -5728,6 +5738,15 @@ function mergeStates(local, remote) {
       merged.stats[uid] = { ...r, target: Math.min(10, r.target || 3) };
     }
   }
+
+  // Always derive totalMistakesCount from merged per-question stats to avoid cross-module leaks
+  let mergedMistakesSum = 0;
+  for (const st of Object.values(merged.stats)) {
+    if (st && typeof st.mistakes === 'number' && st.mistakes > 0) {
+      mergedMistakesSum += st.mistakes;
+    }
+  }
+  merged.totalMistakesCount = mergedMistakesSum;
 
   // Merge reasoning notes without loss in lean format (excluding dismissed auto-healed notes)
   const notesMap = new Map();
@@ -6551,6 +6570,11 @@ class FirebaseSyncService {
   switchListeningModule(newModuleId) {
     const normalizedMod = normalizeModuleId(newModuleId);
     this.lastLocalModuleSwitchTimestamp = Date.now();
+    // Cancel any pending debounced push from the previous module so it never writes into the new module
+    if (this.autoPushTimer) {
+      clearTimeout(this.autoPushTimer);
+      this.autoPushTimer = null;
+    }
     if (!this.user || !this.isInitialized) return;
     if (this.activeListeningModuleId === normalizedMod) return;
 
@@ -6981,7 +7005,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.1';
+const CURRENT_APP_VERSION = '1.8.2';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown

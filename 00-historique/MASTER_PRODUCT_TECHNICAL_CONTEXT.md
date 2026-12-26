@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
 *Dernière mise à jour : 2026-12-11 12:10:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.1 / versionCode 48).*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.2 / versionCode 49).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 48, versionName 1.8.1)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 49, versionName 1.8.2)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -131,7 +131,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.8.1, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.8.2, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -300,7 +300,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.8.1` (`versionCode 48`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.8.2` (`versionCode 49`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
