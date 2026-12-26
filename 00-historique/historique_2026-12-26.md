@@ -120,3 +120,8 @@
 - **Versionning** : incrémentation vers `v1.8.8` (`versionCode 55`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
 - **Contenu** : relèvement des plafonds `api/ai.js` (`MAX_PROMPT_CHARS = 120000`, `MAX_SYSTEM_CHARS = 80000`), `trimChatHistory()` / `clampClientText()` dans `src/services/gemini.js`, test unitaire dossier long dans `tests/gemini.test.js`.
 - **Déploiement** : bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.8`), `cap sync android`, `build-apk.bat`, push `main` (Vercel) et tag `v1.8.8` (GitHub Actions Release Android).
+
+## 19:12 — Release v1.8.9 (versionCode 56) : Activation du pool multi-clés serveur Vercel
+- **Versionning** : incrémentation vers `v1.8.9` (`versionCode 56`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Contenu** : aucune clé en clair dans le dépôt ; redéploiement Vercel activant les 2 nouvelles clés chiffrées vérifiées (`GEMINI_API_KEY_1` et `GEMINI_API_KEY_2`) en complément de `GEMINI_API_KEYS` (une clé suspendue `403` ayant été écartée).
+- **Déploiement** : bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.9`), `cap sync android`, `build-apk.bat`, push `main` (Vercel) et tag `v1.8.9` (GitHub Actions Release Android).
