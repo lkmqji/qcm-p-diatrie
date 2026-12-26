@@ -1066,6 +1066,25 @@ export function setupEventListeners() {
     };
   }
 
+  const clearGeminiKeysBtn = document.getElementById('btn-clear-gemini-keys');
+  if (clearGeminiKeysBtn) {
+    clearGeminiKeysBtn.onclick = () => {
+      if (geminiKeyInput) geminiKeyInput.value = '';
+      geminiService.setApiKey('');
+      updateGeminiKeyCounterBadge('');
+      try {
+        localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+      } catch {}
+      firebaseSyncService.pushProfileToFirestore();
+      if (testResultBox) {
+        testResultBox.style.display = 'block';
+        testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
+        testResultBox.innerHTML = '<div style="color:var(--emerald);font-weight:700;">✅ Anciennes clés locales effacées ! L’application utilise désormais automatiquement le Cloud sécurisé Vercel.</div>';
+      }
+      showAppToast('✅ Clés locales effacées — mode Cloud sécurisé Vercel actif !', { type: 'success' });
+    };
+  }
+
   const testGeminiBtn = document.getElementById('btn-test-gemini-connection');
   const testResultBox = document.getElementById('settings-gemini-test-result');
   if (testGeminiBtn) {

@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.5)
+// PédiaDrill Unified Client Bundle (v1.8.6)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -1695,8 +1695,9 @@ class GeminiService {
           const isClientNetOrTimeout = err.name === 'AbortError' || err.name === 'TypeError';
 
           if (isInvalidKey) {
-            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} refusée (401/403) -> Quarantaine 5 min.`);
-            this._quarantineKey(key, 5 * 60 * 1000);
+            const isDeletedAccount = errMsg.includes('bound service account is deleted or disabled') || errMsg.includes('ACCOUNT_STATE_INVALID');
+            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} refusée (${isDeletedAccount ? '401 compte supprimé/suspendu' : '401/403'}) -> Quarantaine ${isDeletedAccount ? '1h' : '5 min'}.`);
+            this._quarantineKey(key, isDeletedAccount ? 60 * 60 * 1000 : 5 * 60 * 1000);
             continue;
           } else if (is429) {
             count429++;
@@ -2024,7 +2025,8 @@ Détaille la démarche diagnostique et thérapeutique pas-à-pas : quel est le m
 4. 💡 RÈGLE D'OR & MÉMO CONCOURS :
 Formule une règle mémo claire, percutante et mémorisable pour ne plus jamais hésiter sur ce dossier au concours.
 
-5. 🚫 RÈGLE STRICTE SUR LES CALCULS, FORMULES ET UNITÉS :
+  // Note: ne pas numéroter "5." après les 4 sections attendues pour éviter que le modèle recopie ce titre en section 5
+RÈGLE DE FORMATAGE (ne pas inclure dans la réponse) :
 - INTERDICTION TOTALE d'utiliser la syntaxe ou des balises LaTeX (strictement interdit : \\text{}, \\mathbf{}, \\times, \\frac{}, etc.).
 - Écris TOUJOURS les calculs, posologies, poids et unités en texte français clair et direct (exemples : "14 g/dl", "3 kg", "×", "/").
 
@@ -2136,7 +2138,7 @@ Détaille la conduite clinique pas-à-pas : arbre décisionnel, examens de premi
 4. 💡 RÈGLE D'OR CONCOURS & MÉMO DU CAS :
 Formule une règle mémo percutante pour ne plus jamais se faire piéger sur ce type de cas clinique au concours.
 
-5. 🚫 RÈGLE STRICTE SUR LES CALCULS, FORMULES ET UNITÉS :
+RÈGLE DE FORMATAGE (ne pas inclure dans la réponse) :
 - INTERDICTION TOTALE d'utiliser la syntaxe LaTeX (\\text, \\mathbf, \\frac, \\times...).
 - Écris tout en français médical clair ("12 g/dl", "5 mg/kg", "x", "/").`;
 
@@ -7281,7 +7283,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.5';
+const CURRENT_APP_VERSION = '1.8.6';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -23294,6 +23296,25 @@ function setupEventListeners() {
         ? '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>'
         : '<i data-lucide="eye-off" style="width:13px;height:13px;"></i> <span>Masquer les clés</span>';
       refreshLucide(toggleMaskBtn);
+    };
+  }
+
+  const clearGeminiKeysBtn = document.getElementById('btn-clear-gemini-keys');
+  if (clearGeminiKeysBtn) {
+    clearGeminiKeysBtn.onclick = () => {
+      if (geminiKeyInput) geminiKeyInput.value = '';
+      geminiService.setApiKey('');
+      updateGeminiKeyCounterBadge('');
+      try {
+        localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
+      } catch {}
+      firebaseSyncService.pushProfileToFirestore();
+      if (testResultBox) {
+        testResultBox.style.display = 'block';
+        testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
+        testResultBox.innerHTML = '<div style="color:var(--emerald);font-weight:700;">✅ Anciennes clés locales effacées ! L’application utilise désormais automatiquement le Cloud sécurisé Vercel.</div>';
+      }
+      showAppToast('✅ Clés locales effacées — mode Cloud sécurisé Vercel actif !', { type: 'success' });
     };
   }
 

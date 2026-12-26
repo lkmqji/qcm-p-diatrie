@@ -75,3 +75,13 @@
   - Isolation stricte des tests unitaires hors-ligne vis-à-vis du réseau réel en mockant `globalThis.fetch` (`503 PROXY_NOT_CONFIGURED`).
 - **Versionning & Déploiement (`v1.8.5` / `versionCode 52`)** :
   - Synchronisation globale `v1.8.5`, compilation du bundle, Capacitor Android, APK local, validation des **101/101 tests** et publication `main` + tag `v1.8.5` pour générer la GitHub Release Android complète.
+
+## 14:20 — Release v1.8.6 (versionCode 53) : Bouton « Utiliser le Cloud Vercel », Correctif Superposition Tuteur IA & Nettoyage Prompt
+- **Constat en navigateur réel (`https://qcm-p-diatrie-coral.vercel.app`)** :
+  - Le proxy IA Vercel `/api/gemini` répond déjà en **464 ms (`200 OK`, `gemini-3-flash-preview`)** en production.
+  - Les lenteurs/erreurs ressenties provenaient de : (1) 3 anciennes clés `AQ.Ab8...` suspendues (`HTTP 401 ACCOUNT_STATE_INVALID`) restées dans `localStorage`, (2) le bouton flottant **Tuteur IA** et le bouton **Envoyer** du chat mobile étaient recouverts en bas à droite par l'icône flottante Agentation, et (3) le titre interne `5. 🚫 RÈGLE STRICTE...` était parfois recopié par Gemini à la fin des fiches d'explication.
+- **Corrections apportées** :
+  - `template.html` & `src/app.js` : ajout du bouton 1-clic `#btn-clear-gemini-keys` (*« Utiliser le Cloud Vercel »*) pour effacer instantanément les anciennes clés locales mortes et basculer sur le coffre chiffré Vercel.
+  - `src/services/gemini.js` : quarantaine portée à `1 h` sur `401 ACCOUNT_STATE_INVALID` (bascule immédiate sur Vercel) et reformulation non numérotée de la consigne de formatage LaTeX dans `generateReasoningNote()` et `generateClinicalCaseSynthesisNote()`.
+  - `src/style.css` : décalage à gauche de `.arena-ai-floating-btn` (`right: calc(84px + ...)` desktop, `74px` mobile) et `padding-right` sur `.chatbox-input-form` mobile pour supprimer tout chevauchement avec l'icône Agentation.
+- **Versionning & Déploiement** : passage en `v1.8.6` (`versionCode 53`), rebuild complet, validation des tests, sync Android et push `main` + tag `v1.8.6`.

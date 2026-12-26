@@ -3908,7 +3908,7 @@ body.modal-open .arena-ai-floating-btn {
 .arena-ai-floating-btn {
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  right: calc(24px + env(safe-area-inset-right, 0px));
+  right: calc(84px + env(safe-area-inset-right, 0px));
   z-index: var(--z-fab);
   display: flex;
   align-items: center;
@@ -11307,8 +11307,12 @@ body.arena-zen-mode .arena-top-bar {
   /* AI Tutor FAB & Bottom-Sheet Chatbox on Portrait */
   .arena-ai-floating-btn {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    right: calc(14px + env(safe-area-inset-right, 0px));
+    right: calc(74px + env(safe-area-inset-right, 0px));
     padding: 9px 14px;
+  }
+
+  .chatbox-input-form {
+    padding-right: calc(72px + env(safe-area-inset-right, 0px));
   }
 
   .ai-btn-label {
