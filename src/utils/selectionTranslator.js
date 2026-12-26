@@ -445,15 +445,12 @@ function renderPopover() {
       </div>
     `;
   } else if (translatorState.aiStatus === 'error') {
-    const needsKey = translatorState.aiErrorMessage && translatorState.aiErrorMessage.includes('NO_API_KEY_CONFIGURED');
     aiBoxHtml = `
       <div class="translate-ai-explain-box is-error">
         <div class="translate-error-msg">
-          ${needsKey
-            ? '🔑 Configurez une clé API Gemini dans les Paramètres pour activer le sens médical IA.'
-            : escapeHtml(translatorState.aiErrorMessage || 'Analyse médicale IA indisponible.')}
+          ${escapeHtml(translatorState.aiErrorMessage || 'Analyse médicale IA momentanément indisponible.')}
         </div>
-        ${needsKey ? `<button type="button" class="btn-translate-open-settings" data-translate-action="open-settings">Ouvrir Paramètres</button>` : ''}
+        <button type="button" class="btn-translate-open-settings" data-translate-action="explain-ai">Réessayer</button>
       </div>
     `;
   }

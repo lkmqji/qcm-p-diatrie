@@ -279,22 +279,65 @@ describe('ModuleCatalog, StorageScope, FirebaseSync & UpdateService', () => {
       })
     };
 
+    const deleteSentinel = { _delete: true };
+    const updatedPayloads = [];
+    const makeDocRefWithUpdate = (pathName) => ({
+      pathName,
+      collection: (sub) => ({
+        doc: (id) => makeDocRefWithUpdate(`${pathName}/${sub}/${id}`)
+      }),
+      async set(payload) {
+        writtenPayloads.push({ pathName, payload });
+      },
+      async update(payload) {
+        updatedPayloads.push({ pathName, payload });
+      }
+    });
+    globalThis.window.firebase = {
+      firestore: Object.assign(() => ({
+        collection: (name) => ({ doc: (id) => makeDocRefWithUpdate(`${name}/${id}`) }),
+        batch: () => ({
+          set(ref, payload) { batchWrites.push({ pathName: ref.pathName, payload }); },
+          delete() {},
+          async commit() {}
+        })
+      }), {
+        FieldValue: {
+          serverTimestamp: () => sentinel,
+          delete: () => deleteSentinel
+        }
+      })
+    };
+
     const sync = new FirebaseSyncService(fakeQueueEngine);
     sync.user = { uid: 'uid_test_1', email: 'student@med.dz', displayName: 'Wail' };
 
-    // Opt-in Gemini key sync defaults to false -> geminiApiKey must be OMITTED from profile payload
+    // Legacy Gemini keys must NEVER be pushed to Firestore profile anymore
     localStorage.setItem('pedia_gemini_key', 'secret-local-only-key');
+    localStorage.setItem('pedia_sync_gemini_keys', 'true');
     await sync.pushProfileToFirestore();
 
     assert.equal(writtenPayloads.length, 1);
     assert.equal(writtenPayloads[0].payload.updatedAt, sentinel, 'Profile updatedAt must remain exact FieldValue sentinel instance');
     assert.equal(writtenPayloads[0].payload.updatedAt instanceof MockServerTimestampSentinel, true);
-    assert.equal('geminiApiKey' in writtenPayloads[0].payload.settings, false, 'Must not sync Gemini API key unless opted in');
+    assert.equal('geminiApiKey' in writtenPayloads[0].payload.settings, false, 'Must never sync Gemini API key to Firestore');
+    assert.equal('syncGeminiKeys' in writtenPayloads[0].payload.settings, false, 'Must never sync syncGeminiKeys flag to Firestore');
 
-    // When opted in, geminiApiKey is included
-    localStorage.setItem('pedia_sync_gemini_keys', 'true');
-    await sync.pushProfileToFirestore();
-    assert.equal(writtenPayloads[1].payload.settings.geminiApiKey, 'secret-local-only-key');
+    // Receiving a legacy Firestore profile with geminiApiKey must NOT resurrect it locally and must delete it remotely
+    localStorage.removeItem('pedia_gemini_key');
+    sync.handleRemoteProfileUpdate({
+      settingsUpdatedAt: Date.now() + 1000,
+      settings: {
+        clinicalCaseMode: 'sequential',
+        geminiApiKey: 'old-dead-remote-key',
+        syncGeminiKeys: true
+      }
+    });
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(localStorage.getItem('pedia_gemini_key'), null, 'Legacy remote geminiApiKey must never resurrect locally');
+    assert.equal(updatedPayloads.length, 1, 'Expected one-time Firestore delete cleanup');
+    assert.equal(updatedPayloads[0].payload['settings.geminiApiKey'], deleteSentinel);
+    assert.equal(updatedPayloads[0].payload['settings.syncGeminiKeys'], deleteSentinel);
 
     // pushModuleToFirestore must attach exact FieldValue sentinel to module doc AND note chunks
     await sync.pushModuleToFirestore('pediatrie');

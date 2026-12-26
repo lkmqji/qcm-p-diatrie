@@ -160,25 +160,24 @@ describe('TranslateService, SelectionTranslator & Sync Preferences', () => {
     assert.ok(outParagraphs[2].startsWith(`[TR:${receivedChunks.length}]`), 'Paragraph 3 separated by \\n\\n');
   });
 
-  it('GeminiService: translateWithGemini and explainMedicalTerm fail fast without user API keys when server proxy is offline/unconfigured', async () => {
+  it('GeminiService: translateWithGemini and explainMedicalTerm fail cleanly with AI_NOT_CONFIGURED when server proxy is unconfigured', async () => {
     globalThis.fetch = async () => ({
       ok: false,
       status: 503,
       statusText: 'Service Unavailable',
       async json() {
-        return { error: 'PROXY_NOT_CONFIGURED', message: 'Offline test mock' };
+        return { error: 'AI_NOT_CONFIGURED', message: 'Offline test mock' };
       }
     });
-    geminiService.setApiKey('');
 
     await assert.rejects(
       () => geminiService.translateWithGemini('Déshydratation', 'ar'),
-      (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
+      (err) => err && err.code === 'AI_NOT_CONFIGURED'
     );
 
     await assert.rejects(
       () => geminiService.explainMedicalTerm('RCIU', 'ar'),
-      (err) => err && err.code === 'NO_API_KEY_CONFIGURED'
+      (err) => err && err.code === 'AI_NOT_CONFIGURED'
     );
   });
 

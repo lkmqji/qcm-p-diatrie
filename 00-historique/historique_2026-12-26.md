@@ -85,3 +85,25 @@
   - `src/services/gemini.js` : quarantaine portée à `1 h` sur `401 ACCOUNT_STATE_INVALID` (bascule immédiate sur Vercel) et reformulation non numérotée de la consigne de formatage LaTeX dans `generateReasoningNote()` et `generateClinicalCaseSynthesisNote()`.
   - `src/style.css` : décalage à gauche de `.arena-ai-floating-btn` (`right: calc(84px + ...)` desktop, `74px` mobile) et `padding-right` sur `.chatbox-input-form` mobile pour supprimer tout chevauchement avec l'icône Agentation.
 - **Versionning & Déploiement** : passage en `v1.8.6` (`versionCode 53`), rebuild complet, validation des tests, sync Android et push `main` + tag `v1.8.6`.
+
+## 18:45 — Refonte Définitive IA « 100 % Serveur /api/ai » & Suppression Totale de l'Ancien Système de Clés API Client
+- **Suppression intégrale de l'ancien système BYOK client** :
+  - Suppression définitive de `api/gemini.js`.
+  - Suppression de tout champ, bouton, style CSS, gestionnaire d'état et logique Firestore liés aux clés API côté client (`pedia_gemini_key`, `settings-gemini-key`, `btn-clear-gemini-keys`, `settings-sync-gemini-keys`, `x-goog-api-key`, `NO_API_KEY_CONFIGURED`, `buildMissingKeyChatHtml`).
+  - Purge automatique au démarrage (`purgeLegacyAiStorage()` dans `src/services/gemini.js`) des 5 anciennes clés `localStorage` et suppression définitive dans Firestore via `FieldValue.delete()` (`_cleanupLegacyGeminiFieldsInProfile()` dans `src/services/firebaseSyncService.js`) empêchant toute résurrection des anciennes clés suspendues.
+- **Nouveau Backend Edge Serveur Unique (`api/ai.js`, `vercel.json`, `server.cjs`)** :
+  - Création de `api/ai.js` supportant un pool multi-clés serveur (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), une cascade Flash dynamique via `GEMINI_MODELS`, une rotation Round-Robin, un circuit-breaker mémoire par instance (`401/403` : `30 min`, `429` : `60 s`, `404` global : `10 min`, `404` restriction projet : rotation clé), retry automatique sans `thinkingConfig` sur `HTTP 400`, deadline globale `24 s` et sonde de santé `GET /api/ai`.
+  - Nettoyage du conflit CORS dans `vercel.json`.
+  - Ajout du relais local `/api/ai` dans `server.cjs` (exécution locale si `.env` présent, sinon relais transparent vers `https://qcm-p-diatrie-coral.vercel.app/api/ai`).
+- **Client IA Pur & UI « Zéro Configuration » (`src/services/gemini.js`, `template.html`, `src/style.css`, `src/views/dashboardView.js`, `src/app.js`, `src/views/*`)** :
+  - Appel exclusif vers `/api/ai` avec **1 retry automatique silencieux après `800 ms`** sur erreur transitoire (`502/503/504`/timeout), erreurs typées (`AI_OFFLINE`, `AI_RATE_LIMITED`, `AI_UPSTREAM_AUTH`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE`) et fallback local propre.
+  - Remplacement de la section clés API dans `#modal-settings` par une carte **État du Service IA** (statut live, modèle actif, bouton `#btn-test-ai-connection`) et retrait de l'étape clé IA de l'onboarding.
+  - Uniformisation des messages réseau et boutons **Réessayer** dans `arenaView.js`, `clinicalCaseView.js`, `notebookView.js` et `selectionTranslator.js`.
+- **Vérification & Tests** :
+  - Réécriture de `tests/gemini.test.js` et mise à jour de `tests/translateService.test.js` et `tests/syncAndCatalog.test.js` (incluant un audit statique anti-résidus sur `src/app.bundle.js` et `template.html`).
+  - Recompilation `node build-bundle.cjs` et validation syntaxique réussies ; **98/98 tests unitaires verts** (`node --test tests/*.test.js`).
+
+## 18:42 — Release v1.8.7 (versionCode 54) : Déploiement de la Refonte IA 100 % Serveur (`/api/ai`)
+- **Versionning** : incrémentation vers `v1.8.7` (`versionCode 54`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Contenu de la release** : suppression définitive de l'ancien système de clés API client (`api/gemini.js`, UI/stockage `localStorage`, sync Firestore) et mise en production de l'architecture 100 % serveur `/api/ai` (pool multi-clés, `GEMINI_MODELS`, circuit-breaker mémoire, purge automatique `localStorage` + `FieldValue.delete()`, UI Zéro Configuration).
+- **Déploiement** : compilation des bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.7`), synchronisation Capacitor Android (`cap sync android`), build APK local (`build-apk.bat`), push sur `main` (Vercel) et tag `v1.8.7` (GitHub Actions Release Android `PediaDrill.apk`).

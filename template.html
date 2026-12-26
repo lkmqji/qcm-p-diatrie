@@ -7588,63 +7588,116 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 /* ============================================================
-   MULTI-KEY GEMINI SETTINGS, CONFIRM MODAL & PAGINATION
+   CLOUD AI SERVICE STATUS CARD, CONFIRM MODAL & PAGINATION
    ============================================================ */
-.gemini-keys-textarea {
-  min-height: 78px;
-  resize: vertical;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.78rem;
-  line-height: 1.5;
+.ai-service-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
 }
 
-.gemini-keys-textarea.is-masked {
-  -webkit-text-security: disc;
-}
-
-.gemini-key-toolbar {
+.ai-service-status-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.gemini-key-counter-badge {
+.ai-service-status-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 200px;
+  flex: 1 1 auto;
+}
+
+.ai-service-status-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.ai-service-status-desc {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+.ai-status-pill {
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--cyan);
+}
+
+.ai-status-pill.is-online {
   background: rgba(16, 185, 129, 0.14);
   color: var(--emerald);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-color: rgba(16, 185, 129, 0.38);
 }
 
-.gemini-key-counter-badge.is-empty {
+.ai-status-pill.is-offline {
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--rose);
+  border-color: rgba(244, 63, 94, 0.38);
+}
+
+.ai-status-pill.is-checking {
   background: rgba(245, 158, 11, 0.14);
   color: var(--amber);
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: rgba(245, 158, 11, 0.38);
 }
 
-.gemini-key-counter-badge.is-multi {
-  background: rgba(0, 212, 255, 0.14);
-  color: var(--cyan);
-  border-color: rgba(0, 212, 255, 0.35);
-}
-
-.btn-toggle-key-mask {
+.btn-ai-service-test {
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  color: var(--cyan);
   border-radius: var(--radius-sm);
-  padding: 4px 10px;
-  font-size: 0.72rem;
+  padding: 6px 12px;
+  font-size: 0.74rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
   transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.btn-ai-service-test:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: var(--cyan);
+}
+
+.btn-ai-service-test:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ai-service-test-result {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+[data-theme="light"] .ai-service-status-card {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .ai-service-test-result {
+  background: #ffffff;
 }
 
 .btn-toggle-key-mask:hover {
@@ -11911,10 +11964,6 @@ body.arena-zen-mode .arena-top-bar {
               <i data-lucide="calendar" style="width:15px;height:15px;color:var(--purple);flex-shrink:0;"></i>
               <span>Fixer la date d'examen</span>
             </button>
-            <button type="button" class="onboarding-step-btn" id="btn-onboard-gemini-key">
-              <i data-lucide="sparkles" style="width:15px;height:15px;color:var(--cyan);flex-shrink:0;"></i>
-              <span>Ajouter une clé Gemini IA</span>
-            </button>
             <button type="button" class="onboarding-step-btn" id="btn-onboard-sync">
               <i data-lucide="cloud" style="width:15px;height:15px;color:var(--emerald);flex-shrink:0;"></i>
               <span>Synchroniser Google Cloud</span>
@@ -13589,63 +13638,43 @@ body.arena-zen-mode .arena-top-bar {
         </div>
       </div>
 
-      <!-- SECTION 3: CLÉ API GEMINI & CASCADE FLASH -->
+      <!-- SECTION 3: SERVICE IA CLOUD (ZÉRO CONFIGURATION) -->
       <div class="settings-group">
         <div class="settings-group-header">
           <div class="settings-group-title">
             <i data-lucide="cpu" style="width:16px;height:16px;"></i>
             <span>Moteur d'Intelligence Artificielle</span>
           </div>
-          <span class="badge" style="background:rgba(0,212,255,0.12);color:var(--cyan);border:1px solid rgba(0,212,255,0.3);font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:700;">
-            Cascade Flash
+          <span class="ai-status-pill is-checking" id="settings-ai-status-badge">
+            Vérification...
           </span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="gemini-key-toolbar">
-            <label for="settings-gemini-key" style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">
-              Clés API Google Gemini (1 par ligne ou séparées par virgule)
-            </label>
-            <span class="gemini-key-counter-badge is-empty" id="settings-gemini-keys-count">0 clé configurée</span>
-          </div>
-          <textarea class="search-input gemini-keys-textarea is-masked" id="settings-gemini-key" rows="3" placeholder="AIzaSy... (une ou plusieurs clés API pour rotation automatique)" autocomplete="off" spellcheck="false"></textarea>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div style="font-size:0.72rem;color:var(--text-dim);">
-              Stockées localement sur cet appareil (ou service Cloud Vercel automatique si vide). Rotation Round-Robin automatique.
+        <div class="ai-service-status-card">
+          <div class="ai-service-status-row">
+            <div class="ai-service-status-copy">
+              <div class="ai-service-status-title">Assistant IA Cloud PédiaDrill</div>
+              <div class="ai-service-status-desc" id="settings-ai-status-summary">
+                Géré automatiquement côté serveur sécurisé — aucune clé API ni configuration requise sur cet appareil.
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-toggle-key-mask" id="btn-test-gemini-connection" style="border-color:rgba(0,212,255,0.45);color:var(--cyan);">
-                <i data-lucide="activity" style="width:13px;height:13px;"></i>
-                <span>Tester la connexion IA</span>
-              </button>
-              <button type="button" class="btn-toggle-key-mask" id="btn-clear-gemini-keys" style="border-color:rgba(16,185,129,0.4);color:var(--emerald);">
-                <i data-lucide="cloud" style="width:13px;height:13px;"></i>
-                <span>Utiliser le Cloud Vercel</span>
-              </button>
-              <button type="button" class="btn-toggle-key-mask" id="btn-toggle-gemini-key-mask">
-                <i data-lucide="eye" style="width:13px;height:13px;"></i>
-                <span>Afficher les clés</span>
-              </button>
-            </div>
+            <button type="button" class="btn-ai-service-test" id="btn-test-ai-connection">
+              <i data-lucide="activity" style="width:13px;height:13px;"></i>
+              <span>Tester le service IA</span>
+            </button>
           </div>
-
-          <div id="settings-gemini-test-result" style="display:none;font-size:0.76rem;line-height:1.45;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-surface);"></div>
-
-          <label class="settings-checkbox-row" for="settings-sync-gemini-keys">
-            <input type="checkbox" id="settings-sync-gemini-keys">
-            <span><strong>Synchroniser mes clés Gemini sur mon profil Google Cloud</strong> (optionnel — désactivé par défaut pour garder vos clés strictement locales).</span>
-          </label>
+          <div id="settings-ai-test-result" class="ai-service-test-result" style="display:none;"></div>
         </div>
 
         <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:12px;margin-top:4px;">
           <div style="font-size:0.74rem;font-weight:700;color:var(--cyan);text-transform:uppercase;margin-bottom:6px;">
-            Cascade Automatique de Modèles IA
+            Cascade Automatique Serveur (100 % Modèles Flash)
           </div>
           <ol style="font-size:0.78rem;color:var(--text-muted);line-height:1.6;padding-left:18px;">
             <li><strong>Gemini 3 Flash</strong> (Prioritaire — <code>gemini-3-flash-preview</code>)</li>
             <li><strong>Gemini 3.5 Flash Lite</strong> (Secours 1 — <code>gemini-3.5-flash-lite</code>)</li>
             <li><strong>Gemini Flash Lite</strong> (Secours 2 — <code>gemini-flash-lite-latest</code>)</li>
             <li><strong>Gemini 2.5 Flash</strong> (Secours 3 — <code>gemini-2.5-flash</code>)</li>
-            <li><strong>Moteur Sémantique Local</strong> (Hors-ligne sans clé)</li>
+            <li><strong>Moteur Sémantique Local</strong> (Secours hors-ligne automatique)</li>
           </ol>
         </div>
       </div>
@@ -13795,9 +13824,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.6</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.7</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.6</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.7</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>

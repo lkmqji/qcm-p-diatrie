@@ -1279,9 +1279,7 @@ export async function verifySequentialCroqSubQuestion(subQ) {
   } catch (err) {
     console.error('Error evaluating sequential CROQ:', err);
     isCorrect = false;
-    feedback = err.message && err.message.includes('API Gemini')
-      ? err.message
-      : 'Évaluation hors-ligne : réponse enregistrée.';
+    feedback = 'Évaluation hors-ligne : réponse enregistrée.';
   }
 
   runState.cardEvaluations[subQ.uid] = {
@@ -1820,7 +1818,7 @@ window.validateClinicalCardSubQuestion = async function(qIdx) {
       isCorrect = evalResult.isValid && score >= 75;
     } catch (err) {
       isCorrect = false;
-      feedback = err.message && err.message.includes('API Gemini') ? err.message : '';
+      feedback = '';
     }
   } else {
     const correctOptions = (subQ.options || []).filter(o => o.is_correct);

@@ -36,7 +36,6 @@ import {
   applyReadingPrefs,
   getCustomDailyGoal,
   setCustomDailyGoal,
-  setSyncGeminiKeysPreference,
   isQuickGesturesEnabled,
   setQuickGesturesEnabled
 } from './state/appState.js';
@@ -57,7 +56,7 @@ import {
   updateArenaDailyBadge,
   getExamCountdownMetrics,
   updateSettingsCountdownPreview,
-  updateGeminiKeyCounterBadge,
+  updateAiServiceStatusUI,
   switchActiveModule,
   openSettingsModal,
   updateDashboardUI,
@@ -493,7 +492,7 @@ export function initApp() {
   if (typeof window !== 'undefined') {
     window.switchView = switchView;
     window.openSettingsModal = openSettingsModal;
-    window.openSettingsFromAi = (opts) => openSettingsModal(opts || { focusSelector: '#settings-gemini-key' });
+    window.openSettingsFromAi = (opts) => openSettingsModal(opts || {});
     window.openSyncModal = openSyncModal;
     window.openShortcutsModal = openShortcutsModal;
   }
@@ -1050,81 +1049,37 @@ export function setupEventListeners() {
     if (modals.settings) closeModal(modals.settings);
   });
 
-  const geminiKeyInput = document.getElementById('settings-gemini-key');
-  if (geminiKeyInput) {
-    geminiKeyInput.oninput = (e) => updateGeminiKeyCounterBadge(e.target.value);
-  }
-
-  const toggleMaskBtn = document.getElementById('btn-toggle-gemini-key-mask');
-  if (toggleMaskBtn && geminiKeyInput) {
-    toggleMaskBtn.onclick = () => {
-      const masked = geminiKeyInput.classList.toggle('is-masked');
-      toggleMaskBtn.innerHTML = masked
-        ? '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>'
-        : '<i data-lucide="eye-off" style="width:13px;height:13px;"></i> <span>Masquer les clés</span>';
-      refreshLucide(toggleMaskBtn);
-    };
-  }
-
-  const clearGeminiKeysBtn = document.getElementById('btn-clear-gemini-keys');
-  if (clearGeminiKeysBtn) {
-    clearGeminiKeysBtn.onclick = () => {
-      if (geminiKeyInput) geminiKeyInput.value = '';
-      geminiService.setApiKey('');
-      updateGeminiKeyCounterBadge('');
-      try {
-        localStorage.setItem('pedia_settings_updated_at', String(Date.now()));
-      } catch {}
-      firebaseSyncService.pushProfileToFirestore();
-      if (testResultBox) {
-        testResultBox.style.display = 'block';
-        testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
-        testResultBox.innerHTML = '<div style="color:var(--emerald);font-weight:700;">✅ Anciennes clés locales effacées ! L’application utilise désormais automatiquement le Cloud sécurisé Vercel.</div>';
-      }
-      showAppToast('✅ Clés locales effacées — mode Cloud sécurisé Vercel actif !', { type: 'success' });
-    };
-  }
-
-  const testGeminiBtn = document.getElementById('btn-test-gemini-connection');
-  const testResultBox = document.getElementById('settings-gemini-test-result');
-  if (testGeminiBtn) {
-    testGeminiBtn.onclick = async () => {
-      const candidateRaw = geminiKeyInput ? geminiKeyInput.value.trim() : '';
-      testGeminiBtn.disabled = true;
-      testGeminiBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Test en cours...</span>';
-      refreshLucide(testGeminiBtn);
+  const testAiBtn = document.getElementById('btn-test-ai-connection');
+  const testResultBox = document.getElementById('settings-ai-test-result');
+  if (testAiBtn) {
+    testAiBtn.onclick = async () => {
+      testAiBtn.disabled = true;
+      testAiBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Test en cours...</span>';
+      refreshLucide(testAiBtn);
 
       if (testResultBox) {
         testResultBox.style.display = 'block';
         testResultBox.style.borderColor = 'rgba(0,212,255,0.35)';
         testResultBox.style.color = 'var(--text-main)';
-        testResultBox.textContent = 'Purge des quarantaines et vérification en direct auprès de Google Gemini...';
+        testResultBox.textContent = 'Vérification en direct du service IA Cloud PédiaDrill...';
       }
 
       try {
-        const report = await geminiService.testConnection(candidateRaw);
+        const report = await geminiService.testConnection();
+        updateAiServiceStatusUI({
+          ok: report.ok,
+          status: report.ok ? 'ready' : (report.code === 'AI_OFFLINE' ? 'offline' : 'unavailable'),
+          activeModel: report.model,
+          detail: report.detail
+        });
         if (testResultBox) {
-          const lines = [];
-          if (report.ok && report.firstWorking) {
+          if (report.ok) {
             testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
-            lines.push(`<div style="color:var(--emerald);font-weight:700;margin-bottom:4px;">✅ Connexion IA opérationnelle — ${escapeHtml(report.firstWorking.source)} (${escapeHtml(report.firstWorking.model)}, ${report.firstWorking.latencyMs} ms)</div>`);
+            testResultBox.innerHTML = `<div style="color:var(--emerald);font-weight:700;">✅ ${escapeHtml(report.detail)}</div>`;
           } else {
             testResultBox.style.borderColor = 'rgba(244,63,94,0.45)';
-            lines.push('<div style="color:var(--rose);font-weight:700;margin-bottom:4px;">❌ Aucune clé ou connexion IA active n’a répondu</div>');
+            testResultBox.innerHTML = `<div style="color:var(--rose);font-weight:700;">❌ ${escapeHtml(report.detail)}</div>`;
           }
-
-          for (const kr of (report.keyReports || [])) {
-            const icon = kr.ok ? '🟢' : '🔴';
-            lines.push(`<div>${icon} <strong>${escapeHtml(kr.alias)}</strong> : ${escapeHtml(kr.detail)}</div>`);
-          }
-          if (report.proxyReport) {
-            const pIcon = report.proxyReport.ok ? '🟢' : (report.proxyReport.unconfigured ? '⚪' : '🔴');
-            lines.push(`<div>${pIcon} <strong>Cloud Vercel</strong> : ${escapeHtml(report.proxyReport.detail)}</div>`);
-          }
-          if (report.ok && candidateRaw) {
-            lines.push('<div style="margin-top:4px;color:var(--text-dim);">💡 Pensez à cliquer sur <strong>Enregistrer</strong> en bas pour sauvegarder vos clés.</div>');
-          }
-          testResultBox.innerHTML = lines.join('');
         }
       } catch (err) {
         if (testResultBox) {
@@ -1132,9 +1087,9 @@ export function setupEventListeners() {
           testResultBox.innerHTML = `<div style="color:var(--rose);font-weight:700;">❌ Échec du test : ${escapeHtml(String(err?.message || err))}</div>`;
         }
       } finally {
-        testGeminiBtn.disabled = false;
-        testGeminiBtn.innerHTML = '<i data-lucide="activity" style="width:13px;height:13px;"></i> <span>Tester la connexion IA</span>';
-        refreshLucide(testGeminiBtn);
+        testAiBtn.disabled = false;
+        testAiBtn.innerHTML = '<i data-lucide="activity" style="width:13px;height:13px;"></i> <span>Tester le service IA</span>';
+        refreshLucide(testAiBtn);
       }
     };
   }
@@ -1203,10 +1158,6 @@ export function setupEventListeners() {
   }
 
   bindClick('btn-save-settings', () => {
-    const rawKeyInput = document.getElementById('settings-gemini-key')?.value?.trim() || '';
-    geminiService.setApiKey(rawKeyInput);
-    updateGeminiKeyCounterBadge(rawKeyInput);
-
     if (examDateInput) {
       setExamDate(examDateInput.value);
     }
@@ -1237,11 +1188,6 @@ export function setupEventListeners() {
       }
     }
 
-    const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
-    if (syncGeminiChk) {
-      setSyncGeminiKeysPreference(Boolean(syncGeminiChk.checked));
-    }
-
     if (translateLangSelect) {
       setHighlightTranslateLang(translateLangSelect.value);
     }
@@ -1253,9 +1199,7 @@ export function setupEventListeners() {
 
     firebaseSyncService.pushProfileToFirestore();
 
-    const keyCount = geminiService.getKeyCount();
-    const keyInfo = keyCount > 0 ? `${keyCount} clé${keyCount > 1 ? 's' : ''} Gemini` : 'Aucune clé Gemini';
-    showAppToast(`✅ Paramètres enregistrés (${keyInfo}) !`, { type: 'success' });
+    showAppToast('✅ Paramètres enregistrés !', { type: 'success' });
     if (modals.settings) closeModal(modals.settings);
 
     updateDashboardUI();

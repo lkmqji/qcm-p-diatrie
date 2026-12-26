@@ -1,6 +1,6 @@
 // Firebase Authentication (Google Sign-In) & Firestore Real-time Sync Service for PédiaDrill
 // Provides seamless multi-device progress sync across PC, Smartphone, and Tablet.
-// Supports multi-modules, global profile sync (exam dates, reading prefs, timers, opt-in Gemini key sync),
+// Supports multi-modules, global profile sync (exam dates, reading prefs, timers),
 // serialized push queue with clientWriteId echo filtering, and chunked anti-quota reasoning notes.
 
 const FIREBASE_CONFIG_STORAGE_KEY = 'pedia_firebase_config';
@@ -40,13 +40,12 @@ function getLocalDateStr() {
   return `${year}-${month}-${day}`;
 }
 
-function isSyncGeminiKeysOptedIn() {
-  try {
-    if (typeof localStorage === 'undefined') return false;
-    return localStorage.getItem('pedia_sync_gemini_keys') === 'true';
-  } catch {
-    return false;
-  }
+function hasLegacyGeminiFieldsInSettings(settings) {
+  if (!settings || typeof settings !== 'object') return false;
+  return (
+    Object.prototype.hasOwnProperty.call(settings, 'geminiApiKey') ||
+    Object.prototype.hasOwnProperty.call(settings, 'syncGeminiKeys')
+  );
 }
 
 function toSlimNote(note) {
@@ -658,17 +657,12 @@ export class FirebaseSyncService {
       const currentClinicalMode = localStorage.getItem('pedia_clinical_case_mode') || 'sequential';
       const currentTranslateEnabled = typeof isHighlightTranslateEnabled === 'function' ? isHighlightTranslateEnabled() : true;
       const currentTranslateLang = typeof getHighlightTranslateLang === 'function' ? getHighlightTranslateLang() : 'ar';
-      const syncKeys = isSyncGeminiKeysOptedIn();
       const settingsObj = {
         clinicalCaseMode: currentClinicalMode,
         highlightTranslateEnabled: currentTranslateEnabled,
         highlightTranslateLang: currentTranslateLang,
-        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
-        syncGeminiKeys: syncKeys
+        quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false'
       };
-      if (syncKeys) {
-        settingsObj.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
-      }
 
       const writeId = this._nextClientWriteId();
 
@@ -832,8 +826,13 @@ export class FirebaseSyncService {
         }
       }
 
-      // 2. Sync Settings (Clinical Mode, Reading Prefs, Custom Goal, Translate, Opt-In Gemini Key)
+      // 2. Sync Settings (Clinical Mode, Reading Prefs, Custom Goal, Translate)
       if (remoteProfile.settings && typeof remoteProfile.settings === 'object') {
+        // Purge one-time any legacy Gemini key fields still stored in Firestore
+        if (hasLegacyGeminiFieldsInSettings(remoteProfile.settings)) {
+          this._cleanupLegacyGeminiFieldsInProfile();
+        }
+
         const remoteSettingsTs = Number(remoteProfile.settingsUpdatedAt || 0);
         const localSettingsTs = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
         const canApplySettings = remoteSettingsTs === 0 || remoteSettingsTs >= localSettingsTs;
@@ -841,14 +840,12 @@ export class FirebaseSyncService {
         if (canApplySettings) {
           const {
             clinicalCaseMode,
-            geminiApiKey,
             highlightTranslateEnabled,
             highlightTranslateLang,
             quickGesturesEnabled,
             theme,
             fontSize,
-            customDailyGoal,
-            syncGeminiKeys
+            customDailyGoal
           } = remoteProfile.settings;
 
           if (clinicalCaseMode) {
@@ -906,21 +903,6 @@ export class FirebaseSyncService {
               localStorage.removeItem('pedia_custom_daily_goal');
             }
             uiNeedsRefresh = true;
-          }
-          if (typeof syncGeminiKeys === 'boolean') {
-            localStorage.setItem('pedia_sync_gemini_keys', syncGeminiKeys ? 'true' : 'false');
-          }
-          // Opt-in Gemini API Key sync: never wipe existing local keys if remote omits geminiApiKey
-          if (typeof geminiApiKey === 'string') {
-            const trimmedRemoteKey = geminiApiKey.trim();
-            const localKey = (localStorage.getItem('pedia_gemini_key') || '').trim();
-            if (trimmedRemoteKey && localKey !== trimmedRemoteKey) {
-              localStorage.setItem('pedia_gemini_key', trimmedRemoteKey);
-              if (typeof window !== 'undefined' && window.geminiService) {
-                window.geminiService.setApiKey(trimmedRemoteKey);
-              }
-              uiNeedsRefresh = true;
-            }
           }
           if (remoteSettingsTs > 0) {
             localStorage.setItem('pedia_settings_updated_at', String(remoteSettingsTs));
@@ -1164,7 +1146,32 @@ export class FirebaseSyncService {
   }
 
   /**
-   * Push profile state (exam dates, reading prefs, opt-in Gemini key, active module, timer, sessions & tombstones)
+   * One-time automatic deletion of legacy client Gemini key fields in Firestore profile doc
+   */
+  async _cleanupLegacyGeminiFieldsInProfile() {
+    if (!this.user || !window.firebase || !window.firebase.firestore) return false;
+    try {
+      const db = window.firebase.firestore();
+      const deleteSentinel = window.firebase.firestore.FieldValue && typeof window.firebase.firestore.FieldValue.delete === 'function'
+        ? window.firebase.firestore.FieldValue.delete()
+        : null;
+      if (!deleteSentinel) return false;
+      const profileDocRef = db.collection('users').doc(this.user.uid).collection('profile').doc('state');
+      if (typeof profileDocRef.update !== 'function') return false;
+      await profileDocRef.update({
+        'settings.geminiApiKey': deleteSentinel,
+        'settings.syncGeminiKeys': deleteSentinel
+      });
+      console.log('🧹 Legacy Gemini API key fields purged from Firestore profile.');
+      return true;
+    } catch (err) {
+      console.warn('Could not purge legacy Gemini fields from Firestore:', err);
+      return false;
+    }
+  }
+
+  /**
+   * Push profile state (exam dates, reading prefs, active module, timer, sessions & tombstones)
    */
   async pushProfileToFirestore() {
     if (!this.user || !window.firebase || !window.firebase.firestore) return;
@@ -1182,7 +1189,6 @@ export class FirebaseSyncService {
       const fontSize = localStorage.getItem('pedia_font_size') || 'md';
       const rawCustomGoal = Number(localStorage.getItem('pedia_custom_daily_goal') || 0);
       const customDailyGoal = (Number.isFinite(rawCustomGoal) && rawCustomGoal > 0) ? Math.round(rawCustomGoal) : null;
-      const syncGeminiKeys = isSyncGeminiKeysOptedIn();
       const settingsUpdatedAt = Number(localStorage.getItem('pedia_settings_updated_at') || 0);
 
       const settingsPayload = {
@@ -1192,13 +1198,8 @@ export class FirebaseSyncService {
         quickGesturesEnabled: localStorage.getItem('pedia_quick_gestures_enabled') !== 'false',
         theme,
         fontSize,
-        customDailyGoal,
-        syncGeminiKeys
+        customDailyGoal
       };
-      // Opt-in only: omit geminiApiKey completely when syncGeminiKeys is false so local keys on other devices are untouched
-      if (syncGeminiKeys) {
-        settingsPayload.geminiApiKey = localStorage.getItem('pedia_gemini_key') || '';
-      }
 
       const writeId = this._nextClientWriteId();
 

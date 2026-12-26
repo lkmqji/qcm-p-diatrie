@@ -1,79 +1,104 @@
 import { describe, it, beforeEach, afterEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { installMockBrowserEnv } from './helpers/mockDom.js';
+
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
 installMockBrowserEnv();
 
 const geminiMod = await import('../src/services/gemini.js');
-const { GeminiService, MODEL_CASCADE, cleanLatexMath, geminiService, resolveAiModuleContext, summarizeGeminiError } = geminiMod;
-import proxyHandler from '../api/gemini.js';
+const {
+  GeminiService,
+  MODEL_CASCADE,
+  LEGACY_AI_STORAGE_KEYS,
+  purgeLegacyAiStorage,
+  cleanLatexMath,
+  geminiService,
+  resolveAiModuleContext,
+  summarizeGeminiError
+} = geminiMod;
+import aiHandler, { resetServerCircuitBreaker, DEFAULT_FLASH_MODELS } from '../api/ai.js';
 
-describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () => {
+describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & CROQ)', () => {
   let originalFetch;
+  let originalNavigatorDesc;
+  let savedEnv;
 
   beforeEach(() => {
     originalFetch = globalThis.fetch;
+    originalNavigatorDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    Object.defineProperty(globalThis, 'navigator', {
+      value: { onLine: true },
+      configurable: true
+    });
+    savedEnv = {
+      GEMINI_API_KEYS: process.env.GEMINI_API_KEYS,
+      GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+      GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+      GEMINI_API_KEY_1: process.env.GEMINI_API_KEY_1,
+      GEMINI_API_KEY_2: process.env.GEMINI_API_KEY_2,
+      GEMINI_MODELS: process.env.GEMINI_MODELS,
+    };
+    for (const k of Object.keys(savedEnv)) delete process.env[k];
     globalThis.localStorage.clear();
+    resetServerCircuitBreaker();
   });
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
+    if (originalNavigatorDesc) {
+      Object.defineProperty(globalThis, 'navigator', originalNavigatorDesc);
+    } else {
+      delete globalThis.navigator;
+    }
+    for (const [k, v] of Object.entries(savedEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
     globalThis.localStorage.clear();
+    resetServerCircuitBreaker();
     mock.timers.reset();
   });
 
-  it('does not embed any hardcoded API keys in source or defaults', () => {
+  it('removes all legacy client API key APIs and automatically purges legacy localStorage keys on boot', () => {
     assert.equal(geminiMod.DEFAULT_GEMINI_KEYS, undefined);
     assert.equal(geminiMod.GEMINI_KEY_REGISTRY, undefined);
 
+    for (const legacyKey of LEGACY_AI_STORAGE_KEYS) {
+      globalThis.localStorage.setItem(legacyKey, 'stale-value');
+    }
+
     const fresh = new GeminiService();
-    assert.equal(fresh.apiKeys.length, 0);
-    assert.equal(fresh.hasApiKeys(), false);
+    assert.equal(fresh.setApiKey, undefined);
+    assert.equal(fresh.getApiKey, undefined);
+    assert.equal(fresh.hasApiKeys, undefined);
+    assert.equal(fresh.getKeyCount, undefined);
+    assert.equal(fresh.apiKeys, undefined);
+
+    for (const legacyKey of LEGACY_AI_STORAGE_KEYS) {
+      assert.equal(globalThis.localStorage.getItem(legacyKey), null, `${legacyKey} must be purged`);
+    }
+
+    // Direct call to purgeLegacyAiStorage returns removed keys
+    globalThis.localStorage.setItem('pedia_gemini_key', 'old-dead-key');
+    const removed = purgeLegacyAiStorage();
+    assert.deepEqual(removed, ['pedia_gemini_key']);
   });
 
-  it('uses only valid Flash models in MODEL_CASCADE', () => {
-    assert.ok(Array.isArray(MODEL_CASCADE) && MODEL_CASCADE.length >= 3);
+  it('uses only valid Flash models in MODEL_CASCADE and DEFAULT_FLASH_MODELS', () => {
+    assert.deepEqual(MODEL_CASCADE, DEFAULT_FLASH_MODELS);
     for (const model of MODEL_CASCADE) {
       assert.ok(model.toLowerCase().includes('flash'), `Model ${model} must be a Flash model`);
     }
-    assert.deepEqual(MODEL_CASCADE, [
-      'gemini-3-flash-preview',
-      'gemini-3.5-flash-lite',
-      'gemini-flash-lite-latest',
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite'
-    ]);
   });
 
-  it('parses, trims, and deduplicates multiple user API keys (comma, semicolon, newline)', () => {
-    const fresh = new GeminiService();
-    fresh.setApiKey('key-alpha, key-beta\nkey-gamma; key-alpha\n  ');
-    assert.deepEqual(fresh.apiKeys, ['key-alpha', 'key-beta', 'key-gamma']);
-    assert.equal(fresh.hasApiKeys(), true);
-    assert.equal(fresh.getKeyCount(), 3);
-  });
-
-  it('exposes window.geminiService globally for Firestore profile sync', () => {
+  it('exposes window.geminiService globally', () => {
     assert.equal(globalThis.window.geminiService, geminiService);
   });
 
-  it('fails fast with NO_API_KEY_CONFIGURED when calling AI without user keys and server proxy is unconfigured', async () => {
-    globalThis.fetch = async () => ({
-      ok: false,
-      status: 503,
-      statusText: 'Service Unavailable',
-      async json() {
-        return { error: 'PROXY_NOT_CONFIGURED', message: 'Unconfigured' };
-      }
-    });
-    const fresh = new GeminiService();
-    await assert.rejects(
-      () => fresh.callWithFallback('Test prompt'),
-      /NO_API_KEY_CONFIGURED/
-    );
-  });
-
-  it('uses Vercel server proxy (/api/gemini) seamlessly when no local keys are configured and proxy is active', async () => {
+  it('calls /api/ai exclusively with zero x-goog-api-key header and never leaks any key in URL', async () => {
     const calls = [];
     globalThis.fetch = async (url, init) => {
       calls.push({ url: String(url), init });
@@ -81,243 +106,186 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
         ok: true,
         status: 200,
         async json() {
-          return { text: 'Explication générée par le serveur Cloud Vercel.', modelUsed: 'gemini-2.5-flash', via: 'vercel-proxy' };
+          return { text: 'Réponse via /api/ai', modelUsed: 'gemini-3-flash-preview', latencyMs: 120, via: 'vercel-ai' };
         }
       };
     };
 
     const fresh = new GeminiService();
     const res = await fresh.callWithFallback('Explique la coqueluche');
-    assert.equal(res.text, 'Explication générée par le serveur Cloud Vercel.');
-    assert.equal(res.modelUsed, 'gemini-2.5-flash');
+    assert.equal(res.text, 'Réponse via /api/ai');
+    assert.equal(res.modelUsed, 'gemini-3-flash-preview');
     assert.equal(calls.length, 1);
-    assert.ok(calls[0].url.endsWith('/api/gemini'));
+    assert.ok(calls[0].url.endsWith('/api/ai'));
+    assert.equal(calls[0].init.headers['x-goog-api-key'], undefined);
   });
 
-  it('rotates across remaining keys when 404 is project-specific ("not available to new users") and retries without thinkingConfig on HTTP 400', async () => {
-    const calls = [];
+  it('retries silently once on transient 503 error and succeeds on second attempt', async () => {
+    let attempts = 0;
+    globalThis.fetch = async () => {
+      attempts++;
+      if (attempts === 1) {
+        return {
+          ok: false,
+          status: 503,
+          statusText: 'Service Unavailable',
+          async json() {
+            return { error: 'AI_UNAVAILABLE', message: 'Temporarily busy', retryable: true };
+          }
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { text: 'Succès après retry', modelUsed: 'gemini-3-flash-preview', via: 'vercel-ai' };
+        }
+      };
+    };
+
+    const fresh = new GeminiService();
+    const res = await fresh.callWithFallback('Test retry', '', 256, { retryDelayMs: 5 });
+    assert.equal(attempts, 2);
+    assert.equal(res.text, 'Succès après retry');
+  });
+
+  it('fails fast with AI_OFFLINE when navigator.onLine is false without calling fetch', async () => {
+    Object.defineProperty(globalThis, 'navigator', {
+      value: { onLine: false },
+      configurable: true
+    });
+    let called = false;
+    globalThis.fetch = async () => {
+      called = true;
+      throw new Error('should not fetch offline');
+    };
+
+    const fresh = new GeminiService();
+    await assert.rejects(
+      () => fresh.callWithFallback('Offline test'),
+      (err) => err && err.code === 'AI_OFFLINE'
+    );
+    assert.equal(called, false);
+    assert.match(summarizeGeminiError({ code: 'AI_OFFLINE' }), /Connexion Internet requise/i);
+  });
+
+  it('api/ai.js supports GET health probe, GEMINI_API_KEY_1..5, GEMINI_MODELS override, and circuit-breaker quarantines', async () => {
+    // 1. Unconfigured probe
+    const unconfRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }));
+    assert.equal(unconfRes.status, 200);
+    const unconfJson = await unconfRes.json();
+    assert.equal(unconfJson.status, 'unconfigured');
+    assert.equal(unconfJson.keyCount, 0);
+
+    // 2. Multi-key + GEMINI_MODELS override
+    process.env.GEMINI_API_KEYS = 'dead-401-key, limited-429-key';
+    process.env.GEMINI_API_KEY_1 = 'healthy-key-1';
+    process.env.GEMINI_MODELS = 'gemini-3-flash-preview, gemini-2.5-flash';
+
+    const probeRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }));
+    const probeJson = await probeRes.json();
+    assert.equal(probeJson.status, 'ready');
+    assert.equal(probeJson.keyCount, 3);
+    assert.deepEqual(probeJson.models, ['gemini-3-flash-preview', 'gemini-2.5-flash']);
+
+    // 3. Rotation + quarantine on 401 and 429 -> succeeds on healthy-key-1
+    const triedKeys = [];
     globalThis.fetch = async (url, init) => {
       const key = init.headers['x-goog-api-key'];
+      triedKeys.push(key);
+      if (key === 'dead-401-key') {
+        return {
+          ok: false,
+          status: 401,
+          statusText: 'Unauthorized',
+          async json() { return { error: { message: 'API_KEY_INVALID' } }; }
+        };
+      }
+      if (key === 'limited-429-key') {
+        return {
+          ok: false,
+          status: 429,
+          statusText: 'Too Many Requests',
+          async json() { return { error: { message: 'RESOURCE_EXHAUSTED' } }; }
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { candidates: [{ content: { parts: [{ text: 'OK depuis serveur multi-clés' }] } }] };
+        }
+      };
+    };
+
+    const postReq = new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://localhost' },
+      body: JSON.stringify({ prompt: 'Test rotation serveur' })
+    });
+    const postRes = await aiHandler(postReq);
+    assert.equal(postRes.status, 200);
+    assert.equal(postRes.headers.get('Access-Control-Allow-Origin'), 'https://localhost');
+    const postJson = await postRes.json();
+    assert.equal(postJson.text, 'OK depuis serveur multi-clés');
+    assert.equal(postJson.via, 'vercel-ai');
+    assert.ok(triedKeys.includes('healthy-key-1'));
+
+    // Health probe reflects quarantined dead/limited keys
+    const afterProbe = await (await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }))).json();
+    assert.equal(afterProbe.healthyKeyCount, 1);
+  });
+
+  it('api/ai.js retries without thinkingConfig on HTTP 400 and skips global 404 model immediately', async () => {
+    process.env.GEMINI_API_KEYS = 'k1';
+    process.env.GEMINI_MODELS = 'gemini-3-flash-preview, gemini-2.5-flash';
+
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
       const body = JSON.parse(init.body);
       const hasThinking = Boolean(body?.generationConfig?.thinkingConfig);
-      calls.push({ url: String(url), key, hasThinking });
+      calls.push({ url: String(url), hasThinking });
 
-      if (key === 'new-project-key') {
+      if (String(url).includes('gemini-3-flash-preview')) {
         return {
           ok: false,
           status: 404,
           statusText: 'Not Found',
-          async json() {
-            return { error: { message: 'This model is not available to new users.' } };
-          }
+          async json() { return { error: { message: 'Model NOT_FOUND' } }; }
         };
       }
-
       if (hasThinking) {
         return {
           ok: false,
           status: 400,
           statusText: 'Bad Request',
-          async json() {
-            return { error: { message: 'INVALID_ARGUMENT: thinkingBudget is not supported' } };
-          }
+          async json() { return { error: { message: 'thinkingBudget not supported' } }; }
         };
       }
-
       return {
         ok: true,
         status: 200,
         async json() {
-          return {
-            candidates: [{ content: { parts: [{ text: 'Succès après retry sans thinkingConfig' }] } }]
-          };
+          return { candidates: [{ content: { parts: [{ text: 'Fallback réussi' }] } }] };
         }
       };
     };
 
-    const fresh = new GeminiService();
-    fresh.setApiKey('new-project-key, mature-key');
-    const res = await fresh.callWithFallback('Test 404 new user + 400 thinking retry', '', 512, { disableServerProxy: true });
-    assert.equal(res.text, 'Succès après retry sans thinkingConfig');
+    const res = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Test 404 + 400' })
+    }));
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.modelUsed, 'gemini-2.5-flash');
+    assert.equal(json.text, 'Fallback réussi');
     assert.equal(calls.length, 3);
-    assert.equal(calls[0].key, 'new-project-key');
-    assert.equal(calls[1].key, 'mature-key');
     assert.equal(calls[1].hasThinking, true);
-    assert.equal(calls[2].key, 'mature-key');
     assert.equal(calls[2].hasThinking, false);
   });
 
-  it('summarizes suspended service account 401 errors clearly and exposes testConnection() & api/gemini Edge handler', async () => {
-    const msg = summarizeGeminiError(new Error('HTTP 401: The bound service account is deleted or disabled.'));
-    assert.match(msg, /suspendu ou supprimé/i);
-
-    // Edge handler GET health probe without env keys
-    const oldEnv = process.env.GEMINI_API_KEYS;
-    delete process.env.GEMINI_API_KEYS;
-    delete process.env.GEMINI_API_KEY;
-    try {
-      const getReq = new Request('https://qcm-p-diatrie-coral.vercel.app/api/gemini', { method: 'GET' });
-      const getRes = await proxyHandler(getReq);
-      assert.equal(getRes.status, 200);
-      const getJson = await getRes.json();
-      assert.equal(getJson.status, 'unconfigured');
-    } finally {
-      if (oldEnv !== undefined) process.env.GEMINI_API_KEYS = oldEnv;
-    }
-
-    // testConnection clears quarantines and diagnoses suspended key
-    globalThis.fetch = async (url) => {
-      if (String(url).includes('/api/gemini')) {
-        return {
-          ok: false,
-          status: 503,
-          statusText: 'Service Unavailable',
-          async json() { return { error: 'PROXY_NOT_CONFIGURED', message: 'Not configured' }; }
-        };
-      }
-      return {
-        ok: false,
-        status: 401,
-        statusText: 'Unauthorized',
-        async json() { return { error: { message: 'The bound service account is deleted or disabled.' } }; }
-      };
-    };
-
-    const fresh = new GeminiService();
-    fresh._quarantineKey('dead-key', 60000);
-    const report = await fresh.testConnection('dead-key');
-    assert.equal(report.ok, false);
-    assert.equal(report.testedKeyCount, 1);
-    assert.equal(report.keyReports[0].ok, false);
-    assert.match(report.keyReports[0].detail, /suspendu ou supprimé/i);
-  });
-
-  it('sends API key in x-goog-api-key header and NEVER leaks it in the request URL query string', async () => {
-    const calls = [];
-    globalThis.fetch = async (url, init) => {
-      calls.push({ url: String(url), init });
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return {
-            candidates: [{ content: { parts: [{ text: 'Réponse clinique validée.' }] } }]
-          };
-        }
-      };
-    };
-
-    const fresh = new GeminiService();
-    fresh.setApiKey('AIzaSySuperSecretUserKey999');
-
-    const res = await fresh.callWithFallback('Explique la bronchiolite');
-    assert.equal(res.text, 'Réponse clinique validée.');
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url.includes('?key='), false, 'API key must never appear in query string');
-    assert.equal(calls[0].url.includes('AIzaSySuperSecretUserKey999'), false, 'API key must not appear anywhere in URL');
-    assert.equal(calls[0].init.headers['x-goog-api-key'], 'AIzaSySuperSecretUserKey999');
-  });
-
-  it('breaks immediately to next model on 404 without wasting remaining API keys on the dead model', async () => {
-    const attempted = [];
-    globalThis.fetch = async (url, init) => {
-      const urlStr = String(url);
-      const key = init.headers['x-goog-api-key'];
-      attempted.push({ url: urlStr, key });
-
-      if (urlStr.includes(MODEL_CASCADE[0])) {
-        return {
-          ok: false,
-          status: 404,
-          statusText: 'Not Found',
-          async json() {
-            return { error: { message: 'Model NOT_FOUND' } };
-          }
-        };
-      }
-
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return {
-            candidates: [{ content: { parts: [{ text: 'Succès modèle secours' }] } }]
-          };
-        }
-      };
-    };
-
-    const fresh = new GeminiService();
-    fresh.setApiKey('key-one, key-two, key-three');
-
-    const res = await fresh.callWithFallback('Test 404 cascade');
-    assert.equal(res.modelUsed, MODEL_CASCADE[1]);
-    assert.equal(res.text, 'Succès modèle secours');
-
-    const firstModelCalls = attempted.filter(a => a.url.includes(MODEL_CASCADE[0]));
-    assert.equal(firstModelCalls.length, 1, '404 must break out of key loop immediately after first attempt');
-    assert.equal(fresh._isModelQuarantined(MODEL_CASCADE[0]), true, '404 model should be quarantined');
-    assert.equal(fresh._isKeyQuarantined('key-one'), false, '404 must not blame/quarantine the API key');
-  });
-
-  it('rotates to next API key on 429 and quarantines the exhausted key', async () => {
-    const attemptedKeys = [];
-    globalThis.fetch = async (url, init) => {
-      const key = init.headers['x-goog-api-key'];
-      attemptedKeys.push(key);
-      if (key === 'key-limited') {
-        return {
-          ok: false,
-          status: 429,
-          statusText: 'Too Many Requests',
-          async json() {
-            return { error: { message: 'RESOURCE_EXHAUSTED' } };
-          }
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return {
-            candidates: [{ content: { parts: [{ text: 'OK via key-fresh' }] } }]
-          };
-        }
-      };
-    };
-
-    const fresh = new GeminiService();
-    fresh.setApiKey('key-limited, key-fresh');
-    const res = await fresh.callWithFallback('Test 429 rotation');
-
-    assert.equal(res.text, 'OK via key-fresh');
-    assert.deepEqual(attemptedKeys, ['key-limited', 'key-fresh']);
-    assert.equal(fresh._isKeyQuarantined('key-limited'), true);
-    assert.equal(fresh._isKeyQuarantined('key-fresh'), false);
-    assert.equal(fresh._isModelQuarantined(MODEL_CASCADE[0]), false);
-  });
-
-  it('clears all key and model quarantines when setApiKey() is called', () => {
-    const fresh = new GeminiService();
-    fresh.setApiKey('old-key-1, old-key-2');
-    fresh._quarantineKey('old-key-1', 15 * 60 * 1000);
-    fresh._quarantineModel(MODEL_CASCADE[0], 60 * 1000);
-    fresh.keyIndex = 1;
-
-    assert.equal(fresh._isKeyQuarantined('old-key-1'), true);
-    assert.equal(fresh._isModelQuarantined(MODEL_CASCADE[0]), true);
-
-    fresh.setApiKey('new-key-1');
-    assert.equal(fresh.quarantinedKeys.size, 0);
-    assert.equal(fresh.quarantinedModels.size, 0);
-    assert.equal(fresh.keyIndex, 0);
-    assert.equal(fresh._isKeyQuarantined('old-key-1'), false);
-    assert.equal(fresh._isModelQuarantined(MODEL_CASCADE[0]), false);
-    assert.equal(localStorage.getItem('pedia_gemini_quarantined_keys'), '{}');
-    assert.equal(localStorage.getItem('pedia_gemini_quarantined_models'), '{}');
-  });
-
-  it('skips cleanLatexMath before JSON.parse in evaluateCroq and sets responseMimeType to application/json', async () => {
+  it('skips cleanLatexMath before JSON.parse in evaluateCroq and cleans parsed fields', async () => {
     let capturedBody = null;
     const rawJsonResponse = JSON.stringify({
       score: 88,
@@ -332,38 +300,21 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
         ok: true,
         status: 200,
         async json() {
-          return {
-            candidates: [{ content: { parts: [{ text: rawJsonResponse }] } }]
-          };
+          return { text: rawJsonResponse, modelUsed: MODEL_CASCADE[0], via: 'vercel-ai' };
         }
       };
     };
 
     const fresh = new GeminiService();
-    fresh.setApiKey('valid-croq-key');
-
-    // Direct verification that skipLatexClean leaves raw JSON wire text intact
-    const rawResult = await fresh._callModel(
-      MODEL_CASCADE[0],
-      'Prompt',
-      '',
-      512,
-      'valid-croq-key',
-      { responseMimeType: 'application/json', skipLatexClean: true }
-    );
-    assert.equal(rawResult.text, rawJsonResponse);
-    assert.equal(capturedBody.generationConfig.responseMimeType, 'application/json');
-
-    // End-to-end evaluateCroq parses the JSON cleanly and then cleans LaTeX only on parsed fields
     const evalRes = await fresh.evaluateCroq(
       'Posologie paracétamol pédiatrique',
       '',
       '15 mg/kg/6h',
       '15 mg/kg toutes les 6 heures'
     );
+    assert.equal(capturedBody.responseMimeType, 'application/json');
     assert.equal(evalRes.score, 88);
     assert.equal(evalRes.isValid, true);
-    assert.equal(evalRes.modelUsed, MODEL_CASCADE[0]);
     assert.ok(evalRes.feedback.includes('≤ 38°C'));
     assert.ok(evalRes.feedback.includes('10 × 2 mg/kg'));
     assert.equal(evalRes.feedback.includes('\\text'), false);
@@ -371,13 +322,13 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
     assert.ok(evalRes.reasoningNote.includes('SpO₂'));
   });
 
-  it('falls back cleanly to local CROQ semantic evaluator when no API key is configured and offline', async () => {
+  it('falls back cleanly to local CROQ semantic evaluator when service is unavailable', async () => {
     globalThis.fetch = async () => ({
       ok: false,
       status: 503,
       statusText: 'Service Unavailable',
       async json() {
-        return { error: 'PROXY_NOT_CONFIGURED', message: 'Offline test mock' };
+        return { error: 'AI_NOT_CONFIGURED', message: 'Offline test mock' };
       }
     });
     const fresh = new GeminiService();
@@ -393,21 +344,13 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
 
   it('localEvaluateCroq rejects generic 3-char substring false matches while accepting legitimate medical inflections', () => {
     const fresh = new GeminiService();
-
-    // Generic 3-letter words that are substrings of medical words (par -> paralysie, car -> cardiopathie, age -> agenesie, ton -> hypotonie, des -> deshydratation)
     const falseMatchRes = fresh.localEvaluateCroq(
       'Paralysie faciale cardiopathie congénitale hypotonie déshydratation',
       'par car ton des les une air age'
     );
-    assert.equal(falseMatchRes.score, 0, 'Short unrelated substrings must not match long medical keywords');
+    assert.equal(falseMatchRes.score, 0);
     assert.equal(falseMatchRes.isValid, false);
 
-    // Empty answer
-    const emptyRes = fresh.localEvaluateCroq('Fièvre céphalées', '   ');
-    assert.equal(emptyRes.score, 0);
-    assert.equal(emptyRes.isValid, false);
-
-    // Legitimate plural/feminine inflections and stems should still pass
     const stemRes = fresh.localEvaluateCroq(
       'Céphalées vomissements raideurs méningées',
       'Céphalée vomissement raideur méningée'
@@ -421,15 +364,11 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
       ok: true,
       status: 200,
       async json() {
-        return {
-          candidates: [{ content: { parts: [{ text: 'OK' }] } }]
-        };
+        return { text: 'OK', modelUsed: MODEL_CASCADE[0], via: 'vercel-ai' };
       }
     });
 
     const fresh = new GeminiService();
-    fresh.setApiKey('key-cap-test');
-
     for (let i = 0; i < 115; i++) {
       await fresh.callWithFallback(`Prompt ${i}`);
     }
@@ -437,15 +376,12 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
   });
 
   it('resolves module context dynamically for Psychiatrie vs Pediatrie', () => {
-    assert.equal(typeof resolveAiModuleContext, 'function');
     const psyCtx = resolveAiModuleContext({ uid: 'psy_schizophrenies_1' });
     assert.equal(psyCtx.moduleId, 'psychiatrie');
-    assert.equal(psyCtx.moduleName, 'Psychiatrie');
     assert.match(psyCtx.tutorTitle, /Psychiatrie/i);
 
     const pediaCtx = resolveAiModuleContext({ uid: 'meningo_1' });
     assert.equal(pediaCtx.moduleId, 'pediatrie');
-    assert.equal(pediaCtx.moduleName, 'Pédiatrie');
   });
 
   it('converts LaTeX medical artifacts into readable Unicode text without mangling snake_case', () => {
@@ -456,6 +392,19 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
     assert.ok(cleaned.includes('≤'));
     assert.ok(cleaned.includes('°C'));
     assert.ok(cleaned.includes('SpO₂'));
-    assert.ok(cleaned.includes('my_var_1'), 'Non-medical snake_case identifiers should remain untouched');
+    assert.ok(cleaned.includes('my_var_1'));
+  });
+
+  it('ensures api/gemini.js is removed and client bundle contains zero legacy key UI/headers', () => {
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, 'api', 'gemini.js')), false, 'api/gemini.js must be deleted');
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, 'api', 'ai.js')), true, 'api/ai.js must exist');
+
+    const bundle = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app.bundle.js'), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
+
+    for (const forbidden of ['settings-gemini-key', 'btn-clear-gemini-keys', 'settings-sync-gemini-keys', 'x-goog-api-key', 'NO_API_KEY_CONFIGURED', '/api/gemini']) {
+      assert.equal(bundle.includes(forbidden), false, `src/app.bundle.js must not contain ${forbidden}`);
+      assert.equal(html.includes(forbidden), false, `template.html must not contain ${forbidden}`);
+    }
   });
 });

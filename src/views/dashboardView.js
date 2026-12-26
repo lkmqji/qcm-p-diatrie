@@ -14,8 +14,6 @@ import {
   setReadingPrefs,
   getCustomDailyGoal,
   setCustomDailyGoal,
-  getSyncGeminiKeysPreference,
-  setSyncGeminiKeysPreference,
   isQuickGesturesEnabled,
   setQuickGesturesEnabled
 } from '../state/appState.js';
@@ -249,19 +247,41 @@ export function updateSettingsCountdownPreview(dateStr) {
   }
 }
 
-export function updateGeminiKeyCounterBadge(rawText = null) {
-  const countBadge = document.getElementById('settings-gemini-keys-count');
-  if (!countBadge) return;
-  const source = rawText !== null
-    ? String(rawText)
-    : (document.getElementById('settings-gemini-key')?.value || geminiService.getApiKey() || '');
-  const keys = Array.from(new Set(
-    source.split(/[\n,;]+/).map(k => k.trim()).filter(k => k.length > 0)
-  ));
-  const count = keys.length;
-  countBadge.textContent = `${count} clé${count > 1 ? 's' : ''} configurée${count > 1 ? 's' : ''}`;
-  countBadge.classList.toggle('is-empty', count === 0);
-  countBadge.classList.toggle('is-multi', count > 1);
+export function updateAiServiceStatusUI(health = null) {
+  const badge = document.getElementById('settings-ai-status-badge');
+  const summary = document.getElementById('settings-ai-status-summary');
+  if (!badge && !summary) return;
+
+  if (!health) {
+    if (badge) {
+      badge.textContent = 'Vérification...';
+      badge.className = 'ai-status-pill is-checking';
+    }
+    if (summary) {
+      summary.textContent = 'Géré automatiquement côté serveur sécurisé — aucune clé API requise sur cet appareil.';
+    }
+    return;
+  }
+
+  if (health.ok) {
+    if (badge) {
+      badge.textContent = 'En ligne';
+      badge.className = 'ai-status-pill is-online';
+    }
+    if (summary) {
+      const modelTxt = health.activeModel ? ` • Modèle actif : ${health.activeModel}` : '';
+      const poolTxt = health.keyCount > 1 ? ` • ${health.healthyKeyCount || health.keyCount}/${health.keyCount} slots actifs` : '';
+      summary.textContent = `Service Cloud PédiaDrill opérationnel${modelTxt}${poolTxt}.`;
+    }
+  } else {
+    if (badge) {
+      badge.textContent = health.status === 'offline' ? 'Hors-ligne' : 'Indisponible';
+      badge.className = 'ai-status-pill is-offline';
+    }
+    if (summary) {
+      summary.textContent = health.detail || 'Service IA momentanément indisponible.';
+    }
+  }
 }
 
 export function switchActiveModule(moduleId, fromRemote = false) {
@@ -594,10 +614,9 @@ export function updateDashboardOnboardingCard() {
   } catch {}
 
   const hasExamDate = Boolean(getExamDate());
-  const hasGeminiKey = Boolean(geminiService && typeof geminiService.getKeyCount === 'function' && geminiService.getKeyCount() > 0);
   const isGoogleSignedIn = Boolean(appState.firebaseSyncService && appState.firebaseSyncService.user);
 
-  const allComplete = hasExamDate && hasGeminiKey && isGoogleSignedIn;
+  const allComplete = hasExamDate && isGoogleSignedIn;
   if (dismissed || allComplete) {
     card.style.display = 'none';
     return;
@@ -617,7 +636,6 @@ export function updateDashboardOnboardingCard() {
   };
 
   applyStepState('btn-onboard-exam-date', hasExamDate, "Date d'examen configurée", "Fixer la date d'examen");
-  applyStepState('btn-onboard-gemini-key', hasGeminiKey, 'Clé Gemini IA active', 'Ajouter une clé Gemini IA');
   applyStepState('btn-onboard-sync', isGoogleSignedIn, 'Google Cloud connecté', 'Synchroniser Google Cloud');
 }
 
@@ -741,10 +759,6 @@ export function setupDashboardEventListeners() {
   if (btnOnboardExam) {
     btnOnboardExam.onclick = () => openSettingsModal({ focusSelector: '#settings-exam-date' });
   }
-  const btnOnboardGemini = document.getElementById('btn-onboard-gemini-key');
-  if (btnOnboardGemini) {
-    btnOnboardGemini.onclick = () => openSettingsModal({ focusSelector: '#settings-gemini-key' });
-  }
   const btnOnboardSync = document.getElementById('btn-onboard-sync');
   if (btnOnboardSync) {
     btnOnboardSync.onclick = () => {
@@ -784,7 +798,7 @@ export function setupDashboardEventListeners() {
     btnStatAssimilation.onclick = () => navigateToView('stats');
   }
 
-  // 4. Settings live controls (theme, font-size, daily goal mode, Gemini sync opt-in, reset progress)
+  // 4. Settings live controls (theme, font-size, daily goal mode, reset progress)
   const themeSelect = document.getElementById('settings-theme-select');
   if (themeSelect) {
     themeSelect.onchange = (e) => {
@@ -812,13 +826,6 @@ export function setupDashboardEventListeners() {
           dailyGoalValueInput.value = String(getCustomDailyGoal() || 60);
         }
       }
-    };
-  }
-
-  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
-  if (syncGeminiChk) {
-    syncGeminiChk.onchange = (e) => {
-      setSyncGeminiKeysPreference(Boolean(e.target.checked));
     };
   }
 
@@ -855,23 +862,18 @@ export function setupDashboardEventListeners() {
 }
 
 export function openSettingsModal(options = {}) {
-  const keyField = document.getElementById('settings-gemini-key');
-  if (keyField) {
-    const savedKeys = geminiService.getApiKey();
-    keyField.value = savedKeys;
-    keyField.classList.add('is-masked');
-    updateGeminiKeyCounterBadge(savedKeys);
-  }
-
-  const toggleMaskBtn = document.getElementById('btn-toggle-gemini-key-mask');
-  if (toggleMaskBtn) {
-    toggleMaskBtn.innerHTML = '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>';
-  }
-
-  const testResultBox = document.getElementById('settings-gemini-test-result');
+  const testResultBox = document.getElementById('settings-ai-test-result');
   if (testResultBox) {
     testResultBox.style.display = 'none';
     testResultBox.innerHTML = '';
+  }
+
+  // Vérification légère non bloquante de l'état du service IA serveur (/api/ai)
+  updateAiServiceStatusUI(null);
+  if (geminiService && typeof geminiService.checkServiceHealth === 'function') {
+    geminiService.checkServiceHealth()
+      .then((health) => updateAiServiceStatusUI(health))
+      .catch(() => updateAiServiceStatusUI({ ok: false, status: 'unavailable', detail: 'Service IA momentanément indisponible.' }));
   }
 
   const examDateInput = document.getElementById('settings-exam-date');
@@ -915,11 +917,6 @@ export function openSettingsModal(options = {}) {
   if (dailyGoalValueInput) {
     dailyGoalValueInput.value = String(customGoal || 60);
     dailyGoalValueInput.style.display = customGoal ? 'inline-block' : 'none';
-  }
-
-  const syncGeminiChk = document.getElementById('settings-sync-gemini-keys');
-  if (syncGeminiChk) {
-    syncGeminiChk.checked = getSyncGeminiKeysPreference();
   }
 
   setHighlightTranslateEnabled(isHighlightTranslateEnabled());

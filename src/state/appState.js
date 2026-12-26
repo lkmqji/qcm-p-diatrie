@@ -7,7 +7,6 @@ import { QueueEngine } from '../services/queueEngine.js';
 const THEME_STORAGE_KEY = 'pedia_theme';
 const FONT_SIZE_STORAGE_KEY = 'pedia_font_size';
 const CUSTOM_DAILY_GOAL_KEY = 'pedia_custom_daily_goal';
-const SYNC_GEMINI_KEYS_KEY = 'pedia_sync_gemini_keys';
 const QUICK_GESTURES_STORAGE_KEY = 'pedia_quick_gestures_enabled';
 
 function loadReadingPrefs() {
@@ -31,15 +30,6 @@ function loadCustomDailyGoal() {
     return (Number.isFinite(raw) && raw > 0) ? Math.round(raw) : null;
   } catch {
     return null;
-  }
-}
-
-function loadSyncGeminiKeys() {
-  try {
-    if (typeof localStorage === 'undefined') return false;
-    return localStorage.getItem(SYNC_GEMINI_KEYS_KEY) === 'true';
-  } catch {
-    return false;
   }
 }
 
@@ -105,7 +95,6 @@ export const appState = {
   sessionStats: { answered: 0, correct: 0 },
   readingPrefs: loadReadingPrefs(),
   customDailyGoal: loadCustomDailyGoal(),
-  syncGeminiKeys: loadSyncGeminiKeys(),
   quickGesturesEnabled: loadQuickGesturesEnabled(),
   aiExplanationsCache: {},
   arenaChatHistory: [],
@@ -194,23 +183,6 @@ export function setCustomDailyGoal(goal) {
       localStorage.removeItem(CUSTOM_DAILY_GOAL_KEY);
     }
   } catch {}
-  return clean;
-}
-
-export function getSyncGeminiKeysPreference() {
-  return Boolean(appState.syncGeminiKeys);
-}
-
-export function setSyncGeminiKeysPreference(enabled) {
-  const clean = Boolean(enabled);
-  appState.syncGeminiKeys = clean;
-  try {
-    localStorage.setItem(SYNC_GEMINI_KEYS_KEY, clean ? 'true' : 'false');
-  } catch {}
-  if (typeof document !== 'undefined') {
-    const chk = document.getElementById('settings-sync-gemini-keys');
-    if (chk) chk.checked = clean;
-  }
   return clean;
 }
 

@@ -612,13 +612,9 @@ async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
         `⚠️ ${reasoningObj.diagnostic}`,
         {
           type: 'warning',
-          durationMs: 6500,
-          actionLabel: 'Ouvrir Paramètres',
-          onAction: () => {
-            if (typeof window !== 'undefined') {
-              (window.openSettingsModal || window.openSettingsFromAi)?.();
-            }
-          }
+          durationMs: 5500,
+          actionLabel: 'Réessayer',
+          onAction: () => notebookRunAiAnalysis(uid, noteId, triggerBtn)
         }
       );
       return;
@@ -673,16 +669,13 @@ async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
     const searchVal = document.getElementById('notebook-search-input')?.value || '';
     renderNotebookUI(searchVal, { preserveLimit: true });
   } catch (err) {
-    const msg = String(err?.message || 'Erreur lors de la génération IA');
-    if (msg.includes('NO_API_KEY_CONFIGURED')) {
-      showAppToast('Clé API Gemini requise dans Paramètres.', {
-        type: 'warning',
-        actionLabel: 'Ouvrir Paramètres',
-        onAction: () => (window.openSettingsModal || window.openSettingsFromAi)?.()
-      });
-    } else {
-      showAppToast(`Échec de l'analyse IA : ${msg}`, 'error');
-    }
+    const msg = String(err?.message || 'Service IA momentanément indisponible.');
+    showAppToast(`Échec de l'analyse IA : ${msg}`, {
+      type: 'error',
+      durationMs: 5000,
+      actionLabel: 'Réessayer',
+      onAction: () => notebookRunAiAnalysis(uid, noteId, triggerBtn)
+    });
     if (triggerBtn) {
       triggerBtn.disabled = false;
       triggerBtn.innerHTML = originalHtml;

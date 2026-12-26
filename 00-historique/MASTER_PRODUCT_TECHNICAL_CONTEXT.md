@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-26 14:20:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.6 / versionCode 53).*
+*Dernière mise à jour : 2026-12-26 18:45:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.7 / versionCode 54).*
 
 ---
 
@@ -11,14 +11,14 @@
    - 6 modes de drill ciblés sur le Dashboard (*Tout*, *Mes fautes*, *Favoris*, *Cas cliniques*, *CROQ*, *Jamais vues*) avec compteurs en direct et CTA dynamique.
    - **Recherche Globale dans la Banque (`Ctrl+K`)** insensible aux accents avec filtres combinés, aperçu anti-spoiler et lancement de série personnalisée (`customUids`).
    - **Simulateur de Concours Blanc (`/20`)** avec minuteur temps réel, grille de navigation, barrage des distracteurs, correction locale des CROQ, bilan par chapitre du plus faible au plus fort et transfert des erreurs en 1 clic vers le Carnet et le SRS.
-3. **Une évaluation sémantique par Intelligence Artificielle (100 % modèles Gemini Flash, BYOK)** pour noter les questions ouvertes (CROQ) en JSON strict (`responseMimeType: 'application/json'`) et formuler une démarche clinique complète en 4 volets, avec envoi sécurisé de la clé via l'en-tête HTTP `x-goog-api-key`, cascade résiliente de 4 modèles Flash valides et fallback sémantique local hors-ligne.
+3. **Une évaluation sémantique par Intelligence Artificielle (100 % Serveur `/api/ai`, zéro clé côté client)** pour noter les questions ouvertes (CROQ) en JSON strict (`responseMimeType: 'application/json'`) et formuler une démarche clinique complète en 4 volets, via un endpoint Edge Vercel sécurisé (`/api/ai`) avec pool multi-clés serveur, rotation Round-Robin, circuit-breaker mémoire, cascade Flash dynamique (`GEMINI_MODELS`), 1 retry client silencieux et fallback sémantique local hors-ligne.
 4. **Une arène de quiz orientée examen** : sélection multiple universelle (A–E), barrage des distracteurs (clic droit ou bouton `✕`), badges explicites (`✓ VRAIE` / `✗ Votre choix`), protection anti-spoiler du nom de cours et des clichés médicaux, HUD de session en direct, mode Focus / Zen (`Z`), perle clinique personnelle auto-enregistrée, navigation rétrospective sur les 5 derniers QCM, résolution complète des cas cliniques (modes Séquentiel, Déroulant et *« À nettoyer seulement »*), Tuteur IA en direct contextualisé et bulle de traduction instantanée au surlignage (Arabe/Anglais/Français/Allemand + mention directe au Chat IA).
 5. **Un carnet de raisonnement clinique actif** strictement isolé par module avec filtres de statut (*Toutes*, *À retravailler*, *Maîtrisées*, *Sans analyse IA*, *Favoris*), tri multi-critères, pagination progressive (30 fiches), actions directes (*Driller*, *Analyser/Régénérer IA*, *Supprimer* sans résurrection, note personnelle inline) et sélecteur de chapitres enrichi du taux de maîtrise.
 6. **Une suite analytique actionnable en deux sous-pages** :
    - **Statistiques QCM** : 7 KPI dynamiques (dont objectif quotidien personnalisé et temps restant), navigation jour par jour, heatmap GitHub 63 jours cliquable avec paliers en % d'objectif, graphique combiné SVG proportionnel interactif avec panneau de lecture tactile `#stats-chart-readout`, tri des cours (plus faibles d'abord) et boutons 1-clic *Driller* / *Fautes* sur chaque cours.
    - **Chronomètre & Suivi de Cours** : chronomètre global persistant à travers les changements de module (0 intervalle actif en veille/pause/onglet masqué), offset initial, saisie manuelle a posteriori, tombstones de suppression synchronisés, histogramme quotidien et matrice de couverture enrichie du % de maîtrise QCM (alerte *« Cours vu • 0% QCM »*).
 7. **Un design system accessible (Thème Sombre & Thème Clair médical)**, 3 tailles de police (`sm`/`md`/`lg`), modales accessibles à piège de focus (`openModal`/`closeModal`), toasts empilables (`aria-live`), modale de raccourcis clavier (`?`), checklist de démarrage guidée, et **sauvegarde/restauration locale complète v3** multi-modules.
-8. **Une synchronisation Cloud temps réel (Firebase Auth & Cloud Firestore)** avec architecture distribuée (`profile/state`, `modules/{id}`, `notes_chunks`), synchronisation des clés Gemini **opt-in**, sentinelles `FieldValue.serverTimestamp()` intactes, filtre anti-écho `lastWriteId` et convergence CRDT.
+8. **Une synchronisation Cloud temps réel (Firebase Auth & Cloud Firestore)** avec architecture distribuée (`profile/state`, `modules/{id}`, `notes_chunks`), purge automatique des anciens champs de clés API (`FieldValue.delete()`), sentinelles `FieldValue.serverTimestamp()` intactes, filtre anti-écho `lastWriteId` et convergence CRDT.
 9. **Une PWA hors-ligne certifiée & une distribution native Android (APK)** : 4 icônes PNG dont maskable, Service Worker auto-versionné avec cache externe borné, en-têtes de sécurité HTTP Vercel, Android `allowBackup="false"`, thème natif sombre, pipeline CI/CD GitHub Actions avec gate `npm test` et mises à jour in-app vérifiées via `sanitizeUrl`.
 
 ---
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 53, versionName 1.8.6)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 54, versionName 1.8.7)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -48,12 +48,12 @@ qcm-p-diatrie/
 │   ├── gradle/wrapper/                     # Gradle Wrapper 9.2.0 (Java 21/25)
 │   └── settings.gradle                     # Déclaration des modules natifs Capacitor
 ├── api/
-│   ├── gemini.js                           # Proxy Serverless Edge Vercel sécurisé (GEMINI_API_KEYS serveur, CORS Web/Capacitor, cascade Flash)
+│   ├── ai.js                               # Proxy Serverless Edge Vercel unique (multi-clés GEMINI_API_KEYS + _1..5, GEMINI_MODELS, circuit-breaker mémoire, CORS Web/Capacitor)
 │   └── ping.js                             # Endpoint Vercel de connectivité (Cache-Control: no-store, OPTIONS 204)
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.6) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.7) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -76,7 +76,7 @@ qcm-p-diatrie/
 │   │   ├── moduleCatalog.js                # Cursus (6 années, 46 modules), uidPrefix dynamique, getExamCountdown DST-safe
 │   │   ├── storageScope.js                 # Partitionnement par module + énumération complète pour sauvegardes v3
 │   │   ├── translateService.js             # Traduction Google directe (préservation \n\n) & préférences langue/activation
-│   │   ├── gemini.js                       # IA Gemini Flash (en-tête x-goog-api-key, 4 modèles valides, JSON CROQ, localEvaluateCroq)
+│   │   ├── gemini.js                       # Client IA 100 % serveur (/api/ai), zéro clé client, purge legacy, 1 retry silencieux 800 ms, JSON CROQ, localEvaluateCroq
 │   │   ├── queueEngine.js                  # SRS, modes ciblés, favoris, perles perso, dismissedNoteUids, export/import v3 & index O(1)
 │   │   ├── notebookExport.js               # Agrégation multi-modules/cours/statuts/types & export JSON personnalisé du Carnet
 │   │   ├── studyTracker.js                 # Suivi QCM DST-safe, getDayRecord lecture seule, objectif perso, explicitDurationSeconds
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.8.6, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.8.7, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -163,21 +163,21 @@ qcm-p-diatrie/
   - Restauration non destructive (fusion `Math.max` des stats, union dédupliquée des notes et sessions) et rétrocompatibilité intégrale avec les sauvegardes v1/v2 mono-module.
 - **Allègement & Indexation O(1)** : `slimNote()` rejette les scores vides/`NaN` (`null`) tout en préservant `0` ; `findQuestionGlobally(uid)` et `getModuleNoteCount(modId)` assurent des lectures $O(1)$ multi-datasets sans parcours linéaire.
 
-### 3.2. Évaluation IA, Proxy Serveur Vercel & Raisonnement Clinique (`src/services/gemini.js`, `api/gemini.js`)
-- **Architecture Hybride Sécurisée (BYOK Local + Proxy Serverless Vercel `/api/gemini`)** :
-  - **0 clé codée en dur** dans le dépôt Git : possibilité de configurer ses clés côté serveur dans les variables d'environnement secrètes Vercel (`GEMINI_API_KEYS` ou `GEMINI_API_KEY`, invisibles côté client et fonctionnelles à la fois sur le site Web et sur l'APK Android Capacitor via `https://qcm-p-diatrie-coral.vercel.app/api/gemini`), et/ou de saisir des clés personnelles locales dans `#settings-gemini-key` (`pedia_gemini_key`).
-  - Envoi exclusif de la clé API dans l'en-tête HTTP **`x-goog-api-key`** (jamais dans l'URL `?key=`).
-  - Synchronisation cloud des clés locales **désactivée par défaut** (`pedia_sync_gemini_keys === 'true'` requis en opt-in dans les Paramètres).
-  - Mise à jour via `setApiKey()` ou clic sur `#btn-test-gemini-connection` (*« Tester la connexion IA »*) purgeant immédiatement toutes les quarantaines clés/modèles obsolètes (`clearQuarantines()`) et diagnostiquant en direct chaque clé + le proxy Vercel (`testConnection()`).
-- **Cascade 100 % Flash Validée (`MODEL_CASCADE`)** :
+### 3.2. Service IA 100 % Serveur Vercel & Raisonnement Clinique (`src/services/gemini.js`, `api/ai.js`)
+- **Architecture Zéro Clé Client (`100 % Serveur /api/ai`)** :
+  - Suppression définitive de `api/gemini.js`, de tout formulaire/stockage de clés API côté client (`pedia_gemini_key`, `settings-gemini-key`, `x-goog-api-key`, `NO_API_KEY_CONFIGURED`), et de toute synchronisation de clés dans Firestore.
+  - Purge automatique au démarrage (`purgeLegacyAiStorage()`) des 5 anciennes clés `localStorage` et suppression définitive dans Firestore via `FieldValue.delete()` (`_cleanupLegacyGeminiFieldsInProfile()`) dès qu'un profil hérité contient encore `settings.geminiApiKey` ou `settings.syncGeminiKeys`.
+  - Endpoint Edge Vercel unique **`/api/ai`** (`api/ai.js`) : support multi-clés (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), cascade Flash dynamique pilotable par `GEMINI_MODELS`, rotation Round-Robin, **circuit-breaker mémoire par instance** (`401/403` : `30 min`, `429` : `60 s`, `404` global : `10 min`, `404` restriction projet : rotation clé), retry automatique sans `thinkingConfig` sur `HTTP 400`, deadline globale `24 s` et sonde santé `GET /api/ai`.
+  - Relais local transparent dans `server.cjs` (`/api/ai`) : proxie vers Vercel par défaut en dev local (zéro `.env` requis), ou exécute `api/ai.js` localement si un `.env` contenant des clés Gemini est présent.
+- **Résilience Client & Erreurs Typées (`summarizeGeminiError`)** :
+  - Appel unique vers `/api/ai` avec **1 retry automatique silencieux après `800 ms`** sur erreurs transitoires (`502/503/504`/timeout).
+  - Détection hors-ligne immédiate (`AI_OFFLINE`), codes d'erreurs typés (`AI_RATE_LIMITED`, `AI_UPSTREAM_AUTH`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE`) et bascule propre vers le secours local (CROQ sémantique / explication officielle) avec bouton *« Réessayer »*, sans aucune mention de clé API.
+- **Cascade 100 % Flash par Défaut (`MODEL_CASCADE` / `DEFAULT_FLASH_MODELS`)** :
   1. `gemini-3-flash-preview`
   2. `gemini-3.5-flash-lite`
   3. `gemini-flash-lite-latest`
   4. `gemini-2.5-flash`
   5. `gemini-2.5-flash-lite`
-- **Résilience, Circuit-Breaker & Diagnostics Clairs (`summarizeGeminiError`)** :
-  - Rotation round-robin des clés (`this.keyIndex`), quarantaine clé courte `60 s` sur `429` et `5 min` max sur `401/403` (avec plafonnement à `5 min` au rechargement pour éviter les blocages fantômes de 24 h), rotation multi-clés conservée sur `404` lié à l'ancienneté du projet (`not available to new users`) et bascule modèle immédiate sur `404` global.
-  - `thinkingConfig: { thinkingBudget: 0 }` sur `gemini-3-flash-preview` et `gemini-2.5-flash` avec retry automatique sans `thinkingConfig` en cas de `HTTP 400`, timeouts adaptatifs (`12 s` court / `24 s` long) adaptés aux réseaux mobiles 4G, et exposition explicite de la cause réelle (`401` compte/projet suspendu, `403`, `429`, `503`) dans l'interface au lieu d'un message hors-ligne générique.
 - **CROQ JSON Strict & Fallback Hors-Ligne Durci** :
   - `evaluateCroq()` passe `{ responseMimeType: 'application/json', skipLatexClean: true }` afin que `cleanLatexMath()` ne corrompe jamais le JSON brut avant `JSON.parse`, puis nettoie le LaTeX uniquement sur les champs texte `feedback` et `reasoningNote`.
   - `localEvaluateCroq()` filtre les mots-outils français, impose une correspondance mot entier / flexion pluriel-féminin / radical long ($\ge 5$ caractères), éliminant les faux positifs sur sous-chaînes courtes (ex: `par`, `car`, `les`).

@@ -903,12 +903,10 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
     if (reasoningObj.isFallback && reasoningObj.diagnostic) {
       showAppToast(`⚠️ ${reasoningObj.diagnostic}`, {
         type: 'warning',
-        durationMs: 6500,
-        actionLabel: 'Paramètres IA',
+        durationMs: 5500,
+        actionLabel: 'Réessayer',
         onAction: () => {
-          if (typeof window !== 'undefined') {
-            (window.openSettingsModal || window.openSettingsFromAi)?.();
-          }
+          window.requestArenaAiExplanation?.(true);
         }
       });
     } else {
@@ -925,16 +923,12 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
   } catch (err) {
     const currentEffQ = getEffectiveArenaQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
-      const isNoKey = String(err?.message || '').includes('NO_API_KEY_CONFIGURED');
+      const msg = summarizeGeminiError(err);
       textEl.innerHTML = `
         <div style="color:var(--rose);padding:12px;font-size:0.85rem;">
-          ${isNoKey
-            ? '🔑 Configurez une clé API Google Gemini dans les Paramètres pour générer les analyses IA.'
-            : `⚠️ Impossible de générer l'explication IA : ${escapeHtml(err?.message || 'Erreur réseau')}`}
+          ⚠️ ${escapeHtml(msg)}
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-            ${isNoKey
-              ? '<button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings">Ouvrir Paramètres</button>'
-              : '<button type="button" class="btn-ask-arena-ai" data-arena-action="retry-arena-ai">Réessayer</button>'}
+            <button type="button" class="btn-ask-arena-ai" data-arena-action="retry-arena-ai">Réessayer</button>
           </div>
         </div>
       `;
@@ -1831,9 +1825,7 @@ export async function handleSubmitCroq() {
   } catch (err) {
     console.error('CROQ error:', err);
     showAppToast(
-      err.message && err.message.includes('API Gemini')
-        ? err.message
-        : "Une erreur est survenue lors de l'évaluation IA. Fallback activé.",
+      "Service IA momentanément indisponible. Évaluation locale de secours activée.",
       { type: 'warning' }
     );
   } finally {
@@ -2376,28 +2368,6 @@ export function renderChatWelcome() {
   }
 }
 
-function buildMissingKeyChatHtml(effQ) {
-  const correctOptions = (effQ?.options || []).filter(o => o.is_correct);
-  const correctLetters = correctOptions.map(o => o.letter).join(', ');
-  const corrStr = correctLetters || effQ?.croq_answer || 'Réponse officielle';
-  return `
-    <div class="ai-no-key-notice">
-      <p><strong>🔑 Clé API Gemini non configurée</strong></p>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0;">
-        Ajoutez gratuitement votre clé API Google AI Studio dans les Paramètres pour discuter avec le Tuteur IA.
-      </p>
-      <button type="button" class="btn-open-settings-from-ai btn-ask-arena-ai" data-arena-action="open-settings" style="margin:6px 0 10px;">
-        <i data-lucide="settings" style="width:13px;height:13px;"></i>
-        <span>Ouvrir Paramètres</span>
-      </button>
-      <div style="font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
-        <strong>Rappel hors-ligne :</strong> ${escapeHtml(corrStr)}
-        ${effQ?.explanation ? `<div style="margin-top:4px;color:var(--text-muted);">${parseMarkdownInline(effQ.explanation)}</div>` : ''}
-      </div>
-    </div>
-  `;
-}
-
 async function executeSendMessage(userText) {
   const effQ = getActiveChatQuestion();
   if (!effQ) return;
@@ -2436,21 +2406,6 @@ async function executeSendMessage(userText) {
     const clinicalContext = buildClinicalCaseContext(effQ);
     const response = await geminiService.askAboutQuestion(effQ, historyForAi, userText, clinicalContext);
 
-    if (response.isFallback && !geminiService.hasApiKeys() && String(response.diagnostic || '').includes('Aucune clé API')) {
-      const currentEffQ = getActiveChatQuestion();
-      if (currentEffQ && currentEffQ.uid === targetUid) {
-        const existingLoader = document.getElementById('chatbox-loading-indicator');
-        if (existingLoader) existingLoader.remove();
-        const noticeBubble = document.createElement('div');
-        noticeBubble.className = 'chat-bubble bubble-ai';
-        noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
-        listEl.appendChild(noticeBubble);
-        listEl.scrollTop = listEl.scrollHeight;
-        refreshLucide(noticeBubble);
-      }
-      return;
-    }
-
     if (targetUid) {
       if (!appState.questionChatHistories[targetUid]) appState.questionChatHistories[targetUid] = [];
       appState.questionChatHistories[targetUid].push({ role: 'ai', text: response.text, modelUsed: response.modelUsed, timestamp: Date.now() });
@@ -2481,11 +2436,7 @@ async function executeSendMessage(userText) {
 
       const errBubble = document.createElement('div');
       errBubble.className = 'chat-bubble bubble-ai';
-      if (String(err?.message || '').includes('NO_API_KEY_CONFIGURED')) {
-        errBubble.innerHTML = buildMissingKeyChatHtml(effQ);
-      } else {
-        errBubble.innerHTML = `⚠️ ${escapeHtml(err?.message || 'Erreur de réponse IA')}`;
-      }
+      errBubble.innerHTML = `⚠️ ${escapeHtml(summarizeGeminiError(err))}`;
       listEl.appendChild(errBubble);
     }
   } finally {
