@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.4)
+// PédiaDrill Unified Client Bundle (v1.8.5)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -7281,7 +7281,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.4';
+const CURRENT_APP_VERSION = '1.8.5';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown

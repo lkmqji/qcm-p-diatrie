@@ -160,7 +160,15 @@ describe('TranslateService, SelectionTranslator & Sync Preferences', () => {
     assert.ok(outParagraphs[2].startsWith(`[TR:${receivedChunks.length}]`), 'Paragraph 3 separated by \\n\\n');
   });
 
-  it('GeminiService: translateWithGemini and explainMedicalTerm fail fast without user API keys', async () => {
+  it('GeminiService: translateWithGemini and explainMedicalTerm fail fast without user API keys when server proxy is offline/unconfigured', async () => {
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 503,
+      statusText: 'Service Unavailable',
+      async json() {
+        return { error: 'PROXY_NOT_CONFIGURED', message: 'Offline test mock' };
+      }
+    });
     geminiService.setApiKey('');
 
     await assert.rejects(

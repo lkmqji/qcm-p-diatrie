@@ -67,3 +67,11 @@
 - **Déploiement** :
   - Bundles web (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.4`) compilés, synchronisation Capacitor Android (`npx cap sync android`), build APK local (`build-apk.bat`) et validation intégrale (`101/101` tests).
   - Push sur `main` (déploiement automatique Vercel) et tag `v1.8.4` (workflow GitHub Actions Release Android `PediaDrill.apk`).
+
+## 14:00 — Release v1.8.5 (versionCode 52) : Isolation Réseau des Tests CI GitHub Actions & Publication Release APK
+- **Diagnostic détecté par l'audit post-déploiement** :
+  - Dès la mise en ligne réussie du proxy Vercel `/api/gemini` en `v1.8.4`, le test unitaire hors-ligne de `tests/translateService.test.js` (qui n'avait pas mocké `globalThis.fetch` et s'attendait à un échec `NO_API_KEY_CONFIGURED`) a contacté le vrai serveur Vercel en production pendant le workflow CI GitHub Actions, a reçu une vraie traduction Gemini `200 OK`, et a fait échouer l'assertion `assert.rejects`, interrompant la publication de l'APK `v1.8.4` sur GitHub Releases.
+- **Correctif apporté (`tests/translateService.test.js`, `tests/gemini.test.js`)** :
+  - Isolation stricte des tests unitaires hors-ligne vis-à-vis du réseau réel en mockant `globalThis.fetch` (`503 PROXY_NOT_CONFIGURED`).
+- **Versionning & Déploiement (`v1.8.5` / `versionCode 52`)** :
+  - Synchronisation globale `v1.8.5`, compilation du bundle, Capacitor Android, APK local, validation des **101/101 tests** et publication `main` + tag `v1.8.5` pour générer la GitHub Release Android complète.

@@ -371,7 +371,15 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
     assert.ok(evalRes.reasoningNote.includes('SpO₂'));
   });
 
-  it('falls back cleanly to local CROQ semantic evaluator when no API key is configured', async () => {
+  it('falls back cleanly to local CROQ semantic evaluator when no API key is configured and offline', async () => {
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 503,
+      statusText: 'Service Unavailable',
+      async json() {
+        return { error: 'PROXY_NOT_CONFIGURED', message: 'Offline test mock' };
+      }
+    });
     const fresh = new GeminiService();
     const res = await fresh.evaluateCroq(
       'Signes de méningite',
