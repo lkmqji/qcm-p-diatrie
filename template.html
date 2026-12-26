@@ -13606,13 +13606,21 @@ body.arena-zen-mode .arena-top-bar {
           <textarea class="search-input gemini-keys-textarea is-masked" id="settings-gemini-key" rows="3" placeholder="AIzaSy... (une ou plusieurs clés API pour rotation automatique)" autocomplete="off" spellcheck="false"></textarea>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div style="font-size:0.72rem;color:var(--text-dim);">
-              Stockées localement sur cet appareil. Rotation Round-Robin automatique en cas de quota.
+              Stockées localement sur cet appareil (ou service Cloud Vercel automatique si vide). Rotation Round-Robin automatique.
             </div>
-            <button type="button" class="btn-toggle-key-mask" id="btn-toggle-gemini-key-mask">
-              <i data-lucide="eye" style="width:13px;height:13px;"></i>
-              <span>Afficher les clés</span>
-            </button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-toggle-key-mask" id="btn-test-gemini-connection" style="border-color:rgba(0,212,255,0.45);color:var(--cyan);">
+                <i data-lucide="activity" style="width:13px;height:13px;"></i>
+                <span>Tester la connexion IA</span>
+              </button>
+              <button type="button" class="btn-toggle-key-mask" id="btn-toggle-gemini-key-mask">
+                <i data-lucide="eye" style="width:13px;height:13px;"></i>
+                <span>Afficher les clés</span>
+              </button>
+            </div>
           </div>
+
+          <div id="settings-gemini-test-result" style="display:none;font-size:0.76rem;line-height:1.45;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-surface);"></div>
 
           <label class="settings-checkbox-row" for="settings-sync-gemini-keys">
             <input type="checkbox" id="settings-sync-gemini-keys">
@@ -13626,9 +13634,9 @@ body.arena-zen-mode .arena-top-bar {
           </div>
           <ol style="font-size:0.78rem;color:var(--text-muted);line-height:1.6;padding-left:18px;">
             <li><strong>Gemini 3 Flash</strong> (Prioritaire — <code>gemini-3-flash-preview</code>)</li>
-            <li><strong>Gemini 2.5 Flash</strong> (Secours 1 — <code>gemini-2.5-flash</code>)</li>
+            <li><strong>Gemini 3.5 Flash Lite</strong> (Secours 1 — <code>gemini-3.5-flash-lite</code>)</li>
             <li><strong>Gemini Flash Lite</strong> (Secours 2 — <code>gemini-flash-lite-latest</code>)</li>
-            <li><strong>Gemini 2.5 Flash Lite</strong> (Secours 3 — <code>gemini-2.5-flash-lite</code>)</li>
+            <li><strong>Gemini 2.5 Flash</strong> (Secours 3 — <code>gemini-2.5-flash</code>)</li>
             <li><strong>Moteur Sémantique Local</strong> (Hors-ligne sans clé)</li>
           </ol>
         </div>
@@ -13779,9 +13787,9 @@ body.arena-zen-mode .arena-top-bar {
 
       <div class="update-version-banner">
         <div class="update-version-chips">
-          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.3</strong></span>
+          <span class="version-chip current">Actuelle : <strong id="update-modal-curr-version">v1.8.4</strong></span>
           <i data-lucide="arrow-right" style="width:14px;height:14px;color:var(--text-dim);"></i>
-          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.3</strong></span>
+          <span class="version-chip new">Nouvelle : <strong id="update-modal-new-version">v1.8.4</strong></span>
         </div>
         <div class="update-release-date" id="update-modal-date">Publiée sur GitHub Releases</div>
       </div>

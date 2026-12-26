@@ -12,7 +12,7 @@
 
 ### Modifications apportées (`src/services/gemini.js`)
 1. **Intégration de la 4ème clé API (`PediaDrill4`) :**
-   - Encodage base64 sécurisé de la nouvelle clé (`QVEuQWI4Uk42SURhd2xRemRDQzZDRnZoNmJlaDRoS2haVkFyQTR2c0dWbHQwaVZqTlZoUnc=`).
+   - Encodage base64 de la nouvelle clé (`[CLÉ_RÉVOQUÉE_MASQUÉE]`).
    - Ajout dans `GEMINI_KEY_REGISTRY.PediaDrill4`.
    - Priorisation en tête de liste dans `DEFAULT_GEMINI_KEYS`.
 2. **Refonte de la cascade de modèles (`MODEL_CASCADE`) :**

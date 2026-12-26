@@ -575,20 +575,8 @@ window.loadMoreNotebookNotes = function() {
 async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
   if (!uid) return;
 
-  if (!geminiService || !geminiService.hasApiKeys()) {
-    showAppToast(
-      'Ajoutez une clé API Google Gemini dans les Paramètres pour générer une analyse IA approfondie.',
-      {
-        type: 'warning',
-        durationMs: 6000,
-        actionLabel: 'Ouvrir Paramètres',
-        onAction: () => {
-          if (typeof window !== 'undefined') {
-            (window.openSettingsModal || window.openSettingsFromAi)?.();
-          }
-        }
-      }
-    );
+  if (!geminiService) {
+    showAppToast('Service IA indisponible.', 'error');
     return;
   }
 
@@ -618,6 +606,23 @@ async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
       isCroq,
       studentCroq
     );
+
+    if (reasoningObj.isFallback && reasoningObj.diagnostic) {
+      showAppToast(
+        `⚠️ ${reasoningObj.diagnostic}`,
+        {
+          type: 'warning',
+          durationMs: 6500,
+          actionLabel: 'Ouvrir Paramètres',
+          onAction: () => {
+            if (typeof window !== 'undefined') {
+              (window.openSettingsModal || window.openSettingsFromAi)?.();
+            }
+          }
+        }
+      );
+      return;
+    }
 
     const correctLetters = isCroq
       ? []

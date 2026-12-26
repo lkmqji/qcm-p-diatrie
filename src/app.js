@@ -40,7 +40,7 @@ import {
   isQuickGesturesEnabled,
   setQuickGesturesEnabled
 } from './state/appState.js';
-import { debounce } from './utils/formatters.js';
+import { debounce, escapeHtml } from './utils/formatters.js';
 import {
   refreshLucide,
   showAppToast,
@@ -1063,6 +1063,60 @@ export function setupEventListeners() {
         ? '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>'
         : '<i data-lucide="eye-off" style="width:13px;height:13px;"></i> <span>Masquer les clés</span>';
       refreshLucide(toggleMaskBtn);
+    };
+  }
+
+  const testGeminiBtn = document.getElementById('btn-test-gemini-connection');
+  const testResultBox = document.getElementById('settings-gemini-test-result');
+  if (testGeminiBtn) {
+    testGeminiBtn.onclick = async () => {
+      const candidateRaw = geminiKeyInput ? geminiKeyInput.value.trim() : '';
+      testGeminiBtn.disabled = true;
+      testGeminiBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Test en cours...</span>';
+      refreshLucide(testGeminiBtn);
+
+      if (testResultBox) {
+        testResultBox.style.display = 'block';
+        testResultBox.style.borderColor = 'rgba(0,212,255,0.35)';
+        testResultBox.style.color = 'var(--text-main)';
+        testResultBox.textContent = 'Purge des quarantaines et vérification en direct auprès de Google Gemini...';
+      }
+
+      try {
+        const report = await geminiService.testConnection(candidateRaw);
+        if (testResultBox) {
+          const lines = [];
+          if (report.ok && report.firstWorking) {
+            testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
+            lines.push(`<div style="color:var(--emerald);font-weight:700;margin-bottom:4px;">✅ Connexion IA opérationnelle — ${escapeHtml(report.firstWorking.source)} (${escapeHtml(report.firstWorking.model)}, ${report.firstWorking.latencyMs} ms)</div>`);
+          } else {
+            testResultBox.style.borderColor = 'rgba(244,63,94,0.45)';
+            lines.push('<div style="color:var(--rose);font-weight:700;margin-bottom:4px;">❌ Aucune clé ou connexion IA active n’a répondu</div>');
+          }
+
+          for (const kr of (report.keyReports || [])) {
+            const icon = kr.ok ? '🟢' : '🔴';
+            lines.push(`<div>${icon} <strong>${escapeHtml(kr.alias)}</strong> : ${escapeHtml(kr.detail)}</div>`);
+          }
+          if (report.proxyReport) {
+            const pIcon = report.proxyReport.ok ? '🟢' : (report.proxyReport.unconfigured ? '⚪' : '🔴');
+            lines.push(`<div>${pIcon} <strong>Cloud Vercel</strong> : ${escapeHtml(report.proxyReport.detail)}</div>`);
+          }
+          if (report.ok && candidateRaw) {
+            lines.push('<div style="margin-top:4px;color:var(--text-dim);">💡 Pensez à cliquer sur <strong>Enregistrer</strong> en bas pour sauvegarder vos clés.</div>');
+          }
+          testResultBox.innerHTML = lines.join('');
+        }
+      } catch (err) {
+        if (testResultBox) {
+          testResultBox.style.borderColor = 'rgba(244,63,94,0.45)';
+          testResultBox.innerHTML = `<div style="color:var(--rose);font-weight:700;">❌ Échec du test : ${escapeHtml(String(err?.message || err))}</div>`;
+        }
+      } finally {
+        testGeminiBtn.disabled = false;
+        testGeminiBtn.innerHTML = '<i data-lucide="activity" style="width:13px;height:13px;"></i> <span>Tester la connexion IA</span>';
+        refreshLucide(testGeminiBtn);
+      }
     };
   }
 

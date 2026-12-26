@@ -5,7 +5,8 @@ import { installMockBrowserEnv } from './helpers/mockDom.js';
 installMockBrowserEnv();
 
 const geminiMod = await import('../src/services/gemini.js');
-const { GeminiService, MODEL_CASCADE, cleanLatexMath, geminiService, resolveAiModuleContext } = geminiMod;
+const { GeminiService, MODEL_CASCADE, cleanLatexMath, geminiService, resolveAiModuleContext, summarizeGeminiError } = geminiMod;
+import proxyHandler from '../api/gemini.js';
 
 describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () => {
   let originalFetch;
@@ -37,8 +38,9 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
     }
     assert.deepEqual(MODEL_CASCADE, [
       'gemini-3-flash-preview',
-      'gemini-2.5-flash',
+      'gemini-3.5-flash-lite',
       'gemini-flash-lite-latest',
+      'gemini-2.5-flash',
       'gemini-2.5-flash-lite'
     ]);
   });
@@ -55,12 +57,139 @@ describe('GeminiService Security, Multi-Keys, Resilience & CROQ Evaluation', () 
     assert.equal(globalThis.window.geminiService, geminiService);
   });
 
-  it('fails fast with NO_API_KEY_CONFIGURED when calling AI without user keys', async () => {
+  it('fails fast with NO_API_KEY_CONFIGURED when calling AI without user keys and server proxy is unconfigured', async () => {
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 503,
+      statusText: 'Service Unavailable',
+      async json() {
+        return { error: 'PROXY_NOT_CONFIGURED', message: 'Unconfigured' };
+      }
+    });
     const fresh = new GeminiService();
     await assert.rejects(
       () => fresh.callWithFallback('Test prompt'),
       /NO_API_KEY_CONFIGURED/
     );
+  });
+
+  it('uses Vercel server proxy (/api/gemini) seamlessly when no local keys are configured and proxy is active', async () => {
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url: String(url), init });
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { text: 'Explication générée par le serveur Cloud Vercel.', modelUsed: 'gemini-2.5-flash', via: 'vercel-proxy' };
+        }
+      };
+    };
+
+    const fresh = new GeminiService();
+    const res = await fresh.callWithFallback('Explique la coqueluche');
+    assert.equal(res.text, 'Explication générée par le serveur Cloud Vercel.');
+    assert.equal(res.modelUsed, 'gemini-2.5-flash');
+    assert.equal(calls.length, 1);
+    assert.ok(calls[0].url.endsWith('/api/gemini'));
+  });
+
+  it('rotates across remaining keys when 404 is project-specific ("not available to new users") and retries without thinkingConfig on HTTP 400', async () => {
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+      const key = init.headers['x-goog-api-key'];
+      const body = JSON.parse(init.body);
+      const hasThinking = Boolean(body?.generationConfig?.thinkingConfig);
+      calls.push({ url: String(url), key, hasThinking });
+
+      if (key === 'new-project-key') {
+        return {
+          ok: false,
+          status: 404,
+          statusText: 'Not Found',
+          async json() {
+            return { error: { message: 'This model is not available to new users.' } };
+          }
+        };
+      }
+
+      if (hasThinking) {
+        return {
+          ok: false,
+          status: 400,
+          statusText: 'Bad Request',
+          async json() {
+            return { error: { message: 'INVALID_ARGUMENT: thinkingBudget is not supported' } };
+          }
+        };
+      }
+
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            candidates: [{ content: { parts: [{ text: 'Succès après retry sans thinkingConfig' }] } }]
+          };
+        }
+      };
+    };
+
+    const fresh = new GeminiService();
+    fresh.setApiKey('new-project-key, mature-key');
+    const res = await fresh.callWithFallback('Test 404 new user + 400 thinking retry', '', 512, { disableServerProxy: true });
+    assert.equal(res.text, 'Succès après retry sans thinkingConfig');
+    assert.equal(calls.length, 3);
+    assert.equal(calls[0].key, 'new-project-key');
+    assert.equal(calls[1].key, 'mature-key');
+    assert.equal(calls[1].hasThinking, true);
+    assert.equal(calls[2].key, 'mature-key');
+    assert.equal(calls[2].hasThinking, false);
+  });
+
+  it('summarizes suspended service account 401 errors clearly and exposes testConnection() & api/gemini Edge handler', async () => {
+    const msg = summarizeGeminiError(new Error('HTTP 401: The bound service account is deleted or disabled.'));
+    assert.match(msg, /suspendu ou supprimé/i);
+
+    // Edge handler GET health probe without env keys
+    const oldEnv = process.env.GEMINI_API_KEYS;
+    delete process.env.GEMINI_API_KEYS;
+    delete process.env.GEMINI_API_KEY;
+    try {
+      const getReq = new Request('https://qcm-p-diatrie-coral.vercel.app/api/gemini', { method: 'GET' });
+      const getRes = await proxyHandler(getReq);
+      assert.equal(getRes.status, 200);
+      const getJson = await getRes.json();
+      assert.equal(getJson.status, 'unconfigured');
+    } finally {
+      if (oldEnv !== undefined) process.env.GEMINI_API_KEYS = oldEnv;
+    }
+
+    // testConnection clears quarantines and diagnoses suspended key
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('/api/gemini')) {
+        return {
+          ok: false,
+          status: 503,
+          statusText: 'Service Unavailable',
+          async json() { return { error: 'PROXY_NOT_CONFIGURED', message: 'Not configured' }; }
+        };
+      }
+      return {
+        ok: false,
+        status: 401,
+        statusText: 'Unauthorized',
+        async json() { return { error: { message: 'The bound service account is deleted or disabled.' } }; }
+      };
+    };
+
+    const fresh = new GeminiService();
+    fresh._quarantineKey('dead-key', 60000);
+    const report = await fresh.testConnection('dead-key');
+    assert.equal(report.ok, false);
+    assert.equal(report.testedKeyCount, 1);
+    assert.equal(report.keyReports[0].ok, false);
+    assert.match(report.keyReports[0].detail, /suspendu ou supprimé/i);
   });
 
   it('sends API key in x-goog-api-key header and NEVER leaks it in the request URL query string', async () => {

@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-11 12:10:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.3 / versionCode 50).*
+*Dernière mise à jour : 2026-12-26 13:55:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.4 / versionCode 51).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 50, versionName 1.8.3)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 51, versionName 1.8.4)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -48,11 +48,12 @@ qcm-p-diatrie/
 │   ├── gradle/wrapper/                     # Gradle Wrapper 9.2.0 (Java 21/25)
 │   └── settings.gradle                     # Déclaration des modules natifs Capacitor
 ├── api/
+│   ├── gemini.js                           # Proxy Serverless Edge Vercel sécurisé (GEMINI_API_KEYS serveur, CORS Web/Capacitor, cascade Flash)
 │   └── ping.js                             # Endpoint Vercel de connectivité (Cache-Control: no-store, OPTIONS 204)
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.7.5) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.4) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -104,7 +105,7 @@ qcm-p-diatrie/
 ├── tests/                                  # Suite de 98 tests automatisés (`npm test` -> `node --test tests/*.test.js`)
 │   ├── helpers/mockDom.js                  # Simulation DOM & localStorage sans dépendance externe
 │   ├── formatters.test.js                  # Échappement XSS, sanitizeUrl, formatMedicalContent médical/URL, debounce (9 tests)
-│   ├── gemini.test.js                      # Sécurité 0 clé, x-goog-api-key, 404/429, quarantaines, JSON CROQ, localEvaluateCroq, logs cap (15 tests)
+│   ├── gemini.test.js                      # Sécurité 0 clé, proxy /api/gemini, x-goog-api-key, 404/429/400, testConnection, JSON CROQ (18 tests)
 │   ├── queueEngine.test.js                 # SRS, anti-victoire prématurée, uid splice, switchModule, modes ciblés, v3 backup & dismissedNoteUids (17 tests)
 │   ├── syncAndCatalog.test.js              # Catalogue 6 ans, uidPrefix, DST countdown, storageScope, serverTimestamp, mergeStates, dismissedNoteUids & UpdateService (11 tests)
 │   ├── translateService.test.js            # Préférences, chunks longs, préservation \n\n, sync Firestore & garde sélection (8 tests)
@@ -131,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.8.3, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.8.4, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -162,20 +163,21 @@ qcm-p-diatrie/
   - Restauration non destructive (fusion `Math.max` des stats, union dédupliquée des notes et sessions) et rétrocompatibilité intégrale avec les sauvegardes v1/v2 mono-module.
 - **Allègement & Indexation O(1)** : `slimNote()` rejette les scores vides/`NaN` (`null`) tout en préservant `0` ; `findQuestionGlobally(uid)` et `getModuleNoteCount(modId)` assurent des lectures $O(1)$ multi-datasets sans parcours linéaire.
 
-### 3.2. Évaluation IA & Raisonnement Clinique (`src/services/gemini.js`)
-- **Sécurité BYOK (0 clé codée en dur)** :
-  - Multi-clés utilisateur (`pedia_gemini_key`, séparées par retours à la ligne, virgules ou points-virgules) masquées par défaut dans `#settings-gemini-key`.
+### 3.2. Évaluation IA, Proxy Serveur Vercel & Raisonnement Clinique (`src/services/gemini.js`, `api/gemini.js`)
+- **Architecture Hybride Sécurisée (BYOK Local + Proxy Serverless Vercel `/api/gemini`)** :
+  - **0 clé codée en dur** dans le dépôt Git : possibilité de configurer ses clés côté serveur dans les variables d'environnement secrètes Vercel (`GEMINI_API_KEYS` ou `GEMINI_API_KEY`, invisibles côté client et fonctionnelles à la fois sur le site Web et sur l'APK Android Capacitor via `https://qcm-p-diatrie-coral.vercel.app/api/gemini`), et/ou de saisir des clés personnelles locales dans `#settings-gemini-key` (`pedia_gemini_key`).
   - Envoi exclusif de la clé API dans l'en-tête HTTP **`x-goog-api-key`** (jamais dans l'URL `?key=`).
-  - Synchronisation cloud des clés **désactivée par défaut** (`pedia_sync_gemini_keys === 'true'` requis en opt-in dans les Paramètres).
-  - Mise à jour via `setApiKey()` purgeant immédiatement toutes les quarantaines clés/modèles obsolètes.
+  - Synchronisation cloud des clés locales **désactivée par défaut** (`pedia_sync_gemini_keys === 'true'` requis en opt-in dans les Paramètres).
+  - Mise à jour via `setApiKey()` ou clic sur `#btn-test-gemini-connection` (*« Tester la connexion IA »*) purgeant immédiatement toutes les quarantaines clés/modèles obsolètes (`clearQuarantines()`) et diagnostiquant en direct chaque clé + le proxy Vercel (`testConnection()`).
 - **Cascade 100 % Flash Validée (`MODEL_CASCADE`)** :
   1. `gemini-3-flash-preview`
-  2. `gemini-2.5-flash`
+  2. `gemini-3.5-flash-lite`
   3. `gemini-flash-lite-latest`
-  4. `gemini-2.5-flash-lite`
-- **Résilience & Circuit-Breaker** :
-  - Rotation round-robin des clés (`this.keyIndex`), quarantaine clé `15 min` sur `429` et `24 h` sur `401/403`, **bascule modèle immédiate sur `404`** (sans gaspiller les autres clés) avec quarantaine modèle `15 min`, et quarantaine modèle `60 s` si toutes les clés retournent `429`/`503`.
-  - `thinkingConfig: { thinkingBudget: 0 }` sur `gemini-3-flash-preview` et `gemini-2.5-flash`, timeouts adaptatifs (`7 s` court / `18 s` long) protégés par `try/finally`, et `callLogs` plafonné à 100 entrées.
+  4. `gemini-2.5-flash`
+  5. `gemini-2.5-flash-lite`
+- **Résilience, Circuit-Breaker & Diagnostics Clairs (`summarizeGeminiError`)** :
+  - Rotation round-robin des clés (`this.keyIndex`), quarantaine clé courte `60 s` sur `429` et `5 min` max sur `401/403` (avec plafonnement à `5 min` au rechargement pour éviter les blocages fantômes de 24 h), rotation multi-clés conservée sur `404` lié à l'ancienneté du projet (`not available to new users`) et bascule modèle immédiate sur `404` global.
+  - `thinkingConfig: { thinkingBudget: 0 }` sur `gemini-3-flash-preview` et `gemini-2.5-flash` avec retry automatique sans `thinkingConfig` en cas de `HTTP 400`, timeouts adaptatifs (`12 s` court / `24 s` long) adaptés aux réseaux mobiles 4G, et exposition explicite de la cause réelle (`401` compte/projet suspendu, `403`, `429`, `503`) dans l'interface au lieu d'un message hors-ligne générique.
 - **CROQ JSON Strict & Fallback Hors-Ligne Durci** :
   - `evaluateCroq()` passe `{ responseMimeType: 'application/json', skipLatexClean: true }` afin que `cleanLatexMath()` ne corrompe jamais le JSON brut avant `JSON.parse`, puis nettoie le LaTeX uniquement sur les champs texte `feedback` et `reasoningNote`.
   - `localEvaluateCroq()` filtre les mots-outils français, impose une correspondance mot entier / flexion pluriel-féminin / radical long ($\ge 5$ caractères), éliminant les faux positifs sur sous-chaînes courtes (ex: `par`, `car`, `les`).
@@ -300,7 +302,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.8.3` (`versionCode 50`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.8.4` (`versionCode 51`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -309,7 +311,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.7.5'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.8.4'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CORS `*` limité à `/api/(.*)`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).
@@ -325,5 +327,5 @@ qcm-p-diatrie/
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :
-  - **98 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 suites de tests (dont `quickGestures.test.js` avec couverture du cooldown de 650 ms) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 805 questions médicales dont `ECOS 1` et `ECOS 2` (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
+  - **101 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 suites de tests (dont `quickGestures.test.js` avec couverture du cooldown de 650 ms) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 805 questions médicales dont `ECOS 1` et `ECOS 2` (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
   - Validation complémentaire E2E en navigateur Chromium réel (Desktop `1440×900` & Mobile `390×844`, thèmes Sombre & Clair) : `0` erreur console, `0` erreur JS non gérée, `0 px` de débordement horizontal, `0` icône Lucide manquante.

@@ -21,7 +21,7 @@ import {
   evaluateOptionTapAction
 } from '../utils/quickGestures.js';
 import { hydrateNote, findQuestionGlobally } from '../services/queueEngine.js';
-import { geminiService, resolveAiModuleContext } from '../services/gemini.js';
+import { geminiService, resolveAiModuleContext, summarizeGeminiError } from '../services/gemini.js';
 import { studyTracker } from '../services/studyTracker.js';
 import { resolveStorageKey } from '../services/storageScope.js';
 import {
@@ -879,10 +879,6 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
   const regenBtn = document.getElementById('btn-arena-ai-regenerate');
   if (!box || !textEl) return;
 
-  if (!geminiService.hasApiKeys()) {
-    showAppToast('💡 Mode hors-ligne : ajoutez une clé API Google Gemini dans Paramètres pour générer via IA.', { type: 'warning' });
-  }
-
   if (regenBtn) regenBtn.style.display = 'none';
   box.style.display = 'flex';
   textEl.innerHTML = `
@@ -904,7 +900,20 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
       ''
     );
 
-    saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, effQ);
+    if (reasoningObj.isFallback && reasoningObj.diagnostic) {
+      showAppToast(`⚠️ ${reasoningObj.diagnostic}`, {
+        type: 'warning',
+        durationMs: 6500,
+        actionLabel: 'Paramètres IA',
+        onAction: () => {
+          if (typeof window !== 'undefined') {
+            (window.openSettingsModal || window.openSettingsFromAi)?.();
+          }
+        }
+      });
+    } else {
+      saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, effQ);
+    }
 
     const currentEffQ = getEffectiveArenaQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
@@ -2407,16 +2416,6 @@ async function executeSendMessage(userText) {
   listEl.appendChild(userBubble);
   listEl.scrollTop = listEl.scrollHeight;
 
-  if (!geminiService.hasApiKeys()) {
-    const noticeBubble = document.createElement('div');
-    noticeBubble.className = 'chat-bubble bubble-ai';
-    noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
-    listEl.appendChild(noticeBubble);
-    listEl.scrollTop = listEl.scrollHeight;
-    refreshLucide(noticeBubble);
-    return;
-  }
-
   const loadingBubble = document.createElement('div');
   loadingBubble.className = 'chat-bubble bubble-ai is-loading';
   loadingBubble.id = 'chatbox-loading-indicator';
@@ -2436,6 +2435,21 @@ async function executeSendMessage(userText) {
     const historyForAi = appState.arenaChatHistory.slice(0, -1);
     const clinicalContext = buildClinicalCaseContext(effQ);
     const response = await geminiService.askAboutQuestion(effQ, historyForAi, userText, clinicalContext);
+
+    if (response.isFallback && !geminiService.hasApiKeys() && String(response.diagnostic || '').includes('Aucune clé API')) {
+      const currentEffQ = getActiveChatQuestion();
+      if (currentEffQ && currentEffQ.uid === targetUid) {
+        const existingLoader = document.getElementById('chatbox-loading-indicator');
+        if (existingLoader) existingLoader.remove();
+        const noticeBubble = document.createElement('div');
+        noticeBubble.className = 'chat-bubble bubble-ai';
+        noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+        listEl.appendChild(noticeBubble);
+        listEl.scrollTop = listEl.scrollHeight;
+        refreshLucide(noticeBubble);
+      }
+      return;
+    }
 
     if (targetUid) {
       if (!appState.questionChatHistories[targetUid]) appState.questionChatHistories[targetUid] = [];

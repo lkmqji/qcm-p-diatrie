@@ -868,6 +868,12 @@ export function openSettingsModal(options = {}) {
     toggleMaskBtn.innerHTML = '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>';
   }
 
+  const testResultBox = document.getElementById('settings-gemini-test-result');
+  if (testResultBox) {
+    testResultBox.style.display = 'none';
+    testResultBox.innerHTML = '';
+  }
+
   const examDateInput = document.getElementById('settings-exam-date');
   const savedDate = getExamDate();
   if (examDateInput) {

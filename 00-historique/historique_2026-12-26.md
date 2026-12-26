@@ -30,3 +30,40 @@
 - **Incrémentation de version** : passage de `1.8.2` (`versionCode 49`) à `1.8.3` (`versionCode 50`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
 - **Contenu de la release** : correctif complet de l'affichage de `#modal-chapters > #chapters-checkboxes-container` (`.chapters-list`) sur écrans portrait mobiles (items non compressibles, scroll unique fluide, alignement `flex-start`, bouton `Valider la sélection` non superposé).
 - **Déploiement** : bundles web (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.3`) recompilés et `cap sync android` exécuté. Push vers `main` et tag `v1.8.3` pour déclencher Vercel et GitHub Actions (Release APK Android).
+
+## 13:02 — Architecture Proxy IA Sécurisé Vercel (`/api/gemini`), Correctif Circuit-Breaker & Bouton de Diagnostic IA
+- **Proxy Serverless Edge Sécurisé (`api/gemini.js`, `vercel.json`)** :
+  - Création de l'Edge Function `api/gemini.js` permettant d'héberger les clés API Gemini en toute sécurité dans les variables d'environnement Vercel (`GEMINI_API_KEYS` ou `GEMINI_API_KEY`) sans jamais les exposer dans le code client ni dans GitHub.
+  - Rotation Round-Robin serveur sur le pool de clés, cascade sur les 4 modèles Flash autorisés (`gemini-3-flash-preview`, `gemini-2.5-flash`, `gemini-flash-lite-latest`, `gemini-2.5-flash-lite`), retry automatique sans `thinkingConfig` en cas d'erreur `HTTP 400`, et support CORS pour le site Web Vercel ainsi que l'APK Android Capacitor (`https://localhost`).
+  - Mise à jour de `vercel.json` pour exclure `/api/*` du rewrite SPA (`/((?!api/).*)`) et autoriser les méthodes `GET, POST, OPTIONS` et en-têtes `Content-Type, Authorization, X-Pedia-Client`.
+- **Refonte de la Résilience & des Diagnostics IA (`src/services/gemini.js`, vues `arenaView.js`, `notebookView.js`, `selectionTranslator.js`)** :
+  - Mode hybride transparent : utilisation des clés locales si présentes, avec bascule automatique vers le proxy Cloud Vercel (`/api/gemini`) lorsqu'aucune clé locale n'est configurée ou si les clés locales échouent.
+  - Correction du Circuit-Breaker : plafonnement des quarantaines restaurées à 5 min (fini le verrouillage silencieux de 24h), quarantaine `429` ramenée de 15 min à 60s, essai des clés suivantes lorsqu'une erreur `404` est liée à une restriction de projet (`not available to new users`), retry automatique sans `thinkingConfig` sur `HTTP 400`, et timeouts relevés à `12s / 24s` pour la 4G mobile.
+  - Ajout de `summarizeGeminiError()` et exposition claire de la vraie cause d'erreur (`HTTP 401` compte/projet suspendu, `403`, `429`, `503`) dans les notes de secours, le chat Tuteur IA et les toasts, au lieu d'un message « Mode Hors-Ligne » trompeur.
+- **Outil de Test IA en 1 Clic dans Paramètres (`template.html`, `src/app.js`, `src/views/dashboardView.js`)** :
+  - Ajout du bouton `#btn-test-gemini-connection` (« Tester la connexion IA ») et du panneau `#settings-gemini-test-result` dans `#modal-settings`.
+  - Purge en 1 clic les quarantaines `localStorage`, teste en direct chaque clé saisie ainsi que le serveur Cloud Vercel, et affiche le modèle, la latence en millisecondes ou la cause exacte du refus Google.
+- **Tests & Compilation (`tests/gemini.test.js`, `build-bundle.cjs`)** :
+  - Ajout de 3 nouveaux tests unitaires couvrant le proxy `/api/gemini`, la rotation multi-clés sur `404` projet + retry `400` sans `thinkingConfig`, et le diagnostic `testConnection()` sur compte suspendu `401`.
+  - Compilation complète (`node build-bundle.cjs`) et passage à 100 % des **101 tests automatisés** (`node --test tests/*.test.js`).
+
+## 13:17 — Configuration Chiffrée sur Vercel (`GEMINI_API_KEYS`) & Optimisation de la Cascade Flash
+- **Configuration Sécurisée Vercel (Zéro Clé dans le Code)** :
+  - Validation en direct de la nouvelle clé API sur Google Generative Language API (`gemini-3-flash-preview` en ~1 046 ms, `gemini-3.5-flash-lite` en ~709 ms, `gemini-flash-lite-latest` en ~745 ms).
+  - Enregistrement chiffré (`type: encrypted`) de `GEMINI_API_KEYS` directement dans le projet Vercel `qcm-p-diatrie` (`production`, `preview`, `development`) sans aucune écriture dans le code source ni dans l'historique Git.
+- **Optimisation de `MODEL_CASCADE` (`src/services/gemini.js`, `api/gemini.js`, `template.html`, `tests/gemini.test.js`)** :
+  - Ajout de `gemini-3.5-flash-lite` en secours #1 juste après `gemini-3-flash-preview` (et avant `gemini-flash-lite-latest` / `gemini-2.5-flash`) car Google recommande officiellement `gemini-3.5-flash-lite` pour les nouveaux projets où `gemini-2.5-flash` renvoie `HTTP 404 (no longer available to new users)`.
+- **Vérification & Sécurité** :
+  - Vérification par scan du code et de `dist/` : **0 trace** de la clé API dans les fichiers du dépôt.
+  - Recompilation (`node build-bundle.cjs`) et succès intégral des **101 tests unitaires**.
+
+## 13:55 — Release v1.8.4 (versionCode 51) : Déploiement du Proxy IA Sécurisé Vercel & Correctif Complet Gemini
+- **Versionning** : Incrémentation vers `v1.8.4` (`versionCode 51`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+- **Contenu de la release** :
+  - Proxy Serverless Edge sécurisé `api/gemini.js` sur Vercel connecté à la variable chiffrée `GEMINI_API_KEYS` (zéro clé exposée dans le code ou sur GitHub, fonctionnel sur Web et APK Android Capacitor).
+  - Mode hybride transparent dans `src/services/gemini.js` + cascade optimisée (`gemini-3-flash-preview` → `gemini-3.5-flash-lite` → `gemini-flash-lite-latest` → `gemini-2.5-flash`).
+  - Correctif du Circuit-Breaker (quarantaines courtes 60s/5min, rotation multi-clés sur `404` projet récent, retry automatique sans `thinkingConfig` sur `400`, timeouts `12s/24s`) et diagnostics d'erreurs explicites (`summarizeGeminiError`).
+  - Bouton 1-clic `#btn-test-gemini-connection` (*« Tester la connexion IA »*) dans `#modal-settings`.
+- **Déploiement** :
+  - Bundles web (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.4`) compilés, synchronisation Capacitor Android (`npx cap sync android`), build APK local (`build-apk.bat`) et validation intégrale (`101/101` tests).
+  - Push sur `main` (déploiement automatique Vercel) et tag `v1.8.4` (workflow GitHub Actions Release Android `PediaDrill.apk`).

@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.3)
+// PédiaDrill Unified Client Bundle (v1.8.4)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -1143,10 +1143,46 @@ function resolveAiModuleContext(question = null) {
  */
 const MODEL_CASCADE = [
   "gemini-3-flash-preview",
-  "gemini-2.5-flash",
+  "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
+  "gemini-2.5-flash",
   "gemini-2.5-flash-lite"
 ];
+
+const DEFAULT_GEMINI_PROXY_URL = "https://qcm-p-diatrie-coral.vercel.app/api/gemini";
+
+/**
+ * Traduit une erreur brute Gemini / HTTP en diagnostic clair pour l'utilisateur
+ */
+function summarizeGeminiError(err) {
+  const msg = String((err && err.message) || err || '').trim();
+  if (!msg || msg.includes('NO_API_KEY_CONFIGURED') || msg.includes('PROXY_NOT_CONFIGURED')) {
+    return 'Aucune clé API Gemini active (configurez une clé dans Paramètres ou sur Vercel).';
+  }
+  if (
+    msg.includes('bound service account is deleted or disabled') ||
+    msg.includes('ACCOUNT_STATE_INVALID') ||
+    msg.includes('UPSTREAM_AUTH_FAILED')
+  ) {
+    return 'Clé API refusée par Google (HTTP 401) : le projet Google Cloud ou son compte de service est suspendu ou supprimé. Créez une nouvelle clé dans Google AI Studio.';
+  }
+  if (msg.includes('API_KEY_INVALID') || msg.includes('401')) {
+    return 'Clé API Gemini invalide ou révoquée (HTTP 401). Vérifiez la clé saisie dans Paramètres.';
+  }
+  if (msg.includes('403') || msg.includes('PERMISSION_DENIED')) {
+    return 'Accès refusé par Google (HTTP 403) : API Generative Language désactivée, projet suspendu ou restriction de domaine sur la clé.';
+  }
+  if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) {
+    return 'Quota Gemini temporairement atteint (HTTP 429). Patientez 60 secondes ou ajoutez une seconde clé API.';
+  }
+  if (msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('high demand')) {
+    return 'Serveurs Google Gemini momentanément saturés (HTTP 503). Réessayez dans quelques instants.';
+  }
+  if (msg.includes('AbortError') || msg.includes('aborted') || msg.includes('timeout')) {
+    return 'Délai réseau dépassé lors de la connexion à Gemini. Vérifiez votre connexion Internet.';
+  }
+  return msg.length > 220 ? `${msg.slice(0, 220)}...` : msg;
+}
 
 /**
  * Nettoyeur et convertisseur de formules / balises LaTeX en texte clair médical lisible.
@@ -1269,6 +1305,32 @@ class GeminiService {
     this.keyIndex = 0;
     this._loadQuarantines();
     this.callLogs = [];
+    this.lastErrorDiagnostic = '';
+    this.proxyDisabledUntil = 0;
+  }
+
+  _resolveProxyEndpoint() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const customProxy = (localStorage.getItem('pedia_gemini_proxy_url') || '').trim();
+        if (customProxy) return customProxy;
+      }
+      if (typeof window !== 'undefined' && window.location && typeof window.location.hostname === 'string') {
+        const host = window.location.hostname.toLowerCase();
+        if (host.endsWith('.vercel.app')) {
+          return `${window.location.origin}/api/gemini`;
+        }
+      }
+    } catch (_) {}
+    return DEFAULT_GEMINI_PROXY_URL;
+  }
+
+  clearQuarantines() {
+    this.quarantinedKeys.clear();
+    this.quarantinedModels.clear();
+    this.proxyDisabledUntil = 0;
+    this.lastErrorDiagnostic = '';
+    this._saveQuarantines();
   }
 
   _loadKeys() {
@@ -1302,7 +1364,11 @@ class GeminiService {
       const now = Date.now();
       const qk = JSON.parse(localStorage.getItem('pedia_gemini_quarantined_keys') || '{}');
       for (const [k, exp] of Object.entries(qk)) {
-        if (exp > now) this.quarantinedKeys.set(k, exp);
+        // Plafonner les quarantaines de clés restaurées à 5 minutes max pour éviter les blocages fantômes de 24h
+        if (exp > now) {
+          const cappedExp = Math.min(exp, now + 5 * 60 * 1000);
+          this.quarantinedKeys.set(k, cappedExp);
+        }
       }
       const qm = JSON.parse(localStorage.getItem('pedia_gemini_quarantined_models') || '{}');
       for (const [m, exp] of Object.entries(qm)) {
@@ -1332,10 +1398,8 @@ class GeminiService {
     }
     this._loadKeys();
     // Clear stale quarantines whenever user updates/replaces API keys
-    this.quarantinedKeys.clear();
-    this.quarantinedModels.clear();
     this.keyIndex = 0;
-    this._saveQuarantines();
+    this.clearQuarantines();
   }
 
   getApiKey() {
@@ -1382,16 +1446,185 @@ class GeminiService {
   }
 
   /**
-   * Exécution avec Pool Multi-Clés, Rotation Round-Robin, Circuit-Breaker persistant et Cascade :
+   * Appel sécurisé via le Proxy Serverless Vercel (/api/gemini) lorsque aucune clé locale n'est présente
+   * ou lorsque toutes les clés locales de l'utilisateur ont échoué.
+   */
+  async _callServerProxy(prompt, systemInstruction, maxTokens, options = {}) {
+    if (Date.now() < this.proxyDisabledUntil && !options.forceProxyCheck) {
+      const skipErr = new Error('PROXY_NOT_CONFIGURED: Proxy serveur temporairement indisponible.');
+      skipErr.code = 'PROXY_NOT_CONFIGURED';
+      throw skipErr;
+    }
+
+    const proxyUrl = this._resolveProxyEndpoint();
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutMs = maxTokens >= 2000 ? 25000 : 12000;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      const response = await fetch(proxyUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Pedia-Client': 'web-or-capacitor'
+        },
+        body: JSON.stringify({
+          prompt,
+          systemInstruction: systemInstruction || '',
+          maxTokens,
+          responseMimeType: options && options.responseMimeType ? options.responseMimeType : undefined,
+          preferredModel: this.lastSuccessfulModel || this.activeModel
+        }),
+        signal: controller ? controller.signal : undefined
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        const code = errData?.error || '';
+        const msg = errData?.message || response.statusText || 'Proxy error';
+        if (response.status === 404 || response.status === 503 || code === 'PROXY_NOT_CONFIGURED') {
+          this.proxyDisabledUntil = Date.now() + 2 * 60 * 1000;
+          const pErr = new Error(`PROXY_NOT_CONFIGURED: ${msg}`);
+          pErr.code = 'PROXY_NOT_CONFIGURED';
+          throw pErr;
+        }
+        throw new Error(`HTTP ${response.status} (${code || 'Proxy'}): ${msg}`);
+      }
+
+      const data = await response.json();
+      if (!data || typeof data.text !== 'string' || !data.text.trim()) {
+        throw new Error('Proxy returned empty text');
+      }
+
+      const rawText = data.text.trim();
+      const modelUsed = data.modelUsed || 'gemini-2.5-flash';
+      this.lastSuccessfulModel = modelUsed;
+      this.lastErrorDiagnostic = '';
+      this.callLogs.push({ model: modelUsed, key: 'Serveur Vercel', success: true, timestamp: Date.now() });
+      if (this.callLogs.length > 100) {
+        this.callLogs.splice(0, this.callLogs.length - 100);
+      }
+
+      return {
+        text: (options && options.skipLatexClean) ? rawText : cleanLatexMath(rawText),
+        modelUsed
+      };
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
+  }
+
+  /**
+   * Test de diagnostic en 1 clic depuis la modale Paramètres :
+   * Purge toutes les quarantaines, teste les clés saisies (ou enregistrées) + le proxy Vercel,
+   * et retourne un rapport détaillé clair.
+   */
+  async testConnection(candidateRawKeys = null) {
+    this.clearQuarantines();
+
+    const keysToTest = (typeof candidateRawKeys === 'string')
+      ? Array.from(new Set(candidateRawKeys.split(/[\n,;]+/).map(k => k.trim()).filter(Boolean)))
+      : [...this.apiKeys];
+
+    const keyReports = [];
+    let firstWorking = null;
+
+    for (let i = 0; i < keysToTest.length; i++) {
+      const key = keysToTest[i];
+      const alias = `Clé #${i + 1} (${key.slice(0, 6)}...)`;
+      const t0 = Date.now();
+      let keyOk = false;
+      let lastErr = '';
+
+      for (const model of this.allowedModels) {
+        try {
+          const res = await this._callModel(model, 'Réponds uniquement : OK', '', 24, key, { skipLatexClean: true });
+          if (res && res.text) {
+            const latencyMs = Date.now() - t0;
+            keyReports.push({ alias, ok: true, model, latencyMs, detail: `Opérationnelle (${model} en ${latencyMs} ms)` });
+            if (!firstWorking) firstWorking = { source: alias, model, latencyMs };
+            keyOk = true;
+            break;
+          }
+        } catch (err) {
+          lastErr = String(err?.message || err);
+          // Si la clé elle-même est morte (401/403), inutile de tester les 3 autres modèles sur cette clé
+          if (lastErr.includes('401') || lastErr.includes('403') || lastErr.includes('API_KEY_INVALID') || lastErr.includes('PERMISSION_DENIED')) {
+            break;
+          }
+        }
+      }
+
+      if (!keyOk) {
+        keyReports.push({
+          alias,
+          ok: false,
+          model: null,
+          latencyMs: Date.now() - t0,
+          detail: summarizeGeminiError(lastErr)
+        });
+      }
+    }
+
+    // Tester également le proxy serveur Vercel si aucune clé locale ne fonctionne
+    let proxyReport = null;
+    if (!firstWorking) {
+      const t0 = Date.now();
+      try {
+        const pRes = await this._callServerProxy('Réponds uniquement : OK', '', 24, {
+          skipLatexClean: true,
+          forceProxyCheck: true
+        });
+        const latencyMs = Date.now() - t0;
+        proxyReport = { ok: true, model: pRes.modelUsed, latencyMs, detail: `Serveur Cloud Vercel actif (${pRes.modelUsed} en ${latencyMs} ms)` };
+        firstWorking = { source: 'Serveur Cloud Vercel', model: pRes.modelUsed, latencyMs };
+      } catch (pErr) {
+        const rawMsg = String(pErr?.message || '');
+        const unconfigured = rawMsg.includes('PROXY_NOT_CONFIGURED');
+        proxyReport = {
+          ok: false,
+          unconfigured,
+          detail: unconfigured
+            ? 'Serveur Cloud Vercel non configuré (variable GEMINI_API_KEYS absente sur Vercel).'
+            : summarizeGeminiError(pErr)
+        };
+      }
+    }
+
+    return {
+      ok: Boolean(firstWorking),
+      firstWorking,
+      testedKeyCount: keysToTest.length,
+      keyReports,
+      proxyReport
+    };
+  }
+
+  /**
+   * Exécution avec Pool Multi-Clés, Rotation Round-Robin, Circuit-Breaker persistant, Cascade & Secours Proxy Vercel :
    * - Alterne équitablement les requêtes sur le pool de clés API pour ne pas saturer les RPM/RPD
-   * - En cas de 429 sur une clé, bascule instantanément sur la clé suivante pour le même modèle
-   * - Quarantaine intelligente mémorisée dans localStorage pour éliminer les latences réseau mortes
-   * - Timeout adaptatif (7s ou 18s)
+   * - En cas de 429 sur une clé, bascule instantanément sur la clé suivante (quarantaine courte 60s)
+   * - En cas de 404, teste les autres clés si disponibles avant de passer au modèle suivant
+   * - Si aucune clé locale n'est configurée (ou si toutes échouent), tente le proxy serveur sécurisé (/api/gemini)
    */
   async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048, options = {}) {
+    const allowProxy = !(options && options.disableServerProxy);
+
     if (!this.hasApiKeys()) {
+      if (allowProxy) {
+        try {
+          return await this._callServerProxy(prompt, systemInstruction, maxTokens, options);
+        } catch (proxyErr) {
+          const proxyMsg = String(proxyErr?.message || '');
+          if (!proxyMsg.includes('PROXY_NOT_CONFIGURED') && proxyErr?.name !== 'TypeError') {
+            this.lastErrorDiagnostic = summarizeGeminiError(proxyErr);
+            throw proxyErr;
+          }
+        }
+      }
       const noKeyErr = new Error('NO_API_KEY_CONFIGURED: Aucune clé API Gemini configurée dans les Paramètres.');
       noKeyErr.code = 'NO_API_KEY_CONFIGURED';
+      this.lastErrorDiagnostic = summarizeGeminiError(noKeyErr);
       throw noKeyErr;
     }
 
@@ -1423,7 +1656,7 @@ class GeminiService {
       let attemptedCount = 0;
       let count429 = 0;
       let count503 = 0;
-      let hit404 = false;
+      let count404 = 0;
       let hitTransientClientError = false;
 
       for (const key of orderedKeys) {
@@ -1439,6 +1672,7 @@ class GeminiService {
           const result = await this._callModel(model, prompt, systemInstruction, maxTokens, key, options);
           if (result && result.text) {
             this.lastSuccessfulModel = model;
+            this.lastErrorDiagnostic = '';
             this.quarantinedModels.delete(model);
             this.quarantinedKeys.delete(key);
             this._saveQuarantines();
@@ -1455,21 +1689,27 @@ class GeminiService {
 
           const is429 = errMsg.includes('429') || errMsg.includes('RESOURCE_EXHAUSTED');
           const isInvalidKey = errMsg.includes('403') || errMsg.includes('401') || errMsg.includes('API_KEY_INVALID') || errMsg.includes('PERMISSION_DENIED');
-          const is404 = errMsg.includes('404') || errMsg.includes('not available to new users') || errMsg.includes('NOT_FOUND');
+          const is404 = errMsg.includes('404') || errMsg.includes('NOT_FOUND');
+          const isProjectRestricted404 = errMsg.includes('not available to new users');
           const is503 = errMsg.includes('503') || errMsg.includes('UNAVAILABLE') || errMsg.includes('high demand');
           const isClientNetOrTimeout = err.name === 'AbortError' || err.name === 'TypeError';
 
           if (isInvalidKey) {
-            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} non autorisée ou API désactivée (403) -> Quarantaine 24h.`);
-            this._quarantineKey(key, 24 * 60 * 60 * 1000);
+            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} refusée (401/403) -> Quarantaine 5 min.`);
+            this._quarantineKey(key, 5 * 60 * 1000);
             continue;
           } else if (is429) {
             count429++;
-            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} quota épuisé (429) sur ${model} -> Quarantaine clé 15 min & bascule clé suivante.`);
-            this._quarantineKey(key, 15 * 60 * 1000);
+            console.warn(`[Gemini Multi-Key] Clé ${keyAlias} quota épuisé (429) sur ${model} -> Quarantaine clé 60s & bascule clé suivante.`);
+            this._quarantineKey(key, 60 * 1000);
+            continue;
+          } else if (isProjectRestricted404) {
+            // Restriction spécifique à l'ancienneté du projet Google Cloud de cette clé : tester les autres clés !
+            count404++;
+            console.warn(`[Gemini Multi-Key] Modèle ${model} restreint pour ${keyAlias} -> Essai clé suivante.`);
             continue;
           } else if (is404) {
-            hit404 = true;
+            count404 = attemptedCount;
             console.warn(`[Gemini Multi-Key] Modèle ${model} indisponible (404) -> Bascule immédiate au modèle suivant.`);
             break;
           } else if (is503) {
@@ -1488,15 +1728,26 @@ class GeminiService {
       }
 
       if (attemptedCount > 0 && !hitTransientClientError) {
-        if (hit404) {
-          this._quarantineModel(model, 15 * 60 * 1000);
+        if (count404 === attemptedCount && count404 > 0) {
+          this._quarantineModel(model, 5 * 60 * 1000);
         } else if (count429 === attemptedCount || count503 === attemptedCount) {
           this._quarantineModel(model, 60 * 1000);
         }
       }
     }
 
-    throw new Error(`All Gemini Flash models and keys failed: ${JSON.stringify(errors)}`);
+    // Secours ultime : si toutes les clés locales de l'utilisateur ont échoué (ex. projet suspendu 401), tenter le proxy serveur Vercel
+    if (allowProxy) {
+      try {
+        return await this._callServerProxy(prompt, systemInstruction, maxTokens, options);
+      } catch (_) {}
+    }
+
+    const combinedErr = new Error(`All Gemini Flash models and keys failed: ${JSON.stringify(errors)}`);
+    this.lastErrorDiagnostic = errors.length > 0
+      ? summarizeGeminiError(errors[0].error)
+      : 'Toutes les clés API Gemini sont en quarantaine temporaire. Ouvrez Paramètres > Tester la connexion IA pour réinitialiser.';
+    throw combinedErr;
   }
 
   async _callModel(model, prompt, systemInstruction, maxTokens, apiKey, options = {}) {
@@ -1527,7 +1778,9 @@ class GeminiService {
     }
 
     // Optimisation de latence : désactiver le budget de pensée cachée pour les modèles compatibles
-    if (model.includes('gemini-3-flash-preview') || model.includes('gemini-2.5-flash')) {
+    const allowThinkingDisable = !(options && options.skipThinkingConfig);
+    const supportsThinkingToggle = model.includes('gemini-3-flash-preview') || model.includes('gemini-2.5-flash');
+    if (allowThinkingDisable && supportsThinkingToggle) {
       generationConfig.thinkingConfig = { thinkingBudget: 0 };
     }
 
@@ -1543,8 +1796,8 @@ class GeminiService {
     }
 
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    // Timeout adaptatif : 7s pour requêtes courtes (CROQ/Tuteur), 18s pour notes cliniques exhaustives (2500 tokens)
-    const timeoutMs = maxTokens >= 2000 ? 18000 : 7000;
+    // Timeout adaptatif : 12s pour requêtes courtes (CROQ/Tuteur/Traduction), 24s pour notes cliniques exhaustives (2500 tokens)
+    const timeoutMs = maxTokens >= 2000 ? 24000 : 12000;
     const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
     try {
@@ -1560,7 +1813,19 @@ class GeminiService {
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(`HTTP ${response.status}: ${errData.error?.message || response.statusText}`);
+        const errMessage = errData.error?.message || response.statusText;
+        if (
+          response.status === 400 &&
+          allowThinkingDisable &&
+          supportsThinkingToggle &&
+          /thinking/i.test(String(errMessage || ''))
+        ) {
+          return this._callModel(model, prompt, systemInstruction, maxTokens, keyToUse, {
+            ...options,
+            skipThinkingConfig: true
+          });
+        }
+        throw new Error(`HTTP ${response.status}: ${errMessage}`);
       }
 
       const data = await response.json();
@@ -1785,11 +2050,13 @@ Rédige l'explication clinique complète et approfondie sans aucune coupure. ${c
       };
     } catch (err) {
       console.warn("Reasoning note generation failed, fallback to structured official explanation:", err);
+      const diag = this.lastErrorDiagnostic || summarizeGeminiError(err);
       const chosenStr = isCroq ? studentCroq : (selectedLetters.join(", ") || "Aucune");
       const expStr = question.explanation ? question.explanation.trim() : `Se référer aux critères diagnostiques officiels de ${moduleName.toLowerCase()}.`;
       const corrStr = correctLetters || question.croq_answer || "Réponse officielle";
 
-      let localNote = `### 1. 🎯 PIÈGE CLINIQUE & ANALYSE DE L'ERREUR :\n`;
+      let localNote = `> ⚠️ **Diagnostic IA :** ${diag}\n\n`;
+      localNote += `### 1. 🎯 PIÈGE CLINIQUE & ANALYSE DE L'ERREUR :\n`;
       localNote += `* **Votre sélection :** ${chosenStr}\n`;
       localNote += `* **Réponse attendue :** ${corrStr}\n`;
       localNote += `* **Analyse & Piège :** ${expStr}\n\n`;
@@ -1817,7 +2084,9 @@ Rédige l'explication clinique complète et approfondie sans aucune coupure. ${c
 
       return {
         note: cleanLatexMath(localNote),
-        modelUsed: "Synthèse Clinique Locale (Hors-Ligne)"
+        modelUsed: "Synthèse Clinique Locale (Hors-Ligne)",
+        isFallback: true,
+        diagnostic: diag
       };
     }
   }
@@ -1888,7 +2157,9 @@ Rédige la note de synthèse clinique complète consolidée.`;
       };
     } catch (err) {
       console.warn("Clinical case synthesis note generation failed, fallback to local summary:", err);
-      let localNote = `### 1. 🎯 SYNTHÈSE DU CAS CLINIQUE & ERREURS COMMISES :\n`;
+      const diag = this.lastErrorDiagnostic || summarizeGeminiError(err);
+      let localNote = `> ⚠️ **Diagnostic IA :** ${diag}\n\n`;
+      localNote += `### 1. 🎯 SYNTHÈSE DU CAS CLINIQUE & ERREURS COMMISES :\n`;
       localNote += `* **Cas Clinique :** ${clinicalCaseText.slice(0, 220)}...\n`;
       localNote += `* **Bilan global :** ${failedQuestions.length} erreur(s) sur ${subQuestions.length} sous-questions.\n\n`;
 
@@ -1911,7 +2182,9 @@ Rédige la note de synthèse clinique complète consolidée.`;
 
       return {
         note: cleanLatexMath(localNote),
-        modelUsed: "Synthèse Clinique Locale (Hors-Ligne)"
+        modelUsed: "Synthèse Clinique Locale (Hors-Ligne)",
+        isFallback: true,
+        diagnostic: diag
       };
     }
   }
@@ -1983,10 +2256,13 @@ Consignes strictes (style sec et direct) :
       };
     } catch (err) {
       console.warn("askAboutQuestion failed:", err);
+      const diag = this.lastErrorDiagnostic || summarizeGeminiError(err);
       const corrStr = correctLetters || question.croq_answer || "Réponse officielle";
       return {
-        text: cleanLatexMath(`⚠️ **Mode Hors-Ligne (Quota ou Réseau)** : Le Tuteur Flash est momentanément indisponible.\n\n*Rappel de la base pour ce QCM :*\n- **Bonne réponse :** **${corrStr}**\n- **Explication :** ${question.explanation || 'Consultez le cours de référence.'}`),
-        modelUsed: "Secours Local Hors-Ligne"
+        text: cleanLatexMath(`⚠️ **Connexion IA impossible** : ${diag}\n\n*Rappel hors-ligne de la base pour ce QCM :*\n- **Bonne réponse :** **${corrStr}**\n- **Explication :** ${question.explanation || 'Consultez le cours de référence.'}`),
+        modelUsed: "Secours Local Hors-Ligne",
+        isFallback: true,
+        diagnostic: diag
       };
     }
   }
@@ -7005,7 +7281,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.3';
+const CURRENT_APP_VERSION = '1.8.4';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -9228,10 +9504,7 @@ async function runGeminiTranslationFallback() {
   } catch (err) {
     if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen) return;
     translatorState.status = 'error';
-    const msg = String(err && err.message || '');
-    translatorState.errorMessage = msg.includes('NO_API_KEY_CONFIGURED')
-      ? 'Aucune clé API Gemini configurée (ajoutez-en une dans Paramètres).'
-      : (msg || 'Échec de la traduction Gemini.');
+    translatorState.errorMessage = summarizeGeminiError(err);
     renderPopover();
   }
 }
@@ -9261,7 +9534,7 @@ async function runGeminiMedicalExplanation() {
   } catch (err) {
     if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen) return;
     translatorState.aiStatus = 'error';
-    translatorState.aiErrorMessage = String(err && err.message || 'Erreur lors de l’explication IA.');
+    translatorState.aiErrorMessage = summarizeGeminiError(err);
     renderPopover();
   }
 }
@@ -10811,6 +11084,12 @@ function openSettingsModal(options = {}) {
   const toggleMaskBtn = document.getElementById('btn-toggle-gemini-key-mask');
   if (toggleMaskBtn) {
     toggleMaskBtn.innerHTML = '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>';
+  }
+
+  const testResultBox = document.getElementById('settings-gemini-test-result');
+  if (testResultBox) {
+    testResultBox.style.display = 'none';
+    testResultBox.innerHTML = '';
   }
 
   const examDateInput = document.getElementById('settings-exam-date');
@@ -14272,10 +14551,6 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
   const regenBtn = document.getElementById('btn-arena-ai-regenerate');
   if (!box || !textEl) return;
 
-  if (!geminiService.hasApiKeys()) {
-    showAppToast('💡 Mode hors-ligne : ajoutez une clé API Google Gemini dans Paramètres pour générer via IA.', { type: 'warning' });
-  }
-
   if (regenBtn) regenBtn.style.display = 'none';
   box.style.display = 'flex';
   textEl.innerHTML = `
@@ -14297,7 +14572,20 @@ window.requestArenaAiExplanation = async function(_forceRegen = false) {
       ''
     );
 
-    saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, effQ);
+    if (reasoningObj.isFallback && reasoningObj.diagnostic) {
+      showAppToast(`⚠️ ${reasoningObj.diagnostic}`, {
+        type: 'warning',
+        durationMs: 6500,
+        actionLabel: 'Paramètres IA',
+        onAction: () => {
+          if (typeof window !== 'undefined') {
+            (window.openSettingsModal || window.openSettingsFromAi)?.();
+          }
+        }
+      });
+    } else {
+      saveAiExplanationForQuestion(targetUid, reasoningObj.note, reasoningObj.modelUsed, effQ);
+    }
 
     const currentEffQ = getEffectiveArenaQuestion();
     if (currentEffQ && currentEffQ.uid === targetUid) {
@@ -15800,16 +16088,6 @@ async function executeSendMessage(userText) {
   listEl.appendChild(userBubble);
   listEl.scrollTop = listEl.scrollHeight;
 
-  if (!geminiService.hasApiKeys()) {
-    const noticeBubble = document.createElement('div');
-    noticeBubble.className = 'chat-bubble bubble-ai';
-    noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
-    listEl.appendChild(noticeBubble);
-    listEl.scrollTop = listEl.scrollHeight;
-    refreshLucide(noticeBubble);
-    return;
-  }
-
   const loadingBubble = document.createElement('div');
   loadingBubble.className = 'chat-bubble bubble-ai is-loading';
   loadingBubble.id = 'chatbox-loading-indicator';
@@ -15829,6 +16107,21 @@ async function executeSendMessage(userText) {
     const historyForAi = appState.arenaChatHistory.slice(0, -1);
     const clinicalContext = buildClinicalCaseContext(effQ);
     const response = await geminiService.askAboutQuestion(effQ, historyForAi, userText, clinicalContext);
+
+    if (response.isFallback && !geminiService.hasApiKeys() && String(response.diagnostic || '').includes('Aucune clé API')) {
+      const currentEffQ = getActiveChatQuestion();
+      if (currentEffQ && currentEffQ.uid === targetUid) {
+        const existingLoader = document.getElementById('chatbox-loading-indicator');
+        if (existingLoader) existingLoader.remove();
+        const noticeBubble = document.createElement('div');
+        noticeBubble.className = 'chat-bubble bubble-ai';
+        noticeBubble.innerHTML = buildMissingKeyChatHtml(effQ);
+        listEl.appendChild(noticeBubble);
+        listEl.scrollTop = listEl.scrollHeight;
+        refreshLucide(noticeBubble);
+      }
+      return;
+    }
 
     if (targetUid) {
       if (!appState.questionChatHistories[targetUid]) appState.questionChatHistories[targetUid] = [];
@@ -16419,20 +16712,8 @@ window.loadMoreNotebookNotes = function() {
 async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
   if (!uid) return;
 
-  if (!geminiService || !geminiService.hasApiKeys()) {
-    showAppToast(
-      'Ajoutez une clé API Google Gemini dans les Paramètres pour générer une analyse IA approfondie.',
-      {
-        type: 'warning',
-        durationMs: 6000,
-        actionLabel: 'Ouvrir Paramètres',
-        onAction: () => {
-          if (typeof window !== 'undefined') {
-            (window.openSettingsModal || window.openSettingsFromAi)?.();
-          }
-        }
-      }
-    );
+  if (!geminiService) {
+    showAppToast('Service IA indisponible.', 'error');
     return;
   }
 
@@ -16462,6 +16743,23 @@ async function notebookRunAiAnalysis(uid, noteId, triggerBtn) {
       isCroq,
       studentCroq
     );
+
+    if (reasoningObj.isFallback && reasoningObj.diagnostic) {
+      showAppToast(
+        `⚠️ ${reasoningObj.diagnostic}`,
+        {
+          type: 'warning',
+          durationMs: 6500,
+          actionLabel: 'Ouvrir Paramètres',
+          onAction: () => {
+            if (typeof window !== 'undefined') {
+              (window.openSettingsModal || window.openSettingsFromAi)?.();
+            }
+          }
+        }
+      );
+      return;
+    }
 
     const correctLetters = isCroq
       ? []
@@ -22996,6 +23294,60 @@ function setupEventListeners() {
         ? '<i data-lucide="eye" style="width:13px;height:13px;"></i> <span>Afficher les clés</span>'
         : '<i data-lucide="eye-off" style="width:13px;height:13px;"></i> <span>Masquer les clés</span>';
       refreshLucide(toggleMaskBtn);
+    };
+  }
+
+  const testGeminiBtn = document.getElementById('btn-test-gemini-connection');
+  const testResultBox = document.getElementById('settings-gemini-test-result');
+  if (testGeminiBtn) {
+    testGeminiBtn.onclick = async () => {
+      const candidateRaw = geminiKeyInput ? geminiKeyInput.value.trim() : '';
+      testGeminiBtn.disabled = true;
+      testGeminiBtn.innerHTML = '<i data-lucide="loader" class="spin" style="width:13px;height:13px;"></i> <span>Test en cours...</span>';
+      refreshLucide(testGeminiBtn);
+
+      if (testResultBox) {
+        testResultBox.style.display = 'block';
+        testResultBox.style.borderColor = 'rgba(0,212,255,0.35)';
+        testResultBox.style.color = 'var(--text-main)';
+        testResultBox.textContent = 'Purge des quarantaines et vérification en direct auprès de Google Gemini...';
+      }
+
+      try {
+        const report = await geminiService.testConnection(candidateRaw);
+        if (testResultBox) {
+          const lines = [];
+          if (report.ok && report.firstWorking) {
+            testResultBox.style.borderColor = 'rgba(16,185,129,0.45)';
+            lines.push(`<div style="color:var(--emerald);font-weight:700;margin-bottom:4px;">✅ Connexion IA opérationnelle — ${escapeHtml(report.firstWorking.source)} (${escapeHtml(report.firstWorking.model)}, ${report.firstWorking.latencyMs} ms)</div>`);
+          } else {
+            testResultBox.style.borderColor = 'rgba(244,63,94,0.45)';
+            lines.push('<div style="color:var(--rose);font-weight:700;margin-bottom:4px;">❌ Aucune clé ou connexion IA active n’a répondu</div>');
+          }
+
+          for (const kr of (report.keyReports || [])) {
+            const icon = kr.ok ? '🟢' : '🔴';
+            lines.push(`<div>${icon} <strong>${escapeHtml(kr.alias)}</strong> : ${escapeHtml(kr.detail)}</div>`);
+          }
+          if (report.proxyReport) {
+            const pIcon = report.proxyReport.ok ? '🟢' : (report.proxyReport.unconfigured ? '⚪' : '🔴');
+            lines.push(`<div>${pIcon} <strong>Cloud Vercel</strong> : ${escapeHtml(report.proxyReport.detail)}</div>`);
+          }
+          if (report.ok && candidateRaw) {
+            lines.push('<div style="margin-top:4px;color:var(--text-dim);">💡 Pensez à cliquer sur <strong>Enregistrer</strong> en bas pour sauvegarder vos clés.</div>');
+          }
+          testResultBox.innerHTML = lines.join('');
+        }
+      } catch (err) {
+        if (testResultBox) {
+          testResultBox.style.borderColor = 'rgba(244,63,94,0.45)';
+          testResultBox.innerHTML = `<div style="color:var(--rose);font-weight:700;">❌ Échec du test : ${escapeHtml(String(err?.message || err))}</div>`;
+        }
+      } finally {
+        testGeminiBtn.disabled = false;
+        testGeminiBtn.innerHTML = '<i data-lucide="activity" style="width:13px;height:13px;"></i> <span>Tester la connexion IA</span>';
+        refreshLucide(testGeminiBtn);
+      }
     };
   }
 

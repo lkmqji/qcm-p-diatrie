@@ -9,7 +9,7 @@ import {
   setHighlightTranslateLang,
   translateWithGoogle
 } from '../services/translateService.js';
-import { geminiService } from '../services/gemini.js';
+import { geminiService, summarizeGeminiError } from '../services/gemini.js';
 import { appState, getEffectiveArenaQuestion, getActiveChatQuestion } from '../state/appState.js';
 import { escapeHtml, parseMarkdownInline } from './formatters.js';
 import { refreshLucide } from './uiDialogs.js';
@@ -558,10 +558,7 @@ async function runGeminiTranslationFallback() {
   } catch (err) {
     if (reqSeq !== selTransTranslateReqSeq || !translatorState.isOpen) return;
     translatorState.status = 'error';
-    const msg = String(err && err.message || '');
-    translatorState.errorMessage = msg.includes('NO_API_KEY_CONFIGURED')
-      ? 'Aucune clé API Gemini configurée (ajoutez-en une dans Paramètres).'
-      : (msg || 'Échec de la traduction Gemini.');
+    translatorState.errorMessage = summarizeGeminiError(err);
     renderPopover();
   }
 }
@@ -591,7 +588,7 @@ async function runGeminiMedicalExplanation() {
   } catch (err) {
     if (aiSeq !== selTransAiReqSeq || !translatorState.isOpen) return;
     translatorState.aiStatus = 'error';
-    translatorState.aiErrorMessage = String(err && err.message || 'Erreur lors de l’explication IA.');
+    translatorState.aiErrorMessage = summarizeGeminiError(err);
     renderPopover();
   }
 }
