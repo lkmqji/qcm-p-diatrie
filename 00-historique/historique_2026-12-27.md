@@ -39,3 +39,13 @@
 - **Version** : `v1.9.1` (`versionCode 58`).
 - **Contenu de la release** : Correctifs complets issus de la recette E2E (toasts non-bloquants haut-droite, CSP `worker-src` + `useWorker: false` confetti, `agentation.bundle.js` conditionnel local/opt-in, fallback clichés médicaux, décodage entités HTML `&lt;` et Markdown Règle d'Or CROQ, rendu paresseux & a11y du Carnet, CTA Dashboard & accords singulier/pluriel, Cas Cliniques Déroulant `.is-active-step` & marge FAB, recherche `#modal-chapters` pleine largeur sur mobile `390 px`, raccourcis `1–5` AZERTY, pilule flottante Mode Zen, KPI/Heatmap Statistiques, Concours Blanc Express `5/10 Q`).
 - **Déploiements** : Push sur `origin main` (déploiement automatique Vercel) et tag `v1.9.1` (déclenchement GitHub Actions Release Android `PediaDrill.apk`).
+
+## 2026-12-27 21:55 — Restauration d'Agentation partout (`build-bundle.cjs`)
+- **Restauration** : suppression du chargement conditionnel (`localhost`/`127.0.0.1` ou `?agentation=1`) introduit en `v1.9.1` dans `build-bundle.cjs`.
+- **Comportement actuel** : `<script src="agentation.bundle.js"></script>` est à nouveau injecté de manière inconditionnelle dans `index.html` et `dist/index.html` (local, production Vercel et APK Android).
+- **Synchronisation** : reconstruction du bundle via `node build-bundle.cjs` et mise à jour de `MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
+
+## 2026-12-27 21:58 — Release v1.9.2 (`versionCode 59`) — Déploiement Vercel & Release Android
+- **Version** : `v1.9.2` (`versionCode 59`).
+- **Contenu de la release** : Restauration du chargement inconditionnel d'`agentation.bundle.js` dans `build-bundle.cjs`, `index.html` et `dist/index.html` (actif partout : local, production Vercel et APK Android).
+- **Déploiements** : Push sur `origin main` (déploiement automatique Vercel) et tag `v1.9.2` (déclenchement GitHub Actions Release Android `PediaDrill.apk`).

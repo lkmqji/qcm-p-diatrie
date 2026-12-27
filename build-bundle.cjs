@@ -114,7 +114,7 @@ const psyQuestionsJs = readDataScript('psy_questions.js', false);
 const gynecoChaptersJs = readDataScript('gyneco_chapters.js', false);
 const gynecoQuestionsJs = readDataScript('gyneco_questions.js', false);
 
-const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar (Local/Opt-in only to avoid prod CSP errors) -->\n  <script>(function(){try{if(/^(localhost|127\\.0\\.0\\.1)$/i.test(window.location.hostname)||/[?&]agentation=1\\b/.test(window.location.search)){var s=document.createElement('script');s.src='agentation.bundle.js';document.body.appendChild(s);}}catch(_){}})();</script>`;
+const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar -->\n  <script src="agentation.bundle.js"></script>`;
 
 const baseTemplateHtml = templateHtml.replace(/<\/body>[\s\S]*?<\/html>\s*$/i, '');
 
