@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.9.2)
+// PédiaDrill Unified Client Bundle (v1.9.3)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -7145,7 +7145,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.9.2';
+const CURRENT_APP_VERSION = '1.9.3';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -17273,6 +17273,7 @@ function bindChaptersModalControls() {
   const clearBtn = document.getElementById('btn-clear-chapters-search');
   const presetUnfinishedBtn = document.getElementById('btn-chapters-preset-unfinished');
   const presetMistakesBtn = document.getElementById('btn-chapters-preset-mistakes');
+  const presetStudiedBtn = document.getElementById('btn-chapters-preset-studied');
 
   const syncChaptersClearBtn = () => {
     if (clearBtn && searchInput) {
@@ -17334,6 +17335,27 @@ function bindChaptersModalControls() {
       );
     });
   }
+
+  if (presetStudiedBtn) {
+    presetStudiedBtn.addEventListener('click', () => {
+      const items = document.querySelectorAll('.chapter-select-item');
+      let count = 0;
+      items.forEach(item => {
+        const shouldSelect = item.dataset.hasChrono === '1';
+        const cb = item.querySelector?.('input');
+        if (cb) cb.checked = shouldSelect;
+        item.classList.toggle('checked', shouldSelect);
+        if (shouldSelect) count++;
+      });
+      syncToggleAllChaptersBtnLabel();
+      showAppToast(
+        count > 0
+          ? `${count} cours fait${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''}.`
+          : 'Aucun cours avec chrono enregistré dans ce module.',
+        count > 0 ? 'info' : 'warning'
+      );
+    });
+  }
 }
 
 function closeChaptersModal() {
@@ -17365,6 +17387,17 @@ function openChaptersModal() {
 
   const selectedSet = new Set(queueEngine.selectedChapterIds);
   const progressMap = computeChapterProgressMap();
+  const activeModId = getActiveModuleId();
+  const lessonSummaries = (lessonTracker && typeof lessonTracker.getLessonSummaries === 'function')
+    ? lessonTracker.getLessonSummaries(activeModId)
+    : [];
+  const studiedChapterIds = new Set();
+  const studiedLessonTitles = new Set();
+  lessonSummaries.forEach(s => {
+    if (!s || (s.totalDurationSeconds || 0) <= 0) return;
+    if (s.chapterId) studiedChapterIds.add(s.chapterId);
+    if (s.lessonName) studiedLessonTitles.add(s.lessonName.trim().toLowerCase());
+  });
 
   const useFragment = typeof document !== 'undefined' &&
     typeof document.createDocumentFragment === 'function' &&
@@ -17384,6 +17417,9 @@ function openChaptersModal() {
     item.dataset.chapId = chap.id;
     item.dataset.unfinished = masteredQ < totalQ ? '1' : '0';
     item.dataset.hasMistakes = mistakesQ > 0 ? '1' : '0';
+    const normalizedTitle = (chap.title || '').trim().toLowerCase();
+    const hasChrono = studiedChapterIds.has(chap.id) || (normalizedTitle && studiedLessonTitles.has(normalizedTitle));
+    item.dataset.hasChrono = hasChrono ? '1' : '0';
 
     const mistakePill = mistakesQ > 0
       ? `<span class="chapter-count-badge" style="background:rgba(239,68,68,0.16);color:var(--rose);border-color:rgba(239,68,68,0.35);font-size:0.68rem;padding:1px 6px;">${mistakesQ} faute${mistakesQ > 1 ? 's' : ''}</span>`

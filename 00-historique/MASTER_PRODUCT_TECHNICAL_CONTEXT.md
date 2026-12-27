@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
 *Dernière mise à jour : 2026-12-27 14:35:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.2 / versionCode 59).*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.3 / versionCode 60).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 59, versionName 1.9.2)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 60, versionName 1.9.3)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -53,7 +53,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.2) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.3) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.9.2, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.9.3, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -225,7 +225,7 @@ qcm-p-diatrie/
 - Correction de la détection CROQ (`Boolean(primary.isCroq || fullQ?.is_croq)` au lieu de la longueur du texte).
 - Filtres combinés : recherche instantanée (lecture live de la valeur dans le debounce + bouton d'effacement `#btn-clear-notebook-search`), chapitre (`#notebook-chapter-filter`), **statut (`#notebook-status-filter` : `all|unmastered|mastered|no-ai|flagged`)**, tri multi-critères (`date|mistakes|chapter|score`) et mode d'affichage (*Par cours* / *Liste continue*), avec pagination progressive par 30 fiches et batching `DocumentFragment`.
 - Actions 100 % déléguées par fiche et par cours : *Driller cette question* (lève un éventuel snooze et propose de réouvrir si déjà maîtrisée), *Driller ce cours*, *Analyser / Régénérer IA* (avec redirection toast vers Paramètres si aucune clé n'est configurée), *Supprimer la fiche* (confirmation dangereuse + enregistrement dans `dismissedNoteUids`), et édition inline de la **Perle clinique personnelle**.
-- **Sélecteur de Chapitres (`#modal-chapters`)** : ouvert via `openModal`/`closeModal`, calcul $O(N)$ du ratio de maîtrise, mini-barre de progression (`.chapter-progress-track`/`.chapter-progress-fill`) et pastille de fautes par cours, effacement rapide `#btn-clear-chapters-search`, et présélections rapides *Non finis* (`#btn-chapters-preset-unfinished`) et *Avec fautes* (`#btn-chapters-preset-mistakes`). Sur desktop et **mobile portrait** : `#modal-chapters .modal-content` en `overflow: hidden` avec sections fixes (`flex-shrink: 0`) et `#chapters-checkboxes-container` (`.chapters-list`) en `flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;` (`max-height: none` en portrait) ; chaque `.chapter-select-item` a `flex-shrink: 0` et un layout `align-items: flex-start` avec césure propre (`.chapter-item-title`) sur portrait, sans double scroll ni compression verticale.
+- **Sélecteur de Chapitres (`#modal-chapters`)** : ouvert via `openModal`/`closeModal`, calcul $O(N)$ du ratio de maîtrise, mini-barre de progression (`.chapter-progress-track`/`.chapter-progress-fill`) et pastille de fautes par cours, effacement rapide `#btn-clear-chapters-search`, et présélections rapides *Non terminés* (`#btn-chapters-preset-unfinished`), *Avec fautes* (`#btn-chapters-preset-mistakes`) et *Cours faits* (`#btn-chapters-preset-studied`, sélectionnant uniquement les chapitres ayant au moins une session enregistrée `totalDurationSeconds > 0` dans `lessonTracker.getLessonSummaries(getActiveModuleId())` via `chapterId` ou `lessonName` normalisé, avec resynchronisation de `Tout cocher` / `Tout décocher` et toast de confirmation). Sur desktop et **mobile portrait** : `#modal-chapters .modal-content` en `overflow: hidden` avec sections fixes (`flex-shrink: 0`) et `#chapters-checkboxes-container` (`.chapters-list`) en `flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;` (`max-height: none` en portrait) ; chaque `.chapter-select-item` a `flex-shrink: 0` et un layout `align-items: flex-start` avec césure propre (`.chapter-item-title`) sur portrait, sans double scroll ni compression verticale.
 - **Extraction JSON Personnalisée (`#btn-open-notebook-export`, `#modal-notebook-export`, `src/services/notebookExport.js`)** : bouton dans `.notebook-top-bar` ouvrant une modale accessible permettant de sélectionner plusieurs modules, plusieurs cours (clés `moduleId::chapterTitle` avec recherche rapide), statuts (`all|unmastered|mastered|no-ai|flagged`) et types (`qcm|croq|clinical_case`), avec compteur en temps réel et téléchargement direct d'un fichier JSON structuré (`pediadrill.notebook.export.v1`).
 
 ### 3.7. Statistiques QCM Actionnables (`src/views/statsView.js` & `src/services/studyTracker.js`)
@@ -303,7 +303,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.9.2` (`versionCode 59`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.9.3` (`versionCode 60`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -312,7 +312,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.2'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.3'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
   - `firestore.rules` : isolation strictement versionnée (`request.auth != null && request.auth.uid == userId` sur `users/{userId}/**`).
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :

@@ -49,3 +49,13 @@
 - **Version** : `v1.9.2` (`versionCode 59`).
 - **Contenu de la release** : Restauration du chargement inconditionnel d'`agentation.bundle.js` dans `build-bundle.cjs`, `index.html` et `dist/index.html` (actif partout : local, production Vercel et APK Android).
 - **Déploiements** : Push sur `origin main` (déploiement automatique Vercel) et tag `v1.9.2` (déclenchement GitHub Actions Release Android `PediaDrill.apk`).
+
+## 2026-12-27 22:12 — Modale chapitres : ajout du preset « Cours faits » (cours avec chrono enregistré)
+- **Interface (`template.html`)** : Ajout du bouton `#btn-chapters-preset-studied` (`check-circle` + **Cours faits**) dans `#modal-chapters .chapters-presets-row`, à côté de *Non terminés* et *Avec fautes*.
+- **Logique (`src/views/notebookView.js`)** : Import de `lessonTracker`, calcul par chapitre de `data-has-chrono` à partir des sessions enregistrées (`lessonTracker.getLessonSummaries(getActiveModuleId())`, `totalDurationSeconds > 0`, matching par `chapterId` ou `lessonName` normalisé, sans inclure le chrono actif non sauvegardé). Le clic remplace la sélection actuelle, resynchronise `Tout cocher` / `Tout décocher` (`syncToggleAllChaptersBtnLabel()`) et affiche un toast de confirmation.
+- **Compilation & vérification** : `node build-bundle.cjs` réussi (`src/app.bundle.js`, `index.html`, `dist/index.html`) et vérifications `node -c` validées (`src/app.js`, `src/app.bundle.js`, `src/views/notebookView.js`).
+
+## 2026-12-27 22:14 — Release v1.9.3 (`versionCode 60`) — Déploiement Vercel & Release Android
+- **Version** : `v1.9.3` (`versionCode 60`).
+- **Contenu de la release** : Ajout du bouton preset **Cours faits** (`#btn-chapters-preset-studied`, icône `check-circle`) dans `#modal-chapters .chapters-presets-row` permettant de sélectionner en un clic tous les cours ayant un chrono (session enregistrée dans `lessonTracker` pour le module actif), avec resynchronisation de `Tout cocher` / `Tout décocher` et toast de confirmation.
+- **Déploiements** : Push sur `origin main` (déploiement automatique Vercel) et tag `v1.9.3` (déclenchement GitHub Actions Release Android `PediaDrill.apk`).
