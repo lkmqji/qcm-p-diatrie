@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-26 19:41:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.0 / versionCode 57).*
+*Dernière mise à jour : 2026-12-27 14:35:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.1 / versionCode 58).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 57, versionName 1.9.0)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 58, versionName 1.9.1)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -53,7 +53,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.0) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.1) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.9.0, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.9.1, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -276,8 +276,9 @@ qcm-p-diatrie/
   - Viewport respectueux de l'accessibilité (`viewport-fit=cover`, sans `user-scalable=no` ni `maximum-scale=1`).
   - Pile de modales `openModal`/`closeModal` avec `role="dialog" aria-modal="true"`, piège de focus, restauration du focus à la fermeture, et `body.modal-open` masquant le bouton flottant IA (`z-index` modales `1000`–`10500` > FAB `400`).
   - Confirmations destructives (`isDanger: true`) focalisées par défaut sur « Annuler » avec blocage de `Entrée`.
-  - Prise en charge de `@media (prefers-reduced-motion: reduce)` dans CSS et dans `triggerMasteryConfetti()`.
-  - Toasts empilables (`#pedia-toast-stack`, max 3 visibles) avec `role="alert"` / `role="status"`.
+  - Prise en charge de `@media (prefers-reduced-motion: reduce)` dans CSS et dans `triggerMasteryConfetti()` (avec `useWorker: false` + `worker-src 'self' blob:` CSP).
+  - Toasts empilables (`#pedia-toast-stack`, max 3 visibles, positionnés en haut à droite sur Desktop et haut-centre sur Mobile, `pointer-events: none` sur le conteneur et les toasts informatifs pour ne jamais masquer les boutons de modales) avec `role="alert"` / `role="status"`.
+  - Pilule flottante `#btn-exit-zen-floating` permettant de quitter le mode Zen à la souris/tactile, et fallback `.medical-media-fallback` en capture `error` (sans `onerror` inline) pour les clichés indisponibles.
 - **Ergonomie Mobile Portrait (`390×844` vérifié à `0 px` de débordement horizontal)** :
   - Cibles tactiles relevées à `40–44 px` minimum sur `@media (pointer: coarse), (max-width: 768px)` (`.btn-google-header`, `.user-profile-badge`, `.btn-option-eliminate`, `.dash-mod-pill`, `.btn-snooze-question`, `.btn-start-clinical-case`, `.clinical-uncleaned-badge`, `.btn-toggle-clinical-accordion`), `flex-wrap: wrap` sur l'en-tête, `touch-action: manipulation`, et modales bottom-sheet (`max-height: 90dvh`).
 
@@ -302,7 +303,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.9.0` (`versionCode 57`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.9.1` (`versionCode 58`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -311,7 +312,7 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.0'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.1'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
   - `vercel.json` : `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
   - `firestore.rules` : isolation strictement versionnée (`request.auth != null && request.auth.uid == userId` sur `users/{userId}/**`).
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
@@ -324,7 +325,7 @@ qcm-p-diatrie/
 
 - **Assemblage (`build-bundle.cjs` & `build.cjs`)** :
   - Assemble les **23 modules ES** en une IIFE autonome `src/app.bundle.js`, synchronise `src/style.css` dans `template.html` (via remplaçant fonctionnel sûr), génère `index.html` et `dist/index.html` (strictement **1 seul `</html>`**), copie les 4 icônes PNG et les vendors locaux (`lucide.min.js` + `confetti.browser.min.js` compacté à 18.7 Ko), et synchronise `CACHE_NAME` dans `sw.js`.
-  - **`agentation.bundle.js` actif partout** : injecté systématiquement dans `index.html` et `dist/index.html`, copié dans `dist/agentation.bundle.js` et pré-caché dans `sw.js` pour tous les builds (`npm run build`).
+  - **`agentation.bundle.js` conditionnel** : toujours généré/pré-caché (`dist/agentation.bundle.js`, `sw.js`), chargé automatiquement en local (`localhost`/`127.0.0.1`) ou sur opt-in (`?agentation=1`) afin d'éviter les erreurs console CSP `localhost:4747` en production Vercel.
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :

@@ -676,7 +676,10 @@ export function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
   const activeMode = queueEngine.activeDrillMode || 'all';
   const totalChaps = Array.isArray(appState.allChapters) ? appState.allChapters.length : 0;
   const isFilteredChaps = m.selectedChaptersCount > 0 && m.selectedChaptersCount < totalChaps;
-  const qCount = Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0);
+  const hasModeCount = activeMode !== 'all' && activeMode !== 'custom' && modeCounts && typeof modeCounts[activeMode] === 'number';
+  const qCount = hasModeCount
+    ? modeCounts[activeMode]
+    : (Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0));
   const formattedCount = formatNumber(qCount);
 
   if (qCount === 0) {
@@ -712,7 +715,7 @@ export function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
       break;
     default:
       labelSpan.textContent = isFilteredChaps
-        ? `Driller ${m.selectedChaptersCount} cours sélectionnés (${formattedCount} Q)`
+        ? `Driller ${m.selectedChaptersCount} cours sélectionné${m.selectedChaptersCount > 1 ? 's' : ''} (${formattedCount} Q)`
         : `Lancer le Grand Mix (${formattedCount} Q)`;
       break;
   }
@@ -1044,7 +1047,7 @@ export function updateDashboardUI() {
     if (metrics.selectedChaptersCount === 0 || metrics.selectedChaptersCount === appState.allChapters.length) {
       chaptersBtnLabel.textContent = `Tous les cours (${appState.allChapters.length})`;
     } else {
-      chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionnés (${metrics.queueLength} QCM en file)`;
+      chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionné${metrics.selectedChaptersCount > 1 ? 's' : ''} (${metrics.queueLength} QCM en file)`;
     }
   }
 

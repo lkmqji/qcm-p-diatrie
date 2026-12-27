@@ -174,12 +174,38 @@ function arenaBindToolsControls() {
   if (arenaToolsBound || typeof document === 'undefined') return;
   const flagBtn = document.getElementById('btn-flag-question');
   const zenBtn = document.getElementById('btn-toggle-zen');
+  const zenExitFloat = document.getElementById('btn-exit-zen-floating');
   if (flagBtn) {
     flagBtn.onclick = () => toggleCurrentQuestionFlag();
   }
   if (zenBtn) {
     zenBtn.onclick = () => toggleArenaZenMode();
   }
+  if (zenExitFloat) {
+    zenExitFloat.onclick = () => {
+      if (getReadingPrefs().zenMode) toggleArenaZenMode();
+    };
+  }
+  // Graceful fallback for broken/unavailable Supabase medical media images (no inline onerror)
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset?.fallbackApplied === '1') return;
+    if (!img.classList?.contains('medical-media-img') && !img.classList?.contains('search-bank-media-thumb')) return;
+    img.dataset.fallbackApplied = '1';
+    const card = img.closest?.('.medical-media-card');
+    if (card) {
+      card.classList.add('is-media-broken');
+      img.style.display = 'none';
+      if (!card.querySelector('.medical-media-fallback')) {
+        const fb = document.createElement('div');
+        fb.className = 'medical-media-fallback';
+        fb.textContent = '⚠️ Cliché médical temporairement indisponible sur le serveur média.';
+        img.parentElement?.appendChild(fb);
+      }
+    } else {
+      img.style.display = 'none';
+    }
+  }, true);
   if (flagBtn || zenBtn) {
     arenaToolsBound = true;
   }
@@ -244,15 +270,20 @@ export function updateArenaSessionHud() {
   arenaSyncZenButtonUI();
 }
 
-function arenaSyncZenButtonUI() {
+export function arenaSyncZenButtonUI() {
   const zenBtn = document.getElementById('btn-toggle-zen');
-  if (!zenBtn) return;
   const isZen = Boolean(getReadingPrefs().zenMode);
-  zenBtn.classList.toggle('is-active', isZen);
-  zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
-  zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
-  const label = zenBtn.querySelector('span');
-  if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+  if (zenBtn) {
+    zenBtn.classList.toggle('is-active', isZen);
+    zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
+    zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
+    const label = zenBtn.querySelector('span');
+    if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+  }
+  const zenExitFloat = document.getElementById('btn-exit-zen-floating');
+  if (zenExitFloat) {
+    zenExitFloat.style.display = isZen ? 'inline-flex' : 'none';
+  }
 }
 
 export function toggleArenaZenMode() {
@@ -1555,7 +1586,7 @@ export function loadNextArenaQuestion() {
       if (ansSpan) ansSpan.textContent = 'Valider la réponse';
     }
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
+    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [A-E / 1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
 
     renderOptionsList(curQ.options || []);
   }

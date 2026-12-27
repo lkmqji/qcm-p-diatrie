@@ -73,6 +73,7 @@ import {
   handleSubmitCroq,
   closeErrorModalAndContinue,
   navigateToDistinctPreviousQuestion,
+  arenaSyncZenButtonUI,
   toggleCurrentQuestionFlag,
   toggleArenaChapterSpoiler,
   toggleArenaMediaSpoiler,
@@ -182,10 +183,8 @@ function appToggleZenMode() {
   const prefs = getReadingPrefs();
   const nextZen = !prefs.zenMode;
   setReadingPrefs({ zenMode: nextZen });
-  const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
-  if (zenBtn) {
-    zenBtn.classList.toggle('is-active', nextZen);
-    zenBtn.setAttribute('aria-pressed', nextZen ? 'true' : 'false');
+  if (typeof arenaSyncZenButtonUI === 'function') {
+    arenaSyncZenButtonUI();
   }
   showAppToast(
     nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
@@ -251,10 +250,8 @@ export function switchView(viewName, options = {}) {
   // Always exit Zen focus mode when leaving Arena so navigation header is restored
   if (viewName !== 'arena' && getReadingPrefs().zenMode) {
     setReadingPrefs({ zenMode: false });
-    const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
-    if (zenBtn) {
-      zenBtn.classList.remove('is-active');
-      zenBtn.setAttribute('aria-pressed', 'false');
+    if (typeof arenaSyncZenButtonUI === 'function') {
+      arenaSyncZenButtonUI();
     }
   }
 
@@ -686,6 +683,8 @@ export function setupEventListeners() {
       i.checked = shouldCheck;
       i.closest('.chapter-select-item')?.classList.toggle('checked', shouldCheck);
     });
+    const toggleBtn = document.getElementById('btn-toggle-all-chapters');
+    if (toggleBtn) toggleBtn.textContent = shouldCheck ? 'Tout décocher' : 'Tout cocher';
   });
   bindClick('btn-apply-chapters', applyChapterSelection);
   bindClick('btn-close-chapters-modal', () => {
@@ -733,13 +732,17 @@ export function setupEventListeners() {
     btnViewChapter.onclick = () => {
       setNotebookViewMode('chapter');
       btnViewChapter.classList.add('active');
+      btnViewChapter.setAttribute('aria-pressed', 'true');
       btnViewFlat.classList.remove('active');
+      btnViewFlat.setAttribute('aria-pressed', 'false');
       renderNotebookUI(notebookSearchInput?.value || '');
     };
     btnViewFlat.onclick = () => {
       setNotebookViewMode('flat');
       btnViewFlat.classList.add('active');
+      btnViewFlat.setAttribute('aria-pressed', 'true');
       btnViewChapter.classList.remove('active');
+      btnViewChapter.setAttribute('aria-pressed', 'false');
       renderNotebookUI(notebookSearchInput?.value || '');
     };
   }
@@ -891,9 +894,11 @@ export function setupEventListeners() {
 
   bindClick('btn-toggle-firebase-config', () => {
     const panel = document.getElementById('firebase-config-panel');
+    const toggleBtn = document.getElementById('btn-toggle-firebase-config');
     if (!panel) return;
     const isHidden = panel.style.display === 'none';
     panel.style.display = isHidden ? 'flex' : 'none';
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
     const chevron = document.getElementById('firebase-chevron');
     if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'none';
   });
@@ -1478,9 +1483,13 @@ export function setupKeyboardShortcuts() {
         return;
       }
 
-      if (['1', '2', '3', '4', '5'].includes(e.key)) {
+      const digitCodeMatch = typeof e.code === 'string' ? e.code.match(/^(?:Digit|Numpad)([1-5])$/) : null;
+      if (['1', '2', '3', '4', '5'].includes(e.key) || digitCodeMatch) {
         e.preventDefault();
-        selectOptionByIndex(parseInt(e.key, 10) - 1);
+        const numIdx = ['1', '2', '3', '4', '5'].includes(e.key)
+          ? parseInt(e.key, 10) - 1
+          : parseInt(digitCodeMatch[1], 10) - 1;
+        selectOptionByIndex(numIdx);
       } else if (['a', 'b', 'c', 'd'].includes(keyLower)) {
         e.preventDefault();
         const idx = keyLower.charCodeAt(0) - 97;

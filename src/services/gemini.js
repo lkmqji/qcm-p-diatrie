@@ -783,8 +783,9 @@ Rédige l'explication clinique complète et approfondie sans aucune coupure. ${c
       }
       localNote += `* **Conduite pratique :** Toujours hiérarchiser les signes de gravité vitale avant tout examen invasif ou traitement d'épreuve.\n\n`;
 
+      const corrInline = String(corrStr || '').replace(/\s*\r?\n\s*/g, ' ; ').trim();
       localNote += `### 4. 💡 RÈGLE D'OR & MÉMO CONCOURS :\n`;
-      localNote += `> **Règle d'or :** En ${moduleName.toLowerCase()} (*${question.chapterTitle || moduleName}*), toujours retenir la notion clé : **${corrStr}** (conforme aux recommandations et consensus officiels).`;
+      localNote += `> **Règle d'or :** En ${moduleName.toLowerCase()} (*${question.chapterTitle || moduleName}*), toujours retenir la notion clé : **${corrInline}** (conforme aux recommandations et consensus officiels).`;
 
       return {
         note: cleanLatexMath(localNote),

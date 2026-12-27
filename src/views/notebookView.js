@@ -521,12 +521,29 @@ window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
   }
 };
 
+const notebookLazyGroupRenderers = new Map();
+
+function hydrateNotebookChapterGroup(el) {
+  if (!el || !el.id) return;
+  const renderer = notebookLazyGroupRenderers.get(el.id);
+  if (typeof renderer !== 'function') return;
+  const body = el.querySelector?.('.notebook-chapter-body');
+  if (body) {
+    body.innerHTML = renderer();
+    refreshLucide(body);
+  }
+  notebookLazyGroupRenderers.delete(el.id);
+}
+
 window.toggleChapterGroup = function(groupId) {
   const el = document.getElementById(groupId);
   if (!el) return;
   const isNowCollapsed = el.classList.toggle('collapsed');
-  const header = el.querySelector?.('.notebook-chapter-header');
-  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
+  if (!isNowCollapsed) {
+    hydrateNotebookChapterGroup(el);
+  }
+  const toggleEl = el.querySelector?.('[data-notebook-action="toggle-chapter"]') || el.querySelector?.('.notebook-chapter-header');
+  notebookUpdateHeaderExpandedAttr(toggleEl, !isNowCollapsed);
 };
 
 window.toggleQuestionCard = function(cardId, e) {
@@ -552,7 +569,11 @@ window.toggleAllChapters = function() {
 
   allGroups.forEach(g => {
     g.classList.toggle('collapsed', shouldCollapse);
-    notebookUpdateHeaderExpandedAttr(g.querySelector?.('.notebook-chapter-header'), !shouldCollapse);
+    if (!shouldCollapse) {
+      hydrateNotebookChapterGroup(g);
+    }
+    const toggleEl = g.querySelector?.('[data-notebook-action="toggle-chapter"]') || g.querySelector?.('.notebook-chapter-header');
+    notebookUpdateHeaderExpandedAttr(toggleEl, !shouldCollapse);
   });
   allCards.forEach(c => {
     c.classList.toggle('collapsed', shouldCollapse);
@@ -1123,6 +1144,8 @@ export function renderNotebookUI(filterText = '', options = {}) {
     renderedQuestionsCount = visibleFlat.length;
   } else {
     let remainingBudget = notebookVisibleLimit;
+    notebookLazyGroupRenderers.clear();
+    const shouldAutoCollapseChapters = groupedChapters.length > 3 && !filterText && !notebookSelectedChapter;
 
     for (let gIdx = 0; gIdx < groupedChapters.length; gIdx++) {
       if (remainingBudget <= 0) break;
@@ -1133,14 +1156,25 @@ export function renderNotebookUI(filterText = '', options = {}) {
       renderedQuestionsCount += visibleChapQuestions.length;
 
       const chapterGroupId = `chap_group_${gIdx}`;
+      const startCollapsed = shouldAutoCollapseChapters && gIdx > 0;
       const chapterGroupEl = document.createElement('div');
-      chapterGroupEl.className = 'notebook-chapter-group';
+      chapterGroupEl.className = startCollapsed ? 'notebook-chapter-group collapsed' : 'notebook-chapter-group';
       chapterGroupEl.id = chapterGroupId;
 
+      const buildGroupQuestionsHtml = () => {
+        let out = '';
+        visibleChapQuestions.forEach((q, qIdx) => {
+          out += renderQuestionCard(q, gIdx, qIdx, null);
+        });
+        return out;
+      };
+
       let questionsHtml = '';
-      visibleChapQuestions.forEach((q, qIdx) => {
-        questionsHtml += renderQuestionCard(q, gIdx, qIdx, null);
-      });
+      if (startCollapsed) {
+        notebookLazyGroupRenderers.set(chapterGroupId, buildGroupQuestionsHtml);
+      } else {
+        questionsHtml = buildGroupQuestionsHtml();
+      }
 
       const mistakesCountBadge = g.chapterTotalMistakes > 0 ? `
         <span class="chapter-count-badge" style="background:rgba(239, 68, 68, 0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4);" title="Total des fautes dans ce cours">
@@ -1155,8 +1189,8 @@ export function renderNotebookUI(filterText = '', options = {}) {
       const chapUidsAttr = escapeHtml(g.questions.map(q => q.questionUid).filter(Boolean).join(','));
 
       chapterGroupEl.innerHTML = `
-        <div class="notebook-chapter-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
-          <div class="notebook-chapter-title-wrap">
+        <div class="notebook-chapter-header">
+          <div class="notebook-chapter-title-wrap" role="button" tabindex="0" aria-expanded="${startCollapsed ? 'false' : 'true'}" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
             <i data-lucide="folder-open" class="chapter-folder-icon"></i>
             <span class="notebook-chapter-title">${escapeHtml(g.chapterTitle)}</span>
             <span class="chapter-count-badge">${partialLabel} question${g.totalQuestions > 1 ? 's' : ''}</span>
@@ -1170,7 +1204,9 @@ export function renderNotebookUI(filterText = '', options = {}) {
               <i data-lucide="target" style="width:12px;height:12px;color:var(--emerald);"></i>
               <span>Driller ce cours</span>
             </button>
-            <i data-lucide="chevron-down" class="chapter-chevron"></i>
+            <button type="button" class="btn-chapter-chevron-toggle" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}" aria-label="Déplier ou replier ${escapeHtml(g.chapterTitle)}">
+              <i data-lucide="chevron-down" class="chapter-chevron"></i>
+            </button>
           </div>
         </div>
         <div class="notebook-chapter-body notebook-chapter-questions">
@@ -1293,6 +1329,14 @@ export function closeChaptersModal() {
   }
 }
 
+export function syncToggleAllChaptersBtnLabel() {
+  const toggleBtn = document.getElementById('btn-toggle-all-chapters');
+  if (!toggleBtn) return;
+  const inputs = Array.from(document.querySelectorAll('.chapter-select-item input'));
+  const allChecked = inputs.length > 0 && inputs.every(i => i.checked);
+  toggleBtn.textContent = allChecked ? 'Tout décocher' : 'Tout cocher';
+}
+
 export function openChaptersModal() {
   bindChaptersModalControls();
   const container = document.getElementById('chapters-checkboxes-container');
@@ -1352,6 +1396,7 @@ export function openChaptersModal() {
     item.onclick = (e) => {
       if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
       item.classList.toggle('checked', checkbox.checked);
+      syncToggleAllChaptersBtnLabel();
     };
 
     batchTarget.appendChild(item);
@@ -1365,6 +1410,7 @@ export function openChaptersModal() {
     initialFocusSelector: '#chapters-search-input',
     onClose: closeChaptersModal
   });
+  syncToggleAllChaptersBtnLabel();
   refreshLucide(modals.chapters);
 }
 

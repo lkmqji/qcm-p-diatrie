@@ -1374,7 +1374,7 @@ function setupLessonTrackerEventListeners() {
       if (manualClearBtn) manualClearBtn.style.display = manualLessonInput.value ? 'block' : 'none';
     }
     openModal(modalManual, {
-      initialFocusSelector: '#manual-lesson-input',
+      initialFocusSelector: '#manual-hours',
       onClose: closeManualSessionModal
     });
     refreshLucide(modalManual);

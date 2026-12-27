@@ -4698,14 +4698,14 @@ body.modal-open .arena-ai-floating-btn {
 }
 
 .kpi-label {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .kpi-value {
@@ -4809,7 +4809,8 @@ body.modal-open .arena-ai-floating-btn {
 
 .heatmap-svg {
   width: 100%;
-  max-width: 460px;
+  max-width: 420px;
+  max-height: 220px;
   min-width: 0;
   height: auto;
   display: block;
@@ -6329,26 +6330,30 @@ body.modal-open .arena-ai-floating-btn {
   margin-top: 4px;
 }
 
-/* Toast Stack & Alert Notifications */
+/* Toast Stack & Alert Notifications (Top-Right on Desktop, non-occluding) */
 .pedia-toast-stack {
   position: fixed;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  transform: none;
   z-index: var(--z-toast);
   display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
-  width: min(460px, calc(100vw - 24px));
+  width: min(420px, calc(100vw - 24px));
   pointer-events: none;
 }
 
 .pedia-toast-alert {
   position: fixed;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%) translateY(30px);
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-16px);
   background: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--cyan);
@@ -6362,12 +6367,17 @@ body.modal-open .arena-ai-floating-btn {
   pointer-events: none;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
   max-width: 90vw;
-  text-align: center;
+  text-align: left;
 }
 
 .pedia-toast-alert.show {
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   opacity: 1;
+  pointer-events: none;
+}
+
+.pedia-toast-alert .toast-undo-btn,
+.pedia-toast-alert button {
   pointer-events: auto;
 }
 
@@ -6376,7 +6386,8 @@ body.modal-open .arena-ai-floating-btn {
   bottom: auto;
   top: auto;
   left: auto;
-  transform: translateY(12px);
+  right: auto;
+  transform: translateY(-10px);
   max-width: 100%;
   width: fit-content;
 }
@@ -10170,6 +10181,62 @@ body.arena-zen-mode .arena-top-bar {
   justify-content: space-between;
 }
 
+.btn-exit-zen-floating {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  z-index: 450;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  color: var(--cyan);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-exit-zen-floating:hover {
+  background: rgba(0, 212, 255, 0.18);
+}
+
+.btn-chapter-chevron-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-chapter-chevron-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+.medical-media-fallback {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px dashed rgba(245, 158, 11, 0.45);
+  color: var(--amber);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+#arena-clinical-scroll-container {
+  padding-bottom: 84px;
+}
+
 /* ============================================================================
    MEDICAL-GRADE LIGHT THEME ([data-theme="light"])
    ============================================================================ */
@@ -11418,8 +11485,27 @@ body.arena-zen-mode .arena-top-bar {
   /* Move Toasts to Top-Center on Mobile so they never collide with FAB / Sticky Bar / Keyboard */
   .pedia-toast-stack {
     top: calc(12px + env(safe-area-inset-top, 0px));
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
     bottom: auto;
+    align-items: center;
     flex-direction: column;
+  }
+
+  .modal-chapters-actions-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-chapters-actions-bar .modal-search-wrap {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .modal-chapters-actions-bar #btn-toggle-all-chapters {
+    width: 100%;
+    justify-content: center;
   }
 
   .pedia-toast-alert {

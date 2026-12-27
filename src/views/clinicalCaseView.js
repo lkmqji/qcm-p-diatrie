@@ -127,7 +127,26 @@ function clinicalEnsureDelegatedListeners() {
 
         window.toggleClinicalScrollOption(qIdx, letter);
       }
+      // Sync active card visual highlight in scroll mode
+      if (Number.isFinite(qIdx) && appState.clinicalRunState?.mode === 'scroll') {
+        appState.clinicalRunState.currentIndex = qIdx;
+        document.querySelectorAll('.clinical-card.is-active-step').forEach(el => el.classList.remove('is-active-step'));
+        document.getElementById(`clinical-card-${qIdx}`)?.classList?.add('is-active-step');
+      }
       return;
+    }
+
+    const clickedCard = target.closest('.clinical-card');
+    if (clickedCard && appState.clinicalRunState?.mode === 'scroll') {
+      const m = String(clickedCard.id || '').match(/^clinical-card-(\d+)$/);
+      if (m) {
+        const cardIdx = parseInt(m[1], 10);
+        if (Number.isFinite(cardIdx)) {
+          appState.clinicalRunState.currentIndex = cardIdx;
+          document.querySelectorAll('.clinical-card.is-active-step').forEach(el => el.classList.remove('is-active-step'));
+          clickedCard.classList.add('is-active-step');
+        }
+      }
     }
 
     const actionEl = target.closest('[data-clinical-action]');

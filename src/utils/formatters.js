@@ -88,9 +88,21 @@ export function sanitizeUrl(url, { allowRelative = true, allowDataImage = false,
   return '';
 }
 
+function decodeSafeTextEntities(str) {
+  if (!str || typeof str !== 'string' || !str.includes('&')) return str || '';
+  return str
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, '&');
+}
+
 export function parseMarkdownInline(text) {
   if (!text) return '';
-  const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(String(text)) : String(text))
+  const decoded = decodeSafeTextEntities(String(text));
+  const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(decoded) : decoded)
     .replace(/\$SpO_2\$/gi, 'SpO₂')
     .replace(/\$SpO2\$/gi, 'SpO₂')
     .replace(/SpO_2/gi, 'SpO₂')
@@ -109,7 +121,8 @@ export function parseMarkdownInline(text) {
 export function formatMedicalContent(raw) {
   if (!raw || typeof raw !== 'string') return '';
 
-  let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(raw) : raw.trim();
+  const decodedRaw = decodeSafeTextEntities(raw);
+  let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(decodedRaw) : decodedRaw.trim();
   text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '');
   text = text.replace(/([^\n\r])\s*([➢⁃•►▶✔✓])\s*/g, '$1\n$2 ');
   text = text.replace(/[\u00a0\s]{3,}([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ0-9<])/g, '\n- $1');

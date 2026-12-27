@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.9.0)
+// PédiaDrill Unified Client Bundle (v1.9.1)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -1875,8 +1875,9 @@ Rédige l'explication clinique complète et approfondie sans aucune coupure. ${c
       }
       localNote += `* **Conduite pratique :** Toujours hiérarchiser les signes de gravité vitale avant tout examen invasif ou traitement d'épreuve.\n\n`;
 
+      const corrInline = String(corrStr || '').replace(/\s*\r?\n\s*/g, ' ; ').trim();
       localNote += `### 4. 💡 RÈGLE D'OR & MÉMO CONCOURS :\n`;
-      localNote += `> **Règle d'or :** En ${moduleName.toLowerCase()} (*${question.chapterTitle || moduleName}*), toujours retenir la notion clé : **${corrStr}** (conforme aux recommandations et consensus officiels).`;
+      localNote += `> **Règle d'or :** En ${moduleName.toLowerCase()} (*${question.chapterTitle || moduleName}*), toujours retenir la notion clé : **${corrInline}** (conforme aux recommandations et consensus officiels).`;
 
       return {
         note: cleanLatexMath(localNote),
@@ -7144,7 +7145,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.9.0';
+const CURRENT_APP_VERSION = '1.9.1';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -7535,9 +7536,21 @@ function sanitizeUrl(url, { allowRelative = true, allowDataImage = false, allowe
   return '';
 }
 
+function decodeSafeTextEntities(str) {
+  if (!str || typeof str !== 'string' || !str.includes('&')) return str || '';
+  return str
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, '&');
+}
+
 function parseMarkdownInline(text) {
   if (!text) return '';
-  const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(String(text)) : String(text))
+  const decoded = decodeSafeTextEntities(String(text));
+  const clean = (typeof cleanLatexMath === 'function' ? cleanLatexMath(decoded) : decoded)
     .replace(/\$SpO_2\$/gi, 'SpO₂')
     .replace(/\$SpO2\$/gi, 'SpO₂')
     .replace(/SpO_2/gi, 'SpO₂')
@@ -7556,7 +7569,8 @@ function parseMarkdownInline(text) {
 function formatMedicalContent(raw) {
   if (!raw || typeof raw !== 'string') return '';
 
-  let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(raw) : raw.trim();
+  const decodedRaw = decodeSafeTextEntities(raw);
+  let text = typeof cleanLatexMath === 'function' ? cleanLatexMath(decodedRaw) : decodedRaw.trim();
   text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '');
   text = text.replace(/([^\n\r])\s*([➢⁃•►▶✔✓])\s*/g, '$1\n$2 ');
   text = text.replace(/[\u00a0\s]{3,}([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ0-9<])/g, '\n- $1');
@@ -8056,7 +8070,8 @@ function triggerMasteryConfetti() {
   window.confetti({
     particleCount: 80,
     spread: 70,
-    origin: { y: 0.6 }
+    origin: { y: 0.6 },
+    useWorker: false
   });
 }
 
@@ -10727,7 +10742,10 @@ function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
   const activeMode = queueEngine.activeDrillMode || 'all';
   const totalChaps = Array.isArray(appState.allChapters) ? appState.allChapters.length : 0;
   const isFilteredChaps = m.selectedChaptersCount > 0 && m.selectedChaptersCount < totalChaps;
-  const qCount = Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0);
+  const hasModeCount = activeMode !== 'all' && activeMode !== 'custom' && modeCounts && typeof modeCounts[activeMode] === 'number';
+  const qCount = hasModeCount
+    ? modeCounts[activeMode]
+    : (Array.isArray(queueEngine.queue) ? queueEngine.queue.length : (m.queueLength || 0));
   const formattedCount = formatNumber(qCount);
 
   if (qCount === 0) {
@@ -10763,7 +10781,7 @@ function updateDashboardPrimaryCta(metrics = null, modeCounts = null) {
       break;
     default:
       labelSpan.textContent = isFilteredChaps
-        ? `Driller ${m.selectedChaptersCount} cours sélectionnés (${formattedCount} Q)`
+        ? `Driller ${m.selectedChaptersCount} cours sélectionné${m.selectedChaptersCount > 1 ? 's' : ''} (${formattedCount} Q)`
         : `Lancer le Grand Mix (${formattedCount} Q)`;
       break;
   }
@@ -11095,7 +11113,7 @@ function updateDashboardUI() {
     if (metrics.selectedChaptersCount === 0 || metrics.selectedChaptersCount === appState.allChapters.length) {
       chaptersBtnLabel.textContent = `Tous les cours (${appState.allChapters.length})`;
     } else {
-      chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionnés (${metrics.queueLength} QCM en file)`;
+      chaptersBtnLabel.textContent = `${metrics.selectedChaptersCount} cours sélectionné${metrics.selectedChaptersCount > 1 ? 's' : ''} (${metrics.queueLength} QCM en file)`;
     }
   }
 
@@ -11198,7 +11216,26 @@ function clinicalEnsureDelegatedListeners() {
 
         window.toggleClinicalScrollOption(qIdx, letter);
       }
+      // Sync active card visual highlight in scroll mode
+      if (Number.isFinite(qIdx) && appState.clinicalRunState?.mode === 'scroll') {
+        appState.clinicalRunState.currentIndex = qIdx;
+        document.querySelectorAll('.clinical-card.is-active-step').forEach(el => el.classList.remove('is-active-step'));
+        document.getElementById(`clinical-card-${qIdx}`)?.classList?.add('is-active-step');
+      }
       return;
+    }
+
+    const clickedCard = target.closest('.clinical-card');
+    if (clickedCard && appState.clinicalRunState?.mode === 'scroll') {
+      const m = String(clickedCard.id || '').match(/^clinical-card-(\d+)$/);
+      if (m) {
+        const cardIdx = parseInt(m[1], 10);
+        if (Number.isFinite(cardIdx)) {
+          appState.clinicalRunState.currentIndex = cardIdx;
+          document.querySelectorAll('.clinical-card.is-active-step').forEach(el => el.classList.remove('is-active-step'));
+          clickedCard.classList.add('is-active-step');
+        }
+      }
     }
 
     const actionEl = target.closest('[data-clinical-action]');
@@ -13674,12 +13711,38 @@ function arenaBindToolsControls() {
   if (arenaToolsBound || typeof document === 'undefined') return;
   const flagBtn = document.getElementById('btn-flag-question');
   const zenBtn = document.getElementById('btn-toggle-zen');
+  const zenExitFloat = document.getElementById('btn-exit-zen-floating');
   if (flagBtn) {
     flagBtn.onclick = () => toggleCurrentQuestionFlag();
   }
   if (zenBtn) {
     zenBtn.onclick = () => toggleArenaZenMode();
   }
+  if (zenExitFloat) {
+    zenExitFloat.onclick = () => {
+      if (getReadingPrefs().zenMode) toggleArenaZenMode();
+    };
+  }
+  // Graceful fallback for broken/unavailable Supabase medical media images (no inline onerror)
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset?.fallbackApplied === '1') return;
+    if (!img.classList?.contains('medical-media-img') && !img.classList?.contains('search-bank-media-thumb')) return;
+    img.dataset.fallbackApplied = '1';
+    const card = img.closest?.('.medical-media-card');
+    if (card) {
+      card.classList.add('is-media-broken');
+      img.style.display = 'none';
+      if (!card.querySelector('.medical-media-fallback')) {
+        const fb = document.createElement('div');
+        fb.className = 'medical-media-fallback';
+        fb.textContent = '⚠️ Cliché médical temporairement indisponible sur le serveur média.';
+        img.parentElement?.appendChild(fb);
+      }
+    } else {
+      img.style.display = 'none';
+    }
+  }, true);
   if (flagBtn || zenBtn) {
     arenaToolsBound = true;
   }
@@ -13746,13 +13809,18 @@ function updateArenaSessionHud() {
 
 function arenaSyncZenButtonUI() {
   const zenBtn = document.getElementById('btn-toggle-zen');
-  if (!zenBtn) return;
   const isZen = Boolean(getReadingPrefs().zenMode);
-  zenBtn.classList.toggle('is-active', isZen);
-  zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
-  zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
-  const label = zenBtn.querySelector('span');
-  if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+  if (zenBtn) {
+    zenBtn.classList.toggle('is-active', isZen);
+    zenBtn.setAttribute('aria-pressed', isZen ? 'true' : 'false');
+    zenBtn.title = isZen ? 'Quitter le mode Focus Zen (Z)' : 'Mode Focus Zen (Z)';
+    const label = zenBtn.querySelector('span');
+    if (label) label.textContent = isZen ? 'Quitter Zen' : 'Zen';
+  }
+  const zenExitFloat = document.getElementById('btn-exit-zen-floating');
+  if (zenExitFloat) {
+    zenExitFloat.style.display = isZen ? 'inline-flex' : 'none';
+  }
 }
 
 function toggleArenaZenMode() {
@@ -15055,7 +15123,7 @@ function loadNextArenaQuestion() {
       if (ansSpan) ansSpan.textContent = 'Valider la réponse';
     }
     if (btnSubmitCroq) btnSubmitCroq.style.display = 'none';
-    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
+    if (shortcutHint) shortcutHint.textContent = 'Raccourcis : [A-E / 1-5] cocher, [Clic droit] barrer, [Entrée] valider, [?] aide';
 
     renderOptionsList(curQ.options || []);
   }
@@ -16467,12 +16535,29 @@ window.switchAttemptTab = function(qDomId, activeIdx, clickedBtn) {
   }
 };
 
+const notebookLazyGroupRenderers = new Map();
+
+function hydrateNotebookChapterGroup(el) {
+  if (!el || !el.id) return;
+  const renderer = notebookLazyGroupRenderers.get(el.id);
+  if (typeof renderer !== 'function') return;
+  const body = el.querySelector?.('.notebook-chapter-body');
+  if (body) {
+    body.innerHTML = renderer();
+    refreshLucide(body);
+  }
+  notebookLazyGroupRenderers.delete(el.id);
+}
+
 window.toggleChapterGroup = function(groupId) {
   const el = document.getElementById(groupId);
   if (!el) return;
   const isNowCollapsed = el.classList.toggle('collapsed');
-  const header = el.querySelector?.('.notebook-chapter-header');
-  notebookUpdateHeaderExpandedAttr(header, !isNowCollapsed);
+  if (!isNowCollapsed) {
+    hydrateNotebookChapterGroup(el);
+  }
+  const toggleEl = el.querySelector?.('[data-notebook-action="toggle-chapter"]') || el.querySelector?.('.notebook-chapter-header');
+  notebookUpdateHeaderExpandedAttr(toggleEl, !isNowCollapsed);
 };
 
 window.toggleQuestionCard = function(cardId, e) {
@@ -16498,7 +16583,11 @@ window.toggleAllChapters = function() {
 
   allGroups.forEach(g => {
     g.classList.toggle('collapsed', shouldCollapse);
-    notebookUpdateHeaderExpandedAttr(g.querySelector?.('.notebook-chapter-header'), !shouldCollapse);
+    if (!shouldCollapse) {
+      hydrateNotebookChapterGroup(g);
+    }
+    const toggleEl = g.querySelector?.('[data-notebook-action="toggle-chapter"]') || g.querySelector?.('.notebook-chapter-header');
+    notebookUpdateHeaderExpandedAttr(toggleEl, !shouldCollapse);
   });
   allCards.forEach(c => {
     c.classList.toggle('collapsed', shouldCollapse);
@@ -17069,6 +17158,8 @@ function renderNotebookUI(filterText = '', options = {}) {
     renderedQuestionsCount = visibleFlat.length;
   } else {
     let remainingBudget = notebookVisibleLimit;
+    notebookLazyGroupRenderers.clear();
+    const shouldAutoCollapseChapters = groupedChapters.length > 3 && !filterText && !notebookSelectedChapter;
 
     for (let gIdx = 0; gIdx < groupedChapters.length; gIdx++) {
       if (remainingBudget <= 0) break;
@@ -17079,14 +17170,25 @@ function renderNotebookUI(filterText = '', options = {}) {
       renderedQuestionsCount += visibleChapQuestions.length;
 
       const chapterGroupId = `chap_group_${gIdx}`;
+      const startCollapsed = shouldAutoCollapseChapters && gIdx > 0;
       const chapterGroupEl = document.createElement('div');
-      chapterGroupEl.className = 'notebook-chapter-group';
+      chapterGroupEl.className = startCollapsed ? 'notebook-chapter-group collapsed' : 'notebook-chapter-group';
       chapterGroupEl.id = chapterGroupId;
 
+      const buildGroupQuestionsHtml = () => {
+        let out = '';
+        visibleChapQuestions.forEach((q, qIdx) => {
+          out += renderQuestionCard(q, gIdx, qIdx, null);
+        });
+        return out;
+      };
+
       let questionsHtml = '';
-      visibleChapQuestions.forEach((q, qIdx) => {
-        questionsHtml += renderQuestionCard(q, gIdx, qIdx, null);
-      });
+      if (startCollapsed) {
+        notebookLazyGroupRenderers.set(chapterGroupId, buildGroupQuestionsHtml);
+      } else {
+        questionsHtml = buildGroupQuestionsHtml();
+      }
 
       const mistakesCountBadge = g.chapterTotalMistakes > 0 ? `
         <span class="chapter-count-badge" style="background:rgba(239, 68, 68, 0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4);" title="Total des fautes dans ce cours">
@@ -17101,8 +17203,8 @@ function renderNotebookUI(filterText = '', options = {}) {
       const chapUidsAttr = escapeHtml(g.questions.map(q => q.questionUid).filter(Boolean).join(','));
 
       chapterGroupEl.innerHTML = `
-        <div class="notebook-chapter-header" role="button" tabindex="0" aria-expanded="true" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
-          <div class="notebook-chapter-title-wrap">
+        <div class="notebook-chapter-header">
+          <div class="notebook-chapter-title-wrap" role="button" tabindex="0" aria-expanded="${startCollapsed ? 'false' : 'true'}" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}">
             <i data-lucide="folder-open" class="chapter-folder-icon"></i>
             <span class="notebook-chapter-title">${escapeHtml(g.chapterTitle)}</span>
             <span class="chapter-count-badge">${partialLabel} question${g.totalQuestions > 1 ? 's' : ''}</span>
@@ -17116,7 +17218,9 @@ function renderNotebookUI(filterText = '', options = {}) {
               <i data-lucide="target" style="width:12px;height:12px;color:var(--emerald);"></i>
               <span>Driller ce cours</span>
             </button>
-            <i data-lucide="chevron-down" class="chapter-chevron"></i>
+            <button type="button" class="btn-chapter-chevron-toggle" data-notebook-action="toggle-chapter" data-group-id="${chapterGroupId}" aria-label="Déplier ou replier ${escapeHtml(g.chapterTitle)}">
+              <i data-lucide="chevron-down" class="chapter-chevron"></i>
+            </button>
           </div>
         </div>
         <div class="notebook-chapter-body notebook-chapter-questions">
@@ -17239,6 +17343,14 @@ function closeChaptersModal() {
   }
 }
 
+function syncToggleAllChaptersBtnLabel() {
+  const toggleBtn = document.getElementById('btn-toggle-all-chapters');
+  if (!toggleBtn) return;
+  const inputs = Array.from(document.querySelectorAll('.chapter-select-item input'));
+  const allChecked = inputs.length > 0 && inputs.every(i => i.checked);
+  toggleBtn.textContent = allChecked ? 'Tout décocher' : 'Tout cocher';
+}
+
 function openChaptersModal() {
   bindChaptersModalControls();
   const container = document.getElementById('chapters-checkboxes-container');
@@ -17298,6 +17410,7 @@ function openChaptersModal() {
     item.onclick = (e) => {
       if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
       item.classList.toggle('checked', checkbox.checked);
+      syncToggleAllChaptersBtnLabel();
     };
 
     batchTarget.appendChild(item);
@@ -17311,6 +17424,7 @@ function openChaptersModal() {
     initialFocusSelector: '#chapters-search-input',
     onClose: closeChaptersModal
   });
+  syncToggleAllChaptersBtnLabel();
   refreshLucide(modals.chapters);
 }
 
@@ -20325,7 +20439,7 @@ function setupLessonTrackerEventListeners() {
       if (manualClearBtn) manualClearBtn.style.display = manualLessonInput.value ? 'block' : 'none';
     }
     openModal(modalManual, {
-      initialFocusSelector: '#manual-lesson-input',
+      initialFocusSelector: '#manual-hours',
       onClose: closeManualSessionModal
     });
     refreshLucide(modalManual);
@@ -22322,10 +22436,8 @@ function appToggleZenMode() {
   const prefs = getReadingPrefs();
   const nextZen = !prefs.zenMode;
   setReadingPrefs({ zenMode: nextZen });
-  const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
-  if (zenBtn) {
-    zenBtn.classList.toggle('is-active', nextZen);
-    zenBtn.setAttribute('aria-pressed', nextZen ? 'true' : 'false');
+  if (typeof arenaSyncZenButtonUI === 'function') {
+    arenaSyncZenButtonUI();
   }
   showAppToast(
     nextZen ? '🧘 Mode Focus Zen activé (Z pour quitter)' : 'Mode Focus Zen désactivé',
@@ -22391,10 +22503,8 @@ function switchView(viewName, options = {}) {
   // Always exit Zen focus mode when leaving Arena so navigation header is restored
   if (viewName !== 'arena' && getReadingPrefs().zenMode) {
     setReadingPrefs({ zenMode: false });
-    const zenBtn = typeof document !== 'undefined' ? document.getElementById('btn-toggle-zen') : null;
-    if (zenBtn) {
-      zenBtn.classList.remove('is-active');
-      zenBtn.setAttribute('aria-pressed', 'false');
+    if (typeof arenaSyncZenButtonUI === 'function') {
+      arenaSyncZenButtonUI();
     }
   }
 
@@ -22826,6 +22936,8 @@ function setupEventListeners() {
       i.checked = shouldCheck;
       i.closest('.chapter-select-item')?.classList.toggle('checked', shouldCheck);
     });
+    const toggleBtn = document.getElementById('btn-toggle-all-chapters');
+    if (toggleBtn) toggleBtn.textContent = shouldCheck ? 'Tout décocher' : 'Tout cocher';
   });
   bindClick('btn-apply-chapters', applyChapterSelection);
   bindClick('btn-close-chapters-modal', () => {
@@ -22873,13 +22985,17 @@ function setupEventListeners() {
     btnViewChapter.onclick = () => {
       setNotebookViewMode('chapter');
       btnViewChapter.classList.add('active');
+      btnViewChapter.setAttribute('aria-pressed', 'true');
       btnViewFlat.classList.remove('active');
+      btnViewFlat.setAttribute('aria-pressed', 'false');
       renderNotebookUI(notebookSearchInput?.value || '');
     };
     btnViewFlat.onclick = () => {
       setNotebookViewMode('flat');
       btnViewFlat.classList.add('active');
+      btnViewFlat.setAttribute('aria-pressed', 'true');
       btnViewChapter.classList.remove('active');
+      btnViewChapter.setAttribute('aria-pressed', 'false');
       renderNotebookUI(notebookSearchInput?.value || '');
     };
   }
@@ -23031,9 +23147,11 @@ function setupEventListeners() {
 
   bindClick('btn-toggle-firebase-config', () => {
     const panel = document.getElementById('firebase-config-panel');
+    const toggleBtn = document.getElementById('btn-toggle-firebase-config');
     if (!panel) return;
     const isHidden = panel.style.display === 'none';
     panel.style.display = isHidden ? 'flex' : 'none';
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
     const chevron = document.getElementById('firebase-chevron');
     if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'none';
   });
@@ -23618,9 +23736,13 @@ function setupKeyboardShortcuts() {
         return;
       }
 
-      if (['1', '2', '3', '4', '5'].includes(e.key)) {
+      const digitCodeMatch = typeof e.code === 'string' ? e.code.match(/^(?:Digit|Numpad)([1-5])$/) : null;
+      if (['1', '2', '3', '4', '5'].includes(e.key) || digitCodeMatch) {
         e.preventDefault();
-        selectOptionByIndex(parseInt(e.key, 10) - 1);
+        const numIdx = ['1', '2', '3', '4', '5'].includes(e.key)
+          ? parseInt(e.key, 10) - 1
+          : parseInt(digitCodeMatch[1], 10) - 1;
+        selectOptionByIndex(numIdx);
       } else if (['a', 'b', 'c', 'd'].includes(keyLower)) {
         e.preventDefault();
         const idx = keyLower.charCodeAt(0) - 97;
