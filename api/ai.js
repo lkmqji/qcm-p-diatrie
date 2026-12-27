@@ -10,6 +10,12 @@ export const DEFAULT_FLASH_MODELS = [
   'gemini-2.5-flash-lite',
 ];
 
+const FIREBASE_PROJECT_ID = 'qcm-pediatr';
+const FIREBASE_ISSUER = `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`;
+const FIREBASE_JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const DEFAULT_ALLOWED_EMAILS = ['majeurdepromowb@gmail.com'];
+const DEFAULT_ALLOWED_HOSTS = ['qcm-p-diatrie-coral.vercel.app'];
+
 const MAX_PROMPT_CHARS = 120000;
 const MAX_SYSTEM_CHARS = 80000;
 const MAX_OUTPUT_TOKENS_CAP = 3000;
@@ -17,17 +23,52 @@ const GLOBAL_DEADLINE_MS = 24000;
 const AUTH_QUARANTINE_MS = 30 * 60 * 1000; // 30 min
 const RATE_LIMIT_QUARANTINE_MS = 60 * 1000; // 60 s
 const MODEL_404_QUARANTINE_MS = 10 * 60 * 1000; // 10 min
+const IP_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 min
+const IP_RATE_LIMIT_MAX_REQUESTS = 30;
+const JWKS_CACHE_TTL_MS = 60 * 60 * 1000; // 1 h
 
 let rrCounter = 0;
 let lastWorkingModel = null;
 const keyQuarantine = new Map();   // key -> expiry timestamp
 const modelQuarantine = new Map(); // model -> expiry timestamp
+const ipRateBuckets = new Map();   // ip -> { count, resetAt }
+
+let jwksCache = { keys: [], expiresAt: 0 };
+let customAuthVerifierForTests = null;
 
 export function resetServerCircuitBreaker() {
   rrCounter = 0;
   lastWorkingModel = null;
   keyQuarantine.clear();
   modelQuarantine.clear();
+  ipRateBuckets.clear();
+  customAuthVerifierForTests = null;
+}
+
+export function setAuthVerifierForTests(fn) {
+  customAuthVerifierForTests = typeof fn === 'function' ? fn : null;
+}
+
+function getAllowedEmails() {
+  const envObj = (typeof process !== 'undefined' && process && process.env) ? process.env : {};
+  const raw = String(envObj.AI_ALLOWED_EMAILS || '').trim();
+  if (!raw) return [...DEFAULT_ALLOWED_EMAILS];
+  const parsed = raw
+    .split(/[\n,;]+/)
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : [...DEFAULT_ALLOWED_EMAILS];
+}
+
+function getAllowedHosts() {
+  const envObj = (typeof process !== 'undefined' && process && process.env) ? process.env : {};
+  const raw = String(envObj.ALLOWED_ORIGINS || '').trim();
+  if (!raw) return [...DEFAULT_ALLOWED_HOSTS];
+  const parsed = raw
+    .split(/[\n,;]+/)
+    .map((h) => h.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''))
+    .filter(Boolean);
+  return Array.from(new Set([...DEFAULT_ALLOWED_HOSTS, ...parsed]));
 }
 
 function isAllowedOrigin(origin) {
@@ -37,8 +78,8 @@ function isAllowedOrigin(origin) {
     const url = new URL(origin);
     const host = url.hostname.toLowerCase();
     if (host === 'localhost' || host === '127.0.0.1') return true;
-    if (host.endsWith('.vercel.app')) return true;
-    return false;
+    const allowedHosts = getAllowedHosts();
+    return allowedHosts.includes(host);
   } catch {
     return false;
   }
@@ -50,15 +91,202 @@ function buildCorsHeaders(req) {
     : '';
   const allowOrigin = (origin && isAllowedOrigin(origin))
     ? origin
-    : 'https://qcm-p-diatrie-coral.vercel.app';
+    : `https://${DEFAULT_ALLOWED_HOSTS[0]}`;
   return {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store, no-cache, must-revalidate',
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Pedia-Client',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Pedia-Client, Authorization',
     'Vary': 'Origin',
   };
+}
+
+function getClientIp(req) {
+  try {
+    const fwd = req?.headers?.get?.('x-forwarded-for') || '';
+    if (fwd) return fwd.split(',')[0].trim() || 'unknown';
+    return req?.headers?.get?.('x-real-ip') || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+function checkIpRateLimit(ip) {
+  const now = Date.now();
+  if (ipRateBuckets.size > 500) {
+    for (const [k, v] of ipRateBuckets.entries()) {
+      if (now > v.resetAt) ipRateBuckets.delete(k);
+    }
+  }
+  const bucket = ipRateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    ipRateBuckets.set(ip, { count: 1, resetAt: now + IP_RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (bucket.count >= IP_RATE_LIMIT_MAX_REQUESTS) {
+    return false;
+  }
+  bucket.count += 1;
+  return true;
+}
+
+function base64UrlDecodeToBytes(input) {
+  const padded = String(input || '').replace(/-/g, '+').replace(/_/g, '/');
+  const padLen = (4 - (padded.length % 4)) % 4;
+  const b64 = padded + '='.repeat(padLen);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
+
+function base64UrlDecodeToString(input) {
+  const bytes = base64UrlDecodeToBytes(input);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+async function fetchFirebaseJwks(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && jwksCache.keys.length > 0 && now < jwksCache.expiresAt) {
+    return jwksCache.keys;
+  }
+  const res = await fetch(FIREBASE_JWKS_URL, { method: 'GET' });
+  if (!res.ok) {
+    throw new Error(`JWKS_FETCH_FAILED:${res.status}`);
+  }
+  const data = await res.json();
+  const keys = Array.isArray(data?.keys) ? data.keys : [];
+  jwksCache = { keys, expiresAt: now + JWKS_CACHE_TTL_MS };
+  return keys;
+}
+
+export async function verifyFirebaseIdToken(token) {
+  if (customAuthVerifierForTests) {
+    return customAuthVerifierForTests(token);
+  }
+  if (!token || typeof token !== 'string') {
+    return { ok: false, reason: 'missing_token' };
+  }
+  const parts = token.split('.');
+  if (parts.length !== 3) {
+    return { ok: false, reason: 'malformed_token' };
+  }
+
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(base64UrlDecodeToString(parts[0]));
+    payload = JSON.parse(base64UrlDecodeToString(parts[1]));
+  } catch {
+    return { ok: false, reason: 'invalid_json' };
+  }
+
+  if (!header || header.alg !== 'RS256' || !header.kid) {
+    return { ok: false, reason: 'invalid_header' };
+  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (!payload || payload.aud !== FIREBASE_PROJECT_ID || payload.iss !== FIREBASE_ISSUER) {
+    return { ok: false, reason: 'invalid_claims' };
+  }
+  if (!payload.sub || typeof payload.sub !== 'string') {
+    return { ok: false, reason: 'missing_sub' };
+  }
+  if (Number(payload.exp) <= nowSec - 30) {
+    return { ok: false, reason: 'expired_token' };
+  }
+  if (Number(payload.iat) > nowSec + 300) {
+    return { ok: false, reason: 'future_token' };
+  }
+
+  let keys;
+  try {
+    keys = await fetchFirebaseJwks(false);
+  } catch {
+    return { ok: false, reason: 'jwks_unavailable' };
+  }
+
+  let jwk = keys.find((k) => k && k.kid === header.kid);
+  if (!jwk) {
+    try {
+      keys = await fetchFirebaseJwks(true);
+      jwk = keys.find((k) => k && k.kid === header.kid);
+    } catch {
+      return { ok: false, reason: 'jwks_unavailable' };
+    }
+  }
+  if (!jwk) {
+    return { ok: false, reason: 'unknown_kid' };
+  }
+
+  try {
+    const subtle = globalThis.crypto?.subtle;
+    if (!subtle) {
+      return { ok: false, reason: 'crypto_unavailable' };
+    }
+    const cryptoKey = await subtle.importKey(
+      'jwk',
+      jwk,
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
+    const dataBytes = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const sigBytes = base64UrlDecodeToBytes(parts[2]);
+    const valid = await subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, sigBytes, dataBytes);
+    if (!valid) {
+      return { ok: false, reason: 'invalid_signature' };
+    }
+  } catch {
+    return { ok: false, reason: 'verify_error' };
+  }
+
+  return {
+    ok: true,
+    uid: payload.sub,
+    email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
+    emailVerified: payload.email_verified === true,
+  };
+}
+
+function extractBearerToken(req) {
+  const authHeader = req?.headers?.get?.('authorization') || req?.headers?.get?.('Authorization') || '';
+  const match = String(authHeader).match(/^Bearer\s+(.+)$/i);
+  return match ? match[1].trim() : '';
+}
+
+async function authorizeRequest(req) {
+  const token = extractBearerToken(req);
+  if (!token) {
+    return {
+      ok: false,
+      status: 401,
+      error: 'AI_AUTH_REQUIRED',
+      message: 'Connectez-vous avec votre compte Google principal autorisé pour utiliser l’IA.',
+    };
+  }
+  const verified = await verifyFirebaseIdToken(token);
+  if (!verified || !verified.ok) {
+    return {
+      ok: false,
+      status: 401,
+      error: 'AI_AUTH_REQUIRED',
+      message: 'Session expirée ou non authentifiée. Reconnectez-vous avec votre compte autorisé.',
+    };
+  }
+  const allowedEmails = getAllowedEmails();
+  if (!verified.emailVerified || !verified.email || !allowedEmails.includes(verified.email)) {
+    return {
+      ok: false,
+      status: 403,
+      error: 'AI_FORBIDDEN_ACCOUNT',
+      message: 'L’assistant IA serveur est réservé exclusivement au compte principal autorisé.',
+    };
+  }
+  return { ok: true, user: verified };
 }
 
 function loadServerKeys() {
@@ -240,8 +468,19 @@ export default async function handler(req) {
   const serverKeys = loadServerKeys();
   const configuredModels = loadConfiguredModels();
 
-  // Lightweight GET health/status probe (never exposes keys)
+  // Lightweight GET health/status probe — detailed diagnostics only for authorized account
   if (req && req.method === 'GET') {
+    const auth = await authorizeRequest(req);
+    if (!auth.ok) {
+      return jsonResponse(
+        {
+          status: serverKeys.length > 0 ? 'ready' : 'unconfigured',
+          authRequired: true,
+        },
+        200,
+        headers
+      );
+    }
     const healthyKeyCount = countHealthyKeys(serverKeys);
     const activeModel = (lastWorkingModel && configuredModels.includes(lastWorkingModel))
       ? lastWorkingModel
@@ -249,6 +488,8 @@ export default async function handler(req) {
     return jsonResponse(
       {
         status: serverKeys.length > 0 ? 'ready' : 'unconfigured',
+        authRequired: true,
+        authorized: true,
         keyCount: serverKeys.length,
         healthyKeyCount,
         models: configuredModels,
@@ -263,6 +504,34 @@ export default async function handler(req) {
     return jsonResponse(
       { error: 'METHOD_NOT_ALLOWED', message: 'Utilisez GET ou POST.', retryable: false },
       405,
+      headers
+    );
+  }
+
+  // Rate limit per IP
+  const clientIp = getClientIp(req);
+  if (!checkIpRateLimit(clientIp)) {
+    return jsonResponse(
+      {
+        error: 'AI_RATE_LIMITED',
+        message: 'Trop de requêtes IA en peu de temps. Réessayez dans une minute.',
+        retryable: true,
+      },
+      429,
+      headers
+    );
+  }
+
+  // Strict account authorization: only majeurdepromowb@gmail.com (or AI_ALLOWED_EMAILS)
+  const auth = await authorizeRequest(req);
+  if (!auth.ok) {
+    return jsonResponse(
+      {
+        error: auth.error,
+        message: auth.message,
+        retryable: false,
+      },
+      auth.status,
       headers
     );
   }
@@ -425,6 +694,13 @@ export default async function handler(req) {
     }
   }
 
+  // Server-side log only — never leak internal key slots or upstream error strings to client
+  try {
+    if (errors.length > 0) {
+      console.error('[api/ai] Upstream cascade exhausted:', JSON.stringify(errors));
+    }
+  } catch { /* ignore */ }
+
   const allAuthFailed = deadKeys.size === orderedKeys.length;
   if (allAuthFailed) {
     return jsonResponse(
@@ -432,7 +708,6 @@ export default async function handler(req) {
         error: 'AI_UPSTREAM_AUTH',
         message: 'Service IA temporairement en maintenance côté serveur.',
         retryable: false,
-        details: errors,
       },
       503,
       headers
@@ -445,7 +720,6 @@ export default async function handler(req) {
         error: 'AI_RATE_LIMITED',
         message: 'Service IA momentanément saturé. Réessayez dans quelques instants.',
         retryable: true,
-        details: errors,
       },
       429,
       headers
@@ -457,7 +731,6 @@ export default async function handler(req) {
       error: 'AI_UNAVAILABLE',
       message: 'Le service IA est momentanément indisponible. Réessayez dans un instant.',
       retryable: true,
-      details: errors,
     },
     502,
     headers

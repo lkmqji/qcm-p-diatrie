@@ -95,6 +95,12 @@ export function summarizeGeminiError(err) {
   if (code === 'AI_OFFLINE' || msg.includes('AI_OFFLINE')) {
     return 'Connexion Internet requise pour utiliser l’assistant IA.';
   }
+  if (code === 'AI_AUTH_REQUIRED' || msg.includes('AI_AUTH_REQUIRED')) {
+    return 'Connectez-vous avec votre compte Google principal autorisé pour utiliser l’IA.';
+  }
+  if (code === 'AI_FORBIDDEN_ACCOUNT' || msg.includes('AI_FORBIDDEN_ACCOUNT')) {
+    return 'L’assistant IA serveur est réservé exclusivement au compte principal autorisé.';
+  }
   if (code === 'AI_RATE_LIMITED' || msg.includes('AI_RATE_LIMITED') || msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) {
     return 'Service IA momentanément saturé. Réessayez dans quelques instants.';
   }
@@ -317,6 +323,23 @@ export class GeminiService {
     }
   }
 
+  async _getAuthHeaders() {
+    const headers = { 'X-Pedia-Client': 'pedia-drill-app' };
+    try {
+      const fb = (typeof window !== 'undefined') ? window.firebase : null;
+      const user = fb && typeof fb.auth === 'function' ? fb.auth().currentUser : null;
+      if (user && typeof user.getIdToken === 'function') {
+        const token = await user.getIdToken();
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+      }
+    } catch (_) {
+      // Fallback safely without token; server will enforce auth and client falls back locally.
+    }
+    return headers;
+  }
+
   /**
    * Sonde légère GET /api/ai (statut serveur, modèle actif, disponibilité)
    */
@@ -334,9 +357,10 @@ export class GeminiService {
     const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
 
     try {
+      const authHeaders = await this._getAuthHeaders();
       const response = await fetch(endpoint, {
         method: 'GET',
-        headers: { 'X-Pedia-Client': 'pedia-drill-app' },
+        headers: authHeaders,
         signal: controller ? controller.signal : undefined
       });
       if (!response.ok) {
@@ -348,16 +372,20 @@ export class GeminiService {
       }
       const data = await response.json().catch(() => ({}));
       const isReady = data && data.status === 'ready';
+      const needsAuth = Boolean(data && data.authRequired && data.authorized !== true);
       return {
-        ok: Boolean(isReady),
-        status: isReady ? 'ready' : (data?.status || 'unconfigured'),
+        ok: Boolean(isReady && !needsAuth),
+        status: isReady ? (needsAuth ? 'auth_required' : 'ready') : (data?.status || 'unconfigured'),
+        authorized: Boolean(data?.authorized),
         keyCount: Number(data?.keyCount) || 0,
         healthyKeyCount: Number(data?.healthyKeyCount) || 0,
         activeModel: data?.activeModel || this.lastSuccessfulModel || this.activeModel,
         models: Array.isArray(data?.models) ? data.models : [...this.allowedModels],
-        detail: isReady
-          ? `Service Cloud actif (${data?.activeModel || this.activeModel})`
-          : 'Service IA temporairement non configuré sur le serveur.'
+        detail: !isReady
+          ? 'Service IA temporairement non configuré sur le serveur.'
+          : (needsAuth
+            ? 'Connectez-vous avec votre compte Google principal autorisé pour activer l’IA.'
+            : `Service Cloud actif (${data?.activeModel || this.activeModel})`)
       };
     } catch (err) {
       return {
@@ -407,15 +435,16 @@ export class GeminiService {
 
     const endpoint = this._resolveAiEndpoint();
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timeoutMs = maxTokens >= 2000 ? 26000 : 14000;
+    const timeoutMs = maxTokens >= 2000 ? 26000 : 18000;
     const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
     try {
+      const authHeaders = await this._getAuthHeaders();
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Pedia-Client': 'pedia-drill-app'
+          ...authHeaders
         },
         body: JSON.stringify({
           prompt: clampClientText(prompt, MAX_CLIENT_PROMPT_CHARS),
@@ -435,7 +464,13 @@ export class GeminiService {
         let typedCode = 'AI_UNAVAILABLE';
         let retryable = response.status === 502 || response.status === 503 || response.status === 504;
 
-        if (rawCode === 'AI_NOT_CONFIGURED' || rawCode === 'PROXY_NOT_CONFIGURED') {
+        if (rawCode === 'AI_AUTH_REQUIRED' || response.status === 401) {
+          typedCode = 'AI_AUTH_REQUIRED';
+          retryable = false;
+        } else if (rawCode === 'AI_FORBIDDEN_ACCOUNT' || response.status === 403) {
+          typedCode = 'AI_FORBIDDEN_ACCOUNT';
+          retryable = false;
+        } else if (rawCode === 'AI_NOT_CONFIGURED' || rawCode === 'PROXY_NOT_CONFIGURED') {
           typedCode = 'AI_NOT_CONFIGURED';
           retryable = false;
         } else if (rawCode === 'AI_UPSTREAM_AUTH') {

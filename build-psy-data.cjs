@@ -14,10 +14,15 @@ if (!fs.existsSync(srcDir)) {
   process.exit(1);
 }
 
+const RAW_HTML_TAG_RE = /<\/?(?:p|b|i|u|br|div|span|strong|em|ul|ol|li|h[1-6]|table|tr|td|th|font|script|style)\b[^>]*>/gi;
+
 function cleanMedicalText(value) {
   if (value === null || value === undefined) return '';
   const cleaned = String(value)
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ' ')
+    .replace(RAW_HTML_TAG_RE, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
     .trim();
   if (/^(null|undefined|n\/a)$/i.test(cleaned)) {
     return '';
@@ -48,12 +53,25 @@ files.forEach(f => {
     const isCroq = !!q.is_croq;
     if (isCroq) croqCount++;
 
-    const options = (q.options || []).map(opt => ({
+    const rawOptions = (q.options || []).map(opt => ({
       id: opt.id || (idx * 10 + 1),
       letter: (opt.letter || '').trim(),
       text: cleanMedicalText(opt.text),
       is_correct: !!opt.is_correct
     }));
+
+    // Déduplique les options au texte identique (en conservant en priorité l'option is_correct: true)
+    const optionByNormText = new Map();
+    for (const opt of rawOptions) {
+      const norm = opt.text.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!norm) continue;
+      if (!optionByNormText.has(norm)) {
+        optionByNormText.set(norm, opt);
+      } else if (opt.is_correct && !optionByNormText.get(norm).is_correct) {
+        optionByNormText.set(norm, opt);
+      }
+    }
+    const options = Array.from(optionByNormText.values());
 
     const correctCount = options.filter(o => o.is_correct).length;
     let qType = 'QCU';
@@ -62,7 +80,7 @@ files.forEach(f => {
     } else if (correctCount > 1) {
       qType = 'QCM';
     } else if (q.metadata && q.metadata.type) {
-      qType = q.metadata.type;
+      qType = q.metadata.type === 'QROC' ? 'CROQ' : q.metadata.type;
     }
 
     const questionText = cleanMedicalText(q.question || q.statement || '');
@@ -84,14 +102,14 @@ files.forEach(f => {
       id: q.id || (idx + 1),
       type: qType,
       is_croq: isCroq,
-      is_cas_clinique: !!q.is_cas_clinique,
+      is_cas_clinique: !!(q.is_cas_clinique || q.case_id),
       ...(sessionText ? { session: sessionText } : {}),
       clinical_case: clinicalCaseText,
       question: questionText,
       options: options,
       croq_answer: cleanMedicalText(q.croq_answer || ''),
       explanation: explanationText,
-      media_urls: q.media_urls || []
+      media_urls: Array.isArray(q.media_urls) ? q.media_urls : []
     };
   });
 

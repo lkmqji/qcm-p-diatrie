@@ -1,5 +1,5 @@
 // ==========================================
-// PédiaDrill Unified Client Bundle (v1.8.9)
+// PédiaDrill Unified Client Bundle (v1.9.0)
 // ==========================================
 (function() {
 // --- src/services/moduleCatalog.js ---
@@ -1187,6 +1187,12 @@ function summarizeGeminiError(err) {
   if (code === 'AI_OFFLINE' || msg.includes('AI_OFFLINE')) {
     return 'Connexion Internet requise pour utiliser l’assistant IA.';
   }
+  if (code === 'AI_AUTH_REQUIRED' || msg.includes('AI_AUTH_REQUIRED')) {
+    return 'Connectez-vous avec votre compte Google principal autorisé pour utiliser l’IA.';
+  }
+  if (code === 'AI_FORBIDDEN_ACCOUNT' || msg.includes('AI_FORBIDDEN_ACCOUNT')) {
+    return 'L’assistant IA serveur est réservé exclusivement au compte principal autorisé.';
+  }
   if (code === 'AI_RATE_LIMITED' || msg.includes('AI_RATE_LIMITED') || msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) {
     return 'Service IA momentanément saturé. Réessayez dans quelques instants.';
   }
@@ -1409,6 +1415,23 @@ class GeminiService {
     }
   }
 
+  async _getAuthHeaders() {
+    const headers = { 'X-Pedia-Client': 'pedia-drill-app' };
+    try {
+      const fb = (typeof window !== 'undefined') ? window.firebase : null;
+      const user = fb && typeof fb.auth === 'function' ? fb.auth().currentUser : null;
+      if (user && typeof user.getIdToken === 'function') {
+        const token = await user.getIdToken();
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+      }
+    } catch (_) {
+      // Fallback safely without token; server will enforce auth and client falls back locally.
+    }
+    return headers;
+  }
+
   /**
    * Sonde légère GET /api/ai (statut serveur, modèle actif, disponibilité)
    */
@@ -1426,9 +1449,10 @@ class GeminiService {
     const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
 
     try {
+      const authHeaders = await this._getAuthHeaders();
       const response = await fetch(endpoint, {
         method: 'GET',
-        headers: { 'X-Pedia-Client': 'pedia-drill-app' },
+        headers: authHeaders,
         signal: controller ? controller.signal : undefined
       });
       if (!response.ok) {
@@ -1440,16 +1464,20 @@ class GeminiService {
       }
       const data = await response.json().catch(() => ({}));
       const isReady = data && data.status === 'ready';
+      const needsAuth = Boolean(data && data.authRequired && data.authorized !== true);
       return {
-        ok: Boolean(isReady),
-        status: isReady ? 'ready' : (data?.status || 'unconfigured'),
+        ok: Boolean(isReady && !needsAuth),
+        status: isReady ? (needsAuth ? 'auth_required' : 'ready') : (data?.status || 'unconfigured'),
+        authorized: Boolean(data?.authorized),
         keyCount: Number(data?.keyCount) || 0,
         healthyKeyCount: Number(data?.healthyKeyCount) || 0,
         activeModel: data?.activeModel || this.lastSuccessfulModel || this.activeModel,
         models: Array.isArray(data?.models) ? data.models : [...this.allowedModels],
-        detail: isReady
-          ? `Service Cloud actif (${data?.activeModel || this.activeModel})`
-          : 'Service IA temporairement non configuré sur le serveur.'
+        detail: !isReady
+          ? 'Service IA temporairement non configuré sur le serveur.'
+          : (needsAuth
+            ? 'Connectez-vous avec votre compte Google principal autorisé pour activer l’IA.'
+            : `Service Cloud actif (${data?.activeModel || this.activeModel})`)
       };
     } catch (err) {
       return {
@@ -1499,15 +1527,16 @@ class GeminiService {
 
     const endpoint = this._resolveAiEndpoint();
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timeoutMs = maxTokens >= 2000 ? 26000 : 14000;
+    const timeoutMs = maxTokens >= 2000 ? 26000 : 18000;
     const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
     try {
+      const authHeaders = await this._getAuthHeaders();
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Pedia-Client': 'pedia-drill-app'
+          ...authHeaders
         },
         body: JSON.stringify({
           prompt: clampClientText(prompt, MAX_CLIENT_PROMPT_CHARS),
@@ -1527,7 +1556,13 @@ class GeminiService {
         let typedCode = 'AI_UNAVAILABLE';
         let retryable = response.status === 502 || response.status === 503 || response.status === 504;
 
-        if (rawCode === 'AI_NOT_CONFIGURED' || rawCode === 'PROXY_NOT_CONFIGURED') {
+        if (rawCode === 'AI_AUTH_REQUIRED' || response.status === 401) {
+          typedCode = 'AI_AUTH_REQUIRED';
+          retryable = false;
+        } else if (rawCode === 'AI_FORBIDDEN_ACCOUNT' || response.status === 403) {
+          typedCode = 'AI_FORBIDDEN_ACCOUNT';
+          retryable = false;
+        } else if (rawCode === 'AI_NOT_CONFIGURED' || rawCode === 'PROXY_NOT_CONFIGURED') {
           typedCode = 'AI_NOT_CONFIGURED';
           retryable = false;
         } else if (rawCode === 'AI_UPSTREAM_AUTH') {
@@ -2921,7 +2956,14 @@ ${expText}`;
    */
   handleSuccess(uid) {
     const st = this.getQuestionStats(uid);
+    const now = Date.now();
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const INTERVAL_SCHEDULE = [1, 3, 7, 14, 30, 60];
     st.current += 1;
+    st.lastReviewedAt = now;
+    const intervalIdx = Math.min(INTERVAL_SCHEDULE.length - 1, Math.max(0, st.current - 1));
+    st.intervalDays = INTERVAL_SCHEDULE[intervalIdx];
+    st.nextReviewAt = now + st.intervalDays * DAY_MS;
 
     let permanentlyRemoved = false;
     let isPenultimate = false;
@@ -2983,6 +3025,9 @@ ${expText}`;
 
     st.mistakes += 1;
     st.done = false;
+    st.lastReviewedAt = Date.now();
+    st.intervalDays = 0;
+    st.nextReviewAt = st.lastReviewedAt;
     this.totalMistakesCount += 1;
     if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
       delete this.dismissedNoteUids[uid];
@@ -3018,6 +3063,25 @@ ${expText}`;
       pushDistance,
       remainingInQueue: this.queue.length
     };
+  }
+
+  /**
+   * Retourne les UIDs dont l'échéance de révision temporelle (nextReviewAt) est arrivée.
+   */
+  getDueReviewUids(nowMs = Date.now()) {
+    const due = [];
+    const stats = this.stats || {};
+    for (const [uid, st] of Object.entries(stats)) {
+      if (!st || !st.nextReviewAt) continue;
+      if (st.nextReviewAt <= nowMs && !this.isQuestionSnoozed(uid)) {
+        due.push(uid);
+      }
+    }
+    return due;
+  }
+
+  getDueForReviewCount(nowMs = Date.now()) {
+    return this.getDueReviewUids(nowMs).length;
   }
 
   /**
@@ -5011,6 +5075,20 @@ function identifySessionModule(sess, fallbackMod = 'pediatrie') {
   const chId = sess && sess.chapterId;
   const name = sess && sess.lessonName ? sess.lessonName.trim().toLowerCase() : '';
 
+  // 0. Check dynamic MODULE_DATASETS registry if present (scales to unlimited future modules)
+  if (typeof window !== 'undefined' && window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') {
+    for (const [modId, dataset] of Object.entries(window.MODULE_DATASETS)) {
+      const chapters = dataset && Array.isArray(dataset.chapters) ? dataset.chapters : null;
+      if (!chapters) continue;
+      if (chId && chapters.some(c => c.id === chId && c.id !== 'autres')) {
+        return normalizeModuleId(modId);
+      }
+      if (name && chapters.some(c => c.title && c.title.trim().toLowerCase() === name && c.id !== 'autres')) {
+        return normalizeModuleId(modId);
+      }
+    }
+  }
+
   // 1. Check psychiatrie chapters
   if (typeof window !== 'undefined' && Array.isArray(window.PSY_CHAPTERS)) {
     if (chId && window.PSY_CHAPTERS.some(c => c.id === chId && c.id !== 'autres')) {
@@ -6821,10 +6899,26 @@ class FirebaseSyncService {
       const rawNotes = Array.isArray(state.reasoningNotes) ? state.reasoningNotes : [];
       const slimmedNotes = rawNotes.map(n => toSlimNote(n));
 
-      const CHUNK_SIZE = 50;
+      // Chunk notes by serialized byte budget (~350 Ko max per chunk) to stay safely under Firestore's 1 MiB limit
+      const MAX_CHUNK_ITEMS = 50;
+      const MAX_CHUNK_BYTES = 350000;
       const noteChunks = [];
-      for (let i = 0; i < slimmedNotes.length; i += CHUNK_SIZE) {
-        noteChunks.push(slimmedNotes.slice(i, i + CHUNK_SIZE));
+      let currentChunk = [];
+      let currentChunkBytes = 0;
+      for (const note of slimmedNotes) {
+        const noteBytes = (() => {
+          try { return JSON.stringify(note).length; } catch { return 2000; }
+        })();
+        if (currentChunk.length > 0 && (currentChunk.length >= MAX_CHUNK_ITEMS || currentChunkBytes + noteBytes > MAX_CHUNK_BYTES)) {
+          noteChunks.push(currentChunk);
+          currentChunk = [];
+          currentChunkBytes = 0;
+        }
+        currentChunk.push(note);
+        currentChunkBytes += noteBytes;
+      }
+      if (currentChunk.length > 0) {
+        noteChunks.push(currentChunk);
       }
 
       // Compact question stats (omit untouched questions)
@@ -6919,12 +7013,23 @@ class FirebaseSyncService {
     }
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      this.updateStatus('offline', 'Hors-ligne');
-      return { success: false, error: 'Hors-ligne' };
+      this._pendingPush = true;
+      this.updateStatus('offline', 'Hors-ligne — sync en attente');
+      return { success: false, error: 'Hors-ligne', queued: true };
     }
 
     if (this.isApplyingRemoteSnapshot) {
       return { success: true, skipped: 'Receiving remote snapshot' };
+    }
+
+    if (!this._onlineListenerBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      this._onlineListenerBound = true;
+      window.addEventListener('online', () => {
+        if (this.user && this._pendingPush) {
+          this._pendingPush = false;
+          this.pushToFirestore().catch(() => {});
+        }
+      });
     }
 
     if (this.isPushing) {
@@ -7039,7 +7144,7 @@ class FirebaseSyncService {
 // Update Management Service for PédiaDrill
 // Checks GitHub Releases for new APK versions, notifies the user, and triggers safe direct download.
 
-const CURRENT_APP_VERSION = '1.8.9';
+const CURRENT_APP_VERSION = '1.9.0';
 const GITHUB_REPO = 'lkmqji/qcm-p-diatrie';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours auto-check cooldown
@@ -9399,8 +9504,8 @@ function handlePopoverClick(e) {
     mentionSelectionInAiChat();
   } else if (action === 'open-settings') {
     closeSelectionTranslatePopover();
-    if (typeof window !== 'undefined' && typeof window.openSettingsFromAi === 'function') {
-      window.openSettingsFromAi();
+    if (typeof window !== 'undefined' && typeof window.openSettingsModal === 'function') {
+      window.openSettingsModal();
     }
   }
 }
@@ -9500,7 +9605,6 @@ function initSelectionTranslator() {
         active.blur?.();
       }
       closeSelectionTranslatePopover({ clearSelection: true });
-      e.preventDefault?.();
     }
   };
 
@@ -10320,8 +10424,8 @@ function renderModuleSelectorUI() {
     const isOpen = hasActive || y.year === 5;
 
     html += `
-      <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${y.id}">
-        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
+      <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${escapeHtml(String(y.id))}">
+        <button type="button" class="year-accordion-trigger" data-year-toggle="${escapeHtml(String(y.id))}" aria-expanded="${isOpen ? 'true' : 'false'}">
           <div class="year-trigger-left">
             <div class="year-number-badge">${y.year}</div>
             <div>
@@ -13523,7 +13627,6 @@ function arenaEnsureDelegatedListeners() {
       event?.stopPropagation?.();
       if (typeof window !== 'undefined') {
         if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
-        else if (typeof window.openSettingsFromAi === 'function') window.openSettingsFromAi();
       }
       return true;
     }
@@ -14161,10 +14264,33 @@ function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 'Gemini
     chapterTitle: targetQ ? targetQ.chapterTitle : '',
     timestamp: Date.now()
   };
+
+  // Enforce strict LRU cap on aiExplanationsCache to protect 5 Mo localStorage quota
+  const MAX_AI_CACHE_ENTRIES = 150;
+  const cacheEntries = Object.entries(appState.aiExplanationsCache);
+  if (cacheEntries.length > MAX_AI_CACHE_ENTRIES) {
+    cacheEntries.sort((a, b) => (Number(a[1]?.timestamp) || 0) - (Number(b[1]?.timestamp) || 0));
+    const toRemove = cacheEntries.length - MAX_AI_CACHE_ENTRIES;
+    for (let i = 0; i < toRemove; i++) {
+      delete appState.aiExplanationsCache[cacheEntries[i][0]];
+    }
+  }
+
   try {
     localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
   } catch (e) {
-    console.warn('Failed to persist AI explanations cache:', e);
+    // QuotaExceededError recovery: evict oldest half and retry once
+    try {
+      const sorted = Object.entries(appState.aiExplanationsCache)
+        .sort((a, b) => (Number(a[1]?.timestamp) || 0) - (Number(b[1]?.timestamp) || 0));
+      const dropCount = Math.max(1, Math.floor(sorted.length / 2));
+      for (let i = 0; i < dropCount; i++) {
+        delete appState.aiExplanationsCache[sorted[i][0]];
+      }
+      localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
+    } catch (retryErr) {
+      console.warn('Failed to persist AI explanations cache after eviction:', retryErr);
+    }
   }
 
   appState.answeredHistory.forEach(item => {
@@ -15772,8 +15898,16 @@ async function executeSendMessage(userText) {
   if (!listEl) return;
 
   appState.arenaChatHistory.push({ role: 'user', text: userText, timestamp: Date.now() });
+  if (appState.arenaChatHistory.length > 16) {
+    appState.arenaChatHistory.splice(0, appState.arenaChatHistory.length - 16);
+  }
   if (targetUid) {
     appState.questionChatHistories[targetUid] = [...appState.arenaChatHistory];
+    const chatKeys = Object.keys(appState.questionChatHistories);
+    if (chatKeys.length > 20) {
+      const oldestKeys = chatKeys.slice(0, chatKeys.length - 20);
+      oldestKeys.forEach(k => { if (k !== targetUid) delete appState.questionChatHistories[k]; });
+    }
   }
 
   const userBubble = document.createElement('div');
@@ -18797,7 +18931,7 @@ function renderStatsTimeline(days = []) {
       <div class="stats-empty-state">
         <i data-lucide="calendar-x2"></i>
         <div>
-          <div style="font-weight:700;color:#ffffff;margin-bottom:4px;">Aucun historique sur cette période</div>
+          <div style="font-weight:700;color:var(--text-main);margin-bottom:4px;">Aucun historique sur cette période</div>
           <div style="font-size:0.8rem;color:var(--text-muted);">Lancez une arène de QCM pour démarrer l'enregistrement de vos journées d'étude !</div>
         </div>
       </div>
@@ -19763,7 +19897,7 @@ function renderLessonTrackerUI() {
         <div class="stats-empty-state" style="padding: 24px 16px;">
           <i data-lucide="clock"></i>
           <div>
-            <div style="font-weight:700;color:#ffffff;margin-bottom:4px;">Aucune leçon chronométrée${escapeHtml(modMsg)}</div>
+            <div style="font-weight:700;color:var(--text-main);margin-bottom:4px;">Aucune leçon chronométrée${escapeHtml(modMsg)}</div>
             <div style="font-size:0.8rem;color:var(--text-muted);">Choisissez un cours ci-dessus et cliquez sur <strong>Démarrer</strong> pour lancer votre premier chronomètre !</div>
           </div>
         </div>
@@ -20723,8 +20857,19 @@ function searchBankRenderResults({ preserveLimit = false } = {}) {
     `;
   }
 
+  const prevActive = document.activeElement;
+  const focusAction = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-search-action') : null;
+  const focusUid = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-uid') : null;
+
   resultsEl.innerHTML = html;
   refreshLucide(modalEl || resultsEl);
+
+  if (focusAction && focusUid && typeof resultsEl.querySelector === 'function') {
+    const restored = resultsEl.querySelector(`[data-search-action="${focusAction}"][data-uid="${focusUid}"]`);
+    if (restored && typeof restored.focus === 'function') {
+      restored.focus({ preventScroll: true });
+    }
+  }
 }
 
 function searchBankLaunchDrill(uids, toastMessage) {
@@ -20738,7 +20883,40 @@ function searchBankLaunchDrill(uids, toastMessage) {
     return;
   }
 
-  qe.initSession(null, { customUids: uids });
+  let sessionRes = qe.initSession(null, { customUids: uids });
+  const queueLen = Number(sessionRes && sessionRes.queueLength !== undefined ? sessionRes.queueLength : (Array.isArray(qe.queue) ? qe.queue.length : 0));
+
+  if (queueLen === 0) {
+    // Check if target questions are snoozed or already mastered
+    const hasSnoozed = uids.some(uid => typeof qe.isQuestionSnoozed === 'function' && qe.isQuestionSnoozed(uid));
+    const hasMastered = uids.some(uid => qe.stats && qe.stats[uid] && qe.stats[uid].done);
+    if (hasSnoozed && qe.snoozedQuestions) {
+      uids.forEach(uid => { delete qe.snoozedQuestions[uid]; });
+      qe.saveState?.();
+      sessionRes = qe.initSession(null, { customUids: uids });
+    }
+    const retryLen = Number(sessionRes && sessionRes.queueLength !== undefined ? sessionRes.queueLength : (Array.isArray(qe.queue) ? qe.queue.length : 0));
+    if (retryLen === 0 && hasMastered) {
+      uids.forEach(uid => {
+        if (qe.stats && qe.stats[uid] && qe.stats[uid].done) {
+          qe.stats[uid].done = false;
+          qe.stats[uid].current = 0;
+        }
+      });
+      qe.saveState?.();
+      sessionRes = qe.initSession(null, { customUids: uids });
+      showAppToast(
+        uids.length === 1
+          ? 'Question maîtrisée réouverte pour entraînement ciblé.'
+          : `${uids.length} question(s) réouverte(s) pour entraînement ciblé.`,
+        'info'
+      );
+    } else if (retryLen === 0) {
+      showAppToast('Aucune question disponible à lancer pour cette sélection.', 'warning');
+      return;
+    }
+  }
+
   closeSearchBankModal();
 
   if (typeof searchBankCallbacks.renderDashboard === 'function') {
@@ -20921,6 +21099,49 @@ const examSimState = {
   showAllReview: false,
   errorsPushed: false
 };
+
+const EXAM_SIM_HISTORY_STORAGE_KEY = 'pedia_exam_sim_history_v1';
+const EXAM_SIM_HISTORY_MAX_ITEMS = 30;
+
+function getExamSimHistory() {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem(EXAM_SIM_HISTORY_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveExamSimHistoryEntry(res) {
+  if (!res || typeof localStorage === 'undefined') return;
+  try {
+    const existing = getExamSimHistory();
+    existing.unshift({
+      id: `exam_${Date.now()}`,
+      timestamp: Date.now(),
+      scoreOutOf20: res.scoreOutOf20,
+      correctCount: res.correctCount,
+      total: res.total,
+      accuracyPct: res.accuracyPct,
+      elapsedSeconds: res.elapsedSeconds,
+      chapterSummary: (res.chapterBreakdown || []).slice(0, 8).map(ch => ({
+        title: ch.title,
+        correct: ch.correct,
+        total: ch.total,
+        pct: ch.pct
+      }))
+    });
+    if (existing.length > EXAM_SIM_HISTORY_MAX_ITEMS) {
+      existing.length = EXAM_SIM_HISTORY_MAX_ITEMS;
+    }
+    localStorage.setItem(EXAM_SIM_HISTORY_STORAGE_KEY, JSON.stringify(existing));
+  } catch (_) {
+    // Non-fatal if storage quota is full
+  }
+}
 
 function examSimGetQueueEngine() {
   return (appState && appState.queueEngine) || queueEngine || null;
@@ -21312,6 +21533,10 @@ function examSimRenderCurrentQuestion() {
     `;
   }
 
+  const prevActive = document.activeElement;
+  const focusAction = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-exam-action') : null;
+  const focusLetter = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-letter') : null;
+
   areaEl.innerHTML = `
     <div class="exam-sim-question-card" data-question-uid="${safeUid}">
       <div class="exam-sim-q-meta">
@@ -21342,6 +21567,13 @@ function examSimRenderCurrentQuestion() {
 
   examSimRenderNavGrid();
   refreshLucide(modalEl || areaEl);
+
+  if (focusAction && focusLetter && typeof areaEl.querySelector === 'function') {
+    const restored = areaEl.querySelector(`[data-exam-action="${focusAction}"][data-letter="${focusLetter}"]`);
+    if (restored && typeof restored.focus === 'function') {
+      restored.focus({ preventScroll: true });
+    }
+  }
 }
 
 function examSimToggleOption(letter) {
@@ -21623,6 +21855,8 @@ function examSimFinalizeAndGrade() {
   examSimState.showAllReview = false;
   examSimState.errorsPushed = false;
 
+  saveExamSimHistoryEntry(examSimState.results);
+
   examSimShowPhase('results');
   examSimRenderResultsView();
 
@@ -21659,6 +21893,12 @@ function examSimPushErrorsToSrsAndNotebook() {
       if ((st.current || 0) > 0) st.current -= 1;
     } else {
       st.target = Math.min(10, 3 + st.mistakes);
+    }
+    if (qe.dismissedNoteUids && qe.dismissedNoteUids[q.uid]) {
+      delete qe.dismissedNoteUids[q.uid];
+    }
+    if (qe.snoozedQuestions && qe.snoozedQuestions[q.uid]) {
+      delete qe.snoozedQuestions[q.uid];
     }
     qe.totalMistakesCount = (qe.totalMistakesCount || 0) + 1;
 
@@ -23122,7 +23362,7 @@ function setupEventListeners() {
   });
 
   // Safe, state-aware modal backdrop click handler (never blindly hides #modal-error or active exam)
-  window.onclick = (e) => {
+  window.addEventListener('click', (e) => {
     const mMap = getDomModals();
     const target = e.target;
     if (!target) return;
@@ -23171,7 +23411,7 @@ function setupEventListeners() {
         return;
       }
     }
-  };
+  });
 }
 
 // ============================================================================

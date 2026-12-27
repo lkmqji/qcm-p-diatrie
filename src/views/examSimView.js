@@ -42,6 +42,49 @@ const examSimState = {
   errorsPushed: false
 };
 
+const EXAM_SIM_HISTORY_STORAGE_KEY = 'pedia_exam_sim_history_v1';
+const EXAM_SIM_HISTORY_MAX_ITEMS = 30;
+
+export function getExamSimHistory() {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem(EXAM_SIM_HISTORY_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveExamSimHistoryEntry(res) {
+  if (!res || typeof localStorage === 'undefined') return;
+  try {
+    const existing = getExamSimHistory();
+    existing.unshift({
+      id: `exam_${Date.now()}`,
+      timestamp: Date.now(),
+      scoreOutOf20: res.scoreOutOf20,
+      correctCount: res.correctCount,
+      total: res.total,
+      accuracyPct: res.accuracyPct,
+      elapsedSeconds: res.elapsedSeconds,
+      chapterSummary: (res.chapterBreakdown || []).slice(0, 8).map(ch => ({
+        title: ch.title,
+        correct: ch.correct,
+        total: ch.total,
+        pct: ch.pct
+      }))
+    });
+    if (existing.length > EXAM_SIM_HISTORY_MAX_ITEMS) {
+      existing.length = EXAM_SIM_HISTORY_MAX_ITEMS;
+    }
+    localStorage.setItem(EXAM_SIM_HISTORY_STORAGE_KEY, JSON.stringify(existing));
+  } catch (_) {
+    // Non-fatal if storage quota is full
+  }
+}
+
 function examSimGetQueueEngine() {
   return (appState && appState.queueEngine) || queueEngine || null;
 }
@@ -432,6 +475,10 @@ function examSimRenderCurrentQuestion() {
     `;
   }
 
+  const prevActive = document.activeElement;
+  const focusAction = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-exam-action') : null;
+  const focusLetter = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-letter') : null;
+
   areaEl.innerHTML = `
     <div class="exam-sim-question-card" data-question-uid="${safeUid}">
       <div class="exam-sim-q-meta">
@@ -462,6 +509,13 @@ function examSimRenderCurrentQuestion() {
 
   examSimRenderNavGrid();
   refreshLucide(modalEl || areaEl);
+
+  if (focusAction && focusLetter && typeof areaEl.querySelector === 'function') {
+    const restored = areaEl.querySelector(`[data-exam-action="${focusAction}"][data-letter="${focusLetter}"]`);
+    if (restored && typeof restored.focus === 'function') {
+      restored.focus({ preventScroll: true });
+    }
+  }
 }
 
 function examSimToggleOption(letter) {
@@ -743,6 +797,8 @@ function examSimFinalizeAndGrade() {
   examSimState.showAllReview = false;
   examSimState.errorsPushed = false;
 
+  saveExamSimHistoryEntry(examSimState.results);
+
   examSimShowPhase('results');
   examSimRenderResultsView();
 
@@ -779,6 +835,12 @@ function examSimPushErrorsToSrsAndNotebook() {
       if ((st.current || 0) > 0) st.current -= 1;
     } else {
       st.target = Math.min(10, 3 + st.mistakes);
+    }
+    if (qe.dismissedNoteUids && qe.dismissedNoteUids[q.uid]) {
+      delete qe.dismissedNoteUids[q.uid];
+    }
+    if (qe.snoozedQuestions && qe.snoozedQuestions[q.uid]) {
+      delete qe.snoozedQuestions[q.uid];
     }
     qe.totalMistakesCount = (qe.totalMistakesCount || 0) + 1;
 

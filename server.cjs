@@ -53,10 +53,22 @@ function getLocalAiHandler() {
   return cachedLocalAiHandlerPromise;
 }
 
+const MAX_REQUEST_BODY_BYTES = 2 * 1024 * 1024; // 2 Mo
+
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on('data', (chunk) => chunks.push(chunk));
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > MAX_REQUEST_BODY_BYTES) {
+        const err = new Error('PAYLOAD_TOO_LARGE');
+        err.status = 413;
+        req.destroy();
+        return reject(err);
+      }
+      chunks.push(chunk);
+    });
     req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
   });
@@ -68,7 +80,7 @@ async function handleAiEndpoint(req, res) {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, X-Pedia-Client',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Pedia-Client, Authorization',
       'Cache-Control': 'no-store'
     });
     return res.end();
@@ -76,15 +88,18 @@ async function handleAiEndpoint(req, res) {
 
   try {
     const rawBody = req.method === 'POST' ? await readRequestBody(req) : undefined;
+    const authHeader = req.headers.authorization || '';
 
     if (hasLocalGeminiEnvKeys()) {
       const handler = await getLocalAiHandler();
+      const localHeaders = {
+        'Content-Type': req.headers['content-type'] || 'application/json',
+        'Origin': req.headers.origin || `http://localhost:${port}`
+      };
+      if (authHeader) localHeaders.Authorization = authHeader;
       const webReq = new Request(`http://localhost:${port}/api/ai`, {
         method: req.method,
-        headers: {
-          'Content-Type': req.headers['content-type'] || 'application/json',
-          'Origin': req.headers.origin || `http://localhost:${port}`
-        },
+        headers: localHeaders,
         body: rawBody && rawBody.length > 0 ? rawBody : undefined
       });
       const webRes = await handler(webReq);
@@ -99,17 +114,19 @@ async function handleAiEndpoint(req, res) {
 
     // Relais transparent vers le proxy IA de production Vercel (zéro .env requis en dev local)
     const upstreamUrl = new URL(PROD_AI_PROXY_URL);
+    const upstreamHeaders = {
+      'Content-Type': req.headers['content-type'] || 'application/json',
+      'X-Pedia-Client': 'local-dev-relay',
+      ...(rawBody ? { 'Content-Length': rawBody.length } : {})
+    };
+    if (authHeader) upstreamHeaders.Authorization = authHeader;
     const upstreamReq = https.request(
       {
         hostname: upstreamUrl.hostname,
         port: upstreamUrl.port || 443,
         path: upstreamUrl.pathname + upstreamUrl.search,
         method: req.method,
-        headers: {
-          'Content-Type': req.headers['content-type'] || 'application/json',
-          'X-Pedia-Client': 'local-dev-relay',
-          ...(rawBody ? { 'Content-Length': rawBody.length } : {})
-        }
+        headers: upstreamHeaders
       },
       (upstreamRes) => {
         res.writeHead(upstreamRes.statusCode || 502, {

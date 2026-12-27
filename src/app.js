@@ -1222,7 +1222,7 @@ export function setupEventListeners() {
   });
 
   // Safe, state-aware modal backdrop click handler (never blindly hides #modal-error or active exam)
-  window.onclick = (e) => {
+  window.addEventListener('click', (e) => {
     const mMap = getDomModals();
     const target = e.target;
     if (!target) return;
@@ -1271,7 +1271,7 @@ export function setupEventListeners() {
         return;
       }
     }
-  };
+  });
 }
 
 // ============================================================================

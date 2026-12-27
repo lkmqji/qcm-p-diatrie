@@ -723,8 +723,8 @@ function handlePopoverClick(e) {
     mentionSelectionInAiChat();
   } else if (action === 'open-settings') {
     closeSelectionTranslatePopover();
-    if (typeof window !== 'undefined' && typeof window.openSettingsFromAi === 'function') {
-      window.openSettingsFromAi();
+    if (typeof window !== 'undefined' && typeof window.openSettingsModal === 'function') {
+      window.openSettingsModal();
     }
   }
 }
@@ -824,7 +824,6 @@ export function initSelectionTranslator() {
         active.blur?.();
       }
       closeSelectionTranslatePopover({ clearSelection: true });
-      e.preventDefault?.();
     }
   };
 

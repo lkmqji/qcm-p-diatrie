@@ -125,3 +125,42 @@
 - **Versionning** : incrémentation vers `v1.8.9` (`versionCode 56`) dans `package.json`, `src/services/updateService.js`, `android/app/build.gradle`, `template.html` et `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md`.
 - **Contenu** : aucune clé en clair dans le dépôt ; redéploiement Vercel activant les 2 nouvelles clés chiffrées vérifiées (`GEMINI_API_KEY_1` et `GEMINI_API_KEY_2`) en complément de `GEMINI_API_KEYS` (une clé suspendue `403` ayant été écartée).
 - **Déploiement** : bundles (`index.html`, `src/app.bundle.js`, `dist/`, `sw.js` `pedia-drill-v1.8.9`), `cap sync android`, `build-apk.bat`, push `main` (Vercel) et tag `v1.8.9` (GitHub Actions Release Android).
+
+## 19:37 — Exécution de la Vague 1 du Plan d'Analyse 360° (Sécurité `/api/ai`, CSP, Firestore Rules, Android CI & Quick Wins)
+- **Verrouillage exclusif de `/api/ai` au compte principal `majeurdepromowb@gmail.com`** :
+  - `api/ai.js` : vérification cryptographique RS256 du Firebase ID Token (Web Crypto `crypto.subtle` + cache JWKS Google 1 h, `aud === 'qcm-pediatr'`, `email_verified === true`), liste blanche par défaut `['majeurdepromowb@gmail.com']` (configurable via `AI_ALLOWED_EMAILS`), refus `401 AI_AUTH_REQUIRED` / `403 AI_FORBIDDEN_ACCOUNT`, restriction CORS aux domaines exacts (suppression du wildcard `*.vercel.app`), rate-limiting IP (`30 req/min`), masquage des diagnostics sensibles sur `GET /api/ai` sans auth et suppression des `details` bruts en réponse d'erreur client.
+  - `src/services/gemini.js` : ajout de `_getAuthHeaders()` transmettant `Authorization: Bearer <idToken>` sur `GET`/`POST /api/ai`, gestion des codes typés `AI_AUTH_REQUIRED` / `AI_FORBIDDEN_ACCOUNT` dans `summarizeGeminiError()` et timeout `< 2000` tokens relevé à `18 s`.
+  - `server.cjs` : transfert de l'en-tête `Authorization` en mode local et relais Vercel + plafond de body à `2 Mo`.
+- **Sécurité Web, Firestore & Android CI/CD** :
+  - `vercel.json` : ajout des en-têtes `Content-Security-Policy` et `Strict-Transport-Security`.
+  - `firestore.rules` (nouveau) : règles d'isolation stricte par utilisateur (`request.auth.uid == userId`).
+  - `android/app/build.gradle` & `.github/workflows/build-and-release.yml` : support de la signature Release via secrets GitHub Actions (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) avec fallback debug documenté tant que les secrets ne sont pas configurés.
+- **Quick Wins & Corrections de Bugs** :
+  - `src/views/searchBankView.js` : `searchBankLaunchDrill()` gère désormais `queueLength === 0` (levée de snooze / réouverture de questions maîtrisées) au lieu d'ouvrir une Arène vide.
+  - `src/views/statsView.js` & `src/views/lessonView.js` : remplacement des couleurs `#ffffff` codées en dur par `var(--text-main)` pour une lisibilité complète en thème clair.
+  - `src/views/examSimView.js` : `examSimPushErrorsToSrsAndNotebook()` lève désormais `dismissedNoteUids` et `snoozedQuestions`.
+  - `build-psy-data.cjs` : portage du nettoyage HTML brut, `&nbsp;`, normalisation `QROC -> CROQ` et déduplication d'options depuis `build-gyneco-data.cjs`, avec régénération des données Psychiatrie (`22` chapitres, `901` questions).
+  - `template.html` : ajout de `defer` sur `./vendor/lucide.min.js`.
+  - `agentation.bundle.js` : **strictement conservé intact** conformément à la consigne utilisateur.
+- **Vérification & Documentation** :
+  - `tests/gemini.test.js` enrichi avec la couverture du verrouillage `majeurdepromowb@gmail.com` et du blocage `*.vercel.app`.
+  - Compilation `node build-bundle.cjs` réussie et **100/100 tests automatisés verts** (`node --test tests/*.test.js`).
+  - `00-historique/MASTER_PRODUCT_TECHNICAL_CONTEXT.md` resynchronisé (`v1.8.9` / `versionCode 56`, 100 tests / 11 fichiers, 5 275 QCM, CSP/HSTS, `firestore.rules`).
+
+## 19:41 — Exécution des Vagues 2, 3 et 4 (Stockage LRU, Sync Offline, SRS Temporel, Exam Sim, Focus & Assainissement)
+- **Vague 2 — Résilience Stockage & Sync Cloud** :
+  - `src/views/arenaView.js` : plafonnement LRU de `aiExplanationsCache` (max `150` entrées) avec récupération automatique sur `QuotaExceededError` (éviction de la moitié la plus ancienne), et plafonnement mémoire de `questionChatHistories` (max `20` questions × `16` messages).
+  - `src/services/firebaseSyncService.js` : file d'attente hors-ligne (`_pendingPush = true` quand `navigator.onLine === false`) avec reprise automatique sur `window.addEventListener('online')`, et découpage des `notes_chunks` borné par taille réelle sérialisée (`350 Ko` max par chunk en plus du plafond de `50` notes).
+  - `src/services/lessonTracker.js` : `identifySessionModule()` interroge désormais `window.MODULE_DATASETS` dynamiquement avant les fallbacks historiques.
+  - `sw.js` : fallback sûr `Response('Offline', { status: 503 })` en cas d'échec réseau + cache miss sur un asset statique.
+- **Vague 3 — Pédagogie & Concours Blanc** :
+  - `src/services/queueEngine.js` : ajout des champs temporels `lastReviewedAt`, `intervalDays` et `nextReviewAt` (paliers `1 / 3 / 7 / 14 / 30 / 60` jours) et des méthodes `getDueReviewUids()` / `getDueForReviewCount()`.
+  - `src/views/examSimView.js` : persistance de l'historique des examens blancs (`pedia_exam_sim_history_v1`, max `30` entrées, export `getExamSimHistory()`).
+- **Vague 4 — Accessibilité, Focus & Nettoyage** :
+  - `src/views/examSimView.js` & `src/views/searchBankView.js` : restauration automatique du focus clavier après chaque re-render `innerHTML`.
+  - `src/app.js` : remplacement de `window.onclick = ...` par `window.addEventListener('click', ...)`.
+  - `src/utils/selectionTranslator.js` : suppression du `e.preventDefault()` sur `onMouseDownCapture` hors glyphes (déblocage de la sélection texte par glisser depuis une marge/interligne) et remplacement du fallback mort `window.openSettingsFromAi` par `window.openSettingsModal`.
+  - `src/views/arenaView.js` : suppression du fallback mort `window.openSettingsFromAi`.
+  - `src/views/dashboardView.js` : échappement `escapeHtml(String(y.id))` sur les attributs `data-year-id` et `data-year-toggle`.
+  - `agentation.bundle.js` : **strictement conservé intact**.
+- **Vérification** : `node build-bundle.cjs`, `node -c` et **100/100 tests verts** (`node --test tests/*.test.js`).

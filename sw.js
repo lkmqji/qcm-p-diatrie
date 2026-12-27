@@ -1,5 +1,5 @@
 // PédiaDrill Service Worker - Resilient Offline-First Cache & Fast Launch
-const CACHE_NAME = 'pedia-drill-v1.8.9';
+const CACHE_NAME = 'pedia-drill-v1.9.0';
 const EXTERNAL_CACHE_NAME = 'pedia-drill-external-v1';
 const MAX_EXTERNAL_CACHE_ENTRIES = 200;
 
@@ -143,7 +143,7 @@ self.addEventListener('fetch', (event) => {
             }
             return networkResponse;
           })
-          .catch(() => cachedResponse);
+          .catch(() => cachedResponse || new Response('Offline', { status: 503, statusText: 'Service Unavailable' }));
 
         event.waitUntil(fetchPromise);
         return cachedResponse || fetchPromise;
@@ -193,7 +193,7 @@ self.addEventListener('fetch', (event) => {
             }
             return networkResponse;
           })
-          .catch(() => cachedResponse);
+          .catch(() => cachedResponse || new Response('Offline', { status: 503, statusText: 'Service Unavailable' }));
 
         event.waitUntil(fetchPromise);
         return cachedResponse || fetchPromise;

@@ -823,7 +823,14 @@ ${expText}`;
    */
   handleSuccess(uid) {
     const st = this.getQuestionStats(uid);
+    const now = Date.now();
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const INTERVAL_SCHEDULE = [1, 3, 7, 14, 30, 60];
     st.current += 1;
+    st.lastReviewedAt = now;
+    const intervalIdx = Math.min(INTERVAL_SCHEDULE.length - 1, Math.max(0, st.current - 1));
+    st.intervalDays = INTERVAL_SCHEDULE[intervalIdx];
+    st.nextReviewAt = now + st.intervalDays * DAY_MS;
 
     let permanentlyRemoved = false;
     let isPenultimate = false;
@@ -885,6 +892,9 @@ ${expText}`;
 
     st.mistakes += 1;
     st.done = false;
+    st.lastReviewedAt = Date.now();
+    st.intervalDays = 0;
+    st.nextReviewAt = st.lastReviewedAt;
     this.totalMistakesCount += 1;
     if (this.dismissedNoteUids && this.dismissedNoteUids[uid]) {
       delete this.dismissedNoteUids[uid];
@@ -920,6 +930,25 @@ ${expText}`;
       pushDistance,
       remainingInQueue: this.queue.length
     };
+  }
+
+  /**
+   * Retourne les UIDs dont l'échéance de révision temporelle (nextReviewAt) est arrivée.
+   */
+  getDueReviewUids(nowMs = Date.now()) {
+    const due = [];
+    const stats = this.stats || {};
+    for (const [uid, st] of Object.entries(stats)) {
+      if (!st || !st.nextReviewAt) continue;
+      if (st.nextReviewAt <= nowMs && !this.isQuestionSnoozed(uid)) {
+        due.push(uid);
+      }
+    }
+    return due;
+  }
+
+  getDueForReviewCount(nowMs = Date.now()) {
+    return this.getDueReviewUids(nowMs).length;
   }
 
   /**

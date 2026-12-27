@@ -946,7 +946,7 @@ export function renderLessonTrackerUI() {
         <div class="stats-empty-state" style="padding: 24px 16px;">
           <i data-lucide="clock"></i>
           <div>
-            <div style="font-weight:700;color:#ffffff;margin-bottom:4px;">Aucune leçon chronométrée${escapeHtml(modMsg)}</div>
+            <div style="font-weight:700;color:var(--text-main);margin-bottom:4px;">Aucune leçon chronométrée${escapeHtml(modMsg)}</div>
             <div style="font-size:0.8rem;color:var(--text-muted);">Choisissez un cours ci-dessus et cliquez sur <strong>Démarrer</strong> pour lancer votre premier chronomètre !</div>
           </div>
         </div>

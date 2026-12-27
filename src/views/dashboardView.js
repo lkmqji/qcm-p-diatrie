@@ -373,8 +373,8 @@ export function renderModuleSelectorUI() {
     const isOpen = hasActive || y.year === 5;
 
     html += `
-      <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${y.id}">
-        <button type="button" class="year-accordion-trigger" data-year-toggle="${y.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
+      <div class="year-accordion-item ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" data-year-id="${escapeHtml(String(y.id))}">
+        <button type="button" class="year-accordion-trigger" data-year-toggle="${escapeHtml(String(y.id))}" aria-expanded="${isOpen ? 'true' : 'false'}">
           <div class="year-trigger-left">
             <div class="year-number-badge">${y.year}</div>
             <div>

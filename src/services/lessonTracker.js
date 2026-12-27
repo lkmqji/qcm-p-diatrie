@@ -34,6 +34,20 @@ export function identifySessionModule(sess, fallbackMod = 'pediatrie') {
   const chId = sess && sess.chapterId;
   const name = sess && sess.lessonName ? sess.lessonName.trim().toLowerCase() : '';
 
+  // 0. Check dynamic MODULE_DATASETS registry if present (scales to unlimited future modules)
+  if (typeof window !== 'undefined' && window.MODULE_DATASETS && typeof window.MODULE_DATASETS === 'object') {
+    for (const [modId, dataset] of Object.entries(window.MODULE_DATASETS)) {
+      const chapters = dataset && Array.isArray(dataset.chapters) ? dataset.chapters : null;
+      if (!chapters) continue;
+      if (chId && chapters.some(c => c.id === chId && c.id !== 'autres')) {
+        return normalizeModuleId(modId);
+      }
+      if (name && chapters.some(c => c.title && c.title.trim().toLowerCase() === name && c.id !== 'autres')) {
+        return normalizeModuleId(modId);
+      }
+    }
+  }
+
   // 1. Check psychiatrie chapters
   if (typeof window !== 'undefined' && Array.isArray(window.PSY_CHAPTERS)) {
     if (chId && window.PSY_CHAPTERS.some(c => c.id === chId && c.id !== 'autres')) {

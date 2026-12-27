@@ -1254,10 +1254,26 @@ export class FirebaseSyncService {
       const rawNotes = Array.isArray(state.reasoningNotes) ? state.reasoningNotes : [];
       const slimmedNotes = rawNotes.map(n => toSlimNote(n));
 
-      const CHUNK_SIZE = 50;
+      // Chunk notes by serialized byte budget (~350 Ko max per chunk) to stay safely under Firestore's 1 MiB limit
+      const MAX_CHUNK_ITEMS = 50;
+      const MAX_CHUNK_BYTES = 350000;
       const noteChunks = [];
-      for (let i = 0; i < slimmedNotes.length; i += CHUNK_SIZE) {
-        noteChunks.push(slimmedNotes.slice(i, i + CHUNK_SIZE));
+      let currentChunk = [];
+      let currentChunkBytes = 0;
+      for (const note of slimmedNotes) {
+        const noteBytes = (() => {
+          try { return JSON.stringify(note).length; } catch { return 2000; }
+        })();
+        if (currentChunk.length > 0 && (currentChunk.length >= MAX_CHUNK_ITEMS || currentChunkBytes + noteBytes > MAX_CHUNK_BYTES)) {
+          noteChunks.push(currentChunk);
+          currentChunk = [];
+          currentChunkBytes = 0;
+        }
+        currentChunk.push(note);
+        currentChunkBytes += noteBytes;
+      }
+      if (currentChunk.length > 0) {
+        noteChunks.push(currentChunk);
       }
 
       // Compact question stats (omit untouched questions)
@@ -1352,12 +1368,23 @@ export class FirebaseSyncService {
     }
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      this.updateStatus('offline', 'Hors-ligne');
-      return { success: false, error: 'Hors-ligne' };
+      this._pendingPush = true;
+      this.updateStatus('offline', 'Hors-ligne — sync en attente');
+      return { success: false, error: 'Hors-ligne', queued: true };
     }
 
     if (this.isApplyingRemoteSnapshot) {
       return { success: true, skipped: 'Receiving remote snapshot' };
+    }
+
+    if (!this._onlineListenerBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      this._onlineListenerBound = true;
+      window.addEventListener('online', () => {
+        if (this.user && this._pendingPush) {
+          this._pendingPush = false;
+          this.pushToFirestore().catch(() => {});
+        }
+      });
     }
 
     if (this.isPushing) {

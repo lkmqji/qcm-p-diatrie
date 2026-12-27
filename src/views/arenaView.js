@@ -127,7 +127,6 @@ function arenaEnsureDelegatedListeners() {
       event?.stopPropagation?.();
       if (typeof window !== 'undefined') {
         if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
-        else if (typeof window.openSettingsFromAi === 'function') window.openSettingsFromAi();
       }
       return true;
     }
@@ -765,10 +764,33 @@ export function saveAiExplanationForQuestion(questionUid, noteText, modelUsed = 
     chapterTitle: targetQ ? targetQ.chapterTitle : '',
     timestamp: Date.now()
   };
+
+  // Enforce strict LRU cap on aiExplanationsCache to protect 5 Mo localStorage quota
+  const MAX_AI_CACHE_ENTRIES = 150;
+  const cacheEntries = Object.entries(appState.aiExplanationsCache);
+  if (cacheEntries.length > MAX_AI_CACHE_ENTRIES) {
+    cacheEntries.sort((a, b) => (Number(a[1]?.timestamp) || 0) - (Number(b[1]?.timestamp) || 0));
+    const toRemove = cacheEntries.length - MAX_AI_CACHE_ENTRIES;
+    for (let i = 0; i < toRemove; i++) {
+      delete appState.aiExplanationsCache[cacheEntries[i][0]];
+    }
+  }
+
   try {
     localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
   } catch (e) {
-    console.warn('Failed to persist AI explanations cache:', e);
+    // QuotaExceededError recovery: evict oldest half and retry once
+    try {
+      const sorted = Object.entries(appState.aiExplanationsCache)
+        .sort((a, b) => (Number(a[1]?.timestamp) || 0) - (Number(b[1]?.timestamp) || 0));
+      const dropCount = Math.max(1, Math.floor(sorted.length / 2));
+      for (let i = 0; i < dropCount; i++) {
+        delete appState.aiExplanationsCache[sorted[i][0]];
+      }
+      localStorage.setItem(getAiCacheKey(), JSON.stringify(appState.aiExplanationsCache));
+    } catch (retryErr) {
+      console.warn('Failed to persist AI explanations cache after eviction:', retryErr);
+    }
   }
 
   appState.answeredHistory.forEach(item => {
@@ -2376,8 +2398,16 @@ async function executeSendMessage(userText) {
   if (!listEl) return;
 
   appState.arenaChatHistory.push({ role: 'user', text: userText, timestamp: Date.now() });
+  if (appState.arenaChatHistory.length > 16) {
+    appState.arenaChatHistory.splice(0, appState.arenaChatHistory.length - 16);
+  }
   if (targetUid) {
     appState.questionChatHistories[targetUid] = [...appState.arenaChatHistory];
+    const chatKeys = Object.keys(appState.questionChatHistories);
+    if (chatKeys.length > 20) {
+      const oldestKeys = chatKeys.slice(0, chatKeys.length - 20);
+      oldestKeys.forEach(k => { if (k !== targetUid) delete appState.questionChatHistories[k]; });
+    }
   }
 
   const userBubble = document.createElement('div');

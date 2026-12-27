@@ -1291,7 +1291,7 @@ function renderStatsTimeline(days = []) {
       <div class="stats-empty-state">
         <i data-lucide="calendar-x2"></i>
         <div>
-          <div style="font-weight:700;color:#ffffff;margin-bottom:4px;">Aucun historique sur cette période</div>
+          <div style="font-weight:700;color:var(--text-main);margin-bottom:4px;">Aucun historique sur cette période</div>
           <div style="font-size:0.8rem;color:var(--text-muted);">Lancez une arène de QCM pour démarrer l'enregistrement de vos journées d'étude !</div>
         </div>
       </div>

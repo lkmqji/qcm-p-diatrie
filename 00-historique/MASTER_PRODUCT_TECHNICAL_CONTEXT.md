@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-26 18:45:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.8.9 / versionCode 56).*
+*Dernière mise à jour : 2026-12-26 19:41:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.0 / versionCode 57).*
 
 ---
 
@@ -11,7 +11,7 @@
    - 6 modes de drill ciblés sur le Dashboard (*Tout*, *Mes fautes*, *Favoris*, *Cas cliniques*, *CROQ*, *Jamais vues*) avec compteurs en direct et CTA dynamique.
    - **Recherche Globale dans la Banque (`Ctrl+K`)** insensible aux accents avec filtres combinés, aperçu anti-spoiler et lancement de série personnalisée (`customUids`).
    - **Simulateur de Concours Blanc (`/20`)** avec minuteur temps réel, grille de navigation, barrage des distracteurs, correction locale des CROQ, bilan par chapitre du plus faible au plus fort et transfert des erreurs en 1 clic vers le Carnet et le SRS.
-3. **Une évaluation sémantique par Intelligence Artificielle (100 % Serveur `/api/ai`, zéro clé côté client)** pour noter les questions ouvertes (CROQ) en JSON strict (`responseMimeType: 'application/json'`) et formuler une démarche clinique complète en 4 volets, via un endpoint Edge Vercel sécurisé (`/api/ai`) avec pool multi-clés serveur, rotation Round-Robin, circuit-breaker mémoire, cascade Flash dynamique (`GEMINI_MODELS`), 1 retry client silencieux et fallback sémantique local hors-ligne.
+3. **Une évaluation sémantique par Intelligence Artificielle (100 % Serveur `/api/ai`, zéro clé côté client, exclusivement réservée au compte principal `majeurdepromowb@gmail.com`)** pour noter les questions ouvertes (CROQ) en JSON strict (`responseMimeType: 'application/json'`) et formuler une démarche clinique complète en 4 volets, via un endpoint Edge Vercel sécurisé (`/api/ai`) avec vérification cryptographique RS256 du Firebase ID Token, origines CORS exactes, rate-limiting IP, pool multi-clés serveur, rotation Round-Robin, circuit-breaker mémoire, cascade Flash dynamique (`GEMINI_MODELS`), 1 retry client silencieux et fallback sémantique local hors-ligne.
 4. **Une arène de quiz orientée examen** : sélection multiple universelle (A–E), barrage des distracteurs (clic droit ou bouton `✕`), badges explicites (`✓ VRAIE` / `✗ Votre choix`), protection anti-spoiler du nom de cours et des clichés médicaux, HUD de session en direct, mode Focus / Zen (`Z`), perle clinique personnelle auto-enregistrée, navigation rétrospective sur les 5 derniers QCM, résolution complète des cas cliniques (modes Séquentiel, Déroulant et *« À nettoyer seulement »*), Tuteur IA en direct contextualisé et bulle de traduction instantanée au surlignage (Arabe/Anglais/Français/Allemand + mention directe au Chat IA).
 5. **Un carnet de raisonnement clinique actif** strictement isolé par module avec filtres de statut (*Toutes*, *À retravailler*, *Maîtrisées*, *Sans analyse IA*, *Favoris*), tri multi-critères, pagination progressive (30 fiches), actions directes (*Driller*, *Analyser/Régénérer IA*, *Supprimer* sans résurrection, note personnelle inline) et sélecteur de chapitres enrichi du taux de maîtrise.
 6. **Une suite analytique actionnable en deux sous-pages** :
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 56, versionName 1.8.9)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 57, versionName 1.9.0)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -53,7 +53,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.8.9) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.0) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -81,7 +81,7 @@ qcm-p-diatrie/
 │   │   ├── notebookExport.js               # Agrégation multi-modules/cours/statuts/types & export JSON personnalisé du Carnet
 │   │   ├── studyTracker.js                 # Suivi QCM DST-safe, getDayRecord lecture seule, objectif perso, explicitDurationSeconds
 │   │   ├── lessonTracker.js                # Chronomètre global persistant, tombstones deletedSessionIds, isolation moduleId::lessonName
-│   │   ├── firebaseSyncService.js          # Auth Google, sync temps réel/chunkée, sentinelles serverTimestamp, echo filter & opt-in clés
+│   │   ├── firebaseSyncService.js          # Auth Google, sync temps réel/chunkée, sentinelles serverTimestamp, echo filter & purge legacy Gemini
 │   │   └── updateService.js                # Vérification GitHub Releases (timeout 10s, sans User-Agent, validation sanitizeUrl)
 │   ├── state/
 │   │   └── appState.js                     # État global partagé, sessionStats, readingPrefs (thème/police/zen), customDailyGoal, modales
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.8.9, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.9.0, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -140,7 +140,7 @@ qcm-p-diatrie/
 ## 3. Spécifications Fonctionnelles & Règles Métier
 
 ### 3.1. Moteur de Répétition Espacée, Modes Ciblés, Favoris & Sauvegarde v3 (`src/services/queueEngine.js`)
-- **Algorithme SRS adaptatif** :
+  - **Algorithme SRS adaptatif hybride (positionnel + temporel)** : champs `lastReviewedAt`, `intervalDays` (`1 / 3 / 7 / 14 / 30 / 60 j`) et `nextReviewAt`, avec helpers `getDueReviewUids()` et `getDueForReviewCount()`.
   - Maîtrise par défaut après **3 réussites consécutives** (`target = 3`).
   - Sur erreur (`handleFailure`) : `st.mistakes++`, **`st.done = false`** (permet de réouvrir une question maîtrisée qui échoue), si `target < 10` alors `target = Math.min(10, 3 + mistakes)`, sinon (`target >= 10`) décrémentation `current = Math.max(0, current - 1)` ; réinsertion courte à **5–7 cartes**.
   - Sur réussite (`handleSuccess`) : `current++`, élimination définitive (`done = true`) lorsque `current >= target` ; avant-dernier palier réinséré dans la seconde moitié de la file ; autres paliers réinsérés à **50–100 cartes**.
@@ -167,11 +167,11 @@ qcm-p-diatrie/
 - **Architecture Zéro Clé Client (`100 % Serveur /api/ai`)** :
   - Suppression définitive de `api/gemini.js`, de tout formulaire/stockage de clés API côté client (`pedia_gemini_key`, `settings-gemini-key`, `x-goog-api-key`, `NO_API_KEY_CONFIGURED`), et de toute synchronisation de clés dans Firestore.
   - Purge automatique au démarrage (`purgeLegacyAiStorage()`) des 5 anciennes clés `localStorage` et suppression définitive dans Firestore via `FieldValue.delete()` (`_cleanupLegacyGeminiFieldsInProfile()`) dès qu'un profil hérité contient encore `settings.geminiApiKey` ou `settings.syncGeminiKeys`.
-  - Endpoint Edge Vercel unique **`/api/ai`** (`api/ai.js`) : support multi-clés (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), cascade Flash dynamique pilotable par `GEMINI_MODELS`, rotation Round-Robin, **circuit-breaker mémoire par instance** (`401/403` : `30 min`, `429` : `60 s`, `404` global : `10 min`, `404` restriction projet : rotation clé), retry automatique sans `thinkingConfig` sur `HTTP 400`, plafonds larges pour dossiers cliniques longs (`MAX_PROMPT_CHARS = 120000`, `MAX_SYSTEM_CHARS = 80000`), deadline globale `24 s` et sonde santé `GET /api/ai`.
-  - Relais local transparent dans `server.cjs` (`/api/ai`) : proxie vers Vercel par défaut en dev local (zéro `.env` requis), ou exécute `api/ai.js` localement si un `.env` contenant des clés Gemini est présent.
+  - Endpoint Edge Vercel unique **`/api/ai`** (`api/ai.js`) : **verrouillé exclusivement au compte `majeurdepromowb@gmail.com`** (configurable via `AI_ALLOWED_EMAILS`) par vérification cryptographique RS256 du Firebase ID Token (`Authorization: Bearer <idToken>`, `aud === 'qcm-pediatr'`, `email_verified === true`) ; origines CORS exactes (aucun wildcard `*.vercel.app`) ; rate-limiting IP (`30 req/min`) ; support multi-clés (`GEMINI_API_KEYS`, `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY_1..5`), cascade Flash dynamique pilotable par `GEMINI_MODELS`, rotation Round-Robin, **circuit-breaker mémoire par instance**, retry automatique sans `thinkingConfig` sur `HTTP 400`, plafonds larges pour dossiers cliniques longs (`MAX_PROMPT_CHARS = 120000`, `MAX_SYSTEM_CHARS = 80000`), deadline globale `24 s` et sonde santé `GET /api/ai` (détails masqués sans auth).
+  - Relais local transparent dans `server.cjs` (`/api/ai`) : proxie vers Vercel par défaut en dev local (zéro `.env` requis), transfère le header `Authorization`, borne les requêtes à `2 Mo` et exécute `api/ai.js` localement si un `.env` contenant des clés Gemini est présent.
 - **Résilience Client & Erreurs Typées (`summarizeGeminiError`)** :
   - Appel unique vers `/api/ai` avec **1 retry automatique silencieux après `800 ms`** sur erreurs transitoires (`502/503/504`/timeout).
-  - Détection hors-ligne immédiate (`AI_OFFLINE`), codes d'erreurs typés (`AI_RATE_LIMITED`, `AI_UPSTREAM_AUTH`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE`) et bascule propre vers le secours local (CROQ sémantique / explication officielle) avec bouton *« Réessayer »*, sans aucune mention de clé API.
+  - Détection hors-ligne immédiate (`AI_OFFLINE`), codes d'erreurs typés (`AI_AUTH_REQUIRED`, `AI_FORBIDDEN_ACCOUNT`, `AI_RATE_LIMITED`, `AI_UPSTREAM_AUTH`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE`) et bascule propre vers le secours local (CROQ sémantique / explication officielle) avec bouton *« Réessayer »*, sans aucune mention de clé API.
 - **Cascade 100 % Flash par Défaut (`MODEL_CASCADE` / `DEFAULT_FLASH_MODELS`)** :
   1. `gemini-3-flash-preview`
   2. `gemini-3.5-flash-lite`
@@ -289,7 +289,7 @@ qcm-p-diatrie/
 - **Documents Firestore (`users/{uid}/...`)** :
   1. **`profile/state`** : `activeModuleId`, `examDates`, `settings` (`clinicalCaseMode`, `highlightTranslateEnabled`, `highlightTranslateLang`, `theme`, `fontSize`, `customDailyGoal`, `syncGeminiKeys`, et `geminiApiKey` uniquement si opt-in), `activeLessonTimer`, `lessonSessions`, `deletedLessonSessionIds`, `lastWriteId`, `updatedAt`.
   2. **`modules/{moduleId}`** : `stats` compactées, `queue`, `cursor`, `selectedChapterIds`, `totalMistakesCount`, `snoozedQuestions`, `flaggedQuestions`, `personalNotes`, `personalNotesUpdatedAt`, `dismissedNoteUids`, `activeDrillMode`, `todayTracker`, `studyHistory`, `firstPassRecords`, `notesCount`, `notesChunksCount`, `lastWriteId`, `updatedAt`.
-  3. **`modules/{moduleId}/notes_chunks/chunk_{i}`** : paquets de 50 notes allégées (~60 Ko, très sous la limite de 1 Mo) avec `updatedAt`.
+  3. **`modules/{moduleId}/notes_chunks/chunk_{i}`** : paquets bornés à `50` notes **et `350 Ko` sérialisés max** (sous la limite Firestore de 1 Mo) avec `updatedAt`. Reconnexion automatique via `_pendingPush` + `window.addEventListener('online')`.
 - **Garanties d'Intégrité Sync** :
   - `FieldValue.serverTimestamp()` toujours attaché **après** `sanitizeForFirestore()`.
   - File d'écriture sérialisée (`isPushing` + `_pendingPush`) et filtre anti-écho par `lastWriteId` + `hasPendingWrites`.
@@ -302,7 +302,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.8.6` (`versionCode 53`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.9.0` (`versionCode 57`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -311,11 +311,12 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.8.6'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
-  - `vercel.json` : `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CORS `*` limité à `/api/(.*)`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.0'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `vercel.json` : `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
+  - `firestore.rules` : isolation strictement versionnée (`request.auth != null && request.auth.uid == userId` sur `users/{userId}/**`).
 - **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).
-  - Workflow GitHub Actions : `npm ci`, gate obligatoire `npm test`, cache Gradle, compilation APK (`:app:assembleDebug`) et publication automatique de la Release GitHub.
+  - Workflow GitHub Actions : `npm ci`, gate obligatoire `npm test`, cache Gradle, compilation APK Release signée si `ANDROID_KEYSTORE_BASE64` est configuré (sinon fallback debug avec avertissement) et publication automatique de la Release GitHub.
 
 ---
 
@@ -327,5 +328,5 @@ qcm-p-diatrie/
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :
-  - **101 tests automatisés** (`node --test tests/*.test.js`) couvrant les 8 suites de tests (dont `quickGestures.test.js` avec couverture du cooldown de 650 ms) avec nettoyage `afterEach` systématique : formatage/XSS/`sanitizeUrl`, sécurité et résilience Gemini, moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, intégrité intégrale des 2 805 questions médicales dont `ECOS 1` et `ECOS 2` (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
+  - **100 tests automatisés** (`node --test tests/*.test.js`) répartis sur **11 fichiers** couvrant formatage/XSS/`sanitizeUrl`, sécurité et verrouillage `/api/ai` (`majeurdepromowb@gmail.com` + RS256 + origines strictes + rate-limit), moteur SRS/modes ciblés/sauvegarde v3/`dismissedNoteUids`, synchronisation Firestore/catalogue/DST/`UpdateService`, traduction `\n\n` & hit-testing strict sur glyphes, `StudyTracker`/`LessonTracker`, gestes rapides souris/tactile, Concours Blanc, Export Carnet, intégrité intégrale des **5 275 questions** médicales (`dataIntegrity.test.js`), et conformité du bundle de production (`bundleAndViews.test.js`).
   - Validation complémentaire E2E en navigateur Chromium réel (Desktop `1440×900` & Mobile `390×844`, thèmes Sombre & Clair) : `0` erreur console, `0` erreur JS non gérée, `0 px` de débordement horizontal, `0` icône Lucide manquante.

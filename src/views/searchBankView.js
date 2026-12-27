@@ -320,8 +320,19 @@ function searchBankRenderResults({ preserveLimit = false } = {}) {
     `;
   }
 
+  const prevActive = document.activeElement;
+  const focusAction = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-search-action') : null;
+  const focusUid = prevActive && prevActive.getAttribute ? prevActive.getAttribute('data-uid') : null;
+
   resultsEl.innerHTML = html;
   refreshLucide(modalEl || resultsEl);
+
+  if (focusAction && focusUid && typeof resultsEl.querySelector === 'function') {
+    const restored = resultsEl.querySelector(`[data-search-action="${focusAction}"][data-uid="${focusUid}"]`);
+    if (restored && typeof restored.focus === 'function') {
+      restored.focus({ preventScroll: true });
+    }
+  }
 }
 
 function searchBankLaunchDrill(uids, toastMessage) {
@@ -335,7 +346,40 @@ function searchBankLaunchDrill(uids, toastMessage) {
     return;
   }
 
-  qe.initSession(null, { customUids: uids });
+  let sessionRes = qe.initSession(null, { customUids: uids });
+  const queueLen = Number(sessionRes && sessionRes.queueLength !== undefined ? sessionRes.queueLength : (Array.isArray(qe.queue) ? qe.queue.length : 0));
+
+  if (queueLen === 0) {
+    // Check if target questions are snoozed or already mastered
+    const hasSnoozed = uids.some(uid => typeof qe.isQuestionSnoozed === 'function' && qe.isQuestionSnoozed(uid));
+    const hasMastered = uids.some(uid => qe.stats && qe.stats[uid] && qe.stats[uid].done);
+    if (hasSnoozed && qe.snoozedQuestions) {
+      uids.forEach(uid => { delete qe.snoozedQuestions[uid]; });
+      qe.saveState?.();
+      sessionRes = qe.initSession(null, { customUids: uids });
+    }
+    const retryLen = Number(sessionRes && sessionRes.queueLength !== undefined ? sessionRes.queueLength : (Array.isArray(qe.queue) ? qe.queue.length : 0));
+    if (retryLen === 0 && hasMastered) {
+      uids.forEach(uid => {
+        if (qe.stats && qe.stats[uid] && qe.stats[uid].done) {
+          qe.stats[uid].done = false;
+          qe.stats[uid].current = 0;
+        }
+      });
+      qe.saveState?.();
+      sessionRes = qe.initSession(null, { customUids: uids });
+      showAppToast(
+        uids.length === 1
+          ? 'Question maîtrisée réouverte pour entraînement ciblé.'
+          : `${uids.length} question(s) réouverte(s) pour entraînement ciblé.`,
+        'info'
+      );
+    } else if (retryLen === 0) {
+      showAppToast('Aucune question disponible à lancer pour cette sélection.', 'warning');
+      return;
+    }
+  }
+
   closeSearchBankModal();
 
   if (typeof searchBankCallbacks.renderDashboard === 'function') {

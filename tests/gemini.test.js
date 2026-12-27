@@ -19,7 +19,7 @@ const {
   resolveAiModuleContext,
   summarizeGeminiError
 } = geminiMod;
-import aiHandler, { resetServerCircuitBreaker, DEFAULT_FLASH_MODELS } from '../api/ai.js';
+import aiHandler, { resetServerCircuitBreaker, setAuthVerifierForTests, DEFAULT_FLASH_MODELS } from '../api/ai.js';
 
 describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & CROQ)', () => {
   let originalFetch;
@@ -170,21 +170,32 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
   });
 
   it('api/ai.js supports GET health probe, GEMINI_API_KEY_1..5, GEMINI_MODELS override, and circuit-breaker quarantines', async () => {
-    // 1. Unconfigured probe
+    // 1. Unconfigured probe (unauthenticated hides key details)
     const unconfRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }));
     assert.equal(unconfRes.status, 200);
     const unconfJson = await unconfRes.json();
     assert.equal(unconfJson.status, 'unconfigured');
-    assert.equal(unconfJson.keyCount, 0);
+    assert.equal(unconfJson.authRequired, true);
+    assert.equal(unconfJson.keyCount, undefined);
 
-    // 2. Multi-key + GEMINI_MODELS override
+    // 2. Multi-key + GEMINI_MODELS override (authorized probe exposes diagnostics)
     process.env.GEMINI_API_KEYS = 'dead-401-key, limited-429-key';
     process.env.GEMINI_API_KEY_1 = 'healthy-key-1';
     process.env.GEMINI_MODELS = 'gemini-3-flash-preview, gemini-2.5-flash';
 
-    const probeRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }));
+    setAuthVerifierForTests(async (tok) => (
+      tok === 'owner-token'
+        ? { ok: true, uid: 'u1', email: 'majeurdepromowb@gmail.com', emailVerified: true }
+        : { ok: false, reason: 'invalid' }
+    ));
+
+    const probeRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'GET',
+      headers: { Authorization: 'Bearer owner-token' }
+    }));
     const probeJson = await probeRes.json();
     assert.equal(probeJson.status, 'ready');
+    assert.equal(probeJson.authorized, true);
     assert.equal(probeJson.keyCount, 3);
     assert.deepEqual(probeJson.models, ['gemini-3-flash-preview', 'gemini-2.5-flash']);
 
@@ -220,7 +231,11 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
 
     const postReq = new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: 'https://localhost' },
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://localhost',
+        Authorization: 'Bearer owner-token'
+      },
       body: JSON.stringify({ prompt: 'Test rotation serveur' })
     });
     const postRes = await aiHandler(postReq);
@@ -232,13 +247,67 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
     assert.ok(triedKeys.includes('healthy-key-1'));
 
     // Health probe reflects quarantined dead/limited keys
-    const afterProbe = await (await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', { method: 'GET' }))).json();
+    const afterProbe = await (await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'GET',
+      headers: { Authorization: 'Bearer owner-token' }
+    }))).json();
     assert.equal(afterProbe.healthyKeyCount, 1);
+  });
+
+  it('api/ai.js locks access exclusively to majeurdepromowb@gmail.com and blocks foreign origins', async () => {
+    process.env.GEMINI_API_KEYS = 'secret-k1';
+    setAuthVerifierForTests(async (tok) => {
+      if (tok === 'owner-token') return { ok: true, uid: 'u1', email: 'majeurdepromowb@gmail.com', emailVerified: true };
+      if (tok === 'other-token') return { ok: true, uid: 'u2', email: 'autre@gmail.com', emailVerified: true };
+      if (tok === 'unverified-owner') return { ok: true, uid: 'u1', email: 'majeurdepromowb@gmail.com', emailVerified: false };
+      return { ok: false, reason: 'invalid' };
+    });
+
+    // Foreign *.vercel.app origin must be blocked (403 ORIGIN_NOT_ALLOWED)
+    const badOriginRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://evil-app.vercel.app' },
+      body: JSON.stringify({ prompt: 'Hi' })
+    }));
+    assert.equal(badOriginRes.status, 403);
+    assert.equal((await badOriginRes.json()).error, 'ORIGIN_NOT_ALLOWED');
+
+    // Missing token -> 401 AI_AUTH_REQUIRED
+    const noTokRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Hi' })
+    }));
+    assert.equal(noTokRes.status, 401);
+    assert.equal((await noTokRes.json()).error, 'AI_AUTH_REQUIRED');
+
+    // Other verified Google account -> 403 AI_FORBIDDEN_ACCOUNT
+    const otherRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer other-token' },
+      body: JSON.stringify({ prompt: 'Hi' })
+    }));
+    assert.equal(otherRes.status, 403);
+    assert.equal((await otherRes.json()).error, 'AI_FORBIDDEN_ACCOUNT');
+
+    // Unverified owner email -> 403 AI_FORBIDDEN_ACCOUNT
+    const unvRes = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer unverified-owner' },
+      body: JSON.stringify({ prompt: 'Hi' })
+    }));
+    assert.equal(unvRes.status, 403);
+    assert.equal((await unvRes.json()).error, 'AI_FORBIDDEN_ACCOUNT');
+
+    // Verify summarizeGeminiError messages
+    assert.match(summarizeGeminiError({ code: 'AI_AUTH_REQUIRED' }), /compte Google principal autorisé/i);
+    assert.match(summarizeGeminiError({ code: 'AI_FORBIDDEN_ACCOUNT' }), /réservé exclusivement/i);
   });
 
   it('api/ai.js retries without thinkingConfig on HTTP 400 and skips global 404 model immediately', async () => {
     process.env.GEMINI_API_KEYS = 'k1';
     process.env.GEMINI_MODELS = 'gemini-3-flash-preview, gemini-2.5-flash';
+    setAuthVerifierForTests(async () => ({ ok: true, uid: 'u1', email: 'majeurdepromowb@gmail.com', emailVerified: true }));
 
     const calls = [];
     globalThis.fetch = async (url, init) => {
@@ -273,7 +342,7 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
 
     const res = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner-token' },
       body: JSON.stringify({ prompt: 'Test 404 + 400' })
     }));
     assert.equal(res.status, 200);
@@ -397,6 +466,7 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
 
   it('accepts large clinical-case systemInstruction (>25k chars) on /api/ai without 413 PAYLOAD_TOO_LARGE', async () => {
     process.env.GEMINI_API_KEYS = 'k-large-case';
+    setAuthVerifierForTests(async () => ({ ok: true, uid: 'u1', email: 'majeurdepromowb@gmail.com', emailVerified: true }));
     globalThis.fetch = async () => ({
       ok: true,
       status: 200,
@@ -409,7 +479,7 @@ describe('AI Service (100% Server /api/ai, Zero Client Keys, Circuit-Breaker & C
     assert.ok(longSystem.length > 25000);
     const res = await aiHandler(new Request('https://qcm-p-diatrie-coral.vercel.app/api/ai', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner-token' },
       body: JSON.stringify({ prompt: 'Explique la question 8', systemInstruction: longSystem })
     }));
     assert.equal(res.status, 200);
