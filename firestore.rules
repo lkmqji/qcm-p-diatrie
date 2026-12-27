@@ -1,12 +1,35 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Strict per-user isolation: each authenticated user can only read/write their own tree
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
     }
 
-    // Deny everything else by default
+    // Global user profile (settings, examDates, activeModuleId, stopwatch)
+    match /users/{userId}/profile/state {
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId)
+        && request.resource.data.keys().size() <= 40;
+    }
+
+    // Per-module SRS state, studyHistory, lessonSessions
+    match /users/{userId}/modules/{moduleId} {
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId)
+        && moduleId.matches('^[a-z0-9_]{2,40}$')
+        && request.resource.data.keys().size() <= 35;
+    }
+
+    // Chunked AI reasoning notes subcollection
+    match /users/{userId}/modules/{moduleId}/notes_chunks/{chunkId} {
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId)
+        && moduleId.matches('^[a-z0-9_]{2,40}$')
+        && chunkId.matches('^chunk_[0-9]{1,4}$')
+        && (!('notes' in request.resource.data) || request.resource.data.notes is list);
+    }
+
+    // Deny everything else by default (Fail Securely)
     match /{document=**} {
       allow read, write: if false;
     }

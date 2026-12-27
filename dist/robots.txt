@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://qcm-p-diatrie-coral.vercel.app/sitemap.xml

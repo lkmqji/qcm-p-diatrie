@@ -259,13 +259,15 @@ test('Production bundle & modular sources contain zero blocking dialogs, dead ca
   }
 });
 
-test('Offline vendors and build outputs satisfy PWA, Capacitor & security requirements with Agentation enabled everywhere', () => {
+test('Offline vendors and build outputs satisfy PWA, Capacitor & hardened security/perf requirements', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
   const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'template.html'), 'utf8');
   const rootIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
   const distIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'index.html'), 'utf8');
   const swJs = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'manifest.json'), 'utf8'));
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const firestoreRules = fs.readFileSync(path.join(ROOT_DIR, 'firestore.rules'), 'utf8');
 
   // Verify no duplicate HTML element IDs in template.html
   const idMatches = [...templateHtml.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
@@ -277,25 +279,49 @@ test('Offline vendors and build outputs satisfy PWA, Capacitor & security requir
   }
   assert.deepEqual(dupIds, [], `Duplicate DOM IDs found in template.html: ${dupIds.join(', ')}`);
 
-  // Verify CDN removal, local vendors, single closing tags, and Agentation toolbar in all builds
+  // Verify CDN removal, local vendors, lean externalized index.html (<300 KB), zero inline scripts, and Agentation excluded in prod
   for (const [label, html] of [['index.html', rootIndexHtml], ['dist/index.html', distIndexHtml]]) {
+    assert.ok(Buffer.byteLength(html, 'utf8') < 300 * 1024, `${label} must stay lean (<300 KB) via externalized assets`);
     assert.equal(html.includes('unpkg.com/lucide'), false, `${label} must not reference unpkg lucide CDN`);
     assert.equal(html.includes('canvas-confetti'), false, `${label} must not reference jsdelivr canvas-confetti CDN`);
     assert.equal(html.includes('./vendor/lucide.min.js'), true, `${label} must load local vendor/lucide.min.js`);
     assert.equal(html.includes('./vendor/confetti.browser.min.js'), true, `${label} must load local vendor/confetti.browser.min.js`);
-    assert.equal(html.includes('agentation.bundle.js'), true, `${label} must include agentation.bundle.js everywhere`);
+    assert.equal(html.includes('agentation.bundle.js'), false, `${label} must exclude dev-only agentation.bundle.js in production`);
+    assert.match(html, /href="\.\/assets\/style\.[a-f0-9]{8}\.css"/, `${label} must link content-hashed CSS`);
+    assert.match(html, /src="\.\/assets\/data\/chapters\.[a-f0-9]{8}\.js"/, `${label} must load external chapters bundle`);
+    assert.match(html, /src="\.\/assets\/boot\.[a-f0-9]{8}\.js"/, `${label} must load external boot loader`);
+    assert.equal(/<script(?![^>]*\bsrc=)/i.test(html), false, `${label} must contain zero inline <script> tags for strict CSP`);
     assert.equal((html.match(/<\/html>/gi) || []).length, 1, `${label} must have exactly 1 closing </html> tag`);
     assert.equal((html.match(/<\/body>/gi) || []).length, 1, `${label} must have exactly 1 closing </body> tag`);
   }
 
-  // Verify copied offline vendor files, PNG PWA icons & Agentation bundle in root and dist/
+  // Verify hardened CSP (no unsafe-eval / unsafe-inline in script-src) and immutable /assets/ caching
+  const globalHeaders = vercelCfg.headers.find(h => h.source === '/(.*)')?.headers || [];
+  const csp = globalHeaders.find(h => h.key === 'Content-Security-Policy')?.value || '';
+  const scriptSrcMatch = csp.match(/script-src[^;]+/);
+  assert.ok(scriptSrcMatch, 'vercel.json must define script-src in CSP');
+  assert.equal(scriptSrcMatch[0].includes('unsafe-inline'), false, 'CSP script-src must not allow unsafe-inline');
+  assert.equal(scriptSrcMatch[0].includes('unsafe-eval'), false, 'CSP script-src must not allow unsafe-eval');
+  assert.equal(csp.includes("frame-ancestors 'none'"), true, 'CSP must include frame-ancestors none');
+  const assetsHeaders = vercelCfg.headers.find(h => h.source === '/assets/(.*)')?.headers || [];
+  assert.match(assetsHeaders[0]?.value || '', /immutable/, 'vercel.json must cache /assets/* as immutable');
+
+  // Verify Firestore schema/path restrictions
+  assert.equal(firestoreRules.includes('match /users/{userId}/profile/state'), true);
+  assert.equal(firestoreRules.includes('match /users/{userId}/modules/{moduleId}'), true);
+  assert.equal(firestoreRules.includes('notes_chunks/{chunkId}'), true);
+
+  // Verify copied offline vendor files, PNG PWA icons, SEO files & absence of dev Agentation in dist/
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'dist', 'agentation.bundle.js')), false, 'dist/ must not ship agentation.bundle.js in prod');
   for (const relPath of [
     'vendor/lucide.min.js',
     'vendor/confetti.browser.min.js',
     'dist/vendor/lucide.min.js',
     'dist/vendor/confetti.browser.min.js',
-    'agentation.bundle.js',
-    'dist/agentation.bundle.js',
+    'robots.txt',
+    'sitemap.xml',
+    'dist/robots.txt',
+    'dist/sitemap.xml',
     'icon-192.png',
     'icon-512.png',
     'icon-maskable-512.png',
@@ -307,7 +333,7 @@ test('Offline vendors and build outputs satisfy PWA, Capacitor & security requir
   ]) {
     const abs = path.join(ROOT_DIR, relPath);
     assert.equal(fs.existsSync(abs), true, `Missing offline asset: ${relPath}`);
-    assert.ok(fs.statSync(abs).size > 1000, `Expected non-empty asset file: ${relPath}`);
+    assert.ok(fs.statSync(abs).size > 50, `Expected non-empty asset file: ${relPath}`);
   }
 
   // Verify PWA <head> tags, accessible viewport, and manifest completeness
@@ -319,12 +345,13 @@ test('Offline vendors and build outputs satisfy PWA, Capacitor & security requir
   assert.equal(manifest.icons.some(i => i.type === 'image/png' && i.purpose === 'maskable'), true, 'manifest.json must include a PNG maskable icon');
   assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3, 'manifest.json must declare app shortcuts');
 
-  // Verify Service Worker version parity, vendor/icon/Agentation precaching, and /api/ bypass
+  // Verify Service Worker version parity, hashed asset precaching, Cache-First /assets/, and /api/ bypass
   assert.equal(swJs.includes(`const CACHE_NAME = 'pedia-drill-v${pkg.version}';`), true, `sw.js CACHE_NAME must match package.json v${pkg.version}`);
-  assert.equal(swJs.includes('./agentation.bundle.js'), true, 'sw.js must precache agentation.bundle.js');
+  assert.equal(swJs.includes('./agentation.bundle.js'), false, 'sw.js must not precache dev-only agentation.bundle.js in prod');
   assert.equal(swJs.includes('./vendor/lucide.min.js'), true);
   assert.equal(swJs.includes('./vendor/confetti.browser.min.js'), true);
   assert.equal(swJs.includes('./icon-192.png'), true);
+  assert.equal(swJs.includes("startsWith('/assets/')"), true, 'sw.js must serve /assets/ via Cache-First');
   assert.equal(swJs.includes("startsWith('/api/')"), true, 'sw.js must bypass /api/ endpoints');
 });
 

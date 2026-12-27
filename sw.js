@@ -1,5 +1,5 @@
 // PédiaDrill Service Worker - Resilient Offline-First Cache & Fast Launch
-const CACHE_NAME = 'pedia-drill-v1.9.3';
+const CACHE_NAME = 'pedia-drill-v1.9.4';
 const EXTERNAL_CACHE_NAME = 'pedia-drill-external-v1';
 const MAX_EXTERNAL_CACHE_ENTRIES = 200;
 
@@ -15,7 +15,10 @@ const ASSETS_TO_CACHE = [
   './apple-touch-icon.png',
   './vendor/lucide.min.js',
   './vendor/confetti.browser.min.js',
-  './agentation.bundle.js'
+  './assets/style.59e0ca84.css',
+  './assets/app.56ac2283.js',
+  './assets/boot.68789b7b.js',
+  './assets/data/chapters.078a677c.js'
 ];
 
 function isCacheableExternalRequest(url) {
@@ -132,7 +135,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Same-origin static assets: Stale-While-Revalidate for instant launch
+  // 3. Content-hashed immutable bundles (/assets/): Cache-First for instant 0ms launch
+  if (url.origin === self.location.origin && url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          return fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                event.waitUntil(putInCache(CACHE_NAME, event.request, networkResponse.clone()));
+              }
+              return networkResponse;
+            })
+            .catch(() => new Response('Offline', { status: 503, statusText: 'Service Unavailable' }));
+        })
+      )
+    );
+    return;
+  }
+
+  // 4. Other same-origin static assets: Stale-While-Revalidate for instant launch
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {

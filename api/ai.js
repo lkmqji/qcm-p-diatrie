@@ -26,12 +26,15 @@ const MODEL_404_QUARANTINE_MS = 10 * 60 * 1000; // 10 min
 const IP_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 min
 const IP_RATE_LIMIT_MAX_REQUESTS = 30;
 const JWKS_CACHE_TTL_MS = 60 * 60 * 1000; // 1 h
+const RESPONSE_CACHE_TTL_MS = 5 * 60 * 1000; // 5 min
+const RESPONSE_CACHE_MAX_ENTRIES = 64;
 
 let rrCounter = 0;
 let lastWorkingModel = null;
 const keyQuarantine = new Map();   // key -> expiry timestamp
 const modelQuarantine = new Map(); // model -> expiry timestamp
 const ipRateBuckets = new Map();   // ip -> { count, resetAt }
+const responseCache = new Map();   // cacheKey -> { text, modelUsed, expiresAt }
 
 let jwksCache = { keys: [], expiresAt: 0 };
 let customAuthVerifierForTests = null;
@@ -42,7 +45,57 @@ export function resetServerCircuitBreaker() {
   keyQuarantine.clear();
   modelQuarantine.clear();
   ipRateBuckets.clear();
+  responseCache.clear();
   customAuthVerifierForTests = null;
+}
+
+function emitAiMetric({ status, modelUsed = null, latencyMs = 0, attempts = 0, errorCode = null, cached = false }) {
+  try {
+    console.log(JSON.stringify({
+      event: 'ai_proxy_request',
+      ts: new Date().toISOString(),
+      status,
+      modelUsed,
+      latencyMs,
+      attempts,
+      errorCode,
+      cached,
+    }));
+  } catch { /* ignore */ }
+}
+
+async function computeResponseCacheKey(prompt, systemInstruction, maxTokens, responseMimeType, preferredModel) {
+  const raw = `${preferredModel || ''}\u0000${responseMimeType || ''}\u0000${maxTokens}\u0000${systemInstruction || ''}\u0000${prompt}`;
+  try {
+    const subtle = globalThis.crypto?.subtle;
+    if (subtle) {
+      const digest = await subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch { /* fallback below */ }
+  return `${raw.length}:${raw.slice(0, 128)}:${raw.slice(-128)}`;
+}
+
+function getCachedAiResponse(cacheKey) {
+  const entry = responseCache.get(cacheKey);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    responseCache.delete(cacheKey);
+    return null;
+  }
+  return entry;
+}
+
+function setCachedAiResponse(cacheKey, text, modelUsed) {
+  if (responseCache.size >= RESPONSE_CACHE_MAX_ENTRIES) {
+    const firstKey = responseCache.keys().next().value;
+    if (firstKey !== undefined) responseCache.delete(firstKey);
+  }
+  responseCache.set(cacheKey, {
+    text,
+    modelUsed,
+    expiresAt: Date.now() + RESPONSE_CACHE_TTL_MS,
+  });
 }
 
 export function setAuthVerifierForTests(fn) {
@@ -104,9 +157,17 @@ function buildCorsHeaders(req) {
 
 function getClientIp(req) {
   try {
+    // Prefer trusted Vercel Edge forwarded IP header to prevent client X-Forwarded-For spoofing
+    const vercelIp = req?.headers?.get?.('x-vercel-forwarded-for') || '';
+    if (vercelIp) return vercelIp.split(',')[0].trim() || 'unknown';
+    const realIp = req?.headers?.get?.('x-real-ip') || '';
+    if (realIp) return realIp.trim() || 'unknown';
     const fwd = req?.headers?.get?.('x-forwarded-for') || '';
-    if (fwd) return fwd.split(',')[0].trim() || 'unknown';
-    return req?.headers?.get?.('x-real-ip') || 'unknown';
+    if (fwd) {
+      const hops = fwd.split(',').map((s) => s.trim()).filter(Boolean);
+      return hops[hops.length - 1] || 'unknown';
+    }
+    return 'unknown';
   } catch {
     return 'unknown';
   }
@@ -468,8 +529,16 @@ export default async function handler(req) {
   const serverKeys = loadServerKeys();
   const configuredModels = loadConfiguredModels();
 
-  // Lightweight GET health/status probe — detailed diagnostics only for authorized account
+  // Lightweight GET health/status probe — rate-limited & detailed diagnostics only for authorized account
   if (req && req.method === 'GET') {
+    const probeIp = getClientIp(req);
+    if (!checkIpRateLimit(probeIp)) {
+      return jsonResponse(
+        { error: 'AI_RATE_LIMITED', message: 'Trop de requêtes. Réessayez dans une minute.', retryable: true },
+        429,
+        headers
+      );
+    }
     const auth = await authorizeRequest(req);
     if (!auth.ok) {
       return jsonResponse(
@@ -601,10 +670,30 @@ export default async function handler(req) {
   const healthyKeys = rotatedKeys.filter((k) => !isQuarantined(keyQuarantine, k));
   const orderedKeys = healthyKeys.length > 0 ? healthyKeys : rotatedKeys;
 
+  // Server-side L1 response cache for identical deterministic prompts (TTL 5 min)
+  const cacheKey = await computeResponseCacheKey(prompt, systemInstruction, maxTokens, responseMimeType, preferredModel);
+  const cachedHit = getCachedAiResponse(cacheKey);
+  if (cachedHit) {
+    const latencyMs = Date.now() - startTime;
+    emitAiMetric({ status: 200, modelUsed: cachedHit.modelUsed, latencyMs, attempts: 0, cached: true });
+    return jsonResponse(
+      {
+        text: cachedHit.text,
+        modelUsed: cachedHit.modelUsed,
+        latencyMs,
+        via: 'vercel-ai',
+        cached: true,
+      },
+      200,
+      headers
+    );
+  }
+
   const deadline = startTime + GLOBAL_DEADLINE_MS;
   const deadKeys = new Set();
   const errors = [];
   let sawRateLimit = false;
+  let totalAttempts = 0;
 
   for (const model of orderedModels) {
     if (Date.now() >= deadline) break;
@@ -620,6 +709,7 @@ export default async function handler(req) {
       if (deadKeys.has(key)) continue;
 
       attemptedOnModel++;
+      totalAttempts++;
 
       try {
         const text = await callUpstreamModel(
@@ -634,11 +724,14 @@ export default async function handler(req) {
         lastWorkingModel = model;
         keyQuarantine.delete(key);
         modelQuarantine.delete(model);
+        setCachedAiResponse(cacheKey, text, model);
+        const latencyMs = Date.now() - startTime;
+        emitAiMetric({ status: 200, modelUsed: model, latencyMs, attempts: totalAttempts, cached: false });
         return jsonResponse(
           {
             text,
             modelUsed: model,
-            latencyMs: Date.now() - startTime,
+            latencyMs,
             via: 'vercel-ai',
           },
           200,
@@ -701,8 +794,10 @@ export default async function handler(req) {
     }
   } catch { /* ignore */ }
 
+  const latencyMs = Date.now() - startTime;
   const allAuthFailed = deadKeys.size === orderedKeys.length;
   if (allAuthFailed) {
+    emitAiMetric({ status: 503, latencyMs, attempts: totalAttempts, errorCode: 'AI_UPSTREAM_AUTH' });
     return jsonResponse(
       {
         error: 'AI_UPSTREAM_AUTH',
@@ -715,6 +810,7 @@ export default async function handler(req) {
   }
 
   if (sawRateLimit) {
+    emitAiMetric({ status: 429, latencyMs, attempts: totalAttempts, errorCode: 'AI_RATE_LIMITED' });
     return jsonResponse(
       {
         error: 'AI_RATE_LIMITED',
@@ -726,6 +822,7 @@ export default async function handler(req) {
     );
   }
 
+  emitAiMetric({ status: 502, latencyMs, attempts: totalAttempts, errorCode: 'AI_UNAVAILABLE' });
   return jsonResponse(
     {
       error: 'AI_UNAVAILABLE',

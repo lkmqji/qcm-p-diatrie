@@ -288,6 +288,25 @@ export function switchActiveModule(moduleId, fromRemote = false) {
   const mod = setActiveModuleId(moduleId);
   const nextDataset = getDatasetForModule(mod.id);
 
+  // Lazy-load externalized module dataset if not yet in memory (Web / PWA / Capacitor)
+  if (
+    (!nextDataset || !Array.isArray(nextDataset.questions) || nextDataset.questions.length === 0) &&
+    typeof window !== 'undefined' &&
+    typeof window.ensureModuleDatasetLoaded === 'function'
+  ) {
+    if (typeof showAppToast === 'function') {
+      showAppToast(`⏳ Chargement de la banque ${mod.title}...`, { duration: 2200 });
+    }
+    window.ensureModuleDatasetLoaded(mod.id).then((loaded) => {
+      if (loaded) {
+        switchActiveModule(mod.id, fromRemote);
+      } else if (typeof showAppToast === 'function') {
+        showAppToast(`Impossible de charger le module ${mod.title} hors-ligne.`, { type: 'error' });
+      }
+    });
+    return;
+  }
+
   // Module switch hygiene: reset active Arena/clinical/chat session state cleanly
   resetArenaSessionState();
   const arenaChatbox = typeof document !== 'undefined' ? document.getElementById('arena-ai-chatbox') : null;

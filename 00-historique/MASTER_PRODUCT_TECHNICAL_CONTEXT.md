@@ -1,6 +1,6 @@
 # PédiaDrill — Master Product & Technical Context
-*Dernière mise à jour : 2026-12-27 14:35:00 CET*
-*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.3 / versionCode 60).*
+*Dernière mise à jour : 2026-12-27 22:40:00 CET*
+*Source unique de vérité technique et fonctionnelle du projet PédiaDrill (v1.9.4 / versionCode 61 — Post-Audit Optimisation, checkpoint git `version1`).*
 
 ---
 
@@ -35,7 +35,7 @@ qcm-p-diatrie/
 │   └── MASTER_PRODUCT_TECHNICAL_CONTEXT.md # Contexte technique global (source unique de vérité)
 ├── android/                                # Projet natif Android Capacitor 8
 │   ├── app/
-│   │   ├── build.gradle                    # Configuration Android (versionCode 60, versionName 1.9.3)
+│   │   ├── build.gradle                    # Configuration Android (versionCode 61, versionName 1.9.4)
 │   │   ├── debug.keystore                  # Keystore de signature unifié (local & CI/CD)
 │   │   ├── google-services.json            # Configuration Firebase Android (qcm-pediatr, com.pediadrill.app)
 │   │   └── src/main/
@@ -53,7 +53,7 @@ qcm-p-diatrie/
 ├── dist/                                   # Artefacts de production web & assets natifs Capacitor
 │   ├── index.html                          # Application autonome (1 seul </html>, agentation inclus)
 │   ├── manifest.json                       # Manifeste PWA (PNG any+maskable, shortcuts, scope, lang fr)
-│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.3) + cache externe FIFO 200
+│   ├── sw.js                               # Service Worker auto-versionné (pedia-drill-v1.9.4) + cache externe FIFO 200
 │   ├── icon-192.png / icon-512.png         # Icônes PWA PNG haute définition
 │   ├── icon-maskable-512.png               # Icône adaptative Android maskable (safe zone 72%)
 │   ├── apple-touch-icon.png                # Icône iOS 180×180 full-bleed
@@ -132,7 +132,7 @@ qcm-p-diatrie/
 ├── manifest.json                           # Web App Manifest complet
 ├── sw.js                                   # Service Worker hors-ligne
 ├── vercel.json                             # Routage SPA, headers sécurité HTTP & cache SWR assets
-└── package.json                            # Version 1.9.3, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
+└── package.json                            # Version 1.9.4, dépendances Capacitor/UI & scripts (`build`, `build:dev`, `test`)
 ```
 
 ---
@@ -303,7 +303,7 @@ qcm-p-diatrie/
 ## 6. Architecture Mobile Native Android, PWA, Déploiement & Mises à Jour
 
 - **Capacitor 8 & Android (`capacitor.config.json`, `android/`)** :
-  - Package : `com.pediadrill.app` | Version : `1.9.3` (`versionCode 60`) | `webDir: "dist"` | `allowMixedContent: false`.
+  - Package : `com.pediadrill.app` | Version : `1.9.4` (`versionCode 61`) | `webDir: "dist"` | `allowMixedContent: false`.
   - Sécurité & rendu natif : `android:allowBackup="false"` dans `AndroidManifest.xml` ; `styles.xml` configuré en thème sombre `#070b14` (`Theme.AppCompat.DayNight.NoActionBar`, `windowBackground`, `statusBarColor`, `navigationBarColor`, `postSplashScreenTheme`).
   - Empreintes Debug Keystore unifié (`android/app/debug.keystore`) :
     - SHA-1 : `87:31:A9:DF:46:90:4F:A3:3C:C0:79:DC:45:C5:BD:69:95:0B:A2:76`
@@ -312,20 +312,25 @@ qcm-p-diatrie/
   - Enregistrement Service Worker automatiquement ignoré en contexte natif Capacitor.
 - **PWA Offline-First (`manifest.json`, `sw.js`, `vercel.json`)** :
   - 4 icônes PNG anti-aliased (`192`, `512`, `maskable-512`, `apple-touch-icon 180`), `id: "/"`, `scope: "./"`, `lang: "fr"`, 3 raccourcis PWA (Arène, Carnet, Stats).
-  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.3'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
-  - `vercel.json` : `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
-  - `firestore.rules` : isolation strictement versionnée (`request.auth != null && request.auth.uid == userId` sur `users/{userId}/**`).
-- **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/build-and-release.yml`)** :
+  - `sw.js` (`CACHE_NAME = 'pedia-drill-v1.9.4'`, auto-synchronisé par `build-bundle.cjs`) : pré-cache résilient (`Promise.allSettled`) des assets cœur hashés, **Cache-First** sur `/assets/*` (immuables), `event.waitUntil` sur tous les `cache.put()`, `/api/*` en Network-Only strict, et cache externe borné (`pedia-drill-external-v1`, plafond FIFO 200) pour Google Fonts, Firebase SDK et médias Supabase. Notification non intrusive de mise à jour SW via toast actionnable (sans `window.location.reload()` brutal).
+  - `vercel.json` : **CSP durcie sans `'unsafe-inline'` ni `'unsafe-eval'` dans `script-src`** + `frame-ancestors 'none'`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, cache `public, max-age=31536000, immutable` sur `/assets/*`, cache SWR 24h/7j sur `/vendor/*` et icônes, et `no-cache, no-store` sur `/sw.js`.
+  - `firestore.rules` : isolation utilisateur stricte avec validation explicite des chemins autorisés (`users/{userId}/profile/state`, `modules/{moduleId}`, `notes_chunks/{chunkId}`), regex d'identifiants et plafonds de clés.
+  - `robots.txt` & `sitemap.xml` servis à la racine et dans `dist/`.
+  - `android/app/build.gradle` : `minifyEnabled true` et `shrinkResources true` activés en `release`.
+- **Mises à jour In-App & CI/CD (`updateService.js`, `.github/workflows/ci.yml`, `.github/workflows/build-and-release.yml`)** :
   - Vérification GitHub Releases sans en-tête `User-Agent`, timeout `10 s`, cooldown `4 h` écrit uniquement sur `200`/`404`, validation stricte des URLs de téléchargement APK via `sanitizeUrl` (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`).
-  - Workflow GitHub Actions : `npm ci`, gate obligatoire `npm test`, cache Gradle, compilation APK Release signée si `ANDROID_KEYSTORE_BASE64` est configuré (sinon fallback debug avec avertissement) et publication automatique de la Release GitHub.
+  - Workflow CI continu (`.github/workflows/ci.yml`) sur `push` (`main`) et `pull_request` : Gitleaks secret scanning, `npm audit --audit-level=high`, build production, `node -c` et `npm test`.
+  - Workflow Release (`.github/workflows/build-and-release.yml`) : `npm ci`, gate SCA `npm audit --audit-level=high`, `node build-bundle.cjs`, `node -c`, `npm test`, cache Gradle, compilation APK Release signée si `ANDROID_KEYSTORE_BASE64` est configuré (sinon fallback debug avec avertissement) et publication automatique de la Release GitHub.
 
 ---
 
 ## 7. Pipeline de Compilation, Performance & Qualité
 
-- **Assemblage (`build-bundle.cjs` & `build.cjs`)** :
-  - Assemble les **23 modules ES** en une IIFE autonome `src/app.bundle.js`, synchronise `src/style.css` dans `template.html` (via remplaçant fonctionnel sûr), génère `index.html` et `dist/index.html` (strictement **1 seul `</html>`**), copie les 4 icônes PNG et les vendors locaux (`lucide.min.js` + `confetti.browser.min.js` compacté à 18.7 Ko), et synchronise `CACHE_NAME` dans `sw.js`.
-  - **`agentation.bundle.js` actif partout** : toujours généré, pré-caché (`dist/agentation.bundle.js`, `sw.js`) et chargé inconditionnellement (`<script src="agentation.bundle.js"></script>`) dans `index.html` et `dist/index.html` (dev et prod).
+- **Assemblage & Découpage Immuable (`build-bundle.cjs` & `build.cjs`)** :
+  - Assemble les **23 modules ES** en une IIFE `src/app.bundle.js`, puis émet des fichiers externes minifiés/compactés avec hash de contenu dans `assets/` (et `dist/assets/`) : `style.<hash>.css` (`~194 Ko`), `app.<hash>.js` (`~787 Ko`, vérifié `vm.Script`), `chapters.<hash>.js` (`~13 Ko`), `boot.<hash>.js` (`~2,7 Ko`, zéro `<script>` inline) et banques lazy par module (`pediatrie`, `psychiatrie`, `gynecologie_5`) chargées à la demande (`window.ensureModuleDatasetLoaded`) avec préchargement idle hors `saveData`.
+  - **`index.html` / `dist/index.html` allégé à `~135 Ko` (-99 % par rapport au monolithe 13,65 Mo)** avec strictement **1 seul `</html>`**, `robots.txt`, `sitemap.xml`, 4 icônes PNG et vendors locaux (`lucide.min.js`, `confetti.browser.min.js`).
+  - **`agentation.bundle.js` réservé au mode développement** (`npm run build:dev` / `--dev`), exclu de `index.html`, `dist/` et `sw.js` en production (-591 Ko).
+  - **Cache IA & Observabilité** : déduplication *Singleflight* + cache L1 client 10 min dans `src/services/gemini.js` ; anti-spoofing IP (`x-vercel-forwarded-for`), rate-limit `GET`/`POST`, cache L1 serveur 5 min et logs structurés JSON `emitAiMetric()` dans `api/ai.js`.
 - **Optimisations Sous le Capot** :
   - Index Hash Map $O(1)$ (`questionsMap`, `findQuestionGlobally`, `getModuleNoteCount`, `WeakMap` Search Bank), mémoïsation `_cachedMetrics`, batching `DocumentFragment` dans le Carnet, **0 appel `refreshLucide()` non scopé** dans tout `src/`, 0 intervalle de timer inactif, 0 `alert()`/`confirm()`, 0 `behavior: 'smooth'`, et copie superficielle dans `answeredHistory`.
 - **Intégrité des Données & Suite de Tests (`npm test`)** :

@@ -1,0 +1,51 @@
+name: CI — Security, Build & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-security:
+    name: Secret Scan, SCA Audit, Build & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret Scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies (reproducible)
+        run: npm ci
+
+      - name: SCA Dependency Audit (fail on High/Critical)
+        run: npm audit --audit-level=high
+
+      - name: Build production bundle & hashed assets
+        run: node build-bundle.cjs
+
+      - name: Verify JS syntax
+        run: |
+          node -c src/app.js
+          node -c src/app.bundle.js
+          node -c api/ai.js
+          node -c api/ping.js
+
+      - name: Run automated test suite
+        run: npm test
