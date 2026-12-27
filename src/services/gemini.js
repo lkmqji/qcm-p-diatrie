@@ -290,18 +290,6 @@ export class GeminiService {
     this.lastLatencyMs = null;
     this.lastErrorDiagnostic = '';
     this.callLogs = [];
-    this._inflightRequests = new Map();
-    this._responseCache = new Map();
-  }
-
-  _buildClientCacheKey(prompt, systemInstruction, maxTokens, options = {}) {
-    const mime = options?.responseMimeType || '';
-    const skipClean = options?.skipLatexClean ? '1' : '0';
-    return `${mime}|${skipClean}|${maxTokens}|${String(systemInstruction || '').length}:${String(systemInstruction || '').slice(0, 80)}|${String(prompt || '')}`;
-  }
-
-  clearClientCache() {
-    this._responseCache.clear();
   }
 
   _resolveAiEndpoint() {
@@ -418,7 +406,6 @@ export class GeminiService {
     try {
       const res = await this.callWithFallback('Réponds uniquement : OK', '', 24, {
         skipLatexClean: true,
-        skipCache: true,
         retryDelayMs: 300
       });
       const latencyMs = Date.now() - t0;
@@ -538,70 +525,33 @@ export class GeminiService {
   }
 
   /**
-   * Exécution unique via /api/ai avec déduplication Singleflight, cache L1 (10 min)
-   * et 1 retry automatique silencieux (800 ms) sur erreur transitoire.
+   * Exécution unique via /api/ai avec 1 retry automatique silencieux (800 ms) sur erreur transitoire.
    */
   async callWithFallback(prompt, systemInstruction = '', maxTokens = 2048, options = {}) {
-    const useCache = !options?.skipCache;
-    const cacheKey = this._buildClientCacheKey(prompt, systemInstruction, maxTokens, options);
-
-    if (useCache) {
-      const cached = this._responseCache.get(cacheKey);
-      if (cached && Date.now() < cached.expiresAt) {
-        return { text: cached.text, modelUsed: cached.modelUsed, cached: true };
-      }
-      if (cached) this._responseCache.delete(cacheKey);
-    }
-
-    if (this._inflightRequests.has(cacheKey)) {
-      return this._inflightRequests.get(cacheKey);
-    }
-
     const retryDelayMs = Number.isFinite(options?.retryDelayMs) ? options.retryDelayMs : AI_RETRY_DELAY_MS;
     const maxAttempts = options?.disableRetry ? 1 : 2;
+    let lastErr = null;
 
-    const runPromise = (async () => {
-      let lastErr = null;
-      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        try {
-          const result = await this._performProxyRequest(prompt, systemInstruction, maxTokens, options);
-          if (useCache && result && result.text) {
-            if (this._responseCache.size >= 50) {
-              const oldest = this._responseCache.keys().next().value;
-              if (oldest !== undefined) this._responseCache.delete(oldest);
-            }
-            this._responseCache.set(cacheKey, {
-              text: result.text,
-              modelUsed: result.modelUsed,
-              expiresAt: Date.now() + 10 * 60 * 1000
-            });
-          }
-          return result;
-        } catch (err) {
-          lastErr = err;
-          const canRetry = attempt < maxAttempts && Boolean(err?.retryable) && !this._isOffline();
-          if (canRetry) {
-            await delay(retryDelayMs);
-            continue;
-          }
-          break;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        return await this._performProxyRequest(prompt, systemInstruction, maxTokens, options);
+      } catch (err) {
+        lastErr = err;
+        const canRetry = attempt < maxAttempts && Boolean(err?.retryable) && !this._isOffline();
+        if (canRetry) {
+          await delay(retryDelayMs);
+          continue;
         }
+        break;
       }
-
-      this.lastErrorDiagnostic = summarizeGeminiError(lastErr);
-      this.callLogs.push({ model: this.activeModel, success: false, error: lastErr?.code || 'ERR', timestamp: Date.now() });
-      if (this.callLogs.length > 100) {
-        this.callLogs.splice(0, this.callLogs.length - 100);
-      }
-      throw lastErr;
-    })();
-
-    this._inflightRequests.set(cacheKey, runPromise);
-    try {
-      return await runPromise;
-    } finally {
-      this._inflightRequests.delete(cacheKey);
     }
+
+    this.lastErrorDiagnostic = summarizeGeminiError(lastErr);
+    this.callLogs.push({ model: this.activeModel, success: false, error: lastErr?.code || 'ERR', timestamp: Date.now() });
+    if (this.callLogs.length > 100) {
+      this.callLogs.splice(0, this.callLogs.length - 100);
+    }
+    throw lastErr;
   }
 
   /**

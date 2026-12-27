@@ -167,33 +167,6 @@ function compactJsSafely(source, filename = 'vendor.js') {
   }
 }
 
-function minifyCssSafely(css) {
-  return String(css || '')
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\s*\r?\n\s*/g, '')
-    .replace(/\s*([{}:;,])\s*/g, '$1')
-    .replace(/;}/g, '}')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-function copyDirClean(srcDir, destDir) {
-  if (!fs.existsSync(srcDir)) return;
-  if (fs.existsSync(destDir)) {
-    fs.rmSync(destDir, { recursive: true, force: true });
-  }
-  ensureDir(destDir);
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    const srcPath = path.join(srcDir, entry.name);
-    const dstPath = path.join(destDir, entry.name);
-    if (entry.isDirectory()) {
-      copyDirClean(srcPath, dstPath);
-    } else {
-      fs.copyFileSync(srcPath, dstPath);
-    }
-  }
-}
-
 function writeVendorFile(content, destPath, label) {
   ensureDir(path.dirname(destPath));
   fs.writeFileSync(destPath, content, 'utf8');
@@ -235,35 +208,17 @@ function buildDist({ isDev = process.argv.includes('--dev') || process.env.PEDIA
     'index.html',
     'manifest.json',
     'sw.js',
-    'robots.txt',
-    'sitemap.xml',
     'icon-192.svg',
     'icon-512.svg',
     'icon-192.png',
     'icon-512.png',
     'icon-maskable-512.png',
-    'apple-touch-icon.png'
+    'apple-touch-icon.png',
+    'agentation.bundle.js'
   ];
-
-  if (isDev) {
-    filesToCopy.push('agentation.bundle.js');
-  } else {
-    const distAgentation = path.join(distDir, 'agentation.bundle.js');
-    if (fs.existsSync(distAgentation)) {
-      fs.rmSync(distAgentation, { force: true });
-    }
-  }
 
   for (const file of filesToCopy) {
     copyFileSafe(path.join(__dirname, file), path.join(distDir, file), `dist/${file}`);
-  }
-
-  // 4. Mirror content-hashed external assets/ (CSS, JS, lazy module datasets) into dist/assets/
-  const rootAssetsDir = path.join(__dirname, 'assets');
-  const distAssetsDir = path.join(distDir, 'assets');
-  if (fs.existsSync(rootAssetsDir)) {
-    copyDirClean(rootAssetsDir, distAssetsDir);
-    console.log('[build] Synced assets/ -> dist/assets/');
   }
 
   console.log(`[build] ${isDev ? 'Development' : 'Production'} bundle ready in dist/ directory.`);
@@ -273,4 +228,4 @@ if (require.main === module) {
   buildDist();
 }
 
-module.exports = { buildDist, compactJsSafely, minifyCssSafely };
+module.exports = { buildDist, compactJsSafely };

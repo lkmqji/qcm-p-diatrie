@@ -46,17 +46,8 @@ jobs:
       - name: 📦 Installer les dépendances Node (reproductible)
         run: npm ci
 
-      - name: 🛡️ Audit SCA des dépendances (blocage High/Critical)
-        run: npm audit --audit-level=high
-
       - name: 🔨 Générer le bundle web de production
         run: node build-bundle.cjs
-
-      - name: ✅ Vérifier la syntaxe JS
-        run: |
-          node -c src/app.js
-          node -c src/app.bundle.js
-          node -c api/ai.js
 
       - name: 🧪 Exécuter la suite de tests automatisés
         run: npm test

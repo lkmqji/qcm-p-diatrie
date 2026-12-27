@@ -1,15 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
-const { buildDist, compactJsSafely, minifyCssSafely } = require('./build.cjs');
 
 const isDevMode = process.argv.includes('--dev') || process.env.PEDIA_DEV === '1';
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
 const appVersion = pkg.version || '1.0.0';
-
-function shortHash(content) {
-  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
-}
 
 // 1. Synchronize template.html CSS with src/style.css (safe function replacer against $& / $$)
 const cssContent = fs.readFileSync(path.join(__dirname, 'src', 'style.css'), 'utf8');
@@ -100,14 +94,7 @@ ${cleanedParts.join('\n\n')}
 fs.writeFileSync(path.join(__dirname, 'src', 'app.bundle.js'), bundle, 'utf8');
 console.log(`[bundle] src/app.bundle.js created (${bundle.length} bytes)`);
 
-// 3. Emit content-hashed, minified external assets/ (CSS, JS, lazy module datasets, boot loader)
-const assetsDir = path.join(__dirname, 'assets');
-const dataAssetsDir = path.join(assetsDir, 'data');
-if (fs.existsSync(assetsDir)) {
-  fs.rmSync(assetsDir, { recursive: true, force: true });
-}
-fs.mkdirSync(dataAssetsDir, { recursive: true });
-
+// 3. Assemble index.html directly from src/data datasets (single clean closing </body></html>)
 function readDataScript(fileName, required = false) {
   const fullPath = path.join(__dirname, 'src', 'data', fileName);
   if (!fs.existsSync(fullPath)) {
@@ -127,184 +114,52 @@ const psyQuestionsJs = readDataScript('psy_questions.js', false);
 const gynecoChaptersJs = readDataScript('gyneco_chapters.js', false);
 const gynecoQuestionsJs = readDataScript('gyneco_questions.js', false);
 
-// 3a. Minified CSS
-const minCss = minifyCssSafely(cssContent);
-const cssFileName = `style.${shortHash(minCss)}.css`;
-fs.writeFileSync(path.join(assetsDir, cssFileName), minCss, 'utf8');
+const devToolbarHtml = `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar -->\n  <script src="agentation.bundle.js"></script>`;
 
-// 3b. Compacted App JS (validated via vm.Script)
-const compactedAppJs = compactJsSafely(bundle, 'app.bundle.js');
-const appFileName = `app.${shortHash(compactedAppJs)}.js`;
-fs.writeFileSync(path.join(assetsDir, appFileName), compactedAppJs, 'utf8');
-
-// 3c. Chapters bundle (~13 KB total, always loaded so catalog & stats know all chapters immediately)
-const chaptersCombined = [pediaChaptersJs, psyChaptersJs, gynecoChaptersJs].filter(Boolean).join('\n');
-const chaptersFileName = `chapters.${shortHash(chaptersCombined)}.js`;
-fs.writeFileSync(path.join(dataAssetsDir, chaptersFileName), chaptersCombined, 'utf8');
-
-// 3d. Lazy per-module question banks (immutable content-hashed files)
-const datasetManifest = {};
-function writeDatasetAsset(modId, code) {
-  if (!code) return;
-  const fileName = `${modId}.${shortHash(code)}.js`;
-  fs.writeFileSync(path.join(dataAssetsDir, fileName), code, 'utf8');
-  datasetManifest[modId] = `./assets/data/${fileName}`;
-}
-writeDatasetAsset('pediatrie', pediaQuestionsJs);
-writeDatasetAsset('psychiatrie', psyQuestionsJs);
-writeDatasetAsset('gynecologie_5', gynecoQuestionsJs);
-
-// 3e. External boot loader (zero inline <script> in index.html -> enables strict CSP without unsafe-inline/unsafe-eval)
-const bootSource = `(function() {
-  var APP_SRC = ${JSON.stringify(`./assets/${appFileName}`)};
-  var DATASETS = ${JSON.stringify(datasetManifest)};
-  var loaded = {};
-  var inflight = {};
-
-  function normalizeMod(raw) {
-    var v = String(raw || '').trim().toLowerCase();
-    if (v === 'psychiatrie' || v === 'psy') return 'psychiatrie';
-    if (v === 'gynecologie_5' || v === 'gyneco' || v === 'gynecologie') return 'gynecologie_5';
-    return 'pediatrie';
-  }
-
-  function isModInMemory(modId) {
-    if (modId === 'psychiatrie') return Array.isArray(window.PSY_QUESTIONS) && window.PSY_QUESTIONS.length > 0;
-    if (modId === 'gynecologie_5') return Array.isArray(window.GYNECO_QUESTIONS) && window.GYNECO_QUESTIONS.length > 0;
-    return Array.isArray(window.PEDIA_QUESTIONS) && window.PEDIA_QUESTIONS.length > 0;
-  }
-
-  function loadScript(src) {
-    return new Promise(function(resolve, reject) {
-      var s = document.createElement('script');
-      s.src = src;
-      s.async = false;
-      s.onload = function() { resolve(true); };
-      s.onerror = function() { reject(new Error('Failed to load ' + src)); };
-      document.body.appendChild(s);
-    });
-  }
-
-  function ensureModuleDatasetLoaded(moduleId) {
-    var modId = normalizeMod(moduleId);
-    if (loaded[modId] || isModInMemory(modId)) {
-      loaded[modId] = true;
-      return Promise.resolve(true);
-    }
-    var src = DATASETS[modId];
-    if (!src) return Promise.resolve(false);
-    if (inflight[modId]) return inflight[modId];
-    inflight[modId] = loadScript(src)
-      .then(function() {
-        loaded[modId] = true;
-        delete inflight[modId];
-        return true;
-      })
-      .catch(function(err) {
-        delete inflight[modId];
-        console.warn('[Boot] Dataset load error for ' + modId + ':', err);
-        return false;
-      });
-    return inflight[modId];
-  }
-
-  window.ensureModuleDatasetLoaded = ensureModuleDatasetLoaded;
-
-  function prefetchInactiveDatasets(activeMod) {
-    try {
-      var conn = navigator && navigator.connection;
-      if (conn && conn.saveData) return;
-      var others = Object.keys(DATASETS).filter(function(m) { return m !== activeMod; });
-      var schedule = typeof window.requestIdleCallback === 'function'
-        ? function(fn) { window.requestIdleCallback(fn, { timeout: 5000 }); }
-        : function(fn) { setTimeout(fn, 3500); };
-      schedule(function() {
-        others.forEach(function(m) { ensureModuleDatasetLoaded(m); });
-      });
-    } catch (_) {}
-  }
-
-  function boot() {
-    var activeMod = 'pediatrie';
-    try {
-      activeMod = normalizeMod(localStorage.getItem('pedia_active_module') || 'pediatrie');
-    } catch (_) {}
-    ensureModuleDatasetLoaded(activeMod)
-      .then(function() { return loadScript(APP_SRC); })
-      .then(function() { prefetchInactiveDatasets(activeMod); })
-      .catch(function(err) {
-        console.error('[Boot] Fatal bootstrap error:', err);
-      });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot, { once: true });
-  } else {
-    boot();
-  }
-})();
-`;
-const compactedBootJs = compactJsSafely(bootSource, 'boot.js');
-const bootFileName = `boot.${shortHash(compactedBootJs)}.js`;
-fs.writeFileSync(path.join(assetsDir, bootFileName), compactedBootJs, 'utf8');
-
-// 4. Assemble lean index.html (< 140 KB, zero inline <style>, zero inline <script>)
-const devToolbarHtml = isDevMode
-  ? `\n  <!-- Agentation Visual Feedback & UI Annotation Toolbar (Dev Only) -->\n  <script defer src="./agentation.bundle.js"></script>`
-  : '';
-
-const baseTemplateHtml = templateHtml
-  .replace(/<style>[\s\S]*?<\/style>/, () => `<link rel="stylesheet" href="./assets/${cssFileName}">`)
-  .replace(/<\/body>[\s\S]*?<\/html>\s*$/i, '');
+const baseTemplateHtml = templateHtml.replace(/<\/body>[\s\S]*?<\/html>\s*$/i, '');
 
 const updatedIndex = `${baseTemplateHtml}
-  <script defer src="./assets/data/${chaptersFileName}"></script>
-  <script defer src="./assets/${bootFileName}"></script>${devToolbarHtml}
+  <script>
+${pediaChaptersJs}
+  </script>
+
+  <script>
+${pediaQuestionsJs}
+  </script>
+
+  ${psyChaptersJs ? `<script>\n${psyChaptersJs}\n  </script>` : ''}
+
+  ${psyQuestionsJs ? `<script>\n${psyQuestionsJs}\n  </script>` : ''}
+
+  ${gynecoChaptersJs ? `<script>\n${gynecoChaptersJs}\n  </script>` : ''}
+
+  ${gynecoQuestionsJs ? `<script>\n${gynecoQuestionsJs}\n  </script>` : ''}
+
+  <script>
+${bundle}
+  </script>${devToolbarHtml}
 </body>
 </html>
 `;
 
 fs.writeFileSync(path.join(__dirname, 'index.html'), updatedIndex, 'utf8');
-console.log(
-  `[bundle] index.html updated (${updatedIndex.length} bytes, css=${cssFileName}, app=${appFileName}, boot=${bootFileName}, mode=${isDevMode ? 'dev' : 'prod'})`
-);
+console.log(`[bundle] index.html updated successfully (${updatedIndex.length} bytes, mode=${isDevMode ? 'dev' : 'prod'})`);
 
-// 5. Auto-sync Service Worker CACHE_NAME & hashed core ASSETS_TO_CACHE before copying to dist/
+// 4. Auto-sync Service Worker CACHE_NAME with package.json version before copying to dist/
 const swPath = path.join(__dirname, 'sw.js');
 if (fs.existsSync(swPath)) {
   const swRaw = fs.readFileSync(swPath, 'utf8');
   const expectedCacheName = `pedia-drill-v${appVersion}`;
-  const coreAssets = [
-    './',
-    './index.html',
-    './manifest.json',
-    './icon-192.svg',
-    './icon-512.svg',
-    './icon-192.png',
-    './icon-512.png',
-    './icon-maskable-512.png',
-    './apple-touch-icon.png',
-    './vendor/lucide.min.js',
-    './vendor/confetti.browser.min.js',
-    `./assets/${cssFileName}`,
-    `./assets/${appFileName}`,
-    `./assets/${bootFileName}`,
-    `./assets/data/${chaptersFileName}`
-  ];
-  if (isDevMode) {
-    coreAssets.push('./agentation.bundle.js');
-  }
-  const assetsLiteral = `const ASSETS_TO_CACHE = [\n${coreAssets.map((a) => `  '${a}'`).join(',\n')}\n];`;
-
-  const swUpdated = swRaw
-    .replace(/const CACHE_NAME\s*=\s*['"][^'"]+['"];/, () => `const CACHE_NAME = '${expectedCacheName}';`)
-    .replace(/const ASSETS_TO_CACHE\s*=\s*\[[\s\S]*?\];/, () => assetsLiteral);
-
+  const swUpdated = swRaw.replace(
+    /const CACHE_NAME\s*=\s*['"][^'"]+['"];/,
+    () => `const CACHE_NAME = '${expectedCacheName}';`
+  );
   if (swUpdated !== swRaw) {
     fs.writeFileSync(swPath, swUpdated, 'utf8');
-    console.log(`[bundle] sw.js synced (CACHE_NAME='${expectedCacheName}', ${coreAssets.length} core assets)`);
+    console.log(`[bundle] sw.js CACHE_NAME synced to '${expectedCacheName}'`);
   }
 }
 
-// 6. Update vendor/ and dist/ directory
+// 5. Update vendor/ and dist/ directory
+const { buildDist } = require('./build.cjs');
 buildDist({ isDev: isDevMode });
